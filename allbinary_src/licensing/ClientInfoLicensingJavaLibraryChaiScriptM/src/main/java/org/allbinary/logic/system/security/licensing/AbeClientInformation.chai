@@ -1,0 +1,119 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.logic.system.security.licensing
+// jclass AbeClientInformation extends ClientInformation
+// jfield AbeClientInformation logUtil
+global AbeClientInformation__sinit = 0ll;
+def AbeClientInformation__clinit() {
+    if ((AbeClientInformation__sinit != 0ll)) {
+        return 0ll;
+    }
+    AbeClientInformation__sinit = 1ll;
+    ClientInformation__clinit();
+    0ll;
+}
+def AbeClientInformation__initFields(this_v) {
+    AbeClientInformation__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def AbeClientInformation__init_4(this_v, p_name, p_version, p_specialName, p_shortName) {
+    var l_name = p_name;
+    var l_version = p_version;
+    var l_specialName = p_specialName;
+    var l_shortName = p_shortName;
+    ClientInformation__init_4(this_v, l_name, l_version, l_specialName, l_shortName);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    AbeClientInformation__initFields(this_v);
+    0ll;
+}
+def AbeClientInformation__new_4(p_name, p_version, p_specialName, p_shortName) {
+    AbeClientInformation__clinit();
+    var this_v = jnew(jcid_AbeClientInformation, jsize_AbeClientInformation);
+    AbeClientInformation__init_4(this_v, p_name, p_version, p_specialName, p_shortName);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def AbeClientInformation__m_init_0(this_v) {
+    while (true) {
+        jm_setOperatingSystemInterface_1__hU(this_v, jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0()));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_licenseInitInfo = jm_read_0(LicenseInitInfoUtil__s_getInstance_0());
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_setLicenseId_1__hS(this_v, jm_getLicenseId_0(l_licenseInitInfo));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_setLicenseServers_1__hU(this_v, jm_getServerList_0(l_licenseInitInfo));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_stringValidationUtil = StringValidationUtil__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            break;
+        }
+        if ((jm_isEmpty_1__hU(l_stringValidationUtil, jm_getLicenseId_0(this_v)) != 0ll)) {
+            var l_NONE = jr_str(jr_lit("jls_e8f10a4bbd08c5e5"));
+            jm_setLicenseId_1__hS(this_v, l_NONE);
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+        var l_commonStrings = CommonStrings__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            break;
+        }
+        PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hU(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_5ee0621ace0f8c81"))), jm_getSpecialName_0(this_v))), this_v, jgetf_CONSTRUCTOR(l_commonStrings));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        var l_logUtil = LogUtil__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        var l_commonStrings = CommonStrings__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_put_4__hSOSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_CONSTRUCTOR(l_commonStrings), l_e);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_e8f10a4bbd08c5e5"] = [78, 111, 32, 76, 105, 99, 101, 110, 115, 101, 32, 73, 100];
+jlsc["jls_5ee0621ace0f8c81"] = [83, 112, 101, 99, 105, 97, 108, 32, 78, 97, 109, 101, 58, 32];
+

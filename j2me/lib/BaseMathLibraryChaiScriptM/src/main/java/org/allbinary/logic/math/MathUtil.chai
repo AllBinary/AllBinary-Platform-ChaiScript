@@ -1,0 +1,130 @@
+// Generated Code Do Not Modify
+// jpackage org.allbinary.logic.math
+// jclass MathUtil extends Object
+// jfield MathUtil ACCURACY
+global MathUtil__sinit = 0ll;
+global MathUtil__sv_instance = 0ll;
+def MathUtil__sget_instance() {
+    MathUtil__clinit();
+    MathUtil__sv_instance;
+}
+def MathUtil__sset_instance(v) {
+    MathUtil__clinit();
+    MathUtil__sv_instance = v;
+    v;
+}
+def MathUtil__clinit() {
+    if ((MathUtil__sinit != 0ll)) {
+        return 0ll;
+    }
+    MathUtil__sinit = 1ll;
+    Object__clinit();
+    MathUtil__sv_instance = MathUtil__new_0();
+    0ll;
+}
+def MathUtil__initFields(this_v) {
+    MathUtil__uset_ACCURACY(this_v, 100ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def MathUtil__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    MathUtil__initFields(this_v);
+}
+def MathUtil__new_0() {
+    MathUtil__clinit();
+    var this_v = jnew(jcid_MathUtil, jsize_MathUtil);
+    MathUtil__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def MathUtil__s_getInstance_0() {
+    MathUtil__clinit();
+    return MathUtil__sget_instance();
+    0ll;
+}
+def MathUtil__m_getTotalDigits_1__pI(this_v, p_digits) {
+    var l_digits = p_digits;
+    var l_total = 0ll;
+    while ((((l_digits > 0ll) ? 1ll : 0ll) != 0ll)) {
+        l_digits = jidiv(l_digits, 10ll);
+        l_total = ji((l_total + 1ll));
+    }
+    return l_total;
+    0ll;
+}
+def MathUtil__m_sqrt_1__pI(this_v, p_value) {
+    var l_value = p_value;
+    if ((((l_value <= 1ll) ? 1ll : 0ll) != 0ll)) {
+        return l_value;
+    }
+    var l_accumulated = jishr(l_value, 1ll);
+    var l_result = jishr((ji((l_accumulated + (jidiv(l_value, l_accumulated))))), 1ll);
+    var jfirst_N66096 = 1ll;
+    while (true) {
+        if (((!(jfirst_N66096 != 0ll)) && (!(((l_accumulated > l_result) ? 1ll : 0ll) != 0ll)))) {
+            break;
+        }
+        jfirst_N66096 = 0ll;
+        l_accumulated = l_result;
+        l_result = jishr((ji((l_accumulated + (jidiv(l_value, l_accumulated))))), 1ll);
+    }
+    return l_accumulated;
+    0ll;
+}
+def MathUtil__m_sqrtd_1__pI(this_v, p_x) {
+    var l_x = p_x;
+    if ((((l_x == 0ll) ? 1ll : 0ll) != 0ll)) {
+        return 0.0;
+    }
+    if ((((l_x < 0ll) ? 1ll : 0ll) != 0ll)) {
+        return (0.0 - jx_real(1.0));
+    }
+    var l_result = l_x;
+    if (true) {
+        var l_index = 0ll;
+        var jfirst_N66452 = 1ll;
+        while (true) {
+            if ((!(jfirst_N66452 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N66452 = 0ll;
+            if ((!(((l_index < MathUtil__uget_ACCURACY(this_v)) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            l_result = jr_ddiv(jx_real(((jx_real(l_result) + jx_real((jr_ddiv(jx_real(l_x), jx_real(l_result))))))), jx_real(2.0));
+        }
+    }
+    return l_result;
+    0ll;
+}
+def MathUtil__m_abs_1__pI(this_v, p_value) {
+    var l_value = p_value;
+    return (((((l_value < 0ll) ? 1ll : 0ll)) != 0ll) ? ji((0ll - l_value)) : l_value);
+    0ll;
+}
+def MathUtil__m_abslong_1__pL(this_v, p_value) {
+    var l_value = p_value;
+    return (((((l_value < 0ll) ? 1ll : 0ll)) != 0ll) ? jlneg(l_value) : l_value);
+    0ll;
+}
+def MathUtil__m_min_2__pII(this_v, p_value, p_value2) {
+    var l_value = p_value;
+    var l_value2 = p_value2;
+    return (((((l_value <= l_value2) ? 1ll : 0ll)) != 0ll) ? l_value : l_value2);
+    0ll;
+}
+def MathUtil__m_max_2__pII(this_v, p_value, p_value2) {
+    var l_value = p_value;
+    var l_value2 = p_value2;
+    return (((((l_value >= l_value2) ? 1ll : 0ll)) != 0ll) ? l_value : l_value2);
+    0ll;
+}
+

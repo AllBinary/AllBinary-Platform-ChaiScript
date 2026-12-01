@@ -1,0 +1,86 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.logic.io.file
+// jclass FileFactory extends Object
+global FileFactory__sinit = 0ll;
+global FileFactory__sv_instance = 0ll;
+def FileFactory__sget_instance() {
+    FileFactory__clinit();
+    FileFactory__sv_instance;
+}
+def FileFactory__sset_instance(v) {
+    FileFactory__clinit();
+    FileFactory__sv_instance = v;
+    v;
+}
+def FileFactory__clinit() {
+    if ((FileFactory__sinit != 0ll)) {
+        return 0ll;
+    }
+    FileFactory__sinit = 1ll;
+    Object__clinit();
+    FileFactory__sv_instance = FileFactory__new_0();
+    0ll;
+}
+def FileFactory__initFields(this_v) {
+    0ll;
+}
+def FileFactory__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    FileFactory__initFields(this_v);
+}
+def FileFactory__new_0() {
+    FileFactory__clinit();
+    var this_v = jnew(jcid_FileFactory, jsize_FileFactory);
+    FileFactory__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def FileFactory__s_getInstance_0() {
+    FileFactory__clinit();
+    return FileFactory__sget_instance();
+    0ll;
+}
+def FileFactory__m_getInstance_1__pS(this_v, p_filePath) {
+    var l_filePath = p_filePath;
+    return AbFile__s_createAbFileFromRawPath_1__hS(l_filePath);
+    0ll;
+}
+def FileFactory__m_getInstance_2__pOS(this_v, p_file, p_childFilePath) {
+    var l_file = p_file;
+    var l_childFilePath = p_childFilePath;
+    return AbFile__s_createAbFileWithChild_2__hOS(l_file, l_childFilePath);
+    0ll;
+}
+def FileFactory__m_isFile_1__pS(this_v, p_path) {
+    var l_path = p_path;
+    var l_file = AbFile__s_createAbFile_1__hS(l_path);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((jm_exists_0(l_file) != 0ll)) {
+        return 1ll;
+    } else {
+        return 0ll;
+    }
+    0ll;
+}
+

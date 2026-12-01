@@ -1,0 +1,99 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.input.motion.button
+// jclass CommonButtons extends Object
+// jfield CommonButtons STANDARD_BUTTON_SIZE NORMAL_BUTTON LARGE_BUTTON
+global CommonButtons__sinit = 0ll;
+global CommonButtons__sv_instance = 0ll;
+def CommonButtons__sget_instance() {
+    CommonButtons__clinit();
+    CommonButtons__sv_instance;
+}
+def CommonButtons__sset_instance(v) {
+    CommonButtons__clinit();
+    CommonButtons__sv_instance = v;
+    v;
+}
+def CommonButtons__clinit() {
+    if ((CommonButtons__sinit != 0ll)) {
+        return 0ll;
+    }
+    CommonButtons__sinit = 1ll;
+    Object__clinit();
+    CommonButtons__sv_instance = CommonButtons__new_0();
+    0ll;
+}
+def CommonButtons__initFields(this_v) {
+    0ll;
+}
+def CommonButtons__s_getInstance_0() {
+    CommonButtons__clinit();
+    return CommonButtons__sget_instance();
+    0ll;
+}
+def CommonButtons__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    CommonButtons__initFields(this_v);
+    var l_displayInfo = DisplayInfoSingleton__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_commonButtonSize = 128ll;
+    while ((((l_commonButtonSize > 64ll) ? 1ll : 0ll) != 0ll)) {
+        var l_totalColumns = jidiv(jm_getLastWidth_0(l_displayInfo), l_commonButtonSize);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_totalRows = jidiv(jm_getLastHeight_0(l_displayInfo), l_commonButtonSize);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_max = l_totalColumns;
+        if ((((l_totalRows > l_max) ? 1ll : 0ll) != 0ll)) {
+            l_max = l_totalRows;
+        }
+        if ((((l_max > 9ll) ? 1ll : 0ll) != 0ll)) {
+            break;
+        }
+        l_commonButtonSize = jishr(l_commonButtonSize, 1ll);
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    CommonButtons__uset_STANDARD_BUTTON_SIZE(this_v, l_commonButtonSize);
+    CommonButtons__uset_NORMAL_BUTTON(this_v, Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), CommonButtons__uget_STANDARD_BUTTON_SIZE(this_v), CommonButtons__uget_STANDARD_BUTTON_SIZE(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    CommonButtons__uset_LARGE_BUTTON(this_v, Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), jishl(CommonButtons__uget_STANDARD_BUTTON_SIZE(this_v), 1ll), jishl(CommonButtons__uget_STANDARD_BUTTON_SIZE(this_v), 1ll)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def CommonButtons__new_0() {
+    CommonButtons__clinit();
+    var this_v = jnew(jcid_CommonButtons, jsize_CommonButtons);
+    CommonButtons__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+

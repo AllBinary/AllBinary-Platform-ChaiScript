@@ -1,0 +1,141 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.logic.visual.transform
+// jclass AbTransformer extends Object implements BasicTransformerInterface
+// jfield AbTransformer logUtil commonStrings transformInfoInterface inputStream uriResolver
+global AbTransformer__sinit = 0ll;
+def AbTransformer__clinit() {
+    if ((AbTransformer__sinit != 0ll)) {
+        return 0ll;
+    }
+    AbTransformer__sinit = 1ll;
+    Object__clinit();
+    0ll;
+}
+def AbTransformer__initFields(this_v) {
+    AbTransformer__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    AbTransformer__uset_commonStrings(this_v, CommonStrings__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def AbTransformer__init_1(this_v, p_transformInfoInterface) {
+    var l_transformInfoInterface = p_transformInfoInterface;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    AbTransformer__initFields(this_v);
+    AbTransformer__uset_transformInfoInterface(this_v, l_transformInfoInterface);
+    0ll;
+}
+def AbTransformer__new_1(p_transformInfoInterface) {
+    AbTransformer__clinit();
+    var this_v = jnew(jcid_AbTransformer, jsize_AbTransformer);
+    AbTransformer__init_1(this_v, p_transformInfoInterface);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def AbTransformer__m_getTransformInfoInterface_0(this_v) {
+    return AbTransformer__uget_transformInfoInterface(this_v);
+    0ll;
+}
+def AbTransformer__m_setInputStream_1__pO(this_v, p_inputStream) {
+    var l_inputStream = p_inputStream;
+    AbTransformer__uset_inputStream(this_v, l_inputStream);
+    0ll;
+}
+def AbTransformer__m_setURIResolver_1__pO(this_v, p_uriResolver) {
+    var l_uriResolver = p_uriResolver;
+    AbTransformer__uset_uriResolver(this_v, l_uriResolver);
+    0ll;
+}
+def AbTransformer__m_getInputStream_0(this_v) {
+    return AbTransformer__uget_inputStream(this_v);
+    0ll;
+}
+def AbTransformer__m_getURIResolver_0(this_v) {
+    return AbTransformer__uget_uriResolver(this_v);
+    0ll;
+}
+def AbTransformer__m_getStreamSource_0(this_v) {
+    return StreamSource__new_1(jm_getInputStream_0(this_v));
+    0ll;
+}
+def AbTransformer__m_translate_1__pS(this_v, p_xmlDocumentStr) {
+    var l_xmlDocumentStr = p_xmlDocumentStr;
+    while (true) {
+        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XMLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            jm_putF_3__hSOS(AbTransformer__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_61cd0d6225ac8030")), l_xmlDocumentStr), this_v, jr_str(jr_lit("jls_9dc965cb2b9d83cd")));
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+        if ((((jm_getURIResolver_0(this_v) == 0ll) ? 1ll : 0ll) != 0ll)) {
+            jthrow(Exception__new_1(jr_str(jr_lit("jls_da23eea0863cffeb"))));
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+        var l_result = jm_translate_3__hOOO(XslHelper__s_getInstance_0(), jm_getURIResolver_0(this_v), StreamSource__new_1(jm_getInputStream_0(this_v)), StreamSource__new_1(StringBufferInputStream__new_1(l_xmlDocumentStr)));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XSLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            jm_putF_3__hSOS(AbTransformer__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_b1706b7ad4893a7a")), l_result), this_v, jr_str(jr_lit("jls_9dc965cb2b9d83cd")));
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+        var l_transformInfoObjectConfigGeneratorInterface = jm_getInstance_1__hO(TransformInfoObjectConfigGeneratorFactory__s_getInstance_0(), jm_getTransformInfoInterface_0(this_v));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        return jm_process_1__hS(l_transformInfoObjectConfigGeneratorInterface, l_result);
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            jm_put_4__hSOSU(AbTransformer__uget_logUtil(this_v), jm_log_0(AbTransformer__uget_transformInfoInterface(this_v)), this_v, jr_str(jr_lit("jls_3f6845dc337da14f")), l_e);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
+        jthrow(l_e);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_61cd0d6225ac8030"] = [120, 109, 108, 58, 32, 10];
+jlsc["jls_9dc965cb2b9d83cd"] = [116, 114, 97, 110, 115, 108, 97, 116, 101, 40, 83, 116, 114, 105, 110, 103, 32, 120, 109, 108, 68, 111, 99, 117, 109, 101, 110, 116, 83, 116, 114, 41];
+jlsc["jls_da23eea0863cffeb"] = [78, 111, 32, 85, 82, 73, 82, 101, 115, 111, 108, 118, 101, 114];
+jlsc["jls_b1706b7ad4893a7a"] = [116, 114, 97, 110, 115, 108, 97, 116, 101, 100, 32, 120, 109, 108, 58, 32];
+jlsc["jls_3f6845dc337da14f"] = [116, 114, 97, 110, 115, 108, 97, 116, 101, 40, 100, 111, 99, 117, 109, 101, 110, 116, 41];
+

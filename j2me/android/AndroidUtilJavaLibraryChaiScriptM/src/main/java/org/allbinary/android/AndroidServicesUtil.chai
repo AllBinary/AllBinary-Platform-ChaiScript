@@ -1,0 +1,138 @@
+//
+// * 
+// * AllBinary Open License Version 1 
+// * Copyright (c) 2019 AllBinary 
+// *  
+// * By agreeing to this license you and any business entity you represent are 
+// * legally bound to the AllBinary Open License Version 1 legal agreement. 
+// *  
+// * You may obtain the AllBinary Open License Version 1 legal agreement from 
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+// *  
+// * Created By: Travis Berthelot 
+// *   
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.android
+// jclass AndroidServicesUtil extends Object
+// jfield AndroidServicesUtil logUtil resourceUtil SERVICE_LIMIT_MAX IS_SERVICE_RUNNING SERVICE_NOT_FOUND_RUNNING
+global AndroidServicesUtil__sinit = 0ll;
+global AndroidServicesUtil__sv_instance = 0ll;
+def AndroidServicesUtil__sget_instance() {
+    AndroidServicesUtil__clinit();
+    AndroidServicesUtil__sv_instance;
+}
+def AndroidServicesUtil__sset_instance(v) {
+    AndroidServicesUtil__clinit();
+    AndroidServicesUtil__sv_instance = v;
+    v;
+}
+def AndroidServicesUtil__clinit() {
+    if ((AndroidServicesUtil__sinit != 0ll)) {
+        return 0ll;
+    }
+    AndroidServicesUtil__sinit = 1ll;
+    Object__clinit();
+    AndroidServicesUtil__sv_instance = AndroidServicesUtil__new_0();
+    0ll;
+}
+def AndroidServicesUtil__initFields(this_v) {
+    AndroidServicesUtil__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    AndroidServicesUtil__uset_resourceUtil(this_v, ResourceUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    AndroidServicesUtil__uset_SERVICE_LIMIT_MAX(this_v, 1000ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    AndroidServicesUtil__uset_IS_SERVICE_RUNNING(this_v, jr_str(jr_lit("jls_86065bf6c8faef57")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    AndroidServicesUtil__uset_SERVICE_NOT_FOUND_RUNNING(this_v, jr_str(jr_lit("jls_c7702150b674865c")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def AndroidServicesUtil__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    AndroidServicesUtil__initFields(this_v);
+}
+def AndroidServicesUtil__new_0() {
+    AndroidServicesUtil__clinit();
+    var this_v = jnew(jcid_AndroidServicesUtil, jsize_AndroidServicesUtil);
+    AndroidServicesUtil__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def AndroidServicesUtil__s_getInstance_0() {
+    AndroidServicesUtil__clinit();
+    return AndroidServicesUtil__sget_instance();
+    0ll;
+}
+def AndroidServicesUtil__m_isServiceRunning_1__pS(this_v, p_name) {
+    var l_name = p_name;
+    var l_activityManager = jm_getSystemService_1__hU(jm_getContext_0(AndroidServicesUtil__uget_resourceUtil(this_v)), Context__sget_ACTIVITY_SERVICE());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_runningServicesList = jm_getRunningServices_1__hI(l_activityManager, AndroidServicesUtil__uget_SERVICE_LIMIT_MAX(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_runningServiceInfo = 0ll;
+    var l_serviceComponent = 0ll;
+    var l_serviceName = 0ll;
+    var l_size = jm_size_0(l_runningServicesList);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if (true) {
+        var l_index = 0ll;
+        var jfirst_N77343 = 1ll;
+        while (true) {
+            if ((!(jfirst_N77343 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N77343 = 0ll;
+            if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            l_runningServiceInfo = jm_get_1__hI(l_runningServicesList, l_index);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            l_serviceComponent = jgetf_service(l_runningServiceInfo);
+            l_serviceName = jm_toString_0(l_serviceComponent);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            if ((((jm_indexOf_1__hS(l_serviceName, l_name) >= 0ll) ? 1ll : 0ll) != 0ll)) {
+                return 1ll;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_putF_3__hSOS(AndroidServicesUtil__uget_logUtil(this_v), jr_concat(AndroidServicesUtil__uget_SERVICE_NOT_FOUND_RUNNING(this_v), l_name), this_v, AndroidServicesUtil__uget_IS_SERVICE_RUNNING(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return 0ll;
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_86065bf6c8faef57"] = [105, 115, 83, 101, 114, 118, 105, 99, 101, 82, 117, 110, 110, 105, 110, 103];
+jlsc["jls_c7702150b674865c"] = [83, 101, 114, 118, 105, 99, 101, 32, 110, 111, 116, 32, 102, 111, 117, 110, 100, 32, 82, 117, 110, 110, 105, 110, 103, 58, 32];
+

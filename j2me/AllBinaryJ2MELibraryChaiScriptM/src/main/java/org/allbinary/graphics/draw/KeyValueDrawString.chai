@@ -1,0 +1,95 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.graphics.draw
+// jclass KeyValueDrawString extends Object implements UpdateMyFontInterface
+// jfield KeyValueDrawString myFontProcessor LABEL labelX valueX value
+global KeyValueDrawString__sinit = 0ll;
+def KeyValueDrawString__clinit() {
+    if ((KeyValueDrawString__sinit != 0ll)) {
+        return 0ll;
+    }
+    KeyValueDrawString__sinit = 1ll;
+    Object__clinit();
+    0ll;
+}
+def KeyValueDrawString__initFields(this_v) {
+    KeyValueDrawString__uset_myFontProcessor(this_v, UpdateMyFontProcessor__new_1(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    KeyValueDrawString__uset_value(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def KeyValueDrawString__init_2(this_v, p_label, p_x) {
+    var l_label = p_label;
+    var l_x = p_x;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    KeyValueDrawString__initFields(this_v);
+    KeyValueDrawString__uset_LABEL(this_v, l_label);
+    KeyValueDrawString__uset_labelX(this_v, l_x);
+    0ll;
+}
+def KeyValueDrawString__new_2(p_label, p_x) {
+    KeyValueDrawString__clinit();
+    var this_v = jnew(jcid_KeyValueDrawString, jsize_KeyValueDrawString);
+    KeyValueDrawString__init_2(this_v, p_label, p_x);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def KeyValueDrawString__m_updateMeasurement_1__pO(this_v, p_graphics) {
+    var l_graphics = p_graphics;
+    var l_labelWidth = ji((jm_stringWidth_1__hS(jm_getFont_0(l_graphics), KeyValueDrawString__uget_LABEL(this_v)) - jm_length_0(KeyValueDrawString__uget_LABEL(this_v))));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    KeyValueDrawString__uset_valueX(this_v, ji((l_labelWidth + KeyValueDrawString__uget_labelX(this_v))));
+    KeyValueDrawString__uset_myFontProcessor(this_v, MyFontProcessor__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def KeyValueDrawString__m_paint_2__pOI(this_v, p_graphics, p_y) {
+    var l_graphics = p_graphics;
+    var l_y = p_y;
+    jm_process_1__hO(KeyValueDrawString__uget_myFontProcessor(this_v), l_graphics);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_drawString_4__hSIII(l_graphics, KeyValueDrawString__uget_LABEL(this_v), KeyValueDrawString__uget_labelX(this_v), l_y, 0ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_drawString_4__hSIII(l_graphics, KeyValueDrawString__uget_value(this_v), KeyValueDrawString__uget_valueX(this_v), l_y, 0ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def KeyValueDrawString__m_update_1__pS(this_v, p_value) {
+    var l_value = p_value;
+    KeyValueDrawString__uset_value(this_v, l_value);
+    0ll;
+}
+

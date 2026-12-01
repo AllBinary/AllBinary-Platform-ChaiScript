@@ -1,0 +1,106 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage views.generic.address
+// jclass StatesView extends Object implements DomNodeInterface
+// jfield StatesView logUtil commonStrings
+global StatesView__sinit = 0ll;
+def StatesView__clinit() {
+    if ((StatesView__sinit != 0ll)) {
+        return 0ll;
+    }
+    StatesView__sinit = 1ll;
+    Object__clinit();
+    0ll;
+}
+def StatesView__initFields(this_v) {
+    StatesView__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    StatesView__uset_commonStrings(this_v, CommonStrings__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def StatesView__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    StatesView__initFields(this_v);
+    0ll;
+}
+def StatesView__new_0() {
+    StatesView__clinit();
+    var this_v = jnew(jcid_StatesView, jsize_StatesView);
+    StatesView__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def StatesView__m_toXmlNode_1__pO(this_v, p_document) {
+    var l_document = p_document;
+    while (true) {
+        var l_node = jm_createElement_1__hS(l_document, StreetAddressData__sget_STATES());
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_statesFile = jr_concat(jr_concat(URLGLOBALS__s_getMainPath_0(), jgetf_LINEDATAPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0())), jr_str(jr_lit("jls_bf296107bbb32ab0")));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_lineReader = LineReader__new_1(l_statesFile);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        while ((jm_hasNext_0(l_lineReader) != 0ll)) {
+            var l_option = jm_next_0(l_lineReader);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, StreetAddressData__sget_STATE(), l_option));
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+        if ((jexc != 0ll)) {
+            break;
+        }
+        return l_node;
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            jm_put_4__hSOSU(StatesView__uget_logUtil(this_v), jgetf_FAILURE(StatesView__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_54c2c814e0bd60a8")), l_e);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
+        return 0ll;
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_bf296107bbb32ab0"] = [115, 116, 97, 116, 101, 115, 46, 116, 120, 116];
+jlsc["jls_54c2c814e0bd60a8"] = [116, 111, 88, 109, 108, 78, 111, 100, 101];
+

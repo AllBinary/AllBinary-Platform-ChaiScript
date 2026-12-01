@@ -1,0 +1,64 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.animation
+// jclass TimedVectorAnimation extends VectorAnimation
+// jfield TimedVectorAnimation timeElapsedHelper
+global TimedVectorAnimation__sinit = 0ll;
+def TimedVectorAnimation__clinit() {
+    if ((TimedVectorAnimation__sinit != 0ll)) {
+        return 0ll;
+    }
+    TimedVectorAnimation__sinit = 1ll;
+    VectorAnimation__clinit();
+    0ll;
+}
+def TimedVectorAnimation__initFields(this_v) {
+    TimedVectorAnimation__uset_timeElapsedHelper(this_v, TimeDelayHelper__new_1(200ll));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def TimedVectorAnimation__init_3(this_v, p_currentPoints, p_basicColor, p_animationBehavior) {
+    var l_currentPoints = p_currentPoints;
+    var l_basicColor = p_basicColor;
+    var l_animationBehavior = p_animationBehavior;
+    VectorAnimation__init_3(this_v, l_currentPoints, l_basicColor, l_animationBehavior);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    TimedVectorAnimation__initFields(this_v);
+    0ll;
+}
+def TimedVectorAnimation__new_3(p_currentPoints, p_basicColor, p_animationBehavior) {
+    TimedVectorAnimation__clinit();
+    var this_v = jnew(jcid_TimedVectorAnimation, jsize_TimedVectorAnimation);
+    TimedVectorAnimation__init_3(this_v, p_currentPoints, p_basicColor, p_animationBehavior);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def TimedVectorAnimation__m_nextFrame_0(this_v) {
+    if ((jm_isTime_1__hL(TimedVectorAnimation__uget_timeElapsedHelper(this_v), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0())) != 0ll)) {
+        VectorAnimation__m_nextFrame_0(this_v);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+

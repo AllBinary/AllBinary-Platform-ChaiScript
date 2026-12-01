@@ -1,0 +1,140 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.logic.system.hardware.linux
+// jclass PCComponentFactory extends Object
+// jfield PCComponentFactory logUtil componentFactory
+global PCComponentFactory__sinit = 0ll;
+global PCComponentFactory__sv_instance = 0ll;
+def PCComponentFactory__sget_instance() {
+    PCComponentFactory__clinit();
+    PCComponentFactory__sv_instance;
+}
+def PCComponentFactory__sset_instance(v) {
+    PCComponentFactory__clinit();
+    PCComponentFactory__sv_instance = v;
+    v;
+}
+def PCComponentFactory__clinit() {
+    if ((PCComponentFactory__sinit != 0ll)) {
+        return 0ll;
+    }
+    PCComponentFactory__sinit = 1ll;
+    Object__clinit();
+    PCComponentFactory__sv_instance = PCComponentFactory__new_0();
+    0ll;
+}
+def PCComponentFactory__initFields(this_v) {
+    PCComponentFactory__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    PCComponentFactory__uset_componentFactory(this_v, ComponentFactory__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def PCComponentFactory__s_getInstance_0() {
+    PCComponentFactory__clinit();
+    return PCComponentFactory__sget_instance();
+    0ll;
+}
+def PCComponentFactory__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    PCComponentFactory__initFields(this_v);
+    0ll;
+}
+def PCComponentFactory__new_0() {
+    PCComponentFactory__clinit();
+    var this_v = jnew(jcid_PCComponentFactory, jsize_PCComponentFactory);
+    PCComponentFactory__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def PCComponentFactory__m_getInstance_2__pSS(this_v, p_component, p_componentData) {
+    var l_component = p_component;
+    var l_componentData = p_componentData;
+    while (true) {
+        if ((((l_component != 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((jm_compareTo_1__hS(l_component, jm_toString_0(jgetf_ETHERNET(PCComponentFactory__uget_componentFactory(this_v)))) == 0ll) ? 1ll : 0ll) != 0ll)) {
+                return Ethernet__new_1(l_componentData);
+            } else if ((((jm_compareTo_1__hS(l_component, jm_toString_0(jgetf_BRIDGE(PCComponentFactory__uget_componentFactory(this_v)))) == 0ll) ? 1ll : 0ll) != 0ll)) {
+                return Bridge__new_1(l_componentData);
+            } else if ((((jm_compareTo_1__hS(l_component, jm_toString_0(jgetf_IDE(PCComponentFactory__uget_componentFactory(this_v)))) == 0ll) ? 1ll : 0ll) != 0ll)) {
+                return HardDriveController__new_1(l_componentData);
+            } else if ((((jm_compareTo_1__hS(l_component, jm_toString_0(jgetf_MULTIMEDIA(PCComponentFactory__uget_componentFactory(this_v)))) == 0ll) ? 1ll : 0ll) != 0ll)) {
+                return Media__new_1(l_componentData);
+            } else if ((((jm_compareTo_1__hS(l_component, jm_toString_0(jgetf_SCSI(PCComponentFactory__uget_componentFactory(this_v)))) == 0ll) ? 1ll : 0ll) != 0ll)) {
+                return HardDriveController__new_1(l_componentData);
+            } else if ((((jm_compareTo_1__hS(l_component, jm_toString_0(jgetf_USB(PCComponentFactory__uget_componentFactory(this_v)))) == 0ll) ? 1ll : 0ll) != 0ll)) {
+                return Usb__new_1(l_componentData);
+            } else if ((((jm_compareTo_1__hS(l_component, jm_toString_0(jgetf_VGA(PCComponentFactory__uget_componentFactory(this_v)))) == 0ll) ? 1ll : 0ll) != 0ll)) {
+                return Video__new_1(l_componentData);
+            } else if ((((jm_compareTo_1__hS(l_component, jm_toString_0(jgetf_PCI(PCComponentFactory__uget_componentFactory(this_v)))) == 0ll) ? 1ll : 0ll) != 0ll)) {
+                return PCI__new_1(l_componentData);
+            }
+        }
+        return Unknown__new_1(l_componentData);
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        var l_commonStrings = CommonStrings__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            jm_put_4__hSOSU(PCComponentFactory__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_GET_INSTANCE(l_commonStrings), l_e);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
+        return Unknown__new_1(jgetf_EXCEPTION(l_commonStrings));
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def PCComponentFactory__m_getComponentType_1__pS(this_v, p_component) {
+    var l_component = p_component;
+    if ((((jm_indexOf_1__hS(l_component, jm_toString_0(jgetf_ETHERNET(PCComponentFactory__uget_componentFactory(this_v)))) >= 0ll) ? 1ll : 0ll) != 0ll)) {
+        return jm_toString_0(jgetf_ETHERNET(PCComponentFactory__uget_componentFactory(this_v)));
+    } else if ((((jm_indexOf_1__hS(l_component, jm_toString_0(jgetf_BRIDGE(PCComponentFactory__uget_componentFactory(this_v)))) >= 0ll) ? 1ll : 0ll) != 0ll)) {
+        return jm_toString_0(jgetf_BRIDGE(PCComponentFactory__uget_componentFactory(this_v)));
+    } else if ((((jm_indexOf_1__hS(l_component, jm_toString_0(jgetf_IDE(PCComponentFactory__uget_componentFactory(this_v)))) >= 0ll) ? 1ll : 0ll) != 0ll)) {
+        return jm_toString_0(jgetf_IDE(PCComponentFactory__uget_componentFactory(this_v)));
+    } else if ((((jm_indexOf_1__hS(l_component, jm_toString_0(jgetf_MULTIMEDIA(PCComponentFactory__uget_componentFactory(this_v)))) >= 0ll) ? 1ll : 0ll) != 0ll)) {
+        return jm_toString_0(jgetf_MULTIMEDIA(PCComponentFactory__uget_componentFactory(this_v)));
+    } else if ((((jm_indexOf_1__hS(l_component, jm_toString_0(jgetf_SCSI(PCComponentFactory__uget_componentFactory(this_v)))) >= 0ll) ? 1ll : 0ll) != 0ll)) {
+        return jm_toString_0(jgetf_SCSI(PCComponentFactory__uget_componentFactory(this_v)));
+    } else if ((((jm_indexOf_1__hS(l_component, jm_toString_0(jgetf_USB(PCComponentFactory__uget_componentFactory(this_v)))) >= 0ll) ? 1ll : 0ll) != 0ll)) {
+        return jm_toString_0(jgetf_USB(PCComponentFactory__uget_componentFactory(this_v)));
+    } else if ((((jm_indexOf_1__hS(l_component, jm_toString_0(jgetf_VGA(PCComponentFactory__uget_componentFactory(this_v)))) >= 0ll) ? 1ll : 0ll) != 0ll)) {
+        return jm_toString_0(jgetf_VGA(PCComponentFactory__uget_componentFactory(this_v)));
+    } else if ((((jm_compareTo_1__hS(l_component, jm_toString_0(jgetf_PCI(PCComponentFactory__uget_componentFactory(this_v)))) == 0ll) ? 1ll : 0ll) != 0ll)) {
+        return jm_toString_0(jgetf_PCI(PCComponentFactory__uget_componentFactory(this_v)));
+    }
+    return jm_toString_0(jgetf_UNKNOWN(PCComponentFactory__uget_componentFactory(this_v)));
+    0ll;
+}
+

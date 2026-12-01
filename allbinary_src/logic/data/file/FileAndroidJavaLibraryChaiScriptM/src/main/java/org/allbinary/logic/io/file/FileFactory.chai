@@ -1,0 +1,101 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.logic.io.file
+// jclass FileFactory extends Object
+// jfield FileFactory context
+global FileFactory__sinit = 0ll;
+global FileFactory__sv_SINGLETON = 0ll;
+def FileFactory__sget_SINGLETON() {
+    FileFactory__clinit();
+    FileFactory__sv_SINGLETON;
+}
+def FileFactory__sset_SINGLETON(v) {
+    FileFactory__clinit();
+    FileFactory__sv_SINGLETON = v;
+    v;
+}
+def FileFactory__clinit() {
+    if ((FileFactory__sinit != 0ll)) {
+        return 0ll;
+    }
+    FileFactory__sinit = 1ll;
+    Object__clinit();
+    FileFactory__sv_SINGLETON = FileFactory__new_1(jm_getContext_0(ResourceUtil__s_getInstance_0()));
+    0ll;
+}
+def FileFactory__initFields(this_v) {
+    0ll;
+}
+def FileFactory__init_1(this_v, p_context) {
+    var l_context = p_context;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    FileFactory__initFields(this_v);
+    FileFactory__uset_context(this_v, l_context);
+    0ll;
+}
+def FileFactory__new_1(p_context) {
+    FileFactory__clinit();
+    var this_v = jnew(jcid_FileFactory, jsize_FileFactory);
+    FileFactory__init_1(this_v, p_context);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def FileFactory__s_getInstance_0() {
+    FileFactory__clinit();
+    return FileFactory__sget_SINGLETON();
+    0ll;
+}
+def FileFactory__m_isFile_1__pS(this_v, p_path) {
+    var l_path = p_path;
+    while (true) {
+        jm_openFileInput_1__hS(FileFactory__uget_context(this_v), l_path);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        return 1ll;
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_FileNotFoundException)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        return 0ll;
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def FileFactory__m_getContext_0(this_v) {
+    return FileFactory__uget_context(this_v);
+    0ll;
+}
+def FileFactory__m_getFile_1__pS(this_v, p_filePath) {
+    var l_filePath = p_filePath;
+    return AbFile__s_createAbFileFromRawPath_1__hS(l_filePath);
+    0ll;
+}
+def FileFactory__m_getInstance_2__pOS(this_v, p_file, p_childFilePath) {
+    var l_file = p_file;
+    var l_childFilePath = p_childFilePath;
+    return AbFile__s_createAbFileWithChild_2__hOS(l_file, l_childFilePath);
+    0ll;
+}
+

@@ -1,0 +1,123 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.business.user.commerce.money.payment.gateway.transaction
+// jclass PaymentTransactionInterfaceFactory extends Object
+// jfield PaymentTransactionInterfaceFactory logUtil
+global PaymentTransactionInterfaceFactory__sinit = 0ll;
+global PaymentTransactionInterfaceFactory__sv_instance = 0ll;
+def PaymentTransactionInterfaceFactory__sget_instance() {
+    PaymentTransactionInterfaceFactory__clinit();
+    PaymentTransactionInterfaceFactory__sv_instance;
+}
+def PaymentTransactionInterfaceFactory__sset_instance(v) {
+    PaymentTransactionInterfaceFactory__clinit();
+    PaymentTransactionInterfaceFactory__sv_instance = v;
+    v;
+}
+def PaymentTransactionInterfaceFactory__clinit() {
+    if ((PaymentTransactionInterfaceFactory__sinit != 0ll)) {
+        return 0ll;
+    }
+    PaymentTransactionInterfaceFactory__sinit = 1ll;
+    Object__clinit();
+    PaymentTransactionInterfaceFactory__sv_instance = PaymentTransactionInterfaceFactory__new_0();
+    0ll;
+}
+def PaymentTransactionInterfaceFactory__initFields(this_v) {
+    PaymentTransactionInterfaceFactory__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def PaymentTransactionInterfaceFactory__s_getInstance_0() {
+    PaymentTransactionInterfaceFactory__clinit();
+    return PaymentTransactionInterfaceFactory__sget_instance();
+    0ll;
+}
+def PaymentTransactionInterfaceFactory__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    PaymentTransactionInterfaceFactory__initFields(this_v);
+    0ll;
+}
+def PaymentTransactionInterfaceFactory__new_0() {
+    PaymentTransactionInterfaceFactory__clinit();
+    var this_v = jnew(jcid_PaymentTransactionInterfaceFactory, jsize_PaymentTransactionInterfaceFactory);
+    PaymentTransactionInterfaceFactory__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def PaymentTransactionInterfaceFactory__m_getInstance_1__pO(this_v, p_orderReview) {
+    var l_orderReview = p_orderReview;
+    while (true) {
+        var l_gatewayName = jm_getPaymentMethod_0(l_orderReview);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        if ((((l_gatewayName != 0ll) ? 1ll : 0ll) != 0ll)) {
+            var l_paymentType = jm_get_1__hS(PaymentTypeUtil__s_getInstance_0(), l_gatewayName);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_paymentTransactionInterfaceFactoryInterface = jm_getPaymentTransactionInterfaceFactoryInterface_0(l_paymentType);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_paymentTransactionInterface = jm_getInstance_1__hO(l_paymentTransactionInterfaceFactoryInterface, l_orderReview);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            return l_paymentTransactionInterface;
+        }
+        jthrow(Exception__new_1(jr_concat(jr_concat(jr_str(jr_lit("jls_984d4bfad8b94149")), jr_str(jr_lit("jls_e06f78bce2dc8d12"))), l_gatewayName)));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            var l_commonStrings = CommonStrings__s_getInstance_0();
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            jm_put_4__hSOSU(PaymentTransactionInterfaceFactory__uget_logUtil(this_v), jr_str(jr_lit("jls_c118278bbcdf8908")), this_v, jgetf_GET_INSTANCE(l_commonStrings), l_e);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
+        jthrow(l_e);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_984d4bfad8b94149"] = [70, 97, 105, 108, 101, 100, 32, 116, 111, 32, 99, 114, 101, 97, 116, 101, 32, 80, 97, 121, 109, 101, 110, 116, 84, 114, 97, 110, 115, 97, 99, 116, 105, 111, 110, 73, 110, 116, 101, 114, 102, 97, 99, 101, 58, 32];
+jlsc["jls_e06f78bce2dc8d12"] = [71, 97, 116, 101, 119, 97, 121, 78, 97, 109, 101, 32, 105, 115, 58, 32];
+jlsc["jls_c118278bbcdf8908"] = [70, 97, 105, 108, 101, 100, 32, 116, 111, 32, 103, 101, 110, 101, 114, 97, 116, 101, 32, 116, 101, 115, 116, 32, 100, 97, 116, 97];
+

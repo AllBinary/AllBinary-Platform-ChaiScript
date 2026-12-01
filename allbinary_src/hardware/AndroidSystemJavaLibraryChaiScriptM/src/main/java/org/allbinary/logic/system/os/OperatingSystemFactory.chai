@@ -1,0 +1,147 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.logic.system.os
+// jclass OperatingSystemFactory extends Object
+// jfield OperatingSystemFactory logUtil genericOperatingSystem hasDetected
+global OperatingSystemFactory__sinit = 0ll;
+global OperatingSystemFactory__sv_instance = 0ll;
+def OperatingSystemFactory__sget_instance() {
+    OperatingSystemFactory__clinit();
+    OperatingSystemFactory__sv_instance;
+}
+def OperatingSystemFactory__sset_instance(v) {
+    OperatingSystemFactory__clinit();
+    OperatingSystemFactory__sv_instance = v;
+    v;
+}
+def OperatingSystemFactory__clinit() {
+    if ((OperatingSystemFactory__sinit != 0ll)) {
+        return 0ll;
+    }
+    OperatingSystemFactory__sinit = 1ll;
+    Object__clinit();
+    OperatingSystemFactory__sv_instance = OperatingSystemFactory__new_0();
+    0ll;
+}
+def OperatingSystemFactory__initFields(this_v) {
+    OperatingSystemFactory__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    OperatingSystemFactory__uset_genericOperatingSystem(this_v, NoOperatingSystem__sget_NO_OPERATING_SYSTEM());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    OperatingSystemFactory__uset_hasDetected(this_v, 0ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def OperatingSystemFactory__s_getInstance_0() {
+    OperatingSystemFactory__clinit();
+    return OperatingSystemFactory__sget_instance();
+    0ll;
+}
+def OperatingSystemFactory__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    OperatingSystemFactory__initFields(this_v);
+    0ll;
+}
+def OperatingSystemFactory__new_0() {
+    OperatingSystemFactory__clinit();
+    var this_v = jnew(jcid_OperatingSystemFactory, jsize_OperatingSystemFactory);
+    OperatingSystemFactory__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def OperatingSystemFactory__m_getOperatingSystemInstance_0(this_v) {
+    var l_commonStrings = CommonStrings__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    while (true) {
+        var l_systemProperties = SystemProperties__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_osName = jm_getName_0(l_systemProperties);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        if ((jnot(OperatingSystemFactory__uget_hasDetected(this_v)) != 0ll)) {
+            OperatingSystemFactory__uset_hasDetected(this_v, 1ll);
+            if ((((jm_indexOf_1__hS(l_osName, jgetf_ANDROID(OperatingSystems__s_getInstance_0())) >= 0ll) ? 1ll : 0ll) != 0ll)) {
+                jm_putF_3__hSOS(OperatingSystemFactory__uget_logUtil(this_v), jr_str(jr_lit("jls_508d280857e107a1")), this_v, jgetf_GET_INSTANCE(l_commonStrings));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                OperatingSystemFactory__uset_genericOperatingSystem(this_v, jm_getOperatingSystemInstance_0(AndroidOperatingSystemFactory__s_getInstance_0()));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_putF_3__hSOS(OperatingSystemFactory__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_3476a34c2d27050d"))), jm_toString_0(OperatingSystemFactory__uget_genericOperatingSystem(this_v)))), this_v, jgetf_GET_INSTANCE(l_commonStrings));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+            } else if ((((jm_indexOf_1__hS(l_osName, jgetf_HARMONY(OperatingSystems__s_getInstance_0())) >= 0ll) ? 1ll : 0ll) != 0ll)) {
+                jm_putF_3__hSOS(OperatingSystemFactory__uget_logUtil(this_v), jr_str(jr_lit("jls_7cd90e64af578a7c")), this_v, jgetf_GET_INSTANCE(l_commonStrings));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                OperatingSystemFactory__uset_genericOperatingSystem(this_v, jm_getOperatingSystemInstance_0(AndroidOperatingSystemFactory__s_getInstance_0()));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_putF_3__hSOS(OperatingSystemFactory__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_3476a34c2d27050d"))), jm_toString_0(OperatingSystemFactory__uget_genericOperatingSystem(this_v)))), this_v, jgetf_GET_INSTANCE(l_commonStrings));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+            } else {
+                jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_68d401b3ca1a4c0b"))), l_osName))));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+            }
+        }
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        OperatingSystemFactory__uset_genericOperatingSystem(this_v, NoOperatingSystem__sget_NO_OPERATING_SYSTEM());
+        jm_put_4__hSOSU(OperatingSystemFactory__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_GET_INSTANCE(l_commonStrings), l_e);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return OperatingSystemFactory__uget_genericOperatingSystem(this_v);
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_508d280857e107a1"] = [70, 111, 117, 110, 100, 32, 97, 32, 65, 110, 100, 114, 111, 105, 100, 32, 79, 83];
+jlsc["jls_3476a34c2d27050d"] = [79, 112, 101, 114, 97, 116, 105, 110, 103, 32, 83, 121, 115, 116, 101, 109, 32, 73, 110, 102, 111, 58, 32];
+jlsc["jls_7cd90e64af578a7c"] = [70, 111, 117, 110, 100, 32, 97, 32, 72, 97, 114, 109, 111, 110, 121, 32, 79, 83];
+jlsc["jls_68d401b3ca1a4c0b"] = [79, 83, 32, 78, 111, 116, 32, 83, 117, 112, 112, 111, 114, 116, 101, 100, 58, 32];
+

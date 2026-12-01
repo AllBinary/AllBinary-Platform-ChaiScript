@@ -1,0 +1,267 @@
+//
+// * 
+// * AllBinary Open License Version 1 
+// * Copyright (c) 2022 AllBinary 
+// *  
+// * By agreeing to this license you and any business entity you represent are 
+// * legally bound to the AllBinary Open License Version 1 legal agreement. 
+// *  
+// * You may obtain the AllBinary Open License Version 1 legal agreement from 
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+// *  
+// * Created By: Travis Berthelot 
+// *   
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.behavior.topview.placement
+// jclass PropsTileMapPlacementVisitor extends TileMapPlacementVisitor
+// jfield PropsTileMapPlacementVisitor logUtil randomFactory
+global PropsTileMapPlacementVisitor__sinit = 0ll;
+def PropsTileMapPlacementVisitor__clinit() {
+    if ((PropsTileMapPlacementVisitor__sinit != 0ll)) {
+        return 0ll;
+    }
+    PropsTileMapPlacementVisitor__sinit = 1ll;
+    TileMapPlacementVisitor__clinit();
+    0ll;
+}
+def PropsTileMapPlacementVisitor__initFields(this_v) {
+    PropsTileMapPlacementVisitor__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    PropsTileMapPlacementVisitor__uset_randomFactory(this_v, MyRandomFactory__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def PropsTileMapPlacementVisitor__init_0(this_v) {
+    TileMapPlacementVisitor__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    PropsTileMapPlacementVisitor__initFields(this_v);
+}
+def PropsTileMapPlacementVisitor__new_0() {
+    PropsTileMapPlacementVisitor__clinit();
+    var this_v = jnew(jcid_PropsTileMapPlacementVisitor, jsize_PropsTileMapPlacementVisitor);
+    PropsTileMapPlacementVisitor__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def PropsTileMapPlacementVisitor__m_visit_2__pOA(this_v, p_lastMap, p_mapData) {
+    var l_lastMap = p_lastMap;
+    var l_mapData = p_mapData;
+    var l_layerIndex = 0ll;
+    var l_tileLayer = (jm_getLayer_1__hI(l_lastMap, l_layerIndex));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_mapArray = jm_getMapArray_0(l_tileLayer);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_size = jr_alen(l_mapData);
+    var l_size2 = jr_alen(jr_aget(l_mapData, 0ll));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if (true) {
+        var l_index = 0ll;
+        var jfirst_N70340 = 1ll;
+        while (true) {
+            if ((!(jfirst_N70340 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N70340 = 0ll;
+            if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            if (true) {
+                var l_index2 = 0ll;
+                var jfirst_N70348 = 1ll;
+                while (true) {
+                    if ((!(jfirst_N70348 != 0ll))) {
+                        l_index2 = ji((l_index2 + 1ll));
+                    }
+                    jfirst_N70348 = 0ll;
+                    if ((!(((l_index2 < l_size2) ? 1ll : 0ll) != 0ll))) {
+                        break;
+                    }
+                    if ((((jr_aget(jr_aget(l_mapArray, l_index), l_index2) == 14ll) ? 1ll : 0ll) != 0ll)) {
+                    } else {
+                        jm_visit2_4__hAAII(this_v, l_mapArray, l_mapData, l_index, l_index2);
+                        if ((jexc != 0ll)) {
+                            break;
+                        }
+                    }
+                    if ((((jirem(l_index, 7ll) == 0ll) ? 1ll : 0ll) != 0ll)) {
+                        if ((((jr_aget(jr_aget(l_mapArray, l_index), l_index2) == 19ll) ? 1ll : 0ll) != 0ll)) {
+                            var l_randomInt = jm_getAbsoluteNextIntAllowZero_1__hI(PropsTileMapPlacementVisitor__uget_randomFactory(this_v), 3ll);
+                            if ((jexc != 0ll)) {
+                                break;
+                            }
+                            if ((((l_randomInt == 0ll) ? 1ll : 0ll) != 0ll)) {
+                                jr_aset(jr_aget(l_mapData, l_index), l_index2, 1ll);
+                                if ((jexc != 0ll)) {
+                                    break;
+                                }
+                            } else if ((((l_randomInt == 1ll) ? 1ll : 0ll) != 0ll)) {
+                                jr_aset(jr_aget(l_mapData, l_index), l_index2, 81ll);
+                                if ((jexc != 0ll)) {
+                                    break;
+                                }
+                            } else if ((((l_randomInt == 2ll) ? 1ll : 0ll) != 0ll)) {
+                                jr_aset(jr_aget(l_mapData, l_index), l_index2, 97ll);
+                                if ((jexc != 0ll)) {
+                                    break;
+                                }
+                            }
+                        } else if ((((jr_aget(jr_aget(l_mapArray, l_index), l_index2) == 17ll) ? 1ll : 0ll) != 0ll)) {
+                            var l_randomInt = jm_getAbsoluteNextIntAllowZero_1__hI(PropsTileMapPlacementVisitor__uget_randomFactory(this_v), 3ll);
+                            if ((jexc != 0ll)) {
+                                break;
+                            }
+                            if ((((l_randomInt == 0ll) ? 1ll : 0ll) != 0ll)) {
+                                jr_aset(jr_aget(l_mapData, l_index), l_index2, 17ll);
+                                if ((jexc != 0ll)) {
+                                    break;
+                                }
+                            } else if ((((l_randomInt == 1ll) ? 1ll : 0ll) != 0ll)) {
+                                jr_aset(jr_aget(l_mapData, l_index), l_index2, 81ll);
+                                if ((jexc != 0ll)) {
+                                    break;
+                                }
+                            } else if ((((l_randomInt == 2ll) ? 1ll : 0ll) != 0ll)) {
+                                jr_aset(jr_aget(l_mapData, l_index), l_index2, 97ll);
+                                if ((jexc != 0ll)) {
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    if ((((jirem(l_index2, 7ll) == 0ll) ? 1ll : 0ll) != 0ll)) {
+                        if ((((jr_aget(jr_aget(l_mapArray, l_index), l_index2) == 34ll) ? 1ll : 0ll) != 0ll)) {
+                            var l_randomInt = jm_getAbsoluteNextIntAllowZero_1__hI(PropsTileMapPlacementVisitor__uget_randomFactory(this_v), 4ll);
+                            if ((jexc != 0ll)) {
+                                break;
+                            }
+                            if ((((l_randomInt == 0ll) ? 1ll : 0ll) != 0ll)) {
+                                jr_aset(jr_aget(l_mapData, l_index), l_index2, 33ll);
+                                if ((jexc != 0ll)) {
+                                    break;
+                                }
+                            } else if ((((l_randomInt == 1ll) ? 1ll : 0ll) != 0ll)) {
+                                jr_aset(jr_aget(l_mapData, l_index), l_index2, 65ll);
+                                if ((jexc != 0ll)) {
+                                    break;
+                                }
+                            } else if ((((l_randomInt == 2ll) ? 1ll : 0ll) != 0ll)) {
+                                jr_aset(jr_aget(l_mapData, l_index), l_index2, 81ll);
+                                if ((jexc != 0ll)) {
+                                    break;
+                                }
+                            } else if ((((l_randomInt == 3ll) ? 1ll : 0ll) != 0ll)) {
+                                jr_aset(jr_aget(l_mapData, l_index), l_index2, 97ll);
+                                if ((jexc != 0ll)) {
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def PropsTileMapPlacementVisitor__m_visit2_4__pAAII(this_v, p_mapArray, p_mapData, p_index, p_index2) {
+    var l_mapArray = p_mapArray;
+    var l_mapData = p_mapData;
+    var l_index = p_index;
+    var l_index2 = p_index2;
+    var l_commonStrings = CommonStrings__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_countX = 0ll;
+    var l_countY = 0ll;
+    var l_index3 = ji((l_index - 1ll));
+    if (true) {
+        var l_index4 = ji((l_index2 - 1ll));
+        var jfirst_N71962 = 1ll;
+        while (true) {
+            if ((!(jfirst_N71962 != 0ll))) {
+                l_index4 = ji((l_index4 - 1ll));
+            }
+            jfirst_N71962 = 0ll;
+            if ((!(((l_index4 > 0ll) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            l_index3 = ji((l_index3 - 1ll));
+            if (((((((l_index3 < 0ll) ? 1ll : 0ll) != 0ll) || (((l_index4 < 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+                return 0ll;
+            }
+            if (((((((jr_aget(jr_aget(l_mapArray, l_index3), l_index4) != 14ll) ? 1ll : 0ll) != 0ll) || (((jr_aget(jr_aget(l_mapData, l_index3), l_index4) != 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+                if (((((((l_countX > 10ll) ? 1ll : 0ll) != 0ll) && (((l_countY > 10ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+                    if (true) {
+                        var l_index5 = ji((l_index3 + 1ll));
+                        var jfirst_N72182 = 1ll;
+                        while (true) {
+                            if ((!(jfirst_N72182 != 0ll))) {
+                                l_index5 = ji((l_index5 + 1ll));
+                            }
+                            jfirst_N72182 = 0ll;
+                            if ((!(((l_index5 < ji((l_index - 1ll))) ? 1ll : 0ll) != 0ll))) {
+                                break;
+                            }
+                            if (true) {
+                                var l_index6 = ji((l_index4 + 1ll));
+                                var jfirst_N72190 = 1ll;
+                                while (true) {
+                                    if ((!(jfirst_N72190 != 0ll))) {
+                                        l_index6 = ji((l_index6 + 1ll));
+                                    }
+                                    jfirst_N72190 = 0ll;
+                                    if ((!(((l_index6 < ji((l_index2 - 1ll))) ? 1ll : 0ll) != 0ll))) {
+                                        break;
+                                    }
+                                    if (((((((jr_aget(jr_aget(l_mapArray, l_index5), l_index6) != 14ll) ? 1ll : 0ll) != 0ll) || (((jr_aget(jr_aget(l_mapData, l_index5), l_index6) != 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+                                        return 0ll;
+                                    }
+                                }
+                            }
+                            if ((jexc != 0ll)) {
+                                break;
+                            }
+                        }
+                    }
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                    var l_x = ji((l_index - (jidiv(l_countX, 2ll))));
+                    var l_y = ji((l_index2 - (jidiv(l_countY, 2ll))));
+                    if (((((((((((((l_x >= 0ll) ? 1ll : 0ll) != 0ll) && (((l_y >= 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((l_x < jr_alen(l_mapData)) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((l_y < jr_alen(jr_aget(l_mapData, 0ll))) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+                    }
+                }
+                return 0ll;
+            }
+            l_countY = ji((l_countY + 1ll));
+            l_countX = ji((l_countX + 1ll));
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+

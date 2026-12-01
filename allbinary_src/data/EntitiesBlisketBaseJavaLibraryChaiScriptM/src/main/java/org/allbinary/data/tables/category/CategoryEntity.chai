@@ -1,0 +1,232 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.data.tables.category
+// jclass CategoryEntity extends AbSqlBean implements CategoryEntityInterface
+// jfield CategoryEntity logUtil tableName
+global CategoryEntity__sinit = 0ll;
+def CategoryEntity__clinit() {
+    if ((CategoryEntity__sinit != 0ll)) {
+        return 0ll;
+    }
+    CategoryEntity__sinit = 1ll;
+    AbSqlBean__clinit();
+    0ll;
+}
+def CategoryEntity__initFields(this_v) {
+    CategoryEntity__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    CategoryEntity__uset_tableName(this_v, jr_str(jr_lit("jls_fa5048410aeb9701")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def CategoryEntity__init_1(this_v, p_categoryFactoryInterface) {
+    var l_categoryFactoryInterface = p_categoryFactoryInterface;
+    AbSqlBean__init_1(this_v, InventoryDbInitInfo__new_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    CategoryEntity__initFields(this_v);
+    jm_setTableName_1__hS(this_v, CategoryEntity__uget_tableName(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def CategoryEntity__new_1(p_categoryFactoryInterface) {
+    CategoryEntity__clinit();
+    var this_v = jnew(jcid_CategoryEntity, jsize_CategoryEntity);
+    CategoryEntity__init_1(this_v, p_categoryFactoryInterface);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def CategoryEntity__init_0(this_v) {
+    AbSqlBean__init_1(this_v, InventoryDbInitInfo__new_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    CategoryEntity__initFields(this_v);
+    jm_setTableName_1__hS(this_v, CategoryEntity__uget_tableName(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def CategoryEntity__new_0() {
+    CategoryEntity__clinit();
+    var this_v = jnew(jcid_CategoryEntity, jsize_CategoryEntity);
+    CategoryEntity__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def CategoryEntity__m_insert_1__pO(this_v, p_category) {
+    var l_category = p_category;
+    while (true) {
+        var l_categoryVector = jm_toVector_0(l_category);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_values = BasicArrayListD__new_0();
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_add_1__hU(l_values, jm_get_1__hI(l_categoryVector, 0ll));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_add_1__hU(l_values, jm_get_1__hI(l_categoryVector, 1ll));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        AbSqlBean__m_insert_1__hO(this_v, l_values);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            jm_putF_3__hSOU(CategoryEntity__uget_logUtil(this_v), jgetf_SUCCESS(CategoryEntity__uget_commonStrings(this_v)), this_v, CategoryEntity__uget_INSERT(this_v));
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            jm_put_4__hSOUU(CategoryEntity__uget_logUtil(this_v), jgetf_FAILURE(CategoryEntity__uget_commonStrings(this_v)), this_v, CategoryEntity__uget_INSERT(this_v), l_e);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def CategoryEntity__m_delete_1__pS(this_v, p_value) {
+    var l_value = p_value;
+    while (true) {
+        AbSqlBean__m_deleteWhere_2__hSS(this_v, jgetf_NAME(CategoryData__s_getInstance_0()), l_value);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            jm_putF_3__hSOS(CategoryEntity__uget_logUtil(this_v), jgetf_SUCCESS(CategoryEntity__uget_commonStrings(this_v)), this_v, jgetf_delete(CategoryEntity__uget_commonStrings(this_v)));
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            jm_put_4__hSOSU(CategoryEntity__uget_logUtil(this_v), jgetf_FAILURE(CategoryEntity__uget_commonStrings(this_v)), this_v, jgetf_delete(CategoryEntity__uget_commonStrings(this_v)), l_e);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def CategoryEntity__m_createTableStatement_0(this_v) {
+    var l_stringBuffer = StringMaker__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_CREATE_TABLE(CategoryEntity__uget_sqlStrings(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_stringBuffer, CategoryEntity__uget_tableName(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_START(CategoryEntity__uget_sqlStrings(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_NAME(CategoryData__s_getInstance_0()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(CategoryEntity__uget_sqlTypeStrings(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_LEVEL(CategoryData__s_getInstance_0()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(CategoryEntity__uget_sqlTypeStrings(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_PRIMARY_KEY(CategoryEntity__uget_sqlStrings(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_NAME(CategoryData__s_getInstance_0()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_END(CategoryEntity__uget_sqlStrings(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return jm_toString_0(l_stringBuffer);
+    0ll;
+}
+def CategoryEntity__m_createTable_0(this_v) {
+    return AbSqlBean__m_createTable_1__hO(this_v, jm_createTableStatement_0(this_v));
+    0ll;
+}
+def CategoryEntity__m_update_1__pO(this_v, p_updatedValues) {
+    var l_updatedValues = p_updatedValues;
+    AbSqlBean__m_updateWhere_3__hSOO(this_v, jgetf_NAME(CategoryData__s_getInstance_0()), jm_get_1__hS(l_updatedValues, jgetf_NAME(CategoryData__s_getInstance_0())), l_updatedValues);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def CategoryEntity__m_dropTable_0(this_v) {
+    return AbSqlBean__m_dropTable_0(this_v);
+    0ll;
+}
+def CategoryEntity__m_insert_1__pO(this_v, p_values) {
+    var l_values = p_values;
+    AbSqlBean__m_insert_1__hO(this_v, l_values);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_fa5048410aeb9701"] = [99, 97, 116, 101, 103, 111, 114, 105, 101, 115];
+

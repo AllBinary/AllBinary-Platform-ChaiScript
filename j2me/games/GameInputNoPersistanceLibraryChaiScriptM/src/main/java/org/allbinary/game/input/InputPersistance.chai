@@ -1,0 +1,177 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.input
+// jclass InputPersistance extends BasicPersitance
+// jfield InputPersistance hashtableUtil
+global InputPersistance__sinit = 0ll;
+def InputPersistance__clinit() {
+    if ((InputPersistance__sinit != 0ll)) {
+        return 0ll;
+    }
+    InputPersistance__sinit = 1ll;
+    BasicPersitance__clinit();
+    0ll;
+}
+def InputPersistance__initFields(this_v) {
+    InputPersistance__uset_hashtableUtil(this_v, HashtableUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def InputPersistance__init_1(this_v, p_name) {
+    var l_name = p_name;
+    BasicPersitance__init_1(this_v, l_name);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    InputPersistance__initFields(this_v);
+    0ll;
+}
+def InputPersistance__new_1(p_name) {
+    InputPersistance__clinit();
+    var this_v = jnew(jcid_InputPersistance, jsize_InputPersistance);
+    InputPersistance__init_1(this_v, p_name);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def InputPersistance__m_loadAll_1__pO(this_v, p_abeClientInformation) {
+    var l_abeClientInformation = p_abeClientInformation;
+    var l_recordStore = RecordStore__s_openRecordStore_2__hUZ(jm_getRecordId_1__hO(this_v, l_abeClientInformation), 1ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_recordEnum = jm_enumerateRecords_3__hUUZ(l_recordStore, NullRecordFilter__sget_NULL_RECORD_FILTER(), NullRecordComparator__sget_NULL_RECORD_COMPARATOR(), 1ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_hashtable = 0ll;
+    var l_stringBuffer = StringMaker__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_smallIntegerSingletonFactory = SmallIntegerSingletonFactory__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_id = 0ll;
+    while ((jm_hasNextElement_0(l_recordEnum) != 0ll)) {
+        l_id = jm_nextRecordId_0(l_recordEnum);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_delete_2__hII(l_stringBuffer, 0ll, jm_length_0(l_stringBuffer));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_putF_3__hSOS(InputPersistance__uget_logUtil(this_v), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(l_stringBuffer, jgetf_LOADING_ID(InputPersistance__uget_persistanceStrings(this_v))), l_id)), this_v, jgetf_LOAD_ALL(InputPersistance__uget_persistanceStrings(this_v)));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        l_hashtable = jm_createHashtable_0(StdUtil__s_getInstance_0());
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_add_1__hO(InputPersistance__uget_valueList(this_v), l_hashtable);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_add_1__hU(InputPersistance__uget_idList(this_v), jm_getAt_1__hI(l_smallIntegerSingletonFactory, l_id));
+        if ((jexc != 0ll)) {
+            break;
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_closeRecordStore_0(l_recordStore);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def InputPersistance__m_save_2__pOO(this_v, p_abeClientInformation, p_hashtable) {
+    var l_abeClientInformation = p_abeClientInformation;
+    var l_hashtable = p_hashtable;
+    PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_NOT_SAVING(InputPersistance__uget_persistanceStrings(this_v))), jm_toString_1__hO(StringUtil__s_getInstance_0(), l_hashtable))), this_v, jgetf_SAVE(InputPersistance__uget_commonStrings(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_recordStore = RecordStore__s_openRecordStore_2__hUZ(jm_getRecordId_1__hO(this_v, l_abeClientInformation), 1ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_gameActionInput = 0ll;
+    var l_list = 0ll;
+    var l_input = 0ll;
+    var l_inputObjectArray = jm_getKeysAsArray_1__hO(InputPersistance__uget_hashtableUtil(this_v), l_hashtable);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_size = jr_alen(l_inputObjectArray);
+    if (true) {
+        var l_index = 0ll;
+        var jfirst_N71295 = 1ll;
+        while (true) {
+            if ((!(jfirst_N71295 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N71295 = 0ll;
+            if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            l_gameActionInput = jr_aget(l_inputObjectArray, l_index);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            l_list = jm_get_1__hO(l_hashtable, jr_aget(l_inputObjectArray, l_index));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            if (true) {
+                var l_index2 = 0ll;
+                var jfirst_N71420 = 1ll;
+                while (true) {
+                    if ((!(jfirst_N71420 != 0ll))) {
+                        l_index2 = ji((l_index2 + 1ll));
+                    }
+                    jfirst_N71420 = 0ll;
+                    if ((!(((l_index2 < jm_size_0(l_list)) ? 1ll : 0ll) != 0ll))) {
+                        break;
+                    }
+                    l_input = jm_get_1__hI(l_list, l_index2);
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                }
+            }
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_closeRecordStore_0(l_recordStore);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+

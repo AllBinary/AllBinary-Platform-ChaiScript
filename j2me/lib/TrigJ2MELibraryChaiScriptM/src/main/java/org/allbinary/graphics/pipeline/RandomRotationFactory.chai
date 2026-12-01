@@ -1,0 +1,94 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.graphics.pipeline
+// jclass RandomRotationFactory extends Object
+// jfield RandomRotationFactory myRandomFactory angleFactory
+global RandomRotationFactory__sinit = 0ll;
+global RandomRotationFactory__sv_instance = 0ll;
+def RandomRotationFactory__sget_instance() {
+    RandomRotationFactory__clinit();
+    RandomRotationFactory__sv_instance;
+}
+def RandomRotationFactory__sset_instance(v) {
+    RandomRotationFactory__clinit();
+    RandomRotationFactory__sv_instance = v;
+    v;
+}
+def RandomRotationFactory__clinit() {
+    if ((RandomRotationFactory__sinit != 0ll)) {
+        return 0ll;
+    }
+    RandomRotationFactory__sinit = 1ll;
+    Object__clinit();
+    RandomRotationFactory__sv_instance = RandomRotationFactory__new_0();
+    0ll;
+}
+def RandomRotationFactory__initFields(this_v) {
+    RandomRotationFactory__uset_myRandomFactory(this_v, MyRandomFactory__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    RandomRotationFactory__uset_angleFactory(this_v, AngleFactory__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def RandomRotationFactory__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    RandomRotationFactory__initFields(this_v);
+}
+def RandomRotationFactory__new_0() {
+    RandomRotationFactory__clinit();
+    var this_v = jnew(jcid_RandomRotationFactory, jsize_RandomRotationFactory);
+    RandomRotationFactory__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def RandomRotationFactory__s_getInstance_0() {
+    RandomRotationFactory__clinit();
+    return RandomRotationFactory__sget_instance();
+    0ll;
+}
+def RandomRotationFactory__m_getInstanceList_2__pOI(this_v, p_vector, p_howMuch) {
+    var l_vector = p_vector;
+    var l_howMuch = p_howMuch;
+    var l_graphicsPipe = BasicGraphicsPipeline__new_1(l_vector);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_createMatrix_0(l_graphicsPipe);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_rotateToAngle_1__hU(l_graphicsPipe, jm_getAt_1__hI(RandomRotationFactory__uget_angleFactory(this_v), jm_getNextRandomAngle_1__hI(this_v, l_howMuch)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return jm_getMatrix_0(l_graphicsPipe);
+    0ll;
+}
+def RandomRotationFactory__m_getNextRandomAngle_1__pI(this_v, p_howMuch) {
+    var l_howMuch = p_howMuch;
+    return jm_getNextInt_1__hI(RandomRotationFactory__uget_myRandomFactory(this_v), ji((l_howMuch * 10ll)));
+    0ll;
+}
+

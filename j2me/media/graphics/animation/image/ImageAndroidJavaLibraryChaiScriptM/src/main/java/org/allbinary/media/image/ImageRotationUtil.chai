@@ -1,0 +1,119 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.media.image
+// jclass ImageRotationUtil extends Object
+// jfield ImageRotationUtil matrix anchor
+global ImageRotationUtil__sinit = 0ll;
+global ImageRotationUtil__sv_instance = 0ll;
+def ImageRotationUtil__sget_instance() {
+    ImageRotationUtil__clinit();
+    ImageRotationUtil__sv_instance;
+}
+def ImageRotationUtil__sset_instance(v) {
+    ImageRotationUtil__clinit();
+    ImageRotationUtil__sv_instance = v;
+    v;
+}
+def ImageRotationUtil__clinit() {
+    if ((ImageRotationUtil__sinit != 0ll)) {
+        return 0ll;
+    }
+    ImageRotationUtil__sinit = 1ll;
+    Object__clinit();
+    ImageRotationUtil__sv_instance = ImageRotationUtil__new_0();
+    0ll;
+}
+def ImageRotationUtil__initFields(this_v) {
+    ImageRotationUtil__uset_matrix(this_v, Matrix__new_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    ImageRotationUtil__uset_anchor(this_v, Anchor__sget_TOP_LEFT());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def ImageRotationUtil__s_getInstance_0() {
+    ImageRotationUtil__clinit();
+    return ImageRotationUtil__sget_instance();
+    0ll;
+}
+def ImageRotationUtil__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    ImageRotationUtil__initFields(this_v);
+    0ll;
+}
+def ImageRotationUtil__new_0() {
+    ImageRotationUtil__clinit();
+    var this_v = jnew(jcid_ImageRotationUtil, jsize_ImageRotationUtil);
+    ImageRotationUtil__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def ImageRotationUtil__m_createRotatedImage_2__pOI(this_v, p_originalImage, p_rotationInDegrees) {
+    var l_originalImage = p_originalImage;
+    var l_rotationInDegrees = p_rotationInDegrees;
+    var l_image = jm_createImageWH_2__hII(ImageCreationUtil__s_getInstance_0(), jm_getWidth_0(l_originalImage), jm_getHeight_0(l_originalImage));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((jm_isMutable_0(l_image) != 0ll)) {
+        var l_bitmap = jm_getBitmap_0((l_image));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        var l_width = jm_getWidth_0(l_bitmap);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        var l_height = jm_getHeight_0(l_bitmap);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_setRotate_3__hDDD(ImageRotationUtil__uget_matrix(this_v), jr_f32(l_rotationInDegrees), jr_f32((jishr(l_width, 1ll))), jr_f32((jishr(l_height, 1ll))));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        var l_canvas = jm_getCanvas_0((l_image));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_concat_1__hO(l_canvas, ImageRotationUtil__uget_matrix(this_v));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_drawImage_4__hOIII(jm_getGraphics_0(l_image), l_originalImage, 0ll, 0ll, ImageRotationUtil__uget_anchor(this_v));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        return l_image;
+    } else {
+        jthrow(Exception__new_1(jr_str(jr_lit("jls_dea9fd9f3fc99b3a"))));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_dea9fd9f3fc99b3a"] = [78, 111, 116, 32, 77, 117, 116, 97, 98, 108, 101];
+

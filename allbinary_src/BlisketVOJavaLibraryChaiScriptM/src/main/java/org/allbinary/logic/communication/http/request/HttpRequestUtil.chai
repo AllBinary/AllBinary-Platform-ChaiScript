@@ -1,0 +1,93 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.logic.communication.http.request
+// jclass HttpRequestUtil extends Object
+global HttpRequestUtil__sinit = 0ll;
+global HttpRequestUtil__sv_instance = 0ll;
+def HttpRequestUtil__sget_instance() {
+    HttpRequestUtil__clinit();
+    HttpRequestUtil__sv_instance;
+}
+def HttpRequestUtil__sset_instance(v) {
+    HttpRequestUtil__clinit();
+    HttpRequestUtil__sv_instance = v;
+    v;
+}
+def HttpRequestUtil__clinit() {
+    if ((HttpRequestUtil__sinit != 0ll)) {
+        return 0ll;
+    }
+    HttpRequestUtil__sinit = 1ll;
+    Object__clinit();
+    HttpRequestUtil__sv_instance = HttpRequestUtil__new_0();
+    0ll;
+}
+def HttpRequestUtil__initFields(this_v) {
+    0ll;
+}
+def HttpRequestUtil__s_getInstance_0() {
+    HttpRequestUtil__clinit();
+    return HttpRequestUtil__sget_instance();
+    0ll;
+}
+def HttpRequestUtil__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    HttpRequestUtil__initFields(this_v);
+    0ll;
+}
+def HttpRequestUtil__new_0() {
+    HttpRequestUtil__clinit();
+    var this_v = jnew(jcid_HttpRequestUtil, jsize_HttpRequestUtil);
+    HttpRequestUtil__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def HttpRequestUtil__m_getLastSeparatorIndex_1__pS(this_v, p_requestPath) {
+    var l_requestPath = p_requestPath;
+    var l_beginIndex = jm_lastIndexOf_1__hS(l_requestPath, jgetf_SEPARATOR(AbPathData__s_getInstance_0()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((l_beginIndex < 0ll) ? 1ll : 0ll) != 0ll)) {
+        l_beginIndex = jm_lastIndexOf_1__hS(l_requestPath, jr_str(jr_lit("jls_d646a899ef00959c")));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    return l_beginIndex;
+    0ll;
+}
+def HttpRequestUtil__m_generateFileName_1__pS(this_v, p_requestPath) {
+    var l_requestPath = p_requestPath;
+    var l_beginIndex = jm_getLastSeparatorIndex_1__hS(this_v, l_requestPath);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((l_beginIndex < 0ll) ? 1ll : 0ll) != 0ll)) {
+        return l_requestPath;
+    } else {
+        return jm_substring_1__hI(l_requestPath, ji((l_beginIndex + 1ll)));
+    }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_d646a899ef00959c"] = [92];
+

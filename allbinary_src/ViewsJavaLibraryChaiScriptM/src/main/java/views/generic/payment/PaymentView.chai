@@ -1,0 +1,155 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage views.generic.payment
+// jclass PaymentView extends HttpStoreComponentView implements DomNodeInterface
+// jfield PaymentView logUtil
+global PaymentView__sinit = 0ll;
+def PaymentView__clinit() {
+    if ((PaymentView__sinit != 0ll)) {
+        return 0ll;
+    }
+    PaymentView__sinit = 1ll;
+    HttpStoreComponentView__clinit();
+    0ll;
+}
+def PaymentView__initFields(this_v) {
+    PaymentView__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def PaymentView__init_1(this_v, p_transformInfoInterface) {
+    var l_transformInfoInterface = p_transformInfoInterface;
+    HttpStoreComponentView__init_1(this_v, l_transformInfoInterface);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    PaymentView__initFields(this_v);
+    0ll;
+}
+def PaymentView__new_1(p_transformInfoInterface) {
+    PaymentView__clinit();
+    var this_v = jnew(jcid_PaymentView, jsize_PaymentView);
+    PaymentView__init_1(this_v, p_transformInfoInterface);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def PaymentView__m_toXmlNode_1__pO(this_v, p_document) {
+    var l_document = p_document;
+    while (true) {
+        var l_paymentNode = jm_createElement_1__hU(l_document, PaymentData__sget_PAYMENT());
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_appendChild_1__hO(l_document, l_paymentNode);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_paymentVector = jm_get_1__hS(jm_getPaymentEntityInstance_0(PaymentEntityFactory__s_getInstance_0()), jm_getUserName_0(jm_getWeblisketSession_0(this_v)));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_size = jm_size_0(l_paymentVector);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        if (true) {
+            var l_index = 0ll;
+            var jfirst_N71807 = 1ll;
+            while (true) {
+                if ((!(jfirst_N71807 != 0ll))) {
+                    l_index = ji((l_index + 1ll));
+                }
+                jfirst_N71807 = 0ll;
+                if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
+                    break;
+                }
+                var l_payment = jm_get_1__hI(l_paymentVector, l_index);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_appendChild_1__hU(l_paymentNode, jm_toXmlNode_1__hO(l_payment, l_document));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+            }
+        }
+        if ((jexc != 0ll)) {
+            break;
+        }
+        return l_paymentNode;
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            jm_put_4__hSOSU(PaymentView__uget_logUtil(this_v), jgetf_FAILURE(PaymentView__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_54c2c814e0bd60a8")), l_e);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
+        jthrow(l_e);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def PaymentView__m_addDomNodeInterfaces_0(this_v) {
+    jm_addDomNodeInterface_1__hO(this_v, this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def PaymentView__m_view_0(this_v) {
+    while (true) {
+        jm_addDomNodeInterfaces_0(this_v);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        return HttpStoreComponentView__m_view_0(this_v);
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        var l_error = jr_str(jr_lit("jls_b720a0f678996af0"));
+        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            jm_put_4__hSOSU(PaymentView__uget_logUtil(this_v), jgetf_EXCEPTION(PaymentView__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_6080306ba09febb0")), l_e);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
+        return l_error;
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_54c2c814e0bd60a8"] = [116, 111, 88, 109, 108, 78, 111, 100, 101];
+jlsc["jls_b720a0f678996af0"] = [70, 97, 105, 108, 101, 100, 32, 116, 111, 32, 118, 105, 101, 119, 32, 80, 97, 121, 109, 101, 110, 116];
+jlsc["jls_6080306ba09febb0"] = [118, 105, 101, 119, 40, 41];
+

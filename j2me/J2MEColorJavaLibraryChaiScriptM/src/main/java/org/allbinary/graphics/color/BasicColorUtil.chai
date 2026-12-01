@@ -1,0 +1,114 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.graphics.color
+// jclass BasicColorUtil extends Object
+// jfield BasicColorUtil ZERO_ARRAY ALPHA isAlpha ffOpaque
+global BasicColorUtil__sinit = 0ll;
+global BasicColorUtil__sv_instance = 0ll;
+def BasicColorUtil__sget_instance() {
+    BasicColorUtil__clinit();
+    BasicColorUtil__sv_instance;
+}
+def BasicColorUtil__sset_instance(v) {
+    BasicColorUtil__clinit();
+    BasicColorUtil__sv_instance = v;
+    v;
+}
+def BasicColorUtil__clinit() {
+    if ((BasicColorUtil__sinit != 0ll)) {
+        return 0ll;
+    }
+    BasicColorUtil__sinit = 1ll;
+    Object__clinit();
+    BasicColorUtil__sv_instance = BasicColorUtil__new_0();
+    0ll;
+}
+def BasicColorUtil__initFields(this_v) {
+    BasicColorUtil__uset_ZERO_ARRAY(this_v, jr_newArray(0ll));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    BasicColorUtil__uset_ALPHA(this_v, ji(4278190080ll));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    BasicColorUtil__uset_isAlpha(this_v, 1ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    BasicColorUtil__uset_ffOpaque(this_v, 1ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def BasicColorUtil__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    BasicColorUtil__initFields(this_v);
+}
+def BasicColorUtil__new_0() {
+    BasicColorUtil__clinit();
+    var this_v = jnew(jcid_BasicColorUtil, jsize_BasicColorUtil);
+    BasicColorUtil__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def BasicColorUtil__s_getInstance_0() {
+    BasicColorUtil__clinit();
+    return BasicColorUtil__sget_instance();
+    0ll;
+}
+def BasicColorUtil__m_getRGB_3__pIII(this_v, p_red, p_green, p_blue) {
+    var l_red = p_red;
+    var l_green = p_green;
+    var l_blue = p_blue;
+    var l_value = 0ll;
+    if ((BasicColorUtil__uget_isAlpha(this_v) != 0ll)) {
+        if ((BasicColorUtil__uget_ffOpaque(this_v) != 0ll)) {
+            l_value = BasicColorUtil__uget_ALPHA(this_v);
+        }
+    }
+    l_value = (((jishl(l_red, 16ll)) | l_value));
+    l_value = (((jishl(l_green, 8ll)) | l_value));
+    l_value = ((l_blue | l_value));
+    return l_value;
+    0ll;
+}
+def BasicColorUtil__m_getARGB_4__pIIII(this_v, p_alphaValue, p_r, p_g, p_b) {
+    var l_alphaValue = p_alphaValue;
+    var l_r = p_r;
+    var l_g = p_g;
+    var l_b = p_b;
+    return ji((ji((ji((((((jishl(l_alphaValue, 24ll)) & BasicColorUtil__uget_ALPHA(this_v)))) + ((((jishl(l_r, 16ll)) & 16711680ll))))) + ((((jishl(l_g, 8ll)) & 65280ll))))) + (((l_b & 255ll)))));
+    0ll;
+}
+def BasicColorUtil__m_get_2__pII(this_v, p_alphaValue, p_color) {
+    var l_alphaValue = p_alphaValue;
+    var l_color = p_color;
+    return ji((((((jishl(l_alphaValue, 24ll)) & BasicColorUtil__uget_ALPHA(this_v)))) + l_color));
+    0ll;
+}
+def BasicColorUtil__m_invert_1__pI(this_v, p_color) {
+    var l_color = p_color;
+    return (((ji((16777215ll - l_color))) | BasicColorUtil__uget_ALPHA(this_v)));
+    0ll;
+}
+

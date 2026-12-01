@@ -1,0 +1,264 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.business.user.commerce.money
+// jclass Money extends Object
+// jfield Money units DEFAULT_CURRENCY
+global Money__sinit = 0ll;
+def Money__clinit() {
+    if ((Money__sinit != 0ll)) {
+        return 0ll;
+    }
+    Money__sinit = 1ll;
+    Object__clinit();
+    0ll;
+}
+def Money__initFields(this_v) {
+    Money__uset_DEFAULT_CURRENCY(this_v, jr_str(jr_lit("jls_52f02a76d08207e4")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def Money__init_1(this_v, p_money) {
+    var l_money = p_money;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    Money__initFields(this_v);
+    Money__uset_units(this_v, Long__new_1(jm_getUnits_0(l_money)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def Money__new_1(p_money) {
+    Money__clinit();
+    var this_v = jnew(jcid_Money, jsize_Money);
+    Money__init_1(this_v, p_money);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def Money__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    Money__initFields(this_v);
+    Money__uset_units(this_v, Long__new_1(0ll));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def Money__new_0() {
+    Money__clinit();
+    var this_v = jnew(jcid_Money, jsize_Money);
+    Money__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def Money__init_b_1(this_v, p_usDollarStr) {
+    var l_usDollarStr = p_usDollarStr;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    Money__initFields(this_v);
+    if (((((((l_usDollarStr != 0ll) ? 1ll : 0ll) != 0ll) && (jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0(), l_usDollarStr) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        Money__uset_units(this_v, Long__new_1(Money__u_convertUsdToUnits_1__hS(this_v, l_usDollarStr)));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+def Money__new_b_1(p_usDollarStr) {
+    Money__clinit();
+    var this_v = jnew(jcid_Money, jsize_Money);
+    Money__init_b_1(this_v, p_usDollarStr);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def Money__init_c_1(this_v, p_units) {
+    var l_units = p_units;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    Money__initFields(this_v);
+    Money__uset_units(this_v, Long__new_1(l_units));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def Money__new_c_1(p_units) {
+    Money__clinit();
+    var this_v = jnew(jcid_Money, jsize_Money);
+    Money__init_c_1(this_v, p_units);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def Money__m_isValid_0(this_v) {
+    if ((((((((((Money__uget_units(this_v) != 0ll) ? 1ll : 0ll) != 0ll) && (((jm_longValue_0(Money__uget_units(this_v)) > 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((jm_longValue_0(Money__uget_units(this_v)) < Long__sget_MAX_VALUE()) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        return 1ll;
+    } else {
+        return 0ll;
+    }
+    0ll;
+}
+def Money__m_add_1__pO(this_v, p_moreMoney) {
+    var l_moreMoney = p_moreMoney;
+    jm_add_1__hS(this_v, jm_toString_0(l_moreMoney));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def Money__m_add_1__pS(this_v, p_usDollarStr) {
+    var l_usDollarStr = p_usDollarStr;
+    Money__uset_units(this_v, Long__new_1(jladd(jm_longValue_0(Money__uget_units(this_v)), Money__u_convertUsdToUnits_1__hS(this_v, l_usDollarStr))));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def Money__m_subtract_1__pS(this_v, p_usDollarStr) {
+    var l_usDollarStr = p_usDollarStr;
+    Money__uset_units(this_v, Long__new_1(jlsub(jm_longValue_0(Money__uget_units(this_v)), Money__u_convertUsdToUnits_1__hS(this_v, l_usDollarStr))));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def Money__m_multiply_1__pO(this_v, p_multiplier) {
+    var l_multiplier = p_multiplier;
+    Money__uset_units(this_v, Long__new_1(jm_longValue_0(Float__new_1(jr_f32((jx_real(jr_f32(jm_longValue_0(Money__uget_units(this_v)))) * jx_real(jm_floatValue_0(l_multiplier))))))));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def Money__m_multiply_1__pI(this_v, p_multiplier) {
+    var l_multiplier = p_multiplier;
+    Money__uset_units(this_v, Long__new_1(jlmul(jm_longValue_0(Money__uget_units(this_v)), l_multiplier)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def Money__m_convertUnitsTo_1__pS(this_v, p_currency) {
+    var l_currency = p_currency;
+    var l_stringBuffer = StringMaker__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((jm_compareTo_1__hS(l_currency, Money__uget_DEFAULT_CURRENCY(this_v)) == 0ll) ? 1ll : 0ll) != 0ll)) {
+        var l_dollar = jldiv(jm_longValue_0(Money__uget_units(this_v)), 100ll);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        var l_cents = jlsub(jm_longValue_0(Money__uget_units(this_v)), (jlmul(l_dollar, 100ll)));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_append_1__hS(l_stringBuffer, jm_toString_0(Long__new_1(l_dollar)));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_append_1__hS(l_stringBuffer, jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0()));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        if ((((l_cents < 10ll) ? 1ll : 0ll) != 0ll)) {
+            jm_append_1__hS(l_stringBuffer, jgetf_ZERO(CommonPhoneStrings__s_getInstance_0()));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
+        jm_append_1__hS(l_stringBuffer, jm_toString_0(Long__new_1(l_cents)));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    return jm_toString_0(l_stringBuffer);
+    0ll;
+}
+def Money__m_convertUsdToUnits_1__pS(this_v, p_usDollarStr) {
+    var l_usDollarStr = p_usDollarStr;
+    var l_localUnit = 0ll;
+    var l_index = jm_indexOf_1__hS(l_usDollarStr, jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_stringUtil = StringUtil__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_dollarStr = jgetf_EMPTY_STRING(l_stringUtil);
+    var l_centsStr = jgetf_EMPTY_STRING(l_stringUtil);
+    if ((((l_index < 1ll) ? 1ll : 0ll) != 0ll)) {
+        l_dollarStr = jr_newString1(l_usDollarStr);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        l_centsStr = jr_str(jr_lit("jls_5664d888ac52f171"));
+    } else {
+        l_dollarStr = jr_newString1(jm_substring_2__hII(l_usDollarStr, 0ll, l_index));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        l_centsStr = jr_newString1(jm_substring_1__hI(l_usDollarStr, ji((l_index + 1ll))));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    l_localUnit = jm_longValue_0(Long__new_1(jlmul(jm_longValue_0(Long__new_1(l_dollarStr)), 100ll)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    l_localUnit = jladd(l_localUnit, jm_longValue_0(Long__new_1(l_centsStr)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return l_localUnit;
+    0ll;
+}
+def Money__m_getUnits_0(this_v) {
+    return jm_longValue_0(Money__uget_units(this_v));
+    0ll;
+}
+def Money__m_getUnitsLong_0(this_v) {
+    return Money__uget_units(this_v);
+    0ll;
+}
+def Money__m_toString_0(this_v) {
+    return jr_newString1(Money__u_convertUnitsTo_1__hS(this_v, Money__uget_DEFAULT_CURRENCY(this_v)));
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_52f02a76d08207e4"] = [85, 83, 68];
+jlsc["jls_5664d888ac52f171"] = [48, 48];
+

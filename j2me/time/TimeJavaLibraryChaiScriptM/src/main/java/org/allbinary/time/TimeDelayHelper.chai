@@ -1,0 +1,227 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.time
+// jclass TimeDelayHelper extends Object
+// jfield TimeDelayHelper startTime elapsedTimeAtPause delay
+global TimeDelayHelper__sinit = 0ll;
+def TimeDelayHelper__clinit() {
+    if ((TimeDelayHelper__sinit != 0ll)) {
+        return 0ll;
+    }
+    TimeDelayHelper__sinit = 1ll;
+    Object__clinit();
+    0ll;
+}
+def TimeDelayHelper__initFields(this_v) {
+    TimeDelayHelper__uset_startTime(this_v, ((0ll - 1ll)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    TimeDelayHelper__uset_elapsedTimeAtPause(this_v, Long__sget_MIN_VALUE());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def TimeDelayHelper__init_1(this_v, p_delay) {
+    var l_delay = p_delay;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    TimeDelayHelper__initFields(this_v);
+    TimeDelayHelper__uset_delay(this_v, l_delay);
+    jm_setStartTimeTNT_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def TimeDelayHelper__new_1(p_delay) {
+    TimeDelayHelper__clinit();
+    var this_v = jnew(jcid_TimeDelayHelper, jsize_TimeDelayHelper);
+    TimeDelayHelper__init_1(this_v, p_delay);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def TimeDelayHelper__m_isTimeTNT_0(this_v) {
+    var l_currentTime = System__s_currentTimeMillis_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((jlsub(l_currentTime, TimeDelayHelper__uget_startTime(this_v)) > TimeDelayHelper__uget_delay(this_v)) ? 1ll : 0ll) != 0ll)) {
+        TimeDelayHelper__uset_startTime(this_v, l_currentTime);
+        return 1ll;
+    }
+    return 0ll;
+    0ll;
+}
+def TimeDelayHelper__m_isTimeSinceTNT_1__pI(this_v, p_delay) {
+    var l_delay = p_delay;
+    var l_currentTime = System__s_currentTimeMillis_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((jlsub(l_currentTime, TimeDelayHelper__uget_startTime(this_v)) > l_delay) ? 1ll : 0ll) != 0ll)) {
+        TimeDelayHelper__uset_startTime(this_v, l_currentTime);
+        return 1ll;
+    }
+    return 0ll;
+    0ll;
+}
+def TimeDelayHelper__m_isTime_1__pL(this_v, p_currentTime) {
+    var l_currentTime = p_currentTime;
+    if ((((jlsub(l_currentTime, TimeDelayHelper__uget_startTime(this_v)) > TimeDelayHelper__uget_delay(this_v)) ? 1ll : 0ll) != 0ll)) {
+        TimeDelayHelper__uset_startTime(this_v, l_currentTime);
+        return 1ll;
+    }
+    return 0ll;
+    0ll;
+}
+def TimeDelayHelper__m_isTimeWithoutReset_1__pL(this_v, p_currentTime) {
+    var l_currentTime = p_currentTime;
+    if ((((jlsub(l_currentTime, TimeDelayHelper__uget_startTime(this_v)) > TimeDelayHelper__uget_delay(this_v)) ? 1ll : 0ll) != 0ll)) {
+        return 1ll;
+    }
+    return 0ll;
+    0ll;
+}
+def TimeDelayHelper__m_isTimeSince_2__pIL(this_v, p_delay, p_currentTime) {
+    var l_delay = p_delay;
+    var l_currentTime = p_currentTime;
+    if ((((jlsub(l_currentTime, TimeDelayHelper__uget_startTime(this_v)) > TimeDelayHelper__uget_delay(this_v)) ? 1ll : 0ll) != 0ll)) {
+        TimeDelayHelper__uset_startTime(this_v, l_currentTime);
+        return 1ll;
+    }
+    return 0ll;
+    0ll;
+}
+def TimeDelayHelper__m_getElapsedTNT_0(this_v) {
+    return jlsub(System__s_currentTimeMillis_0(), TimeDelayHelper__uget_startTime(this_v));
+    0ll;
+}
+def TimeDelayHelper__m_getElapsed_1__pL(this_v, p_currentTime) {
+    var l_currentTime = p_currentTime;
+    return jlsub(l_currentTime, TimeDelayHelper__uget_startTime(this_v));
+    0ll;
+}
+def TimeDelayHelper__m_isElapsed_2__pLL(this_v, p_currentTime, p_time) {
+    var l_currentTime = p_currentTime;
+    var l_time = p_time;
+    if ((((jm_getElapsed_1__hL(this_v, l_currentTime) > l_time) ? 1ll : 0ll) != 0ll)) {
+        return 1ll;
+    } else {
+        return 0ll;
+    }
+    0ll;
+}
+def TimeDelayHelper__m_isElapsedTNT_1__pL(this_v, p_time) {
+    var l_time = p_time;
+    if ((((jm_getElapsedTNT_0(this_v) > l_time) ? 1ll : 0ll) != 0ll)) {
+        return 1ll;
+    } else {
+        return 0ll;
+    }
+    0ll;
+}
+def TimeDelayHelper__m_setStartTime_1__pL(this_v, p_startTime) {
+    var l_startTime = p_startTime;
+    TimeDelayHelper__uset_startTime(this_v, l_startTime);
+    0ll;
+}
+def TimeDelayHelper__m_getStartTime_0(this_v) {
+    return TimeDelayHelper__uget_startTime(this_v);
+    0ll;
+}
+def TimeDelayHelper__m_setStartTimeTNT_0(this_v) {
+    TimeDelayHelper__uset_startTime(this_v, System__s_currentTimeMillis_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def TimeDelayHelper__m_pause_0(this_v) {
+    TimeDelayHelper__uset_elapsedTimeAtPause(this_v, jm_getElapsedTNT_0(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    TimeDelayHelper__uset_startTime(this_v, Long__sget_MAX_VALUE());
+    0ll;
+}
+def TimeDelayHelper__m_resume_0(this_v) {
+    if ((((TimeDelayHelper__uget_elapsedTimeAtPause(this_v) != Long__sget_MIN_VALUE()) ? 1ll : 0ll) != 0ll)) {
+        TimeDelayHelper__uset_startTime(this_v, jladd(System__s_currentTimeMillis_0(), TimeDelayHelper__uget_elapsedTimeAtPause(this_v)));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        TimeDelayHelper__uset_elapsedTimeAtPause(this_v, Long__sget_MIN_VALUE());
+        jm_setStartTimeTNT_0(this_v);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        return 1ll;
+    }
+    return 0ll;
+    0ll;
+}
+def TimeDelayHelper__m_toStringAt_1__pL(this_v, p_currentTime) {
+    var l_currentTime = p_currentTime;
+    var l_elapsed = jm_getElapsed_1__hL(this_v, l_currentTime);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((l_elapsed > 0ll) ? 1ll : 0ll) != 0ll)) {
+        var l_commonLabels = CommonLabels__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        var l_elapsedAsString = jr_strOfLong(l_elapsed);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        return jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendlong_1__hL(jm_append_1__hS(jm_appendlong_1__hL(jm_append_1__hS(StringMaker__new_0(), jgetf_START(l_commonLabels)), TimeDelayHelper__uget_startTime(this_v)), jgetf_CURRENT(l_commonLabels)), l_currentTime), jgetf_ELAPSED(l_commonLabels)), l_elapsedAsString));
+    } else {
+        return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+    }
+    0ll;
+}
+def TimeDelayHelper__m_toString_0(this_v) {
+    var l_currentTime = System__s_currentTimeMillis_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_elapsed = jm_getElapsed_1__hL(this_v, l_currentTime);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((l_elapsed > 0ll) ? 1ll : 0ll) != 0ll)) {
+        var l_commonLabels = CommonLabels__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        var l_elapsedAsString = jr_strOfLong(l_elapsed);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        return jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendlong_1__hL(jm_append_1__hS(jm_appendlong_1__hL(jm_append_1__hS(StringMaker__new_0(), jgetf_START(l_commonLabels)), TimeDelayHelper__uget_startTime(this_v)), jgetf_CURRENT(l_commonLabels)), l_currentTime), jgetf_ELAPSED(l_commonLabels)), l_elapsedAsString));
+    } else {
+        return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+    }
+    0ll;
+}
+

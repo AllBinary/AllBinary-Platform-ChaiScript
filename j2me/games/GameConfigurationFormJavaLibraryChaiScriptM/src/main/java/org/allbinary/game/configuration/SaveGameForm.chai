@@ -1,0 +1,127 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.configuration
+// jclass SaveGameForm extends CommandForm
+// jfield SaveGameForm meUtil
+global SaveGameForm__sinit = 0ll;
+global SaveGameForm__sv_FORM = 0ll;
+def SaveGameForm__sget_FORM() {
+    SaveGameForm__clinit();
+    SaveGameForm__sv_FORM;
+}
+def SaveGameForm__sset_FORM(v) {
+    SaveGameForm__clinit();
+    SaveGameForm__sv_FORM = v;
+    v;
+}
+def SaveGameForm__clinit() {
+    if ((SaveGameForm__sinit != 0ll)) {
+        return 0ll;
+    }
+    SaveGameForm__sinit = 1ll;
+    CommandForm__clinit();
+    SaveGameForm__sv_FORM = CommandForm__s_getNullCommandForm_0();
+    0ll;
+}
+def SaveGameForm__initFields(this_v) {
+    SaveGameForm__uset_meUtil(this_v, MIDPUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def SaveGameForm__s_createForm_4__pOSOO(p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor) {
+    SaveGameForm__clinit();
+    var l_commandListener = p_commandListener;
+    var l_title = p_title;
+    var l_backgrounBasicColor = p_backgrounBasicColor;
+    var l_foregroundBasicColor = p_foregroundBasicColor;
+    SaveGameForm__sset_FORM(SaveGameForm__new_4(l_commandListener, l_title, l_backgrounBasicColor, l_foregroundBasicColor));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return SaveGameForm__sget_FORM();
+    0ll;
+}
+def SaveGameForm__s_getInstance_0() {
+    SaveGameForm__clinit();
+    return SaveGameForm__sget_FORM();
+    0ll;
+}
+def SaveGameForm__init_4(this_v, p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor) {
+    var l_commandListener = p_commandListener;
+    var l_title = p_title;
+    var l_backgrounBasicColor = p_backgrounBasicColor;
+    var l_foregroundBasicColor = p_foregroundBasicColor;
+    CommandForm__init_4(this_v, l_commandListener, l_title, l_backgrounBasicColor, l_foregroundBasicColor);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    SaveGameForm__initFields(this_v);
+    jm_putF_3__hSOS(SaveGameForm__uget_logUtil(this_v), jgetf_START(SaveGameForm__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(SaveGameForm__uget_commonStrings(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_timeString = jr_strOfLong(jm_currentTimeMillis_0(ABSystemWrapper__s_getInstance_0()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_appendItem_2__hOO(SaveGameForm__uget_meUtil(this_v), this_v, TextField__new_4(jr_str(jr_lit("jls_5e76f9640107b2bb")), l_timeString, 30ll, TextField__sget_ANY()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_initCommands_1__hO(this_v, l_commandListener);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def SaveGameForm__new_4(p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor) {
+    SaveGameForm__clinit();
+    var this_v = jnew(jcid_SaveGameForm, jsize_SaveGameForm);
+    SaveGameForm__init_4(this_v, p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def SaveGameForm__m_initCommands_1__pO(this_v, p_cmdListener) {
+    var l_cmdListener = p_cmdListener;
+    var l_gameCommandsFactory = GameCommandsFactory__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_removeAllCommands_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_addCommand_1__hU(this_v, jgetf_SAVE(l_gameCommandsFactory));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_addCommand_1__hU(this_v, jgetf_CLOSE_AND_SHOW_GAME_CANVAS(l_gameCommandsFactory));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_setCommandListener_1__hO(this_v, l_cmdListener);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_5e76f9640107b2bb"] = [78, 97, 109, 101, 58, 32];
+

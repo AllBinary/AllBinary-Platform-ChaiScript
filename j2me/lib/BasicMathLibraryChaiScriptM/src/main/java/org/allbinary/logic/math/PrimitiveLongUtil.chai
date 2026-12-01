@@ -1,0 +1,150 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.logic.math
+// jclass PrimitiveLongUtil extends Object
+// jfield PrimitiveLongUtil logUtil powerOfTen maxValue maxDigits charArray currentTotalDigits primitiveLongSingleton
+global PrimitiveLongUtil__sinit = 0ll;
+def PrimitiveLongUtil__clinit() {
+    if ((PrimitiveLongUtil__sinit != 0ll)) {
+        return 0ll;
+    }
+    PrimitiveLongUtil__sinit = 1ll;
+    Object__clinit();
+    0ll;
+}
+def PrimitiveLongUtil__initFields(this_v) {
+    PrimitiveLongUtil__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    PrimitiveLongUtil__uset_primitiveLongSingleton(this_v, PrimitiveLongSingleton__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def PrimitiveLongUtil__s_createPowerOfTen_1__pI(p_powerOfTen) {
+    PrimitiveLongUtil__clinit();
+    var l_powerOfTen = p_powerOfTen;
+    var l_primitiveLongUtil = PrimitiveLongUtil__new_2(l_powerOfTen, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((jirem(l_powerOfTen, 10ll) != 0ll) ? 1ll : 0ll) != 0ll)) {
+        var l_logUtil = LogUtil__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        var l_commonStrings = CommonStrings__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_put_4__hSOSO(l_logUtil, jgetf_EXCEPTION(l_commonStrings), l_primitiveLongUtil, jgetf_CONSTRUCTOR(l_commonStrings), Exception__new_1(jr_str(jr_lit("jls_5562642738f2d11f"))));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    return l_primitiveLongUtil;
+    0ll;
+}
+def PrimitiveLongUtil__init_2(this_v, p_powerOfTen, p_unused) {
+    var l_powerOfTen = p_powerOfTen;
+    var l_unused = p_unused;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    PrimitiveLongUtil__initFields(this_v);
+    PrimitiveLongUtil__uset_maxDigits(this_v, jm_getTotalDigits_1__hI(MathUtil__s_getInstance_0(), l_powerOfTen));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    PrimitiveLongUtil__uset_powerOfTen(this_v, l_powerOfTen);
+    PrimitiveLongUtil__uset_maxValue(this_v, ji(((ji((l_powerOfTen * 10ll))) - 1ll)));
+    PrimitiveLongUtil__uset_charArray(this_v, jr_newArray(PrimitiveLongUtil__uget_maxDigits(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def PrimitiveLongUtil__new_2(p_powerOfTen, p_unused) {
+    PrimitiveLongUtil__clinit();
+    var this_v = jnew(jcid_PrimitiveLongUtil, jsize_PrimitiveLongUtil);
+    PrimitiveLongUtil__init_2(this_v, p_powerOfTen, p_unused);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def PrimitiveLongUtil__m_getCharArray_1__pI(this_v, p_value) {
+    var l_value = p_value;
+    if ((((l_value < 10ll) ? 1ll : 0ll) != 0ll)) {
+        jm_setCurrentTotalDigits_1__hI(this_v, 1ll);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        return jr_aget(jgetf_NUMBER_CHAR_ARRAYS(PrimitiveLongUtil__uget_primitiveLongSingleton(this_v)), l_value);
+    }
+    if ((((l_value > PrimitiveLongUtil__uget_maxValue(this_v)) ? 1ll : 0ll) != 0ll)) {
+        jm_setCurrentTotalDigits_1__hI(this_v, 3ll);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        return jgetf_UNK(PrimitiveLongUtil__uget_primitiveLongSingleton(this_v));
+    }
+    var l_index = [0ll];
+    var l_div = PrimitiveLongUtil__uget_powerOfTen(this_v);
+    var l_lastValue = 0ll;
+    while ((((l_div >= 1ll) ? 1ll : 0ll) != 0ll)) {
+        var l_digit = jidiv((ji((l_value - l_lastValue))), l_div);
+        if (((((((l_digit >= 0ll) ? 1ll : 0ll) != 0ll) && (((l_digit < 10ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            if (((((((l_digit == 0ll) ? 1ll : 0ll) != 0ll) && (((l_index[0] == 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            } else {
+                jr_aset(PrimitiveLongUtil__uget_charArray(this_v), jr_postinc(l_index), jr_aget(jgetf_NUMBER_CHAR_ARRAY(PrimitiveLongUtil__uget_primitiveLongSingleton(this_v)), l_digit));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+            }
+            l_lastValue = ji((l_lastValue + ji((l_digit * l_div))));
+        }
+        l_div = jidiv(l_div, 10ll);
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_setCurrentTotalDigits_1__hI(this_v, l_index[0]);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return PrimitiveLongUtil__uget_charArray(this_v);
+    0ll;
+}
+def PrimitiveLongUtil__m_setCurrentTotalDigits_1__pI(this_v, p_currentTotalDigits) {
+    var l_currentTotalDigits = p_currentTotalDigits;
+    PrimitiveLongUtil__uset_currentTotalDigits(this_v, l_currentTotalDigits);
+    0ll;
+}
+def PrimitiveLongUtil__m_getCurrentTotalDigits_0(this_v) {
+    return PrimitiveLongUtil__uget_currentTotalDigits(this_v);
+    0ll;
+}
+def PrimitiveLongUtil__m_getMaxDigits_0(this_v) {
+    return PrimitiveLongUtil__uget_maxDigits(this_v);
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_5562642738f2d11f"] = [77, 97, 120, 32, 109, 117, 115, 116, 32, 98, 101, 32, 112, 111, 119, 101, 114, 32, 111, 102, 32, 49, 48];
+

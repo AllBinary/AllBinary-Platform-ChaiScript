@@ -1,0 +1,139 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.thread
+// jclass ThreadFactoryUtil extends Object
+// jfield ThreadFactoryUtil logUtil
+global ThreadFactoryUtil__sinit = 0ll;
+global ThreadFactoryUtil__sv_instance = 0ll;
+def ThreadFactoryUtil__sget_instance() {
+    ThreadFactoryUtil__clinit();
+    ThreadFactoryUtil__sv_instance;
+}
+def ThreadFactoryUtil__sset_instance(v) {
+    ThreadFactoryUtil__clinit();
+    ThreadFactoryUtil__sv_instance = v;
+    v;
+}
+def ThreadFactoryUtil__clinit() {
+    if ((ThreadFactoryUtil__sinit != 0ll)) {
+        return 0ll;
+    }
+    ThreadFactoryUtil__sinit = 1ll;
+    Object__clinit();
+    ThreadFactoryUtil__sv_instance = ThreadFactoryUtil__new_0();
+    0ll;
+}
+def ThreadFactoryUtil__initFields(this_v) {
+    ThreadFactoryUtil__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def ThreadFactoryUtil__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    ThreadFactoryUtil__initFields(this_v);
+}
+def ThreadFactoryUtil__new_0() {
+    ThreadFactoryUtil__clinit();
+    var this_v = jnew(jcid_ThreadFactoryUtil, jsize_ThreadFactoryUtil);
+    ThreadFactoryUtil__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def ThreadFactoryUtil__s_getInstance_0() {
+    ThreadFactoryUtil__clinit();
+    return ThreadFactoryUtil__sget_instance();
+    0ll;
+}
+def ThreadFactoryUtil__m_getInstanceGameCanvasRunnable_1__pO(this_v, p_runnable) {
+    var l_runnable = p_runnable;
+    return jm_getInstanceType_2__hOI(this_v, l_runnable, jm_getType_0(l_runnable));
+    0ll;
+}
+def ThreadFactoryUtil__m_getInstanceForRunnable_1__pO(this_v, p_runnable) {
+    var l_runnable = p_runnable;
+    return jm_getInstanceType_2__hOI(this_v, l_runnable, jm_getType_0(l_runnable));
+    0ll;
+}
+def ThreadFactoryUtil__m_getInstanceType_2__pOI(this_v, p_runnable, p_type) {
+    var l_runnable = p_runnable;
+    var l_type = p_type;
+    var l_commonStrings = CommonStrings__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((J2MEUtil__s_isHTML_0() != 0ll)) {
+        if (((((((l_type == DemoCanvas__sget_TYPE()) ? 1ll : 0ll) != 0ll) || (((l_type == AllBinaryGameCanvas__sget_TYPE()) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            var l_demoGameSingleThreadStartRunnable = RunnableCanvasSingleThreadStartRunnable__new_1(l_runnable);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_f3b8e0761c17e851"))), jm_toString_1__hO(StringUtil__s_getInstance_0(), l_runnable))), this_v, jgetf_CONSTRUCTOR(l_commonStrings));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            var l_primaryThreadPool = PrimaryThreadPool__s_getInstance_0();
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            jm_runTask_1__hO(l_primaryThreadPool, l_demoGameSingleThreadStartRunnable);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else {
+            PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_5d7dbc3ff0239ef0"))), jm_toString_1__hO(StringUtil__s_getInstance_0(), l_runnable))), this_v, jgetf_CONSTRUCTOR(l_commonStrings));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            var l_primaryThreadPool = PrimaryThreadPool__s_getInstance_0();
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            jm_runTask_1__hO(l_primaryThreadPool, l_runnable);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
+    }
+    var l_thread = Thread__new_2(l_runnable, jm_toString_0(l_runnable));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_putF_3__hSOS(ThreadFactoryUtil__uget_logUtil(this_v), jm_toString_0(l_thread), this_v, jgetf_CONSTRUCTOR(l_commonStrings));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return l_thread;
+    0ll;
+}
+def ThreadFactoryUtil__m_start_1__pO(this_v, p_thread) {
+    var l_thread = p_thread;
+    jm_start_0(l_thread);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_f3b8e0761c17e851"] = [85, 115, 105, 110, 103, 32, 80, 115, 101, 117, 100, 111, 32, 84, 104, 114, 101, 97, 100, 32, 102, 111, 114, 32, 68, 101, 109, 111, 67, 97, 110, 118, 97, 115, 47, 65, 108, 108, 66, 105, 110, 97, 114, 121, 71, 97, 109, 101, 67, 97, 110, 118, 97, 115, 32, 117, 110, 100, 101, 114, 32, 80, 108, 97, 121, 78, 47, 72, 84, 77, 76, 53, 58, 32];
+jlsc["jls_5d7dbc3ff0239ef0"] = [85, 115, 105, 110, 103, 32, 80, 115, 101, 117, 100, 111, 32, 84, 104, 114, 101, 97, 100, 32, 102, 111, 114, 32, 82, 117, 110, 110, 97, 98, 108, 101, 32, 117, 110, 100, 101, 114, 32, 80, 108, 97, 121, 78, 47, 72, 84, 77, 76, 53, 58, 32];
+

@@ -1,0 +1,427 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.input
+// jclass ScrollMapPlayerGameInput extends PlayerGameInput
+// jfield ScrollMapPlayerGameInput inputProcessorArray border inputList isSingleKeyProcessing geographicMapInterface maxBottom maxRight scrollMapEvent
+global ScrollMapPlayerGameInput__sinit = 0ll;
+def ScrollMapPlayerGameInput__clinit() {
+    if ((ScrollMapPlayerGameInput__sinit != 0ll)) {
+        return 0ll;
+    }
+    ScrollMapPlayerGameInput__sinit = 1ll;
+    PlayerGameInput__clinit();
+    0ll;
+}
+def ScrollMapPlayerGameInput__initFields(this_v) {
+    ScrollMapPlayerGameInput__uset_inputProcessorArray(this_v, jr_newArray(jgetf_MAX(InputFactory__s_getInstance_0())));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    ScrollMapPlayerGameInput__uset_border(this_v, 150ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    ScrollMapPlayerGameInput__uset_isSingleKeyProcessing(this_v, (((jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_SINGLE_KEY_REPEAT_PRESS(InputFeatureFactory__s_getInstance_0())) != 0ll) || (jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_SINGLE_KEY_PRESS(InputFeatureFactory__s_getInstance_0())) != 0ll)) ? 1ll : 0ll));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    ScrollMapPlayerGameInput__uset_scrollMapEvent(this_v, ScrollMapEvent__new_1(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def ScrollMapPlayerGameInput__init_3(this_v, p_geographicMapInterface, p_list, p_playerInputId) {
+    var l_geographicMapInterface = p_geographicMapInterface;
+    var l_list = p_list;
+    var l_playerInputId = p_playerInputId;
+    PlayerGameInput__init_3(this_v, l_list, BasicArrayListD__new_0(), l_playerInputId);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    ScrollMapPlayerGameInput__initFields(this_v);
+    jm_initInputProcessors_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    ScrollMapPlayerGameInput__uset_geographicMapInterface(this_v, l_geographicMapInterface);
+    ScrollMapPlayerGameInput__uset_inputList(this_v, l_list);
+    jm_init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def ScrollMapPlayerGameInput__new_3(p_geographicMapInterface, p_list, p_playerInputId) {
+    ScrollMapPlayerGameInput__clinit();
+    var this_v = jnew(jcid_ScrollMapPlayerGameInput, jsize_ScrollMapPlayerGameInput);
+    ScrollMapPlayerGameInput__init_3(this_v, p_geographicMapInterface, p_list, p_playerInputId);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def ScrollMapPlayerGameInput__m_move_2__pII(this_v, p_dx, p_dy) {
+    var l_dx = p_dx;
+    var l_dy = p_dy;
+    var l_terrainTiledLayer = jm_getAllBinaryTiledLayer_0(ScrollMapPlayerGameInput__uget_geographicMapInterface(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_moveDXY_2__hII(l_terrainTiledLayer, ji((0ll - l_dx)), ji((0ll - l_dy)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_setDxDy_2__hII(ScrollMapPlayerGameInput__uget_scrollMapEvent(this_v), ji((0ll - l_dx)), ji((0ll - l_dy)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_fireEvent_1__hO(ScrollMapEventHandler__s_getInstance_0(), ScrollMapPlayerGameInput__uget_scrollMapEvent(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def ScrollMapPlayerGameInput__m_init_0(this_v) {
+    ScrollMapPlayerGameInput__uset_maxBottom(this_v, jm_getSpecialHeight_0(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    ScrollMapPlayerGameInput__uset_maxRight(this_v, jm_getSpecialWidth_0(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def ScrollMapPlayerGameInput__m_scrollMiddleX_0(this_v) {
+    var l_terrainTiledLayer = jm_getAllBinaryTiledLayer_0(ScrollMapPlayerGameInput__uget_geographicMapInterface(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_displayInfo = DisplayInfoSingleton__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_move_2__hII(this_v, ji((0ll - jm_getXP_0(l_terrainTiledLayer))), 0ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((jm_getWidth_0(l_terrainTiledLayer) < jm_getLastWidth_0(l_displayInfo)) ? 1ll : 0ll) != 0ll)) {
+        var l_diffX = (jishr((ji((jm_getLastWidth_0(l_displayInfo) - jm_getWidth_0(l_terrainTiledLayer)))), 1ll));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_move_2__hII(this_v, ji((0ll - l_diffX)), 0ll);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    } else {
+        var l_diffX = (jishr((ji((jm_getWidth_0(l_terrainTiledLayer) - jm_getLastWidth_0(l_displayInfo)))), 1ll));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_move_2__hII(this_v, l_diffX, 0ll);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+def ScrollMapPlayerGameInput__m_scrollY_1__pI(this_v, p_anchor) {
+    var l_anchor = p_anchor;
+    var l_terrainTiledLayer = jm_getAllBinaryTiledLayer_0(ScrollMapPlayerGameInput__uget_geographicMapInterface(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_displayInfo = DisplayInfoSingleton__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((l_anchor == Graphics__sget_TOP()) ? 1ll : 0ll) != 0ll)) {
+        jm_putF_3__hSOS(ScrollMapPlayerGameInput__uget_logUtil(this_v), jr_str(jr_lit("jls_b5b273408b7f9cc6")), this_v, jr_str(jr_lit("jls_bf6fcf7cee1d66db")));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    } else if ((((l_anchor == Graphics__sget_BOTTOM()) ? 1ll : 0ll) != 0ll)) {
+        jm_putF_3__hSOS(ScrollMapPlayerGameInput__uget_logUtil(this_v), jr_str(jr_lit("jls_d2bb823243c5ac58")), this_v, jr_str(jr_lit("jls_bf6fcf7cee1d66db")));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        var l_diffY = (ji((jm_getHeight_0(l_terrainTiledLayer) - jm_getLastHeight_0(l_displayInfo))));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_move_2__hII(this_v, 0ll, l_diffY);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    } else if ((((l_anchor == Graphics__sget_VCENTER()) ? 1ll : 0ll) != 0ll)) {
+        jm_putF_3__hSOS(ScrollMapPlayerGameInput__uget_logUtil(this_v), jr_str(jr_lit("jls_3e135f82824ed744")), this_v, jr_str(jr_lit("jls_bf6fcf7cee1d66db")));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        var l_diffY = jidiv((ji((jm_getHeight_0(l_terrainTiledLayer) - jm_getLastHeight_0(l_displayInfo)))), 2ll);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_move_2__hII(this_v, 0ll, l_diffY);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    } else {
+        jthrow(Exception__new_1(jr_str(jr_lit("jls_7c927e7be26fe26f"))));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+def ScrollMapPlayerGameInput__m_up_0(this_v) {
+    var l_y = ji((jm_getYP_0(jm_getAllBinaryTiledLayer_0(ScrollMapPlayerGameInput__uget_geographicMapInterface(this_v))) - 10ll));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((jm_keepOnMapMinY_1__hI(this_v, l_y) != 0ll)) {
+        jm_move_2__hII(this_v, 0ll, ((0ll - 10ll)));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+def ScrollMapPlayerGameInput__m_down_0(this_v) {
+    var l_y = ji((ji((0ll - jm_getYP_0(jm_getAllBinaryTiledLayer_0(ScrollMapPlayerGameInput__uget_geographicMapInterface(this_v))))) + 10ll));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((jm_keepOnMapMaxY_1__hI(this_v, l_y) != 0ll)) {
+        jm_move_2__hII(this_v, 0ll, 10ll);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+def ScrollMapPlayerGameInput__m_right_0(this_v) {
+    var l_x = ji((jm_getYP_0(jm_getAllBinaryTiledLayer_0(ScrollMapPlayerGameInput__uget_geographicMapInterface(this_v))) + 10ll));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((jm_keepOnMapMinX_1__hI(this_v, l_x) != 0ll)) {
+        jm_move_2__hII(this_v, 10ll, 0ll);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+def ScrollMapPlayerGameInput__m_left_0(this_v) {
+    var l_x = ji((ji((0ll - jm_getYP_0(jm_getAllBinaryTiledLayer_0(ScrollMapPlayerGameInput__uget_geographicMapInterface(this_v))))) - 10ll));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((jm_keepOnMapMaxX_1__hI(this_v, l_x) != 0ll)) {
+        jm_move_2__hII(this_v, ((0ll - 10ll)), 0ll);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+def ScrollMapPlayerGameInput__m_initInputProcessors_0(this_v) {
+    jr_aset(ScrollMapPlayerGameInput__uget_inputProcessorArray(this_v), Canvas__sget_UP(), ScrollMapUpGameInputProcessor__new_1(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jr_aset(ScrollMapPlayerGameInput__uget_inputProcessorArray(this_v), Canvas__sget_DOWN(), ScrollMapDownGameInputProcessor__new_1(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jr_aset(ScrollMapPlayerGameInput__uget_inputProcessorArray(this_v), Canvas__sget_KEY_NUM9(), ScrollMapRightGameInputProcessor__new_1(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jr_aset(ScrollMapPlayerGameInput__uget_inputProcessorArray(this_v), Canvas__sget_KEY_NUM7(), ScrollMapLeftGameInputProcessor__new_1(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    GameInputProcessorUtil__s_init_1__hA(ScrollMapPlayerGameInput__uget_inputProcessorArray(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def ScrollMapPlayerGameInput__m_processInputKey_1__pI(this_v, p_key) {
+    var l_key = p_key;
+    jm_processEvent_2__hUU(jr_aget(ScrollMapPlayerGameInput__uget_inputProcessorArray(this_v), l_key), AllBinaryGameLayerManager__s_getNullInstance_0(), GameKeyEvent__sget_NONE());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def ScrollMapPlayerGameInput__m_processInput_1__pO(this_v, p_layerManager) {
+    var l_layerManager = p_layerManager;
+    while (true) {
+        var l_size = jm_size_0(ScrollMapPlayerGameInput__uget_inputList(this_v));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_key = 0ll;
+        if (true) {
+            var l_index = 0ll;
+            var jfirst_N81940 = 1ll;
+            while (true) {
+                if ((!(jfirst_N81940 != 0ll))) {
+                    l_index = ji((l_index + 1ll));
+                }
+                jfirst_N81940 = 0ll;
+                if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
+                    break;
+                }
+                var l_gameKeyEvent = jm_get_1__hI(ScrollMapPlayerGameInput__uget_inputList(this_v), l_index);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                l_key = jm_getKey_0(l_gameKeyEvent);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_processInputKey_1__hI(this_v, l_key);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+            }
+        }
+        if ((jexc != 0ll)) {
+            break;
+        }
+        if ((ScrollMapPlayerGameInput__uget_isSingleKeyProcessing(this_v) != 0ll)) {
+            jm_clear_0(this_v);
+            if ((jexc != 0ll)) {
+                break;
+            }
+        } else {
+            jm_update_0(this_v);
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        jm_put_4__hSOSU(ScrollMapPlayerGameInput__uget_logUtil(this_v), jgetf_EXCEPTION(ScrollMapPlayerGameInput__uget_commonStrings(this_v)), this_v, jgetf_PROCESS_INPUT(ScrollMapPlayerGameInput__uget_gameInputStrings(this_v)), l_e);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def ScrollMapPlayerGameInput__m_getSpecialHeight_0(this_v) {
+    var l_terrainTiledLayer = jm_getAllBinaryTiledLayer_0(ScrollMapPlayerGameInput__uget_geographicMapInterface(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_displayInfo = DisplayInfoSingleton__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((jm_getHeight_0(l_terrainTiledLayer) > jm_getLastHeight_0(l_displayInfo)) ? 1ll : 0ll) != 0ll)) {
+        return ji((jm_getHeight_0(l_terrainTiledLayer) - jm_getLastHeight_0(l_displayInfo)));
+    } else {
+        return ji((ji((jm_getLastHeight_0(l_displayInfo) - jm_getHeight_0(l_terrainTiledLayer))) + jm_getCellHeight_0(l_terrainTiledLayer)));
+    }
+    0ll;
+}
+def ScrollMapPlayerGameInput__m_getSpecialWidth_0(this_v) {
+    var l_terrainTiledLayer = jm_getAllBinaryTiledLayer_0(ScrollMapPlayerGameInput__uget_geographicMapInterface(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_displayInfo = DisplayInfoSingleton__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((jm_getWidth_0(l_terrainTiledLayer) > jm_getLastWidth_0(l_displayInfo)) ? 1ll : 0ll) != 0ll)) {
+        return ji((jm_getWidth_0(l_terrainTiledLayer) - jm_getLastWidth_0(l_displayInfo)));
+    } else {
+        return ji((ji((jm_getLastWidth_0(l_displayInfo) - jm_getWidth_0(l_terrainTiledLayer))) + jm_getCellWidth_0(l_terrainTiledLayer)));
+    }
+    0ll;
+}
+def ScrollMapPlayerGameInput__m_keepOnMapMaxY_1__pI(this_v, p_newY) {
+    var l_newY = p_newY;
+    var l_y = jm_getYP_0(jm_getAllBinaryTiledLayer_0(ScrollMapPlayerGameInput__uget_geographicMapInterface(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((l_y > ji((ScrollMapPlayerGameInput__uget_maxBottom(this_v) + ScrollMapPlayerGameInput__uget_border(this_v)))) ? 1ll : 0ll) != 0ll)) {
+        return 0ll;
+    } else {
+        return 1ll;
+    }
+    0ll;
+}
+def ScrollMapPlayerGameInput__m_keepOnMapMinY_1__pI(this_v, p_newY) {
+    var l_newY = p_newY;
+    var l_y = jm_getYP_0(jm_getAllBinaryTiledLayer_0(ScrollMapPlayerGameInput__uget_geographicMapInterface(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((l_y < ji((0ll - ScrollMapPlayerGameInput__uget_border(this_v)))) ? 1ll : 0ll) != 0ll)) {
+        return 0ll;
+    } else {
+        return 1ll;
+    }
+    0ll;
+}
+def ScrollMapPlayerGameInput__m_keepOnMapMaxX_1__pI(this_v, p_newX) {
+    var l_newX = p_newX;
+    var l_x = jm_getXP_0(jm_getAllBinaryTiledLayer_0(ScrollMapPlayerGameInput__uget_geographicMapInterface(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((l_x < ji((ji((0ll - ScrollMapPlayerGameInput__uget_maxRight(this_v))) - ScrollMapPlayerGameInput__uget_border(this_v)))) ? 1ll : 0ll) != 0ll)) {
+        return 0ll;
+    } else {
+        return 1ll;
+    }
+    0ll;
+}
+def ScrollMapPlayerGameInput__m_keepOnMapMinX_1__pI(this_v, p_newX) {
+    var l_newX = p_newX;
+    var l_x = jm_getXP_0(jm_getAllBinaryTiledLayer_0(ScrollMapPlayerGameInput__uget_geographicMapInterface(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((l_x > ScrollMapPlayerGameInput__uget_border(this_v)) ? 1ll : 0ll) != 0ll)) {
+        return 0ll;
+    } else {
+        return 1ll;
+    }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_b5b273408b7f9cc6"] = [84, 111, 112];
+jlsc["jls_bf6fcf7cee1d66db"] = [115, 99, 114, 111, 108, 108, 89];
+jlsc["jls_d2bb823243c5ac58"] = [66, 111, 116, 116, 111, 109];
+jlsc["jls_3e135f82824ed744"] = [67, 101, 110, 116, 101, 114];
+jlsc["jls_7c927e7be26fe26f"] = [78, 111, 32, 83, 117, 99, 104, 32, 65, 110, 99, 104, 111, 114, 32, 83, 117, 112, 112, 111, 114, 116, 101, 100];
+

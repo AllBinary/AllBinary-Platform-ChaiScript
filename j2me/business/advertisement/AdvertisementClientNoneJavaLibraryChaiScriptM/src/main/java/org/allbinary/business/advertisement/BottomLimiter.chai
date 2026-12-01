@@ -1,0 +1,99 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.business.advertisement
+// jclass BottomLimiter extends Object
+// jfield BottomLimiter bottom deltaY lower higher
+global BottomLimiter__sinit = 0ll;
+global BottomLimiter__sv_instance = 0ll;
+def BottomLimiter__sget_instance() {
+    BottomLimiter__clinit();
+    BottomLimiter__sv_instance;
+}
+def BottomLimiter__sset_instance(v) {
+    BottomLimiter__clinit();
+    BottomLimiter__sv_instance = v;
+    v;
+}
+def BottomLimiter__clinit() {
+    if ((BottomLimiter__sinit != 0ll)) {
+        return 0ll;
+    }
+    BottomLimiter__sinit = 1ll;
+    Object__clinit();
+    BottomLimiter__sv_instance = BottomLimiter__new_0();
+    0ll;
+}
+def BottomLimiter__initFields(this_v) {
+    0ll;
+}
+def BottomLimiter__s_getInstance_0() {
+    BottomLimiter__clinit();
+    return BottomLimiter__sget_instance();
+    0ll;
+}
+def BottomLimiter__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    BottomLimiter__initFields(this_v);
+    0ll;
+}
+def BottomLimiter__new_0() {
+    BottomLimiter__clinit();
+    var this_v = jnew(jcid_BottomLimiter, jsize_BottomLimiter);
+    BottomLimiter__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def BottomLimiter__m_init_2__pII(this_v, p_lower, p_higher) {
+    var l_lower = p_lower;
+    var l_higher = p_higher;
+    BottomLimiter__uset_lower(this_v, l_lower);
+    BottomLimiter__uset_higher(this_v, l_higher);
+    0ll;
+}
+def BottomLimiter__m_update_0(this_v) {
+    var l_displayInfo = DisplayInfoSingleton__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_gameAdState = jm_getCurrentInstance_0(GameAdStateFactory__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((jm_isShowingAt_0(l_gameAdState) != 0ll)) {
+        BottomLimiter__uset_deltaY(this_v, BottomLimiter__uget_higher(this_v));
+    } else {
+        BottomLimiter__uset_deltaY(this_v, BottomLimiter__uget_lower(this_v));
+    }
+    BottomLimiter__uset_bottom(this_v, ji((jm_getLastHeight_0(l_displayInfo) - BottomLimiter__uget_deltaY(this_v))));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def BottomLimiter__m_getDeltaY_0(this_v) {
+    return BottomLimiter__uget_deltaY(this_v);
+    0ll;
+}
+def BottomLimiter__m_getBottom_0(this_v) {
+    return BottomLimiter__uget_bottom(this_v);
+    0ll;
+}
+

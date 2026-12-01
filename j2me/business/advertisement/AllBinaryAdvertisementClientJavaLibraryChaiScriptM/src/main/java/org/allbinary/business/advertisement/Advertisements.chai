@@ -1,0 +1,215 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.business.advertisement
+// jclass Advertisements extends Object
+// jfield Advertisements bannerList pageList myRandomFactory
+global Advertisements__sinit = 0ll;
+def Advertisements__clinit() {
+    if ((Advertisements__sinit != 0ll)) {
+        return 0ll;
+    }
+    Advertisements__sinit = 1ll;
+    Object__clinit();
+    0ll;
+}
+def Advertisements__initFields(this_v) {
+    Advertisements__uset_bannerList(this_v, BasicArrayListD__new_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    Advertisements__uset_pageList(this_v, BasicArrayListD__new_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    Advertisements__uset_myRandomFactory(this_v, MyRandomFactory__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def Advertisements__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    Advertisements__initFields(this_v);
+}
+def Advertisements__new_0() {
+    Advertisements__clinit();
+    var this_v = jnew(jcid_Advertisements, jsize_Advertisements);
+    Advertisements__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def Advertisements__m_addPage_1__pO(this_v, p_advertisementProcessorInterface) {
+    var l_advertisementProcessorInterface = p_advertisementProcessorInterface;
+    if ((jnot(jm_contains_1__hO(Advertisements__uget_pageList(this_v), l_advertisementProcessorInterface)) != 0ll)) {
+        jm_add_1__hO(Advertisements__uget_pageList(this_v), l_advertisementProcessorInterface);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+def Advertisements__m_startRandomPage_0(this_v) {
+    var l_size = jm_size_0(Advertisements__uget_pageList(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((l_size > 0ll) ? 1ll : 0ll) != 0ll)) {
+        var l_random = jm_getAbsoluteNextInt_1__hI(Advertisements__uget_myRandomFactory(this_v), l_size);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        var l_advertisementProcessorInterface = jr_aget(jgetf_objectArray(Advertisements__uget_pageList(this_v)), l_random);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_start_0(l_advertisementProcessorInterface);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+def Advertisements__m_processRandomPage_0(this_v) {
+    if ((jm_isLocked_0(LockedUtil__s_getInstance_0()) != 0ll)) {
+        var l_size = jm_size_0(Advertisements__uget_pageList(this_v));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        if ((((l_size > 0ll) ? 1ll : 0ll) != 0ll)) {
+            var l_random = jm_getAbsoluteNextInt_1__hI(Advertisements__uget_myRandomFactory(this_v), l_size);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            var l_advertisementProcessorInterface = jr_aget(jgetf_objectArray(Advertisements__uget_pageList(this_v)), l_random);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            jm_process_0(l_advertisementProcessorInterface);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
+    }
+    0ll;
+}
+def Advertisements__m_stopAllPage_0(this_v) {
+    if (true) {
+        var l_index = [jm_size_0(Advertisements__uget_pageList(this_v))];
+        var jfirst_N67521 = 1ll;
+        while (true) {
+            jfirst_N67521 = 0ll;
+            if ((!(((jr_predec(l_index) >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            var l_advertisementProcessorInterface = jr_aget(jgetf_objectArray(Advertisements__uget_pageList(this_v)), l_index[0]);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_stop_0(l_advertisementProcessorInterface);
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def Advertisements__m_addBanner_1__pO(this_v, p_advertisementProcessorInterface) {
+    var l_advertisementProcessorInterface = p_advertisementProcessorInterface;
+    if ((jnot(jm_contains_1__hO(Advertisements__uget_bannerList(this_v), l_advertisementProcessorInterface)) != 0ll)) {
+        jm_add_1__hO(Advertisements__uget_bannerList(this_v), l_advertisementProcessorInterface);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+def Advertisements__m_startAll_0(this_v) {
+    if (true) {
+        var l_index = [jm_size_0(Advertisements__uget_bannerList(this_v))];
+        var jfirst_N67835 = 1ll;
+        while (true) {
+            jfirst_N67835 = 0ll;
+            if ((!(((jr_predec(l_index) >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            var l_advertisementProcessorInterface = jr_aget(jgetf_objectArray(Advertisements__uget_bannerList(this_v)), l_index[0]);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_start_0(l_advertisementProcessorInterface);
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def Advertisements__m_stopAllBanner_0(this_v) {
+    if (true) {
+        var l_index = [jm_size_0(Advertisements__uget_bannerList(this_v))];
+        var jfirst_N68024 = 1ll;
+        while (true) {
+            jfirst_N68024 = 0ll;
+            if ((!(((jr_predec(l_index) >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            var l_advertisementProcessorInterface = jr_aget(jgetf_objectArray(Advertisements__uget_bannerList(this_v)), l_index[0]);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_stop_0(l_advertisementProcessorInterface);
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def Advertisements__m_getBanner_1__pI(this_v, p_index) {
+    var l_index = p_index;
+    var l_advertisementProcessorInterface = jr_aget(jgetf_objectArray(Advertisements__uget_bannerList(this_v)), l_index);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return l_advertisementProcessorInterface;
+    0ll;
+}
+def Advertisements__m_stopAll_0(this_v) {
+    jm_stopAllBanner_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_stopAllPage_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+

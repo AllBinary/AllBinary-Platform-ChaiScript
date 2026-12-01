@@ -1,0 +1,118 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.android.input.motion
+// jclass AnalogControllerHelper extends Object
+// jfield AnalogControllerHelper reduceTimeFactor SCALE_VALUE rightTimeElapsedHelper leftTimeElapsedHelper downTimeElapsedHelper upTimeElapsedHelper
+global AnalogControllerHelper__sinit = 0ll;
+def AnalogControllerHelper__clinit() {
+    if ((AnalogControllerHelper__sinit != 0ll)) {
+        return 0ll;
+    }
+    AnalogControllerHelper__sinit = 1ll;
+    Object__clinit();
+    0ll;
+}
+def AnalogControllerHelper__initFields(this_v) {
+    AnalogControllerHelper__uset_SCALE_VALUE(this_v, jgetf_SCALE_VALUE(AnalogControllerConfigurationFactory__s_getInstance_0()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    AnalogControllerHelper__uset_rightTimeElapsedHelper(this_v, TimeDelayHelper__new_1(0ll));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    AnalogControllerHelper__uset_leftTimeElapsedHelper(this_v, TimeDelayHelper__new_1(0ll));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    AnalogControllerHelper__uset_downTimeElapsedHelper(this_v, TimeDelayHelper__new_1(0ll));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    AnalogControllerHelper__uset_upTimeElapsedHelper(this_v, TimeDelayHelper__new_1(0ll));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def AnalogControllerHelper__init_1(this_v, p_reduceTimeFactor) {
+    var l_reduceTimeFactor = p_reduceTimeFactor;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    AnalogControllerHelper__initFields(this_v);
+    AnalogControllerHelper__uset_reduceTimeFactor(this_v, l_reduceTimeFactor);
+    0ll;
+}
+def AnalogControllerHelper__new_1(p_reduceTimeFactor) {
+    AnalogControllerHelper__clinit();
+    var this_v = jnew(jcid_AnalogControllerHelper, jsize_AnalogControllerHelper);
+    AnalogControllerHelper__init_1(this_v, p_reduceTimeFactor);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def AnalogControllerHelper__m_right_2__pOI(this_v, p_collidableDestroyableDamageableLayer, p_xAnalogValue) {
+    var l_collidableDestroyableDamageableLayer = p_collidableDestroyableDamageableLayer;
+    var l_xAnalogValue = p_xAnalogValue;
+    jsetf_delay(AnalogControllerHelper__uget_rightTimeElapsedHelper(this_v), (jishr((ji((AnalogControllerHelper__uget_SCALE_VALUE(this_v) - l_xAnalogValue))), AnalogControllerHelper__uget_reduceTimeFactor(this_v))));
+    if ((jm_isTimeTNT_0(AnalogControllerHelper__uget_rightTimeElapsedHelper(this_v)) != 0ll)) {
+        jm_right_0(l_collidableDestroyableDamageableLayer);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+def AnalogControllerHelper__m_left_2__pOI(this_v, p_collidableDestroyableDamageableLayer, p_xAnalogValue) {
+    var l_collidableDestroyableDamageableLayer = p_collidableDestroyableDamageableLayer;
+    var l_xAnalogValue = p_xAnalogValue;
+    jsetf_delay(AnalogControllerHelper__uget_leftTimeElapsedHelper(this_v), (jishr((ji((AnalogControllerHelper__uget_SCALE_VALUE(this_v) + l_xAnalogValue))), AnalogControllerHelper__uget_reduceTimeFactor(this_v))));
+    if ((jm_isTimeTNT_0(AnalogControllerHelper__uget_leftTimeElapsedHelper(this_v)) != 0ll)) {
+        jm_left_0(l_collidableDestroyableDamageableLayer);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+def AnalogControllerHelper__m_up_2__pOI(this_v, p_collidableDestroyableDamageableLayer, p_xAnalogValue) {
+    var l_collidableDestroyableDamageableLayer = p_collidableDestroyableDamageableLayer;
+    var l_xAnalogValue = p_xAnalogValue;
+    jsetf_delay(AnalogControllerHelper__uget_upTimeElapsedHelper(this_v), (jishr((ji((AnalogControllerHelper__uget_SCALE_VALUE(this_v) - l_xAnalogValue))), AnalogControllerHelper__uget_reduceTimeFactor(this_v))));
+    if ((jm_isTimeTNT_0(AnalogControllerHelper__uget_upTimeElapsedHelper(this_v)) != 0ll)) {
+        jm_up_0(l_collidableDestroyableDamageableLayer);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+def AnalogControllerHelper__m_down_2__pOI(this_v, p_collidableDestroyableDamageableLayer, p_xAnalogValue) {
+    var l_collidableDestroyableDamageableLayer = p_collidableDestroyableDamageableLayer;
+    var l_xAnalogValue = p_xAnalogValue;
+    jsetf_delay(AnalogControllerHelper__uget_downTimeElapsedHelper(this_v), (jishr((ji((AnalogControllerHelper__uget_SCALE_VALUE(this_v) + l_xAnalogValue))), AnalogControllerHelper__uget_reduceTimeFactor(this_v))));
+    if ((jm_isTimeTNT_0(AnalogControllerHelper__uget_downTimeElapsedHelper(this_v)) != 0ll)) {
+        jm_down_0(l_collidableDestroyableDamageableLayer);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+

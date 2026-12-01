@@ -1,0 +1,149 @@
+//
+// * 
+// * AllBinary Open License Version 1 
+// * Copyright (c) 2006 AllBinary 
+// *  
+// * By agreeing to this license you and any business entity you represent are 
+// * legally bound to the AllBinary Open License Version 1 legal agreement. 
+// *  
+// * You may obtain the AllBinary Open License Version 1 legal agreement from 
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+// *  
+// * Created By: Travis Berthelot 
+// *   
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.layer.waypoint
+// jclass WaypointLayer extends AdvancedRTSGameLayer
+global WaypointLayer__sinit = 0ll;
+def WaypointLayer__clinit() {
+    if ((WaypointLayer__sinit != 0ll)) {
+        return 0ll;
+    }
+    WaypointLayer__sinit = 1ll;
+    AdvancedRTSGameLayer__clinit();
+    0ll;
+}
+def WaypointLayer__initFields(this_v) {
+    0ll;
+}
+def WaypointLayer__init_10(this_v, p_remoteInfo, p_parentLayer, p_groupInterface, p_rootName, p_name, p_animationInterfaceFactoryInterface, p_proceduralAnimationInterfaceFactoryInterface, p_rectangle, p_x, p_y) {
+    var l_remoteInfo = p_remoteInfo;
+    var l_parentLayer = p_parentLayer;
+    var l_groupInterface = p_groupInterface;
+    var l_rootName = p_rootName;
+    var l_name = p_name;
+    var l_animationInterfaceFactoryInterface = p_animationInterfaceFactoryInterface;
+    var l_proceduralAnimationInterfaceFactoryInterface = p_proceduralAnimationInterfaceFactoryInterface;
+    var l_rectangle = p_rectangle;
+    var l_x = p_x;
+    var l_y = p_y;
+    AdvancedRTSGameLayer__init_18(this_v, l_remoteInfo, l_parentLayer, AdvancedRTSProperties__s_createProperties_0(), l_groupInterface, l_rootName, l_name, Health__new_1(1000ll), NullRTSFormInputFactory__s_getInstance_0(), l_animationInterfaceFactoryInterface, l_animationInterfaceFactoryInterface, l_animationInterfaceFactoryInterface, l_animationInterfaceFactoryInterface, l_animationInterfaceFactoryInterface, l_proceduralAnimationInterfaceFactoryInterface, l_rectangle, l_x, l_y, TileLayerPositionIntoViewPosition__new_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    WaypointLayer__initFields(this_v);
+    jm_setCollidableInferface_1__hO(this_v, CollidableWaypointBehavior__new_1(1ll));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_setWaypoint_1__hO(jm_getWaypointBehavior_0(this_v), Waypoint__new_2(this_v, AttackSound__s_getInstance_0()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_setAnimationInterface_1__hU(this_v, WaypointLayer__uget_indexedButShouldBeRotationAnimationInterface(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def WaypointLayer__new_10(p_remoteInfo, p_parentLayer, p_groupInterface, p_rootName, p_name, p_animationInterfaceFactoryInterface, p_proceduralAnimationInterfaceFactoryInterface, p_rectangle, p_x, p_y) {
+    WaypointLayer__clinit();
+    var this_v = jnew(jcid_WaypointLayer, jsize_WaypointLayer);
+    WaypointLayer__init_10(this_v, p_remoteInfo, p_parentLayer, p_groupInterface, p_rootName, p_name, p_animationInterfaceFactoryInterface, p_proceduralAnimationInterfaceFactoryInterface, p_rectangle, p_x, p_y);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def WaypointLayer__m_construct_1__pO(this_v, p_rtsPlayerLayerInterface) {
+    var l_rtsPlayerLayerInterface = p_rtsPlayerLayerInterface;
+    WaypointLayer__uset_percentCompleteP(this_v, 100ll);
+    jm_initVisibility_1__hO(this_v, l_rtsPlayerLayerInterface);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def WaypointLayer__m_paint_1__pO(this_v, p_graphics) {
+    var l_graphics = p_graphics;
+    if ((jm_isVisible_0(this_v) != 0ll)) {
+        AdvancedRTSGameLayer__m_paint_1__hO(this_v, l_graphics);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+def WaypointLayer__m_processTick_1__pO(this_v, p_allBinaryLayerManager) {
+    var l_allBinaryLayerManager = p_allBinaryLayerManager;
+    while (true) {
+        jm_nextFrame_0(WaypointLayer__uget_indexedButShouldBeRotationAnimationInterface(this_v));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        jm_put_4__hSOSU(WaypointLayer__uget_logUtil(this_v), jgetf_EXCEPTION(WaypointLayer__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_7aa250d1cde0b946")), l_e);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def WaypointLayer__m_damage_2__pII(this_v, p_damage, p_damageType) {
+    var l_damage = p_damage;
+    var l_damageType = p_damageType;
+    0ll;
+}
+def WaypointLayer__m_getDamage_1__pI(this_v, p_damageType) {
+    var l_damageType = p_damageType;
+    return 0ll;
+    0ll;
+}
+def WaypointLayer__m_setDestroyed_1__pZ(this_v, p_destroyed) {
+    var l_destroyed = p_destroyed;
+    AdvancedRTSGameLayer__m_setDestroyed_1__hZ(this_v, l_destroyed);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((jm_isDestroyed_0(this_v) != 0ll)) {
+        jm_removeLayer_1__hO(WaypointCellPositionHistory__s_getInstance_0(), this_v);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+def WaypointLayer__m_getType_0(this_v) {
+    return WaypointLayer__s_getStaticType_0();
+    0ll;
+}
+def WaypointLayer__s_getStaticType_0() {
+    WaypointLayer__clinit();
+    return 4ll;
+    0ll;
+}
+def WaypointLayer__m_isSelfUpgradeable_0(this_v) {
+    return 0ll;
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_7aa250d1cde0b946"] = [112, 114, 111, 99, 101, 115, 115, 84, 105, 99, 107];
+

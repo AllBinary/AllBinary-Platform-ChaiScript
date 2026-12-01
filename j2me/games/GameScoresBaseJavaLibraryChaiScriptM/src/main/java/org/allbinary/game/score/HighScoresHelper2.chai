@@ -1,0 +1,113 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.score
+// jclass HighScoresHelper2 extends HighScoresHelperBase
+// jfield HighScoresHelper2 circularIndexUtil selectedHighScores
+global HighScoresHelper2__sinit = 0ll;
+def HighScoresHelper2__clinit() {
+    if ((HighScoresHelper2__sinit != 0ll)) {
+        return 0ll;
+    }
+    HighScoresHelper2__sinit = 1ll;
+    HighScoresHelperBase__clinit();
+    0ll;
+}
+def HighScoresHelper2__initFields(this_v) {
+    HighScoresHelper2__uset_circularIndexUtil(this_v, CircularIndexUtil__s_createInstanceAt_2__hII(0ll, 0ll));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    HighScoresHelper2__uset_selectedHighScores(this_v, NullHighScoresSingletonFactory__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def HighScoresHelper2__init_0(this_v) {
+    HighScoresHelperBase__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    HighScoresHelper2__initFields(this_v);
+}
+def HighScoresHelper2__new_0() {
+    HighScoresHelper2__clinit();
+    var this_v = jnew(jcid_HighScoresHelper2, jsize_HighScoresHelper2);
+    HighScoresHelper2__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def HighScoresHelper2__m_setSelectedHighScores_1__pO(this_v, p_selectedHighScores) {
+    var l_selectedHighScores = p_selectedHighScores;
+    HighScoresHelper2__uset_selectedHighScores(this_v, l_selectedHighScores);
+    0ll;
+}
+def HighScoresHelper2__m_getSelectedHighScores_0(this_v) {
+    return HighScoresHelper2__uget_selectedHighScores(this_v);
+    0ll;
+}
+def HighScoresHelper2__m_setHighScoresArray_1__pA(this_v, p_highScoresArrayP) {
+    var l_highScoresArrayP = p_highScoresArrayP;
+    HighScoresHelperBase__m_setHighScoresArray_1__hA(this_v, l_highScoresArrayP);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_setSize_1__hI(HighScoresHelper2__uget_circularIndexUtil(this_v), jr_alen(HighScoresHelper2__uget_highScoresArrayP(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_selectHighScores_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def HighScoresHelper2__m_selectHighScores_0(this_v) {
+    if ((((jr_alen(HighScoresHelper2__uget_highScoresArrayP(this_v)) == 0ll) ? 1ll : 0ll) != 0ll)) {
+        jm_setSelectedHighScores_1__hU(this_v, NullHighScoresSingletonFactory__s_getInstance_0());
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        return 0ll;
+    }
+    jm_next_0(HighScoresHelper2__uget_circularIndexUtil(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_highScores = jr_aget(HighScoresHelper2__uget_highScoresArrayP(this_v), jm_getIndex_0(HighScoresHelper2__uget_circularIndexUtil(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_index = 0ll;
+    while (((((((jm_getTotal_0(l_highScores) < 1ll) ? 1ll : 0ll) != 0ll) && (((l_index < jr_alen(HighScoresHelper2__uget_highScoresArrayP(this_v))) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        l_highScores = jr_aget(HighScoresHelper2__uget_highScoresArrayP(this_v), jm_next_0(HighScoresHelper2__uget_circularIndexUtil(this_v)));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        l_index = ji((l_index + 1ll));
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_setSelectedHighScores_1__hO(this_v, l_highScores);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+

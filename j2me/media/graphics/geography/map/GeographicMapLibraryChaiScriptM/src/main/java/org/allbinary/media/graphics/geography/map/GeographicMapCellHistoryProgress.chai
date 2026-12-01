@@ -1,0 +1,108 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *   
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.media.graphics.geography.map
+// jclass GeographicMapCellHistoryProgress extends GeographicMapCellHistoryProgressBase
+// jfield GeographicMapCellHistoryProgress totalVisitedArray geographicMapCellHistoryArray
+global GeographicMapCellHistoryProgress__sinit = 0ll;
+def GeographicMapCellHistoryProgress__clinit() {
+    if ((GeographicMapCellHistoryProgress__sinit != 0ll)) {
+        return 0ll;
+    }
+    GeographicMapCellHistoryProgress__sinit = 1ll;
+    GeographicMapCellHistoryProgressBase__clinit();
+    0ll;
+}
+def GeographicMapCellHistoryProgress__initFields(this_v) {
+    GeographicMapCellHistoryProgress__uset_totalVisitedArray(this_v, jgetf_NULL_INT_ARRAY(NullUtil__s_getInstance_0()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    GeographicMapCellHistoryProgress__uset_geographicMapCellHistoryArray(this_v, GeographicMapCellHistory__sget_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def GeographicMapCellHistoryProgress__init_1(this_v, p_geographicMapCellHistoryArray) {
+    var l_geographicMapCellHistoryArray = p_geographicMapCellHistoryArray;
+    GeographicMapCellHistoryProgressBase__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    GeographicMapCellHistoryProgress__initFields(this_v);
+    GeographicMapCellHistoryProgress__uset_geographicMapCellHistoryArray(this_v, l_geographicMapCellHistoryArray);
+    jm_init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def GeographicMapCellHistoryProgress__new_1(p_geographicMapCellHistoryArray) {
+    GeographicMapCellHistoryProgress__clinit();
+    var this_v = jnew(jcid_GeographicMapCellHistoryProgress, jsize_GeographicMapCellHistoryProgress);
+    GeographicMapCellHistoryProgress__init_1(this_v, p_geographicMapCellHistoryArray);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def GeographicMapCellHistoryProgress__m_init_0(this_v) {
+    GeographicMapCellHistoryProgress__uset_totalVisitedArray(this_v, jr_newArray(jr_alen(GeographicMapCellHistoryProgress__uget_geographicMapCellHistoryArray(this_v))));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def GeographicMapCellHistoryProgress__m_isAnyProgress_0(this_v) {
+    var l_isProgressing = 0ll;
+    var l_size = jr_alen(GeographicMapCellHistoryProgress__uget_geographicMapCellHistoryArray(this_v));
+    var l_currentTotalVisited = 0ll;
+    var l_totalVisited = 0ll;
+    if (true) {
+        var l_index = 0ll;
+        var jfirst_N67496 = 1ll;
+        while (true) {
+            if ((!(jfirst_N67496 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N67496 = 0ll;
+            if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            l_totalVisited = jm_getTotalVisited_0(jr_aget(GeographicMapCellHistoryProgress__uget_geographicMapCellHistoryArray(this_v), l_index));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            l_currentTotalVisited = jr_aget(GeographicMapCellHistoryProgress__uget_totalVisitedArray(this_v), l_index);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            if ((((l_currentTotalVisited < l_totalVisited) ? 1ll : 0ll) != 0ll)) {
+                l_isProgressing = 1ll;
+                jr_aset(GeographicMapCellHistoryProgress__uget_totalVisitedArray(this_v), l_index, l_totalVisited);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return l_isProgressing;
+    0ll;
+}
+

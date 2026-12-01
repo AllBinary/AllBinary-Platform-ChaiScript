@@ -1,0 +1,91 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.media.audio
+// jclass MediaPlayerUtil extends Object
+// jfield MediaPlayerUtil logUtil
+global MediaPlayerUtil__sinit = 0ll;
+global MediaPlayerUtil__sv_instance = 0ll;
+def MediaPlayerUtil__sget_instance() {
+    MediaPlayerUtil__clinit();
+    MediaPlayerUtil__sv_instance;
+}
+def MediaPlayerUtil__sset_instance(v) {
+    MediaPlayerUtil__clinit();
+    MediaPlayerUtil__sv_instance = v;
+    v;
+}
+def MediaPlayerUtil__clinit() {
+    if ((MediaPlayerUtil__sinit != 0ll)) {
+        return 0ll;
+    }
+    MediaPlayerUtil__sinit = 1ll;
+    Object__clinit();
+    MediaPlayerUtil__sv_instance = MediaPlayerUtil__new_0();
+    0ll;
+}
+def MediaPlayerUtil__initFields(this_v) {
+    MediaPlayerUtil__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def MediaPlayerUtil__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    MediaPlayerUtil__initFields(this_v);
+}
+def MediaPlayerUtil__new_0() {
+    MediaPlayerUtil__clinit();
+    var this_v = jnew(jcid_MediaPlayerUtil, jsize_MediaPlayerUtil);
+    MediaPlayerUtil__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def MediaPlayerUtil__s_getInstance_0() {
+    MediaPlayerUtil__clinit();
+    return MediaPlayerUtil__sget_instance();
+    0ll;
+}
+def MediaPlayerUtil__m_waitForMediaPlayer_1__pO(this_v, p_mediaPlayer) {
+    var l_mediaPlayer = p_mediaPlayer;
+    var l_MESSAGE = jr_str(jr_lit("jls_d340786e39727fd2"));
+    var l_METHOD_NAME = jr_str(jr_lit("jls_489d9a42ff4d9e11"));
+    var l_index = 0ll;
+    while (((((jm_isPlaying_0(l_mediaPlayer) != 0ll) && (((l_index < 50ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        jm_putF_3__hSOS(MediaPlayerUtil__uget_logUtil(this_v), l_MESSAGE, this_v, l_METHOD_NAME);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        Thread__s_sleep_1__hI(100ll);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        l_index = ji((l_index + 1ll));
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_d340786e39727fd2"] = [78, 111, 116, 32, 83, 116, 111, 112, 112, 101, 100, 32, 87, 97, 105, 116, 105, 110, 103];
+jlsc["jls_489d9a42ff4d9e11"] = [119, 97, 105, 116];
+

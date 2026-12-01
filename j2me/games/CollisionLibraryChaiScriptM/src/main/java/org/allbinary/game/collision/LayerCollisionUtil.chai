@@ -1,0 +1,89 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.collision
+// jclass LayerCollisionUtil extends Object
+// jfield LayerCollisionUtil collisionProcessor
+global LayerCollisionUtil__sinit = 0ll;
+global LayerCollisionUtil__sv_instance = 0ll;
+def LayerCollisionUtil__sget_instance() {
+    LayerCollisionUtil__clinit();
+    LayerCollisionUtil__sv_instance;
+}
+def LayerCollisionUtil__sset_instance(v) {
+    LayerCollisionUtil__clinit();
+    LayerCollisionUtil__sv_instance = v;
+    v;
+}
+def LayerCollisionUtil__clinit() {
+    if ((LayerCollisionUtil__sinit != 0ll)) {
+        return 0ll;
+    }
+    LayerCollisionUtil__sinit = 1ll;
+    Object__clinit();
+    LayerCollisionUtil__sv_instance = LayerCollisionUtil__new_0();
+    0ll;
+}
+def LayerCollisionUtil__initFields(this_v) {
+    0ll;
+}
+def LayerCollisionUtil__s_getInstance_0() {
+    LayerCollisionUtil__clinit();
+    return LayerCollisionUtil__sget_instance();
+    0ll;
+}
+def LayerCollisionUtil__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    LayerCollisionUtil__initFields(this_v);
+    var l_features = Features__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_gameFeatureFactory = GameFeatureFactory__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if (((((jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0()) != 0ll) && (jnot(jm_isFeature_1__hU(l_features, jgetf_COLLISIONS_FORCED_TWO_DIMENSIONAL(l_gameFeatureFactory))) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        LayerCollisionUtil__uset_collisionProcessor(this_v, CollisionThreedProcessor__new_0());
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    } else {
+        LayerCollisionUtil__uset_collisionProcessor(this_v, Collision2DProcessor__new_0());
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+def LayerCollisionUtil__new_0() {
+    LayerCollisionUtil__clinit();
+    var this_v = jnew(jcid_LayerCollisionUtil, jsize_LayerCollisionUtil);
+    LayerCollisionUtil__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def LayerCollisionUtil__m_isCollision_2__pOO(this_v, p_myLayer, p_myLayer2) {
+    var l_myLayer = p_myLayer;
+    var l_myLayer2 = p_myLayer2;
+    return jm_isCollision_2__hOO(LayerCollisionUtil__uget_collisionProcessor(this_v), l_myLayer, l_myLayer2);
+    0ll;
+}
+

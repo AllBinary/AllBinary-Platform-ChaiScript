@@ -1,0 +1,199 @@
+//
+// * 
+// * AllBinary Open License Version 1 
+// * Copyright (c) 2003 AllBinary 
+// *  
+// * By agreeing to this license you and any business entity you represent are 
+// * legally bound to the AllBinary Open License Version 1 legal agreement. 
+// *  
+// * You may obtain the AllBinary Open License Version 1 legal agreement from 
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+// *  
+// * Created By: Travis Berthelot 
+// *   
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.layer
+// jclass PathAnimation extends Animation
+// jfield PathAnimation logUtil linePathAnimation pathFindingLayer allBinaryGameLayerManagerP startColor middleColor endColor
+global PathAnimation__sinit = 0ll;
+def PathAnimation__clinit() {
+    if ((PathAnimation__sinit != 0ll)) {
+        return 0ll;
+    }
+    PathAnimation__sinit = 1ll;
+    Animation__clinit();
+    0ll;
+}
+def PathAnimation__initFields(this_v) {
+    PathAnimation__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    PathAnimation__uset_allBinaryGameLayerManagerP(this_v, AllBinaryGameLayerManager__s_getNullInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    PathAnimation__uset_startColor(this_v, jgetf_RED(BasicColorFactory__s_getInstance_0()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    PathAnimation__uset_middleColor(this_v, jgetf_BLUE(BasicColorFactory__s_getInstance_0()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    PathAnimation__uset_endColor(this_v, jgetf_GREEN(BasicColorFactory__s_getInstance_0()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def PathAnimation__init_2(this_v, p_pathFindingLayer, p_linePathAnimation) {
+    var l_pathFindingLayer = p_pathFindingLayer;
+    var l_linePathAnimation = p_linePathAnimation;
+    Animation__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    PathAnimation__initFields(this_v);
+    PathAnimation__uset_pathFindingLayer(this_v, l_pathFindingLayer);
+    PathAnimation__uset_linePathAnimation(this_v, l_linePathAnimation);
+    0ll;
+}
+def PathAnimation__new_2(p_pathFindingLayer, p_linePathAnimation) {
+    PathAnimation__clinit();
+    var this_v = jnew(jcid_PathAnimation, jsize_PathAnimation);
+    PathAnimation__init_2(this_v, p_pathFindingLayer, p_linePathAnimation);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def PathAnimation__m_setAllBinaryGameLayerManager_1__pO(this_v, p_allBinaryGameLayerManager) {
+    var l_allBinaryGameLayerManager = p_allBinaryGameLayerManager;
+    PathAnimation__uset_allBinaryGameLayerManagerP(this_v, l_allBinaryGameLayerManager);
+    0ll;
+}
+def PathAnimation__m_nextFrame_0(this_v) {
+    0ll;
+}
+def PathAnimation__m_paintXY_3__pOII(this_v, p_graphics, p_x, p_y) {
+    var l_graphics = p_graphics;
+    var l_x = p_x;
+    var l_y = p_y;
+    while (true) {
+        var l_waypointBehaviorBase = jm_getWaypointBehavior_0(PathAnimation__uget_pathFindingLayer(this_v));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        if ((((l_waypointBehaviorBase != 0ll) ? 1ll : 0ll) != 0ll)) {
+            var l_geographicMapCellHistory = jm_getCurrentGeographicMapCellHistory_0(l_waypointBehaviorBase);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_list = jm_getTracked_0(l_geographicMapCellHistory);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_size = jm_size_0(l_list);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            if ((((l_size > 0ll) ? 1ll : 0ll) != 0ll)) {
+                var l_geographicMapCompositeInterface = PathAnimation__uget_allBinaryGameLayerManagerP(this_v);
+                var l_geographicMapInterface = jr_aget(jm_getGeographicMapInterface_0(l_geographicMapCompositeInterface), 0ll);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                var l_tiledLayer = jm_getAllBinaryTiledLayer_0(l_geographicMapInterface);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                var l_geographicMapCellPosition = SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION();
+                var l_nextPoint = 0ll;
+                var l_point = 0ll;
+                var l_start = ji((l_size - 2ll));
+                if (true) {
+                    var l_index = 0ll;
+                    var jfirst_N76923 = 1ll;
+                    while (true) {
+                        if ((!(jfirst_N76923 != 0ll))) {
+                            l_index = ji((l_index + 1ll));
+                        }
+                        jfirst_N76923 = 0ll;
+                        if ((!(((l_index < ji((l_size - 1ll))) ? 1ll : 0ll) != 0ll))) {
+                            break;
+                        }
+                        if ((((l_index == l_start) ? 1ll : 0ll) != 0ll)) {
+                            jm_setBasicColorP_1__hO(this_v, PathAnimation__uget_startColor(this_v));
+                            if ((jexc != 0ll)) {
+                                break;
+                            }
+                            jm_setBasicColorP3_3__hOUI(PathAnimation__uget_basicSetColorUtil(this_v), l_graphics, jm_getBasicColorP_0(this_v), jm_getColor_0(this_v));
+                            if ((jexc != 0ll)) {
+                                break;
+                            }
+                        } else if ((jm_isVisited_1__hO(l_geographicMapCellHistory, l_geographicMapCellPosition) != 0ll)) {
+                            jm_setBasicColorP_1__hO(this_v, PathAnimation__uget_endColor(this_v));
+                            if ((jexc != 0ll)) {
+                                break;
+                            }
+                            jm_setBasicColorP3_3__hOUI(PathAnimation__uget_basicSetColorUtil(this_v), l_graphics, jm_getBasicColorP_0(this_v), jm_getColor_0(this_v));
+                            if ((jexc != 0ll)) {
+                                break;
+                            }
+                        } else {
+                            jm_setBasicColorP_1__hO(this_v, PathAnimation__uget_middleColor(this_v));
+                            if ((jexc != 0ll)) {
+                                break;
+                            }
+                            jm_setBasicColorP3_3__hOUI(PathAnimation__uget_basicSetColorUtil(this_v), l_graphics, jm_getBasicColorP_0(this_v), jm_getColor_0(this_v));
+                            if ((jexc != 0ll)) {
+                                break;
+                            }
+                        }
+                        l_geographicMapCellPosition = jm_get_1__hI(l_list, l_index);
+                        if ((jexc != 0ll)) {
+                            break;
+                        }
+                        l_point = jm_getMidPoint_0(l_geographicMapCellPosition);
+                        if ((jexc != 0ll)) {
+                            break;
+                        }
+                        l_geographicMapCellPosition = jm_get_1__hI(l_list, ji((l_index + 1ll)));
+                        if ((jexc != 0ll)) {
+                            break;
+                        }
+                        l_nextPoint = jm_getMidPoint_0(l_geographicMapCellPosition);
+                        if ((jexc != 0ll)) {
+                            break;
+                        }
+                        jm_paint_4__hOOOO(PathAnimation__uget_linePathAnimation(this_v), l_graphics, l_point, l_nextPoint, l_tiledLayer);
+                        if ((jexc != 0ll)) {
+                            break;
+                        }
+                    }
+                }
+                if ((jexc != 0ll)) {
+                    break;
+                }
+            }
+        }
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        jm_putF_3__hSOS(PathAnimation__uget_logUtil(this_v), jr_str(jr_lit("jls_65ac08f5f878e644")), this_v, jgetf_PAINT(CanvasStrings__s_getInstance_0()));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_65ac08f5f878e644"] = [67, 108, 101, 97, 114, 101, 100, 32, 84, 97, 114, 103, 101, 116];
+

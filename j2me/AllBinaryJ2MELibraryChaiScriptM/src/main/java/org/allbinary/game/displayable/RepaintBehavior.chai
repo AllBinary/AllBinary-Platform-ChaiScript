@@ -1,0 +1,104 @@
+//
+// * 
+// * AllBinary Open License Version 1 
+// * Copyright (c) 2022 AllBinary 
+// *  
+// * By agreeing to this license you and any business entity you represent are 
+// * legally bound to the AllBinary Open License Version 1 legal agreement. 
+// *  
+// * You may obtain the AllBinary Open License Version 1 legal agreement from 
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+// *  
+// * Created By: Travis Berthelot 
+// *   
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.displayable
+// jclass RepaintBehavior extends Object
+// jfield RepaintBehavior logUtil NAME
+global RepaintBehavior__sinit = 0ll;
+global RepaintBehavior__sv_instance = 0ll;
+def RepaintBehavior__sget_instance() {
+    RepaintBehavior__clinit();
+    RepaintBehavior__sv_instance;
+}
+def RepaintBehavior__sset_instance(v) {
+    RepaintBehavior__clinit();
+    RepaintBehavior__sv_instance = v;
+    v;
+}
+def RepaintBehavior__clinit() {
+    if ((RepaintBehavior__sinit != 0ll)) {
+        return 0ll;
+    }
+    RepaintBehavior__sinit = 1ll;
+    Object__clinit();
+    RepaintBehavior__sv_instance = RepaintBehavior__new_0();
+    0ll;
+}
+def RepaintBehavior__initFields(this_v) {
+    RepaintBehavior__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    RepaintBehavior__uset_NAME(this_v, jr_str(jr_lit("jls_870635d4a52c7487")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def RepaintBehavior__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    RepaintBehavior__initFields(this_v);
+}
+def RepaintBehavior__new_0() {
+    RepaintBehavior__clinit();
+    var this_v = jnew(jcid_RepaintBehavior, jsize_RepaintBehavior);
+    RepaintBehavior__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def RepaintBehavior__s_getInstance_0() {
+    RepaintBehavior__clinit();
+    return RepaintBehavior__sget_instance();
+    0ll;
+}
+def RepaintBehavior__m_repaint_1__pO(this_v, p_canvas) {
+    var l_canvas = p_canvas;
+    0ll;
+}
+def RepaintBehavior__m_onChangeRepaint_1__pO(this_v, p_canvas) {
+    var l_canvas = p_canvas;
+    var l_features = Features__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_openGLFeatureFactory = OpenGLFeatureFactory__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((jm_isFeature_1__hU(l_features, jgetf_OPENGL(l_openGLFeatureFactory)) != 0ll)) {
+        jm_process_0(DisplayInfoSingleton__s_getInstance_0());
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    } else {
+        var l_thread = Thread__new_2(RepaintRunnable__new_1(l_canvas), RepaintBehavior__uget_NAME(this_v));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_start_0(l_thread);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_870635d4a52c7487"] = [82, 101, 112, 97, 105, 110, 116, 66, 101, 104, 97, 118, 105, 111, 114];
+

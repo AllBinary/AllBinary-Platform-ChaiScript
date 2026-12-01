@@ -1,0 +1,160 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *   
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.logic.io
+// jclass StreamUtil extends Object
+// jfield StreamUtil logUtil
+global StreamUtil__sinit = 0ll;
+global StreamUtil__sv_instance = 0ll;
+def StreamUtil__sget_instance() {
+    StreamUtil__clinit();
+    StreamUtil__sv_instance;
+}
+def StreamUtil__sset_instance(v) {
+    StreamUtil__clinit();
+    StreamUtil__sv_instance = v;
+    v;
+}
+def StreamUtil__clinit() {
+    if ((StreamUtil__sinit != 0ll)) {
+        return 0ll;
+    }
+    StreamUtil__sinit = 1ll;
+    Object__clinit();
+    StreamUtil__sv_instance = StreamUtil__new_0();
+    0ll;
+}
+def StreamUtil__initFields(this_v) {
+    StreamUtil__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def StreamUtil__s_getInstance_0() {
+    StreamUtil__clinit();
+    return StreamUtil__sget_instance();
+    0ll;
+}
+def StreamUtil__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    StreamUtil__initFields(this_v);
+    0ll;
+}
+def StreamUtil__new_0() {
+    StreamUtil__clinit();
+    var this_v = jnew(jcid_StreamUtil, jsize_StreamUtil);
+    StreamUtil__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def StreamUtil__m_get_3__pOOA(this_v, p_inputStream, p_outputStream, p_buffer) {
+    var l_inputStream = p_inputStream;
+    var l_outputStream = p_outputStream;
+    var l_buffer = p_buffer;
+    var l_len = 0ll;
+    while ((1ll != 0ll)) {
+        l_len = jm_read_3__hAII(l_inputStream, l_buffer, 0ll, jr_alen(l_buffer));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        if ((((l_len != ((0ll - 1ll))) ? 1ll : 0ll) != 0ll)) {
+        } else {
+            break;
+        }
+        jm_write_3__hAII(l_outputStream, l_buffer, 0ll, l_len);
+        if ((jexc != 0ll)) {
+            break;
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return l_outputStream;
+    0ll;
+}
+def StreamUtil__m_getByteArray_3__pOOA(this_v, p_inputStream, p_outputStream2, p_byteArray) {
+    var l_inputStream = p_inputStream;
+    var l_outputStream2 = p_outputStream2;
+    var l_byteArray = p_byteArray;
+    var l_outputStream = l_outputStream2;
+    while (true) {
+        jm_get_3__hOOA(this_v, l_inputStream, l_outputStream, l_byteArray);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        return jm_toByteArray_0(l_outputStream);
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        jthrow(l_e);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    if (true) {
+        var jsave_N69233 = jexc;
+        jexc = 0ll;
+        jm_close_1__hO(this_v, l_outputStream);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        if ((jexc == 0ll)) {
+            jexc = jsave_N69233;
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def StreamUtil__m_close_1__pO(this_v, p_closeable) {
+    var l_closeable = p_closeable;
+    while (true) {
+        if ((((l_closeable != 0ll) ? 1ll : 0ll) != 0ll)) {
+            jm_close_0(l_closeable);
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+        return 1ll;
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        var l_commonStrings = CommonStrings__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_put_4__hSOSU(StreamUtil__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_CLOSE(l_commonStrings), l_e);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        return 0ll;
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+

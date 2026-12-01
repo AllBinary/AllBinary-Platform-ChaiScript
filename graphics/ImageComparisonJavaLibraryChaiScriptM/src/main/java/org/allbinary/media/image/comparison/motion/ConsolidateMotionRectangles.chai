@@ -1,0 +1,217 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.media.image.comparison.motion
+// jclass ConsolidateMotionRectangles extends MotionRectangles
+// jfield ConsolidateMotionRectangles logUtil
+global ConsolidateMotionRectangles__sinit = 0ll;
+global ConsolidateMotionRectangles__sv_NAME = 0ll;
+def ConsolidateMotionRectangles__sget_NAME() {
+    ConsolidateMotionRectangles__clinit();
+    ConsolidateMotionRectangles__sv_NAME;
+}
+def ConsolidateMotionRectangles__sset_NAME(v) {
+    ConsolidateMotionRectangles__clinit();
+    ConsolidateMotionRectangles__sv_NAME = v;
+    v;
+}
+def ConsolidateMotionRectangles__clinit() {
+    if ((ConsolidateMotionRectangles__sinit != 0ll)) {
+        return 0ll;
+    }
+    ConsolidateMotionRectangles__sinit = 1ll;
+    MotionRectangles__clinit();
+    ConsolidateMotionRectangles__sv_NAME = jr_str(jr_lit("jls_bf1b8d84508c4cea"));
+    0ll;
+}
+def ConsolidateMotionRectangles__initFields(this_v) {
+    ConsolidateMotionRectangles__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def ConsolidateMotionRectangles__init_1(this_v, p_motionRectangles) {
+    var l_motionRectangles = p_motionRectangles;
+    MotionRectangles__init_2(this_v, ConsolidateMotionRectangles__uget_NAME(this_v), jm_getImageComparisonResult_0(l_motionRectangles));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    ConsolidateMotionRectangles__initFields(this_v);
+    var l_vector = jm_getVector_0(l_motionRectangles);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_size = jm_size_0(l_vector);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if (true) {
+        var l_index = 0ll;
+        var jfirst_N69119 = 1ll;
+        while (true) {
+            if ((!(jfirst_N69119 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N69119 = 0ll;
+            if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            var l_motionRectangle = jm_get_1__hI(l_vector, l_index);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_add_1__hU(l_vector, jm_clone_0(l_motionRectangle));
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_consolidateMotionRectangles_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def ConsolidateMotionRectangles__new_1(p_motionRectangles) {
+    ConsolidateMotionRectangles__clinit();
+    var this_v = jnew(jcid_ConsolidateMotionRectangles, jsize_ConsolidateMotionRectangles);
+    ConsolidateMotionRectangles__init_1(this_v, p_motionRectangles);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def ConsolidateMotionRectangles__m_consolidateMotionRectangles_0(this_v) {
+    var l_vector = jm_getVector_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_putF_3__hSOS(ConsolidateMotionRectangles__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_6c82d879c9d1cd60")), jr_strOfLong(jm_size_0(l_vector))), this_v, jr_str(jr_lit("jls_b20b185992f6e5c2")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_removeVector = BasicArrayListD__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_size = jm_size_0(l_vector);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if (true) {
+        var l_index = 0ll;
+        var jfirst_N69561 = 1ll;
+        while (true) {
+            if ((!(jfirst_N69561 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N69561 = 0ll;
+            if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            var l_motionRectangle = jm_get_1__hI(l_vector, l_index);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            if (true) {
+                var l_i = ji((l_index + 1ll));
+                var jfirst_N69635 = 1ll;
+                while (true) {
+                    if ((!(jfirst_N69635 != 0ll))) {
+                        l_i = ji((l_i + 1ll));
+                    }
+                    jfirst_N69635 = 0ll;
+                    if ((!(((l_i < jm_size_0(l_vector)) ? 1ll : 0ll) != 0ll))) {
+                        break;
+                    }
+                    var l_motionRectangle2 = jm_get_1__hI(l_vector, l_i);
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                    var l_rectangle = jm_getRectangle_0(l_motionRectangle);
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                    var l_rectangle2 = jm_getRectangle_0(l_motionRectangle2);
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                    var l_x2 = ji((jgetf_x(l_rectangle) + jgetf_width(l_rectangle)));
+                    var l_y2 = ji((jgetf_y(l_rectangle) + jgetf_height(l_rectangle)));
+                    var l_rightX = ji((jgetf_x(l_rectangle2) + jgetf_width(l_rectangle2)));
+                    var l_bottomY = ji((jgetf_y(l_rectangle2) + jgetf_height(l_rectangle2)));
+                    if (((((((((((((jgetf_x(l_rectangle) <= jgetf_x(l_rectangle2)) ? 1ll : 0ll) != 0ll) && (((jgetf_y(l_rectangle) <= jgetf_y(l_rectangle2)) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((l_x2 >= l_rightX) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((l_y2 >= l_bottomY) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+                        jm_add_1__hO(l_removeVector, l_motionRectangle2);
+                        if ((jexc != 0ll)) {
+                            break;
+                        }
+                    }
+                }
+            }
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_remove_1__hO(this_v, l_removeVector);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def ConsolidateMotionRectangles__m_remove_1__pO(this_v, p_removeVector) {
+    var l_removeVector = p_removeVector;
+    var l_vector = jm_getVector_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_size = jm_size_0(l_removeVector);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if (true) {
+        var l_index = 0ll;
+        var jfirst_N70515 = 1ll;
+        while (true) {
+            if ((!(jfirst_N70515 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N70515 = 0ll;
+            if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            jm_remove_1__hU(l_vector, jm_get_1__hI(l_removeVector, l_index));
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_bf1b8d84508c4cea"] = [99, 111, 110, 115, 111, 108, 105, 100, 97, 116, 101, 100, 77, 111, 116, 105, 111, 110, 82, 101, 99, 116, 97, 110, 103, 108, 101, 115, 95];
+jlsc["jls_6c82d879c9d1cd60"] = [83, 116, 97, 114, 116, 32, 45, 32, 83, 105, 122, 101, 32, 66, 101, 102, 111, 114, 101, 58, 32];
+jlsc["jls_b20b185992f6e5c2"] = [99, 111, 110, 115, 111, 108, 105, 100, 97, 116, 101, 77, 111, 116, 105, 111, 110, 82, 101, 99, 116, 97, 110, 103, 108, 101, 67, 111, 110, 115, 116, 114, 97, 105, 110, 116, 115];
+

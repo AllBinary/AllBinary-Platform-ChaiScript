@@ -1,0 +1,120 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.business.user.commerce.shipping
+// jclass ShippingMethods extends Object implements ShippingMethodsInterface
+// jfield ShippingMethods logUtil commonStrings shippingVector defaultShippingMethodInterface
+global ShippingMethods__sinit = 0ll;
+def ShippingMethods__clinit() {
+    if ((ShippingMethods__sinit != 0ll)) {
+        return 0ll;
+    }
+    ShippingMethods__sinit = 1ll;
+    Object__clinit();
+    0ll;
+}
+def ShippingMethods__initFields(this_v) {
+    ShippingMethods__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    ShippingMethods__uset_commonStrings(this_v, CommonStrings__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def ShippingMethods__init_2(this_v, p_abeClientInformation, p_storeFrontInterface) {
+    var l_abeClientInformation = p_abeClientInformation;
+    var l_storeFrontInterface = p_storeFrontInterface;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    ShippingMethods__initFields(this_v);
+    ShippingMethods__uset_defaultShippingMethodInterface(this_v, jm_getDefaultInstance_0(ShippingMethodsFactory__new_2(l_abeClientInformation, l_storeFrontInterface)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    ShippingMethods__uset_shippingVector(this_v, jm_getInstance_0(ShippingMethodsFactory__new_2(l_abeClientInformation, l_storeFrontInterface)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def ShippingMethods__new_2(p_abeClientInformation, p_storeFrontInterface) {
+    ShippingMethods__clinit();
+    var this_v = jnew(jcid_ShippingMethods, jsize_ShippingMethods);
+    ShippingMethods__init_2(this_v, p_abeClientInformation, p_storeFrontInterface);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def ShippingMethods__m_get_0(this_v) {
+    return ShippingMethods__uget_shippingVector(this_v);
+    0ll;
+}
+def ShippingMethods__m_getShippingInterface_1__pS(this_v, p_name) {
+    var l_name = p_name;
+    var l_shipping = 0ll;
+    var l_size = jm_size_0(ShippingMethods__uget_shippingVector(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if (true) {
+        var l_index = 0ll;
+        var jfirst_N70384 = 1ll;
+        while (true) {
+            if ((!(jfirst_N70384 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N70384 = 0ll;
+            if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            l_shipping = jm_get_1__hI(ShippingMethods__uget_shippingVector(this_v), l_index);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            if ((((jm_compareTo_1__hS(l_name, jm_getName_0(l_shipping)) == 0ll) ? 1ll : 0ll) != 0ll)) {
+                return l_shipping;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_error = jr_concat(jr_str(jr_lit("jls_da558afb5a53924d")), l_name);
+    if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SHIPPINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+        jm_putF_3__hSOS(ShippingMethods__uget_logUtil(this_v), jgetf_EXCEPTION(ShippingMethods__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_704f0042342c9707")));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    jthrow(Exception__new_1(l_error));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def ShippingMethods__m_getDefault_0(this_v) {
+    return ShippingMethods__uget_defaultShippingMethodInterface(this_v);
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_da558afb5a53924d"] = [69, 114, 114, 111, 114, 32, 70, 105, 110, 100, 105, 110, 103, 32, 83, 104, 105, 112, 112, 105, 110, 103, 58, 32];
+jlsc["jls_704f0042342c9707"] = [103, 101, 116, 83, 104, 105, 112, 112, 105, 110, 103, 73, 110, 116, 101, 114, 102, 97, 99, 101, 40, 83, 116, 114, 105, 110, 103, 32, 110, 97, 109, 101, 41];
+

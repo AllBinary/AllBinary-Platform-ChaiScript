@@ -1,0 +1,97 @@
+//
+// * 
+// * AllBinary Open License Version 1 
+// * Copyright (c) 2011 AllBinary 
+// *  
+// * By agreeing to this license you and any business entity you represent are 
+// * legally bound to the AllBinary Open License Version 1 legal agreement. 
+// *  
+// * You may obtain the AllBinary Open License Version 1 legal agreement from 
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+// *  
+// * Created By: Travis Berthelot 
+// *   
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.logic.system.hardware
+// jclass HardwareFactory extends Object
+global HardwareFactory__sinit = 0ll;
+global HardwareFactory__sv_instance = 0ll;
+def HardwareFactory__sget_instance() {
+    HardwareFactory__clinit();
+    HardwareFactory__sv_instance;
+}
+def HardwareFactory__sset_instance(v) {
+    HardwareFactory__clinit();
+    HardwareFactory__sv_instance = v;
+    v;
+}
+def HardwareFactory__clinit() {
+    if ((HardwareFactory__sinit != 0ll)) {
+        return 0ll;
+    }
+    HardwareFactory__sinit = 1ll;
+    Object__clinit();
+    HardwareFactory__sv_instance = HardwareFactory__new_0();
+    0ll;
+}
+def HardwareFactory__initFields(this_v) {
+    0ll;
+}
+def HardwareFactory__s_getInstance_0() {
+    HardwareFactory__clinit();
+    return HardwareFactory__sget_instance();
+    0ll;
+}
+def HardwareFactory__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    HardwareFactory__initFields(this_v);
+    0ll;
+}
+def HardwareFactory__new_0() {
+    HardwareFactory__clinit();
+    var this_v = jnew(jcid_HardwareFactory, jsize_HardwareFactory);
+    HardwareFactory__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def HardwareFactory__s_getInstance_1__pO(p_os) {
+    HardwareFactory__clinit();
+    var l_os = p_os;
+    while (true) {
+        var l_operatingSystems = OperatingSystems__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            break;
+        }
+        if ((((jm_compareTo_1__hS(jm_getName_0(l_os), jgetf_LINUX(l_operatingSystems)) == 0ll) ? 1ll : 0ll) != 0ll)) {
+            return LinuxHardware__new_0();
+        } else if ((((jm_indexOf_1__hS(jm_getName_0(l_os), jgetf_WINDOWS(l_operatingSystems)) >= 0ll) ? 1ll : 0ll) != 0ll)) {
+            return WindowsHardware__new_0();
+        }
+        jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_fb05a5cd33138504")), jm_getName_0(l_os))));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        jthrow(l_e);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_fb05a5cd33138504"] = [78, 111, 32, 72, 97, 114, 100, 119, 97, 114, 101, 32, 73, 109, 112, 32, 102, 111, 114, 58, 32];
+

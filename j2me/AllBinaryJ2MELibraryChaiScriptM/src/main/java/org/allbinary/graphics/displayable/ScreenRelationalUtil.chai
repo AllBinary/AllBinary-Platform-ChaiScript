@@ -1,0 +1,100 @@
+// Generated Code Do Not Modify
+// jpackage org.allbinary.graphics.displayable
+// jclass ScreenRelationalUtil extends Object
+global ScreenRelationalUtil__sinit = 0ll;
+global ScreenRelationalUtil__sv_instance = 0ll;
+def ScreenRelationalUtil__sget_instance() {
+    ScreenRelationalUtil__clinit();
+    ScreenRelationalUtil__sv_instance;
+}
+def ScreenRelationalUtil__sset_instance(v) {
+    ScreenRelationalUtil__clinit();
+    ScreenRelationalUtil__sv_instance = v;
+    v;
+}
+def ScreenRelationalUtil__clinit() {
+    if ((ScreenRelationalUtil__sinit != 0ll)) {
+        return 0ll;
+    }
+    ScreenRelationalUtil__sinit = 1ll;
+    Object__clinit();
+    ScreenRelationalUtil__sv_instance = ScreenRelationalUtil__new_0();
+    0ll;
+}
+def ScreenRelationalUtil__initFields(this_v) {
+    0ll;
+}
+def ScreenRelationalUtil__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    ScreenRelationalUtil__initFields(this_v);
+}
+def ScreenRelationalUtil__new_0() {
+    ScreenRelationalUtil__clinit();
+    var this_v = jnew(jcid_ScreenRelationalUtil, jsize_ScreenRelationalUtil);
+    ScreenRelationalUtil__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def ScreenRelationalUtil__s_getInstance_0() {
+    ScreenRelationalUtil__clinit();
+    return ScreenRelationalUtil__sget_instance();
+    0ll;
+}
+def ScreenRelationalUtil__m_getScaleImage_1__pO(this_v, p_image) {
+    var l_image = p_image;
+    return jm_getScaleWH_2__hII(this_v, jm_getWidth_0(l_image), jm_getHeight_0(l_image));
+    0ll;
+}
+def ScreenRelationalUtil__m_getScaleWH_2__pII(this_v, p_aWidth, p_aHeight) {
+    var l_aWidth = p_aWidth;
+    var l_aHeight = p_aHeight;
+    return jm_getScaleWHA_3__hIII(this_v, l_aWidth, l_aHeight, 20ll);
+    0ll;
+}
+def ScreenRelationalUtil__m_getScaleWHA_3__pIII(this_v, p_aWidth, p_aHeight, p_add) {
+    var l_aWidth = p_aWidth;
+    var l_aHeight = p_aHeight;
+    var l_add = p_add;
+    var l_displayInfoSingleton = DisplayInfoSingleton__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_last = jm_getLast_0(l_displayInfoSingleton);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_width = jr_f32(jr_aget(l_last, jgetf_WIDTH(l_displayInfoSingleton)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_height = jr_f32(jr_aget(l_last, jgetf_HEIGHT(l_displayInfoSingleton)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_largestSize = l_width;
+    if ((((jx_real(l_largestSize) < jx_real(l_height)) ? 1ll : 0ll) != 0ll)) {
+        l_largestSize = l_height;
+    }
+    var l_scale = jr_f32(jr_ddiv(jx_real((l_largestSize)), jx_real(jr_f32(l_aWidth))));
+    return l_scale;
+    0ll;
+}
+def ScreenRelationalUtil__m_getScaledHeight_2__pII(this_v, p_aWidth, p_aHeight) {
+    var l_aWidth = p_aWidth;
+    var l_aHeight = p_aHeight;
+    return jr_d2i((jr_f32((jx_real(jm_getScaleWH_2__hII(this_v, l_aWidth, l_aHeight)) * jx_real(jr_f32(l_aHeight))))));
+    0ll;
+}
+def ScreenRelationalUtil__m_getScaledHeightAdd_3__pIII(this_v, p_aWidth, p_aHeight, p_add) {
+    var l_aWidth = p_aWidth;
+    var l_aHeight = p_aHeight;
+    var l_add = p_add;
+    return jr_d2i((jr_f32((jx_real(jm_getScaleWHA_3__hIII(this_v, l_aWidth, l_aHeight, l_add)) * jx_real(jr_f32(l_aHeight))))));
+    0ll;
+}
+

@@ -1,0 +1,113 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.score
+// jclass HighScore extends Object
+// jfield HighScore id name gameInfo score scoreString
+global HighScore__sinit = 0ll;
+def HighScore__clinit() {
+    if ((HighScore__sinit != 0ll)) {
+        return 0ll;
+    }
+    HighScore__sinit = 1ll;
+    Object__clinit();
+    0ll;
+}
+def HighScore__initFields(this_v) {
+    0ll;
+}
+def HighScore__init_4(this_v, p_id, p_name, p_gameInfo, p_score) {
+    var l_id = p_id;
+    var l_name = p_name;
+    var l_gameInfo = p_gameInfo;
+    var l_score = p_score;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    HighScore__initFields(this_v);
+    HighScore__uset_id(this_v, l_id);
+    HighScore__uset_name(this_v, l_name);
+    HighScore__uset_gameInfo(this_v, l_gameInfo);
+    HighScore__uset_score(this_v, l_score);
+    HighScore__uset_scoreString(this_v, jr_strOfLong(HighScore__uget_score(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def HighScore__new_4(p_id, p_name, p_gameInfo, p_score) {
+    HighScore__clinit();
+    var this_v = jnew(jcid_HighScore, jsize_HighScore);
+    HighScore__init_4(this_v, p_id, p_name, p_gameInfo, p_score);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def HighScore__m_getId_0(this_v) {
+    return HighScore__uget_id(this_v);
+    0ll;
+}
+def HighScore__m_getName_0(this_v) {
+    return HighScore__uget_name(this_v);
+    0ll;
+}
+def HighScore__m_getScore_0(this_v) {
+    return HighScore__uget_score(this_v);
+    0ll;
+}
+def HighScore__m_getAsBytes_0(this_v) {
+    var l_byteArrayOutputStream = ByteArrayOutputStream__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_outputStream = DataOutputStream__new_1(l_byteArrayOutputStream);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_writeUTF_1__hS(l_outputStream, jm_getName_0(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_writeLong_1__hL(l_outputStream, jm_getScore_0(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return jm_toByteArray_0(l_byteArrayOutputStream);
+    0ll;
+}
+def HighScore__m_getGameInfo_0(this_v) {
+    return HighScore__uget_gameInfo(this_v);
+    0ll;
+}
+def HighScore__m_getScoreString_0(this_v) {
+    return HighScore__uget_scoreString(this_v);
+    0ll;
+}
+def HighScore__m_setName_1__pS(this_v, p_name) {
+    var l_name = p_name;
+    HighScore__uset_name(this_v, l_name);
+    0ll;
+}
+def HighScore__m_toString_0(this_v) {
+    var l_commonSeps = CommonSeps__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendlong_1__hL(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), HighScore__uget_name(this_v)), jgetf_COLON(l_commonSeps)), HighScore__uget_score(this_v)), jgetf_FORWARD_SLASH(l_commonSeps)), HighScore__uget_scoreString(this_v)));
+    0ll;
+}
+

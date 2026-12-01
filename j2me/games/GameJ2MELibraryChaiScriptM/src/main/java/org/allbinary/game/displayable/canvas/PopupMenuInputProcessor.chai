@@ -1,0 +1,221 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.displayable.canvas
+// jclass PopupMenuInputProcessor extends BasicMenuInputProcessor
+// jfield PopupMenuInputProcessor rectangleCollisionUtil CLICK_DELAY clickTimeHelper rectangle
+global PopupMenuInputProcessor__sinit = 0ll;
+def PopupMenuInputProcessor__clinit() {
+    if ((PopupMenuInputProcessor__sinit != 0ll)) {
+        return 0ll;
+    }
+    PopupMenuInputProcessor__sinit = 1ll;
+    BasicMenuInputProcessor__clinit();
+    0ll;
+}
+def PopupMenuInputProcessor__initFields(this_v) {
+    PopupMenuInputProcessor__uset_rectangleCollisionUtil(this_v, RectangleCollisionUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    PopupMenuInputProcessor__uset_CLICK_DELAY(this_v, 120ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    PopupMenuInputProcessor__uset_clickTimeHelper(this_v, TimeDelayHelper__new_1(PopupMenuInputProcessor__uget_CLICK_DELAY(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def PopupMenuInputProcessor__init_4(this_v, p_gameKeyEventList, p_playerInputId, p_gameCanvas, p_rectangle) {
+    var l_gameKeyEventList = p_gameKeyEventList;
+    var l_playerInputId = p_playerInputId;
+    var l_gameCanvas = p_gameCanvas;
+    var l_rectangle = p_rectangle;
+    BasicMenuInputProcessor__init_3(this_v, l_gameKeyEventList, l_playerInputId, l_gameCanvas);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    PopupMenuInputProcessor__initFields(this_v);
+    PopupMenuInputProcessor__uset_rectangle(this_v, l_rectangle);
+    0ll;
+}
+def PopupMenuInputProcessor__new_4(p_gameKeyEventList, p_playerInputId, p_gameCanvas, p_rectangle) {
+    PopupMenuInputProcessor__clinit();
+    var this_v = jnew(jcid_PopupMenuInputProcessor, jsize_PopupMenuInputProcessor);
+    PopupMenuInputProcessor__init_4(this_v, p_gameKeyEventList, p_playerInputId, p_gameCanvas, p_rectangle);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def PopupMenuInputProcessor__m_init_1__pO(this_v, p_rectangle) {
+    var l_rectangle = p_rectangle;
+    PopupMenuInputProcessor__uset_rectangle(this_v, l_rectangle);
+    0ll;
+}
+def PopupMenuInputProcessor__m_processInput_1__pI(this_v, p_key) {
+    var l_key = p_key;
+    if ((((l_key == Canvas__sget_KEY_STAR()) ? 1ll : 0ll) != 0ll)) {
+        var l_gameCanvas = jm_getCanvas_0(this_v);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_toggleMenu_0(l_gameCanvas);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        return 1ll;
+    }
+    return 0ll;
+    0ll;
+}
+def PopupMenuInputProcessor__m_processInputList_0(this_v) {
+    while (true) {
+        var l_motionInputsIndex = jm_processMotionInputs_0(this_v);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_list = jm_getGameKeyEventList_0(this_v);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_size = jm_size_0(l_list);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_key = 0ll;
+        var l_gameKeyEvent = 0ll;
+        if (true) {
+            var l_index = 0ll;
+            var jfirst_N82819 = 1ll;
+            while (true) {
+                if ((!(jfirst_N82819 != 0ll))) {
+                    l_index = ji((l_index + 1ll));
+                }
+                jfirst_N82819 = 0ll;
+                if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
+                    break;
+                }
+                l_gameKeyEvent = jr_aget(jgetf_objectArray(l_list), l_index);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                if ((((l_gameKeyEvent != 0ll) ? 1ll : 0ll) != 0ll)) {
+                    l_key = jm_getKey_0(l_gameKeyEvent);
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                    if ((((jm_processInput_1__hI(this_v, l_key) == 1ll) ? 1ll : 0ll) != 0ll)) {
+                        break;
+                    }
+                }
+            }
+        }
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_clear_0(this_v);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        if (((((((l_size > 0ll) ? 1ll : 0ll) != 0ll) || (((l_motionInputsIndex >= 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            return 1ll;
+        } else {
+            return ((0ll - 1ll));
+        }
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        jm_put_4__hSOSU(PopupMenuInputProcessor__uget_logUtil(this_v), jgetf_EXCEPTION(PopupMenuInputProcessor__uget_commonStrings(this_v)), this_v, jgetf_PROCESS_INPUT(GameInputStrings__s_getInstance_0()), l_e);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        return ((0ll - 1ll));
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def PopupMenuInputProcessor__m_processMotionInputs_0(this_v) {
+    var l_lastIndex = ji((jm_size_0(PopupMenuInputProcessor__uget_motionGestureEventList(this_v)) - 1ll));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((l_lastIndex >= 0ll) ? 1ll : 0ll) != 0ll)) {
+        var l_motionGestureEvent = jr_aget(jgetf_objectArray(PopupMenuInputProcessor__uget_motionGestureEventList(this_v)), l_lastIndex);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_processMotionInput_1__hO(this_v, l_motionGestureEvent);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    jm_clear_0(PopupMenuInputProcessor__uget_motionGestureEventList(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return l_lastIndex;
+    0ll;
+}
+def PopupMenuInputProcessor__m_processMotionInput_1__pO(this_v, p_motionGestureEvent) {
+    var l_motionGestureEvent = p_motionGestureEvent;
+    if ((((l_motionGestureEvent == 0ll) ? 1ll : 0ll) != 0ll)) {
+        jm_putF_3__hSOS(PopupMenuInputProcessor__uget_logUtil(this_v), jr_str(jr_lit("jls_a55b4b391ed5edec")), this_v, jgetf_PROCESS_MOTION_INPUT(PopupMenuInputProcessor__uget_gameInputStrings(this_v)));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        return 0ll;
+    }
+    var l_touchMotionGestureFactory = TouchMotionGestureFactory__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_motionGestureInput = jm_getMotionGesture_0(l_motionGestureEvent);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((l_motionGestureInput == jgetf_RELEASED(l_touchMotionGestureFactory)) ? 1ll : 0ll) != 0ll)) {
+        var l_point = jm_getCurrentPoint_0(l_motionGestureEvent);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        var l_rectPoint = jm_getPoint_0(PopupMenuInputProcessor__uget_rectangle(this_v));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        if ((jm_isInside_6__hIIIIII(PopupMenuInputProcessor__uget_rectangleCollisionUtil(this_v), jm_getX_0(l_rectPoint), jm_getY_0(l_rectPoint), ji((jm_getMaxX_0(PopupMenuInputProcessor__uget_rectangle(this_v)) + 20ll)), jm_getMaxY_0(PopupMenuInputProcessor__uget_rectangle(this_v)), jm_getX_0(l_point), jm_getY_0(l_point)) != 0ll)) {
+            if ((jm_isTimeTNT_0(PopupMenuInputProcessor__uget_clickTimeHelper(this_v)) != 0ll)) {
+                var l_gameCanvas = jm_getCanvas_0(this_v);
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
+                jm_toggleMenu_0(l_gameCanvas);
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
+            }
+        }
+    }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_a55b4b391ed5edec"] = [69, 120, 99, 101, 112, 116, 105, 111, 110, 58, 32, 66, 117, 103];
+

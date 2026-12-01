@@ -1,0 +1,261 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.media.audio
+// jclass Sounds extends Object
+// jfield Sounds logUtil commonStrings soundStrings soundsFactoryInterface
+global Sounds__sinit = 0ll;
+def Sounds__clinit() {
+    if ((Sounds__sinit != 0ll)) {
+        return 0ll;
+    }
+    Sounds__sinit = 1ll;
+    Object__clinit();
+    0ll;
+}
+def Sounds__initFields(this_v) {
+    Sounds__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    Sounds__uset_commonStrings(this_v, CommonStrings__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    Sounds__uset_soundStrings(this_v, SoundStrings__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def Sounds__init_1(this_v, p_soundsFactoryInterface) {
+    var l_soundsFactoryInterface = p_soundsFactoryInterface;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    Sounds__initFields(this_v);
+    Sounds__uset_soundsFactoryInterface(this_v, l_soundsFactoryInterface);
+    0ll;
+}
+def Sounds__new_1(p_soundsFactoryInterface) {
+    Sounds__clinit();
+    var this_v = jnew(jcid_Sounds, jsize_Sounds);
+    Sounds__init_1(this_v, p_soundsFactoryInterface);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def Sounds__m_init_0(this_v) {
+    jm_putF_3__hSOS(Sounds__uget_logUtil(this_v), jgetf_START(Sounds__uget_commonStrings(this_v)), this_v, jgetf_INIT(Sounds__uget_commonStrings(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_commonLabels = CommonLabels__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_progressCanvas = ProgressCanvasFactory__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_init_0(Sounds__uget_soundsFactoryInterface(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_soundInterfaceArray = jm_getSoundInterfaceArray_0(Sounds__uget_soundsFactoryInterface(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_smallIntegerSingletonFactory = SmallIntegerSingletonFactory__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_indexInteger = 0ll;
+    var l_indexString = 0ll;
+    var l_stringBuffer = StringMaker__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if (true) {
+        var l_i = 0ll;
+        var jfirst_N82500 = 1ll;
+        while (true) {
+            if ((!(jfirst_N82500 != 0ll))) {
+                l_i = ji((l_i + 1ll));
+            }
+            jfirst_N82500 = 0ll;
+            if ((!(((l_i < jr_alen(l_soundInterfaceArray)) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            var l_soundInterfaceCanBeNull = jr_aget(l_soundInterfaceArray, l_i);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            if ((((l_soundInterfaceCanBeNull != 0ll) ? 1ll : 0ll) != 0ll)) {
+                l_indexInteger = jm_getAt_1__hI(l_smallIntegerSingletonFactory, l_i);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                l_indexString = jm_toString_0(l_indexInteger);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_delete_2__hII(l_stringBuffer, 0ll, jm_length_0(l_stringBuffer));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_append_1__hS(l_stringBuffer, jgetf_INDEX_LABEL(l_commonLabels));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_append_1__hS(l_stringBuffer, l_indexString);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_append_1__hS(l_stringBuffer, jgetf_SOUND(Sounds__uget_soundStrings(this_v)));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_append_1__hS(l_stringBuffer, jr_classNameOf(l_soundInterfaceCanBeNull));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_putF_3__hSOS(Sounds__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_INIT(Sounds__uget_commonStrings(this_v)));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_init_0(l_soundInterfaceCanBeNull);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_addNormalPortion_2__hIS(l_progressCanvas, 100ll, jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_INIT_SOUND(Sounds__uget_soundStrings(this_v))), l_indexString)));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_setInitialized_1__hZ(Sounds__uget_soundsFactoryInterface(this_v), 1ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_putF_3__hSOS(Sounds__uget_logUtil(this_v), jgetf_END(Sounds__uget_commonStrings(this_v)), this_v, jgetf_INIT(Sounds__uget_commonStrings(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def Sounds__m_stopAll_0(this_v) {
+    jm_putF_3__hSOS(Sounds__uget_logUtil(this_v), jgetf_START(Sounds__uget_commonStrings(this_v)), this_v, jgetf_STOP_ALL(Sounds__uget_soundStrings(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_soundInterfaceArray = jm_getSoundInterfaceArray_0(Sounds__uget_soundsFactoryInterface(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_progressCanvas = ProgressCanvasFactory__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_player = 0ll;
+    if (true) {
+        var l_index = 0ll;
+        var jfirst_N83450 = 1ll;
+        while (true) {
+            if ((!(jfirst_N83450 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N83450 = 0ll;
+            if ((!(((l_index < jr_alen(l_soundInterfaceArray)) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            if ((((jr_aget(l_soundInterfaceArray, l_index) != 0ll) ? 1ll : 0ll) != 0ll)) {
+                l_player = jm_getPlayerP_0(jr_aget(l_soundInterfaceArray, l_index));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                if ((((l_player != 0ll) ? 1ll : 0ll) != 0ll)) {
+                    jm_stop_0(l_player);
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                    jm_addPortion_3__hISI(l_progressCanvas, 100ll, jgetf_STOPPING_SOUND(Sounds__uget_soundStrings(this_v)), l_index);
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def Sounds__m_closeAll_0(this_v) {
+    jm_putF_3__hSOS(Sounds__uget_logUtil(this_v), jgetf_START(Sounds__uget_commonStrings(this_v)), this_v, jgetf_CLOSE_ALL(Sounds__uget_soundStrings(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_soundInterfaceArray = jm_getSoundInterfaceArray_0(Sounds__uget_soundsFactoryInterface(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_progressCanvas = ProgressCanvasFactory__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_player = 0ll;
+    if (true) {
+        var l_index = 0ll;
+        var jfirst_N83955 = 1ll;
+        while (true) {
+            if ((!(jfirst_N83955 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N83955 = 0ll;
+            if ((!(((l_index < jr_alen(l_soundInterfaceArray)) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            if ((((jr_aget(l_soundInterfaceArray, l_index) != 0ll) ? 1ll : 0ll) != 0ll)) {
+                l_player = jm_getPlayerP_0(jr_aget(l_soundInterfaceArray, l_index));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                if ((((l_player != 0ll) ? 1ll : 0ll) != 0ll)) {
+                    jm_close_0(l_player);
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                    jm_addPortion_3__hISI(l_progressCanvas, 100ll, jgetf_CLOSING_SOUND(Sounds__uget_soundStrings(this_v)), l_index);
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+

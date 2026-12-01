@@ -1,0 +1,294 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.business.category.properties
+// jclass CategoryProperties extends Object implements CategoryPropertiesInterface
+// jfield CategoryProperties logUtil category
+global CategoryProperties__sinit = 0ll;
+global CategoryProperties__sv_MAXDEPTH = 0ll;
+def CategoryProperties__sget_MAXDEPTH() {
+    CategoryProperties__clinit();
+    CategoryProperties__sv_MAXDEPTH;
+}
+def CategoryProperties__sset_MAXDEPTH(v) {
+    CategoryProperties__clinit();
+    CategoryProperties__sv_MAXDEPTH = v;
+    v;
+}
+def CategoryProperties__clinit() {
+    if ((CategoryProperties__sinit != 0ll)) {
+        return 0ll;
+    }
+    CategoryProperties__sinit = 1ll;
+    Object__clinit();
+    CategoryProperties__sv_MAXDEPTH = 100ll;
+    0ll;
+}
+def CategoryProperties__initFields(this_v) {
+    CategoryProperties__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def CategoryProperties__init_1(this_v, p_name) {
+    var l_name = p_name;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    CategoryProperties__initFields(this_v);
+    CategoryProperties__uset_category(this_v, l_name);
+    0ll;
+}
+def CategoryProperties__new_1(p_name) {
+    CategoryProperties__clinit();
+    var this_v = jnew(jcid_CategoryProperties, jsize_CategoryProperties);
+    CategoryProperties__init_1(this_v, p_name);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def CategoryProperties__init_b_1(this_v, p_node) {
+    var l_node = p_node;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    CategoryProperties__initFields(this_v);
+    CategoryProperties__uset_category(this_v, CategoryUtil__s_getNameFromNode_1__hO(l_node));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def CategoryProperties__new_b_1(p_node) {
+    CategoryProperties__clinit();
+    var this_v = jnew(jcid_CategoryProperties, jsize_CategoryProperties);
+    CategoryProperties__init_b_1(this_v, p_node);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def CategoryProperties__init_c_1(this_v, p_categoryPropertiesHashMap) {
+    var l_categoryPropertiesHashMap = p_categoryPropertiesHashMap;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    CategoryProperties__initFields(this_v);
+    CategoryProperties__uset_category(this_v, jr_newString1(jm_get_1__hS(l_categoryPropertiesHashMap, jgetf_NAME(CategoryData__s_getInstance_0()))));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def CategoryProperties__new_c_1(p_categoryPropertiesHashMap) {
+    CategoryProperties__clinit();
+    var this_v = jnew(jcid_CategoryProperties, jsize_CategoryProperties);
+    CategoryProperties__init_c_1(this_v, p_categoryPropertiesHashMap);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def CategoryProperties__m_isRealRoot_0(this_v) {
+    return 0ll;
+    0ll;
+}
+def CategoryProperties__m_isRoot_0(this_v) {
+    return 0ll;
+    0ll;
+}
+def CategoryProperties__m_getKey_0(this_v) {
+    return jm_getValue_0(this_v);
+    0ll;
+}
+def CategoryProperties__m_getValue_0(this_v) {
+    return CategoryProperties__uget_category(this_v);
+    0ll;
+}
+def CategoryProperties__m_getPath_1__pO(this_v, p_categoryHierarchyInterface) {
+    var l_categoryHierarchyInterface = p_categoryHierarchyInterface;
+    var l_abPathData = AbPathData__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_pathStringBuffer = StringMaker__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_list = BasicArrayListD__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_nextParentCategoryInterface = jm_getParent_0(l_categoryHierarchyInterface);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((this_v != jm_getProperties_0(l_nextParentCategoryInterface)) ? 1ll : 0ll) != 0ll)) {
+        var l_depthIndex = 0ll;
+        while ((((l_nextParentCategoryInterface != 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((jm_isRealRoot_0(jm_getProperties_0(l_nextParentCategoryInterface)) != 0ll)) {
+                break;
+            }
+            if ((jm_isRoot_0(jm_getProperties_0(l_nextParentCategoryInterface)) != 0ll)) {
+                jm_addAt_2__hIS(l_list, 0ll, jm_toString_0(jm_getPath_0(l_nextParentCategoryInterface)));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+            } else {
+                jm_delete_2__hII(l_pathStringBuffer, 0ll, jm_length_0(l_pathStringBuffer));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_addAt_2__hIS(l_list, 0ll, jm_toString_0(jm_append_1__hU(jm_append_1__hS(l_pathStringBuffer, jgetf_SEPARATOR(l_abPathData)), jm_getValue_0(jm_getProperties_0(l_nextParentCategoryInterface)))));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+            }
+            if ((((l_nextParentCategoryInterface == jm_getParent_0(jm_getHierarchy_0(l_nextParentCategoryInterface))) ? 1ll : 0ll) != 0ll)) {
+                break;
+            }
+            l_nextParentCategoryInterface = jm_getParent_0(jm_getHierarchy_0(l_nextParentCategoryInterface));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            l_depthIndex = ji((l_depthIndex + 1ll));
+            if ((((l_depthIndex > CategoryProperties__sget_MAXDEPTH()) ? 1ll : 0ll) != 0ll)) {
+                jthrow(Exception__new_1(jr_str(jr_lit("jls_1b3d468e2726de55"))));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+            }
+        }
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    jm_delete_2__hII(l_pathStringBuffer, 0ll, jm_length_0(l_pathStringBuffer));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1(jm_append_1__hS(l_pathStringBuffer, jgetf_SEPARATOR(l_abPathData)), jr_strOf(jm_getValue_0(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_size = jm_size_0(l_list);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if (true) {
+        var l_index = 0ll;
+        var jfirst_N72457 = 1ll;
+        while (true) {
+            if ((!(jfirst_N72457 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N72457 = 0ll;
+            if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            jm_append_1(l_pathStringBuffer, jr_strOf(jm_get_1__hI(l_list, l_index)));
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_pathStringBuffer, jgetf_SEPARATOR(l_abPathData));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+        jm_putF_3__hSOS(CategoryProperties__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_60dc505490f73d50")), jm_toString_0(l_pathStringBuffer)), this_v, jr_str(jr_lit("jls_04a3d78cfe089f9d")));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    return AbPath__new_2(jm_toString_0(l_pathStringBuffer), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+    0ll;
+}
+def CategoryProperties__m_getFileName_0(this_v) {
+    return jr_concat(jr_concat(jr_strOf(jm_getValue_0(this_v)), jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0())), jgetf_UNCRYPTED_EXTENSION(CategoryData__s_getInstance_0()));
+    0ll;
+}
+def CategoryProperties__m_getWebAppPath_0(this_v) {
+    jthrow(Exception__new_1(jr_str(jr_lit("jls_eab9bfb3f73d293e"))));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def CategoryProperties__m_setValue_1__pS(this_v, p_value) {
+    var l_value = p_value;
+    CategoryProperties__uset_category(this_v, l_value);
+    0ll;
+}
+def CategoryProperties__m_isValid_0(this_v) {
+    var l_returnBoolean = 0ll;
+    if ((jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0(), CategoryProperties__uget_category(this_v), 1ll, AbSqlData__sget_MAXSTRING()) != 0ll)) {
+        l_returnBoolean = 1ll;
+    }
+    return l_returnBoolean;
+    0ll;
+}
+def CategoryProperties__m_toHashMap_0(this_v) {
+    var l_categoryHashMap = jm_createHashMap_0(StdUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_put_2__hSS(l_categoryHashMap, jgetf_NAME(CategoryData__s_getInstance_0()), CategoryProperties__uget_category(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return l_categoryHashMap;
+    0ll;
+}
+def CategoryProperties__m_toVector_0(this_v) {
+    var l_categoryVector = BasicArrayListD__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_add_1__hS(l_categoryVector, CategoryProperties__uget_category(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return l_categoryVector;
+    0ll;
+}
+def CategoryProperties__m_toValidationInfoDoc_0(this_v) {
+    return 0ll;
+    0ll;
+}
+def CategoryProperties__m_toValidationInfoNode_1__pO(this_v, p_document) {
+    var l_document = p_document;
+    return 0ll;
+    0ll;
+}
+def CategoryProperties__m_validationInfo_0(this_v) {
+    return 0ll;
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_1b3d468e2726de55"] = [80, 114, 111, 98, 97, 98, 108, 121, 32, 77, 97, 106, 111, 114, 32, 69, 114, 114, 111, 114];
+jlsc["jls_60dc505490f73d50"] = [112, 97, 116, 104, 32, 61, 32];
+jlsc["jls_04a3d78cfe089f9d"] = [103, 101, 116, 80, 97, 116, 104];
+jlsc["jls_eab9bfb3f73d293e"] = [78, 111, 116, 32, 82, 111, 111, 116];
+

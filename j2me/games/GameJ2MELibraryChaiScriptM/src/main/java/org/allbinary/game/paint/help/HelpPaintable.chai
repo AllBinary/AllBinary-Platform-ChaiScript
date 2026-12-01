@@ -1,0 +1,169 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.paint.help
+// jclass HelpPaintable extends Paintable implements UpdateMyFontInterface
+// jfield HelpPaintable displayInfo updateMyFontProcessor myFontProcessor anchor title inputInfo basicColor titleBeginWidth beginWidthArray charHeight
+global HelpPaintable__sinit = 0ll;
+def HelpPaintable__clinit() {
+    if ((HelpPaintable__sinit != 0ll)) {
+        return 0ll;
+    }
+    HelpPaintable__sinit = 1ll;
+    Paintable__clinit();
+    0ll;
+}
+def HelpPaintable__initFields(this_v) {
+    HelpPaintable__uset_displayInfo(this_v, DisplayInfoSingleton__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    HelpPaintable__uset_updateMyFontProcessor(this_v, UpdateMyFontProcessor__new_1(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    HelpPaintable__uset_myFontProcessor(this_v, HelpPaintable__uget_updateMyFontProcessor(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    HelpPaintable__uset_anchor(this_v, Anchor__sget_TOP_LEFT());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    HelpPaintable__uset_inputInfo(this_v, jm_getArrayInstance_0(StringUtil__s_getInstance_0()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    HelpPaintable__uset_beginWidthArray(this_v, jgetf_NULL_INT_ARRAY(NullUtil__s_getInstance_0()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def HelpPaintable__init_3(this_v, p_title, p_backgroundBasicColor, p_basicColor) {
+    var l_title = p_title;
+    var l_backgroundBasicColor = p_backgroundBasicColor;
+    var l_basicColor = p_basicColor;
+    Paintable__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    HelpPaintable__initFields(this_v);
+    HelpPaintable__uset_title(this_v, l_title);
+    HelpPaintable__uset_basicColor(this_v, l_basicColor);
+    0ll;
+}
+def HelpPaintable__new_3(p_title, p_backgroundBasicColor, p_basicColor) {
+    HelpPaintable__clinit();
+    var this_v = jnew(jcid_HelpPaintable, jsize_HelpPaintable);
+    HelpPaintable__init_3(this_v, p_title, p_backgroundBasicColor, p_basicColor);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def HelpPaintable__m_updateMeasurement_1__pO(this_v, p_graphics) {
+    var l_graphics = p_graphics;
+    var l_font = jm_getFont_0(l_graphics);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    HelpPaintable__uset_titleBeginWidth(this_v, (jishr(jm_stringWidth_1__hS(l_font, HelpPaintable__uget_title(this_v)), 1ll)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    HelpPaintable__uset_charHeight(this_v, jm_getHeight_0(l_font));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_size = jr_alen(HelpPaintable__uget_inputInfo(this_v));
+    if (true) {
+        var l_index = 0ll;
+        var jfirst_N70491 = 1ll;
+        while (true) {
+            if ((!(jfirst_N70491 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N70491 = 0ll;
+            if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            jr_aset(HelpPaintable__uget_beginWidthArray(this_v), l_index, (jishr(jm_stringWidth_1__hS(l_font, jr_aget(HelpPaintable__uget_inputInfo(this_v), l_index)), 1ll)));
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    HelpPaintable__uset_myFontProcessor(this_v, MyFontProcessor__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def HelpPaintable__m_setInputInfoP_1__pA(this_v, p_inputInfo) {
+    var l_inputInfo = p_inputInfo;
+    HelpPaintable__uset_inputInfo(this_v, l_inputInfo);
+    HelpPaintable__uset_beginWidthArray(this_v, jr_newArray(jr_alen(HelpPaintable__uget_inputInfo(this_v))));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    HelpPaintable__uset_myFontProcessor(this_v, HelpPaintable__uget_updateMyFontProcessor(this_v));
+    0ll;
+}
+def HelpPaintable__m_paint_1__pO(this_v, p_graphics) {
+    var l_graphics = p_graphics;
+    jm_process_1__hO(HelpPaintable__uget_myFontProcessor(this_v), l_graphics);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_halfWidth = jm_getLastHalfWidth_0(HelpPaintable__uget_displayInfo(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_setColor_1__hI(l_graphics, jm_intValue_0(HelpPaintable__uget_basicColor(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_drawString_4__hSIII(l_graphics, HelpPaintable__uget_title(this_v), ji((l_halfWidth - HelpPaintable__uget_titleBeginWidth(this_v))), HelpPaintable__uget_charHeight(this_v), HelpPaintable__uget_anchor(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_size = jr_alen(HelpPaintable__uget_inputInfo(this_v));
+    if (true) {
+        var l_index = 0ll;
+        var jfirst_N71179 = 1ll;
+        while (true) {
+            if ((!(jfirst_N71179 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N71179 = 0ll;
+            if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            jm_drawString_4__hSIII(l_graphics, jr_aget(HelpPaintable__uget_inputInfo(this_v), l_index), ji((l_halfWidth - jr_aget(HelpPaintable__uget_beginWidthArray(this_v), l_index))), ji(((ji((l_index + 3ll))) * HelpPaintable__uget_charHeight(this_v))), HelpPaintable__uget_anchor(this_v));
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+

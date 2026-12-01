@@ -1,0 +1,140 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.ag.layer.hud.basic.time
+// jclass TimeHudWidget extends BasicHud
+// jfield TimeHudWidget TIME_STRING TIME_CHAR_ARRAY offset string totalDigits timer
+global TimeHudWidget__sinit = 0ll;
+def TimeHudWidget__clinit() {
+    if ((TimeHudWidget__sinit != 0ll)) {
+        return 0ll;
+    }
+    TimeHudWidget__sinit = 1ll;
+    BasicHud__clinit();
+    0ll;
+}
+def TimeHudWidget__initFields(this_v) {
+    TimeHudWidget__uset_TIME_STRING(this_v, jr_str(jr_lit("jls_572c96b949928141")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    TimeHudWidget__uset_TIME_CHAR_ARRAY(this_v, jr_arrayOfL([84ll, 105ll, 109ll, 101ll, 32ll]));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    TimeHudWidget__uset_string(this_v, jgetf_ZERO(PrimitiveLongSingleton__s_getInstance_0()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    TimeHudWidget__uset_totalDigits(this_v, 1ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def TimeHudWidget__s_getInstance_4__pIIOO(p_location, p_direction, p_basicColor, p_timer) {
+    TimeHudWidget__clinit();
+    var l_location = p_location;
+    var l_direction = p_direction;
+    var l_basicColor = p_basicColor;
+    var l_timer = p_timer;
+    return TimeHudWidget__new_5(l_location, l_direction, 2ll, l_basicColor, l_timer);
+    0ll;
+}
+def TimeHudWidget__init_5(this_v, p_location, p_direction, p_bufferZone, p_basicColor, p_timer) {
+    var l_location = p_location;
+    var l_direction = p_direction;
+    var l_bufferZone = p_bufferZone;
+    var l_basicColor = p_basicColor;
+    var l_timer = p_timer;
+    BasicHud__init_4(this_v, l_location, l_direction, l_bufferZone, l_basicColor);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    TimeHudWidget__initFields(this_v);
+    TimeHudWidget__uset_timer(this_v, l_timer);
+    jm_set_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    TimeHudWidget__uset_updateMaxHeight(this_v, 14ll);
+    0ll;
+}
+def TimeHudWidget__new_5(p_location, p_direction, p_bufferZone, p_basicColor, p_timer) {
+    TimeHudWidget__clinit();
+    var this_v = jnew(jcid_TimeHudWidget, jsize_TimeHudWidget);
+    TimeHudWidget__init_5(this_v, p_location, p_direction, p_bufferZone, p_basicColor, p_timer);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def TimeHudWidget__m_updateMeasurement_1__pO(this_v, p_graphics) {
+    var l_graphics = p_graphics;
+    var l_font = jm_getFont_0(l_graphics);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    TimeHudWidget__uset_updateMaxWidth(this_v, ji((jm_getSize_0(l_font) * 5ll)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    TimeHudWidget__uset_offset(this_v, ji((jm_stringWidth_1__hS(l_font, TimeHudWidget__uget_TIME_STRING(this_v)) + MyFontProcessor__s_defaultStringWidth_2__hOI(l_font, 3ll))));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    BasicHud__m_updateMeasurement_1__hO(this_v, l_graphics);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def TimeHudWidget__m_update_0(this_v) {
+    jm_update_0(TimeHudWidget__uget_timer(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_set_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def TimeHudWidget__m_set_0(this_v) {
+    TimeHudWidget__uset_string(this_v, jm_getTimeChars_0(TimeHudWidget__uget_timer(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    TimeHudWidget__uset_totalDigits(this_v, jm_getCurrentTotalDigits_0(TimeHudWidget__uget_timer(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def TimeHudWidget__m_getTimer_0(this_v) {
+    return TimeHudWidget__uget_timer(this_v);
+    0ll;
+}
+def TimeHudWidget__m_paint_1__pO(this_v, p_graphics) {
+    var l_graphics = p_graphics;
+    BasicHud__m_paintDX_8__hOAIIAIII(this_v, l_graphics, TimeHudWidget__uget_TIME_CHAR_ARRAY(this_v), 0ll, jr_alen(TimeHudWidget__uget_TIME_CHAR_ARRAY(this_v)), TimeHudWidget__uget_string(this_v), 0ll, TimeHudWidget__uget_totalDigits(this_v), TimeHudWidget__uget_offset(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_572c96b949928141"] = [84, 105, 109, 101, 32];
+

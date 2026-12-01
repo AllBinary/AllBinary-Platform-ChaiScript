@@ -1,0 +1,207 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.canvas
+// jclass AndroidGameStatistics extends BaseGameStatistics
+// jfield AndroidGameStatistics view totalOnDraws ANDROID_STRING_ARRAY TOTAL_ONDRAWS ONDRAWS_RATE
+global AndroidGameStatistics__sinit = 0ll;
+def AndroidGameStatistics__clinit() {
+    if ((AndroidGameStatistics__sinit != 0ll)) {
+        return 0ll;
+    }
+    AndroidGameStatistics__sinit = 1ll;
+    BaseGameStatistics__clinit();
+    0ll;
+}
+def AndroidGameStatistics__initFields(this_v) {
+    AndroidGameStatistics__uset_view(this_v, BaseViewWrapper__sget_NULL_VIEW_WRAPPER());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    AndroidGameStatistics__uset_ANDROID_STRING_ARRAY(this_v, jr_newArray(14ll));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    AndroidGameStatistics__uset_TOTAL_ONDRAWS(this_v, jr_str(jr_lit("jls_133bf894d7533429")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    AndroidGameStatistics__uset_ONDRAWS_RATE(this_v, jr_str(jr_lit("jls_71a223222af71a43")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def AndroidGameStatistics__init_0(this_v) {
+    BaseGameStatistics__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    AndroidGameStatistics__initFields(this_v);
+    var l_stringUtil = StringUtil__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if (true) {
+        var l_index = 0ll;
+        var jfirst_N66951 = 1ll;
+        while (true) {
+            if ((!(jfirst_N66951 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N66951 = 0ll;
+            if ((!(((l_index < jr_alen(AndroidGameStatistics__uget_ANDROID_STRING_ARRAY(this_v))) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            jr_aset(AndroidGameStatistics__uget_ANDROID_STRING_ARRAY(this_v), l_index, jgetf_EMPTY_STRING(l_stringUtil));
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def AndroidGameStatistics__new_0() {
+    AndroidGameStatistics__clinit();
+    var this_v = jnew(jcid_AndroidGameStatistics, jsize_AndroidGameStatistics);
+    AndroidGameStatistics__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def AndroidGameStatistics__m_initView_1__pO(this_v, p_view) {
+    var l_view = p_view;
+    BaseGameStatistics__m_init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    AndroidGameStatistics__uset_view(this_v, ViewWrapper__new_1(l_view));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    AndroidGameStatistics__uset_totalOnDraws(this_v, 0ll);
+    0ll;
+}
+def AndroidGameStatistics__m_process_0(this_v) {
+    jm_postInvalidate_0(AndroidGameStatistics__uget_view(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def AndroidGameStatistics__m_nextOnDraw_0(this_v) {
+    AndroidGameStatistics__uset_totalOnDraws(this_v, jladd(AndroidGameStatistics__uget_totalOnDraws(this_v), 1ll));
+    0ll;
+}
+def AndroidGameStatistics__m_toStringArray_0(this_v) {
+    var l_stringArray = BaseGameStatistics__m_toStringArray_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if (true) {
+        var l_index = 0ll;
+        var jfirst_N67467 = 1ll;
+        while (true) {
+            if ((!(jfirst_N67467 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N67467 = 0ll;
+            if ((!(((l_index < jr_alen(l_stringArray)) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            jr_aset(AndroidGameStatistics__uget_ANDROID_STRING_ARRAY(this_v), l_index, jr_aget(l_stringArray, l_index));
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_totalTime = jm_getElapsed_1__hL(jm_getTimeDelayHelper_0(this_v), jgetf_startTime(AndroidGameStatistics__uget_gameTickTimeDelayHelper(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    l_totalTime = (jldiv(l_totalTime, 10000ll));
+    jr_aset(AndroidGameStatistics__uget_ANDROID_STRING_ARRAY(this_v), 10ll, AndroidGameStatistics__uget_TOTAL_ONDRAWS(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jr_aset(AndroidGameStatistics__uget_ANDROID_STRING_ARRAY(this_v), 11ll, jr_strOfLong(AndroidGameStatistics__uget_totalOnDraws(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jr_aset(AndroidGameStatistics__uget_ANDROID_STRING_ARRAY(this_v), 12ll, AndroidGameStatistics__uget_ONDRAWS_RATE(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jr_aset(AndroidGameStatistics__uget_ANDROID_STRING_ARRAY(this_v), 13ll, jr_strOfLong(jldiv(AndroidGameStatistics__uget_totalOnDraws(this_v), l_totalTime)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return AndroidGameStatistics__uget_ANDROID_STRING_ARRAY(this_v);
+    0ll;
+}
+def AndroidGameStatistics__m_toString_0(this_v) {
+    var l_totalTime = jm_getElapsed_1__hL(jm_getTimeDelayHelper_0(this_v), jgetf_startTime(AndroidGameStatistics__uget_gameTickTimeDelayHelper(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    l_totalTime = (jldiv(l_totalTime, 1000ll));
+    if ((((l_totalTime > 0ll) ? 1ll : 0ll) != 0ll)) {
+        var l_stringBuffer = StringMaker__new_0();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_append_1__hS(l_stringBuffer, BaseGameStatistics__m_toStringAt_1__hL(this_v, l_totalTime));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        if ((((AndroidGameStatistics__uget_totalOnDraws(this_v) > 0ll) ? 1ll : 0ll) != 0ll)) {
+            jm_append_1__hS(l_stringBuffer, AndroidGameStatistics__uget_TOTAL_ONDRAWS(this_v));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            jm_append_1__hS(l_stringBuffer, jr_strOfLong(AndroidGameStatistics__uget_totalOnDraws(this_v)));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            jm_append_1__hS(l_stringBuffer, AndroidGameStatistics__uget_ONDRAWS_RATE(this_v));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            var l_drawsOverTime = jr_strOfLong(jldiv(AndroidGameStatistics__uget_totalOnDraws(this_v), l_totalTime));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            jm_append_1__hS(l_stringBuffer, l_drawsOverTime);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
+        return jm_toString_0(l_stringBuffer);
+    } else {
+        return AndroidGameStatistics__uget_NOT(this_v);
+    }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_133bf894d7533429"] = [32, 84, 111, 116, 97, 108, 32, 111, 110, 68, 114, 97, 119, 115, 58, 32];
+jlsc["jls_71a223222af71a43"] = [32, 111, 110, 68, 114, 97, 119, 115, 40, 47, 49, 48, 41, 32, 83, 101, 99, 58, 32];
+

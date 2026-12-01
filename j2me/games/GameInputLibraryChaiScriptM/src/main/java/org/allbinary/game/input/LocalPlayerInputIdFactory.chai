@@ -1,0 +1,244 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.input
+// jclass LocalPlayerInputIdFactory extends Object
+// jfield LocalPlayerInputIdFactory logUtil MAX_NUMBER_OF_PLAYERS MAX_FAST_DEVICEID deviceIdToplayerId playerIdToDeviceId playersInPlay totalDevicesMapped
+global LocalPlayerInputIdFactory__sinit = 0ll;
+global LocalPlayerInputIdFactory__sv_instance = 0ll;
+def LocalPlayerInputIdFactory__sget_instance() {
+    LocalPlayerInputIdFactory__clinit();
+    LocalPlayerInputIdFactory__sv_instance;
+}
+def LocalPlayerInputIdFactory__sset_instance(v) {
+    LocalPlayerInputIdFactory__clinit();
+    LocalPlayerInputIdFactory__sv_instance = v;
+    v;
+}
+def LocalPlayerInputIdFactory__clinit() {
+    if ((LocalPlayerInputIdFactory__sinit != 0ll)) {
+        return 0ll;
+    }
+    LocalPlayerInputIdFactory__sinit = 1ll;
+    Object__clinit();
+    LocalPlayerInputIdFactory__sv_instance = LocalPlayerInputIdFactory__new_0();
+    0ll;
+}
+def LocalPlayerInputIdFactory__initFields(this_v) {
+    LocalPlayerInputIdFactory__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    LocalPlayerInputIdFactory__uset_MAX_NUMBER_OF_PLAYERS(this_v, 6ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    LocalPlayerInputIdFactory__uset_MAX_FAST_DEVICEID(this_v, 65ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    LocalPlayerInputIdFactory__uset_deviceIdToplayerId(this_v, jr_newArray(LocalPlayerInputIdFactory__uget_MAX_FAST_DEVICEID(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    LocalPlayerInputIdFactory__uset_playerIdToDeviceId(this_v, jr_newArray(LocalPlayerInputIdFactory__uget_MAX_NUMBER_OF_PLAYERS(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    LocalPlayerInputIdFactory__uset_playersInPlay(this_v, jr_newArray(LocalPlayerInputIdFactory__uget_MAX_NUMBER_OF_PLAYERS(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    LocalPlayerInputIdFactory__uset_totalDevicesMapped(this_v, 0ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def LocalPlayerInputIdFactory__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    LocalPlayerInputIdFactory__initFields(this_v);
+    if (true) {
+        var l_index = ji((jr_alen(LocalPlayerInputIdFactory__uget_deviceIdToplayerId(this_v)) - 1ll));
+        var jfirst_N67697 = 1ll;
+        while (true) {
+            if ((!(jfirst_N67697 != 0ll))) {
+                l_index = ji((l_index - 1ll));
+            }
+            jfirst_N67697 = 0ll;
+            if ((!(((l_index >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            jr_aset(LocalPlayerInputIdFactory__uget_deviceIdToplayerId(this_v), l_index, ((0ll - 1ll)));
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def LocalPlayerInputIdFactory__new_0() {
+    LocalPlayerInputIdFactory__clinit();
+    var this_v = jnew(jcid_LocalPlayerInputIdFactory, jsize_LocalPlayerInputIdFactory);
+    LocalPlayerInputIdFactory__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def LocalPlayerInputIdFactory__s_getInstance_0() {
+    LocalPlayerInputIdFactory__clinit();
+    return LocalPlayerInputIdFactory__sget_instance();
+    0ll;
+}
+def LocalPlayerInputIdFactory__m_getDeviceId_1__pI(this_v, p_playerInputId) {
+    var l_playerInputId = p_playerInputId;
+    return jr_aget(LocalPlayerInputIdFactory__uget_playerIdToDeviceId(this_v), l_playerInputId);
+    0ll;
+}
+def LocalPlayerInputIdFactory__m_getPlayerForDevice_1__pI(this_v, p_deviceId) {
+    var l_deviceId = p_deviceId;
+    var l_index = 0ll;
+    if ((((l_deviceId < LocalPlayerInputIdFactory__uget_MAX_FAST_DEVICEID(this_v)) ? 1ll : 0ll) != 0ll)) {
+        var l_playerInputId = jr_aget(LocalPlayerInputIdFactory__uget_deviceIdToplayerId(this_v), l_deviceId);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        if ((((l_playerInputId != ((0ll - 1ll))) ? 1ll : 0ll) != 0ll)) {
+            return l_playerInputId;
+        }
+    } else {
+        if (true) {
+            l_index = ji((LocalPlayerInputIdFactory__uget_totalDevicesMapped(this_v) - 1ll));
+            var jfirst_N68032 = 1ll;
+            while (true) {
+                if ((!(jfirst_N68032 != 0ll))) {
+                    l_index = ji((l_index - 1ll));
+                }
+                jfirst_N68032 = 0ll;
+                if ((!(((l_index >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                    break;
+                }
+                if ((((jr_aget(LocalPlayerInputIdFactory__uget_playerIdToDeviceId(this_v), l_index) == l_deviceId) ? 1ll : 0ll) != 0ll)) {
+                    return l_index;
+                }
+            }
+        }
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    l_index = LocalPlayerInputIdFactory__uget_totalDevicesMapped(this_v);
+    if ((((l_deviceId < LocalPlayerInputIdFactory__uget_MAX_FAST_DEVICEID(this_v)) ? 1ll : 0ll) != 0ll)) {
+        jr_aset(LocalPlayerInputIdFactory__uget_deviceIdToplayerId(this_v), l_deviceId, l_index);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    } else {
+        jm_putF_3__hSOS(LocalPlayerInputIdFactory__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_96d1d7f2ee93a7b6"))), l_deviceId), jr_str(jr_lit("jls_d9d9772e5a3bc54e")))), this_v, jr_str(jr_lit("jls_6d0e3edec84d2dd0")));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    jr_aset(LocalPlayerInputIdFactory__uget_playerIdToDeviceId(this_v), l_index, l_deviceId);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_addPlayer_1__hI(AnalogLocationInputFactory__s_getInstance_0(), LocalPlayerInputIdFactory__uget_totalDevicesMapped(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    LocalPlayerInputIdFactory__uset_totalDevicesMapped(this_v, ji((LocalPlayerInputIdFactory__uget_totalDevicesMapped(this_v) + 1ll)));
+    jm_putF_3__hSOS(LocalPlayerInputIdFactory__uget_logUtil(this_v), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_96d1d7f2ee93a7b6"))), l_deviceId), jr_str(jr_lit("jls_d8b47a59299d9700"))), l_index), jr_str(jr_lit("jls_3db6dcc6f7c9a322"))), LocalPlayerInputIdFactory__uget_totalDevicesMapped(this_v))), this_v, jr_str(jr_lit("jls_6d0e3edec84d2dd0")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return l_index;
+    0ll;
+}
+def LocalPlayerInputIdFactory__m_getTotalDevicesInPlay_0(this_v) {
+    var l_total = 0ll;
+    if (true) {
+        var l_index = ji((LocalPlayerInputIdFactory__uget_totalDevicesMapped(this_v) - 1ll));
+        var jfirst_N68841 = 1ll;
+        while (true) {
+            if ((!(jfirst_N68841 != 0ll))) {
+                l_index = ji((l_index - 1ll));
+            }
+            jfirst_N68841 = 0ll;
+            if ((!(((l_index >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            if ((((jr_aget(LocalPlayerInputIdFactory__uget_playersInPlay(this_v), l_index) == 1ll) ? 1ll : 0ll) != 0ll)) {
+                l_total = ji((l_total + 1ll));
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return l_total;
+    0ll;
+}
+def LocalPlayerInputIdFactory__m_isPlayerInPlay_1__pI(this_v, p_playerInputId) {
+    var l_playerInputId = p_playerInputId;
+    return jr_aget(LocalPlayerInputIdFactory__uget_playersInPlay(this_v), l_playerInputId);
+    0ll;
+}
+def LocalPlayerInputIdFactory__m_setPlayerInPlay_1__pI(this_v, p_playerInputId) {
+    var l_playerInputId = p_playerInputId;
+    jm_putF_3__hSOS(LocalPlayerInputIdFactory__uget_logUtil(this_v), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_4b7d3a24d026aa05"))), l_playerInputId)), this_v, jr_str(jr_lit("jls_7ede5896acf83091")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jr_aset(LocalPlayerInputIdFactory__uget_playersInPlay(this_v), l_playerInputId, 1ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def LocalPlayerInputIdFactory__m_setPlayerOutOfPlay_1__pI(this_v, p_playerInputId) {
+    var l_playerInputId = p_playerInputId;
+    jm_putF_3__hSOS(LocalPlayerInputIdFactory__uget_logUtil(this_v), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_35c64f6054404f1f"))), l_playerInputId)), this_v, jr_str(jr_lit("jls_689efb936fed7a9f")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jr_aset(LocalPlayerInputIdFactory__uget_playersInPlay(this_v), l_playerInputId, 0ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def LocalPlayerInputIdFactory__m_getPlayersInPlay_0(this_v) {
+    return LocalPlayerInputIdFactory__uget_playersInPlay(this_v);
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_96d1d7f2ee93a7b6"] = [65, 100, 100, 101, 100, 32, 68, 101, 118, 105, 99, 101, 73, 100, 58, 32];
+jlsc["jls_d9d9772e5a3bc54e"] = [32, 98, 101, 121, 111, 110, 100, 32, 102, 97, 115, 116, 32, 73, 100, 32, 108, 105, 115, 116];
+jlsc["jls_6d0e3edec84d2dd0"] = [103, 101, 116, 80, 108, 97, 121, 101, 114, 70, 111, 114, 68, 101, 118, 105, 99, 101];
+jlsc["jls_d8b47a59299d9700"] = [32, 97, 116, 58, 32];
+jlsc["jls_3db6dcc6f7c9a322"] = [32, 84, 111, 116, 97, 108, 58, 32];
+jlsc["jls_4b7d3a24d026aa05"] = [83, 101, 116, 116, 105, 110, 103, 32, 80, 108, 97, 121, 101, 114, 73, 110, 80, 108, 97, 121, 32, 119, 105, 116, 104, 32, 112, 108, 97, 121, 101, 114, 73, 110, 112, 117, 116, 73, 100, 58, 32];
+jlsc["jls_7ede5896acf83091"] = [115, 101, 116, 80, 108, 97, 121, 101, 114, 73, 110, 80, 108, 97, 121];
+jlsc["jls_35c64f6054404f1f"] = [83, 101, 116, 116, 105, 110, 103, 32, 80, 108, 97, 121, 101, 114, 79, 117, 116, 79, 102, 80, 108, 97, 121, 32, 119, 105, 116, 104, 32, 112, 108, 97, 121, 101, 114, 73, 110, 112, 117, 116, 73, 100, 58, 32];
+jlsc["jls_689efb936fed7a9f"] = [115, 101, 116, 80, 108, 97, 121, 101, 114, 79, 117, 116, 79, 102, 80, 108, 97, 121];
+

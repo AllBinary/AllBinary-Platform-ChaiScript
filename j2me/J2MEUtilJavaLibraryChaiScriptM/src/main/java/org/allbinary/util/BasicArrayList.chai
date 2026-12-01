@@ -1,0 +1,632 @@
+// Generated Code Do Not Modify
+// jpackage org.allbinary.util
+// jclass BasicArrayList extends Object
+// jfield BasicArrayList arrayUtil objectArray currentIndex
+global BasicArrayList__sinit = 0ll;
+global BasicArrayList__sv_SIZE = 0ll;
+def BasicArrayList__sget_SIZE() {
+    BasicArrayList__clinit();
+    BasicArrayList__sv_SIZE;
+}
+def BasicArrayList__sset_SIZE(v) {
+    BasicArrayList__clinit();
+    BasicArrayList__sv_SIZE = v;
+    v;
+}
+def BasicArrayList__clinit() {
+    if ((BasicArrayList__sinit != 0ll)) {
+        return 0ll;
+    }
+    BasicArrayList__sinit = 1ll;
+    Object__clinit();
+    BasicArrayList__sv_SIZE = jr_str(jr_lit("jls_9d3c6fecc084386a"));
+    0ll;
+}
+def BasicArrayList__initFields(this_v) {
+    BasicArrayList__uset_arrayUtil(this_v, ArrayUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    BasicArrayList__uset_currentIndex(this_v, 0ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def BasicArrayList__init_1(this_v, p_objectArray) {
+    var l_objectArray = p_objectArray;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    BasicArrayList__initFields(this_v);
+    BasicArrayList__uset_objectArray(this_v, l_objectArray);
+    0ll;
+}
+def BasicArrayList__new_1(p_objectArray) {
+    BasicArrayList__clinit();
+    var this_v = jnew(jcid_BasicArrayList, jsize_BasicArrayList);
+    BasicArrayList__init_1(this_v, p_objectArray);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def BasicArrayList__m_addAt_2__pIO(this_v, p_index, p_element) {
+    var l_index = p_index;
+    var l_element = p_element;
+    if (((((((l_index > BasicArrayList__uget_currentIndex(this_v)) ? 1ll : 0ll) != 0ll) || (((l_index < 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        var l_stringBuffer = StringMaker__new_0();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_append_1__hS(l_stringBuffer, jgetf_INDEX_LABEL(CommonLabels__s_getInstance_0()));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_appendint_1__hI(l_stringBuffer, l_index);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_append_1__hS(l_stringBuffer, BasicArrayList__sget_SIZE());
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_appendint_1__hI(l_stringBuffer, BasicArrayList__uget_currentIndex(this_v));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jthrow(IndexOutOfBoundsException__new_1(jm_toString_0(l_stringBuffer)));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    jm_ensureCapacity_1__hI(this_v, ji((BasicArrayList__uget_currentIndex(this_v) + 1ll)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jr_arraycopy(BasicArrayList__uget_objectArray(this_v), l_index, BasicArrayList__uget_objectArray(this_v), ji((l_index + 1ll)), ji((BasicArrayList__uget_currentIndex(this_v) - l_index)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jr_aset(BasicArrayList__uget_objectArray(this_v), l_index, l_element);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    BasicArrayList__uset_currentIndex(this_v, ji((BasicArrayList__uget_currentIndex(this_v) + 1ll)));
+    0ll;
+}
+def BasicArrayList__m_add_1__pO(this_v, p_anyType) {
+    var l_anyType = p_anyType;
+    jm_ensureCapacity_1__hI(this_v, ji((BasicArrayList__uget_currentIndex(this_v) + 1ll)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jr_aset(BasicArrayList__uget_objectArray(this_v), ji((BasicArrayList__uset_currentIndex(this_v, ji((BasicArrayList__uget_currentIndex(this_v) + 1ll))) - 1ll)), l_anyType);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return 1ll;
+    0ll;
+}
+def BasicArrayList__m_removeAt_1__pI(this_v, p_index) {
+    var l_index = p_index;
+    if ((((l_index >= BasicArrayList__uget_currentIndex(this_v)) ? 1ll : 0ll) != 0ll)) {
+        var l_stringBuffer = StringMaker__new_0();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_append_1__hS(l_stringBuffer, jgetf_INDEX_LABEL(CommonLabels__s_getInstance_0()));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_appendint_1__hI(l_stringBuffer, l_index);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_append_1__hS(l_stringBuffer, BasicArrayList__sget_SIZE());
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_appendint_1__hI(l_stringBuffer, BasicArrayList__uget_currentIndex(this_v));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jthrow(IndexOutOfBoundsException__new_1(jm_toString_0(l_stringBuffer)));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    var l_oldValue = jr_aget(BasicArrayList__uget_objectArray(this_v), l_index);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_numMoved = ji((ji((BasicArrayList__uget_currentIndex(this_v) - l_index)) - 1ll));
+    if ((((l_numMoved > 0ll) ? 1ll : 0ll) != 0ll)) {
+        jr_arraycopy(BasicArrayList__uget_objectArray(this_v), ji((l_index + 1ll)), BasicArrayList__uget_objectArray(this_v), l_index, l_numMoved);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    jr_aset(BasicArrayList__uget_objectArray(this_v), BasicArrayList__uset_currentIndex(this_v, ji((BasicArrayList__uget_currentIndex(this_v) - 1ll))), 0ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return l_oldValue;
+    0ll;
+}
+def BasicArrayList__m_remove_1__pO(this_v, p_anyType) {
+    var l_anyType = p_anyType;
+    if ((((l_anyType == 0ll) ? 1ll : 0ll) != 0ll)) {
+        if (true) {
+            var l_index = 0ll;
+            var jfirst_N69308 = 1ll;
+            while (true) {
+                if ((!(jfirst_N69308 != 0ll))) {
+                    l_index = ji((l_index + 1ll));
+                }
+                jfirst_N69308 = 0ll;
+                if ((!(((l_index < BasicArrayList__uget_currentIndex(this_v)) ? 1ll : 0ll) != 0ll))) {
+                    break;
+                }
+                if ((((jr_aget(BasicArrayList__uget_objectArray(this_v), l_index) == 0ll) ? 1ll : 0ll) != 0ll)) {
+                    var l_numMoved = ji((ji((BasicArrayList__uget_currentIndex(this_v) - l_index)) - 1ll));
+                    if ((((l_numMoved > 0ll) ? 1ll : 0ll) != 0ll)) {
+                        jr_arraycopy(BasicArrayList__uget_objectArray(this_v), ji((l_index + 1ll)), BasicArrayList__uget_objectArray(this_v), l_index, l_numMoved);
+                        if ((jexc != 0ll)) {
+                            break;
+                        }
+                    }
+                    jr_aset(BasicArrayList__uget_objectArray(this_v), BasicArrayList__uset_currentIndex(this_v, ji((BasicArrayList__uget_currentIndex(this_v) - 1ll))), 0ll);
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                    return 1ll;
+                }
+            }
+        }
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    } else {
+        if (true) {
+            var l_index = 0ll;
+            var jfirst_N68906 = 1ll;
+            while (true) {
+                if ((!(jfirst_N68906 != 0ll))) {
+                    l_index = ji((l_index + 1ll));
+                }
+                jfirst_N68906 = 0ll;
+                if ((!(((l_index < BasicArrayList__uget_currentIndex(this_v)) ? 1ll : 0ll) != 0ll))) {
+                    break;
+                }
+                if (((((((l_anyType == jr_aget(BasicArrayList__uget_objectArray(this_v), l_index)) ? 1ll : 0ll) != 0ll) || (jm_equals_1__hO(l_anyType, jr_aget(BasicArrayList__uget_objectArray(this_v), l_index)) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+                    var l_numMoved = ji((ji((BasicArrayList__uget_currentIndex(this_v) - l_index)) - 1ll));
+                    if ((((l_numMoved > 0ll) ? 1ll : 0ll) != 0ll)) {
+                        jr_arraycopy(BasicArrayList__uget_objectArray(this_v), ji((l_index + 1ll)), BasicArrayList__uget_objectArray(this_v), l_index, l_numMoved);
+                        if ((jexc != 0ll)) {
+                            break;
+                        }
+                    }
+                    jr_aset(BasicArrayList__uget_objectArray(this_v), BasicArrayList__uset_currentIndex(this_v, ji((BasicArrayList__uget_currentIndex(this_v) - 1ll))), 0ll);
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                    return 1ll;
+                }
+            }
+        }
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    return 0ll;
+    0ll;
+}
+def BasicArrayList__m_removeAll2_1__pO(this_v, p_list) {
+    var l_list = p_list;
+    var l_result = 1ll;
+    var l_size = jm_size_0(l_list);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if (true) {
+        var l_index = 0ll;
+        var jfirst_N69795 = 1ll;
+        while (true) {
+            if ((!(jfirst_N69795 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N69795 = 0ll;
+            if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            if ((jm_remove_1__hO(this_v, jm_get_1__hI(l_list, l_index)) != 0ll)) {
+            } else {
+                l_result = 0ll;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return l_result;
+    0ll;
+}
+def BasicArrayList__m_addAll2_1__pO(this_v, p_list) {
+    var l_list = p_list;
+    jm_ensureCapacity_1__hU(this_v, ji((BasicArrayList__uget_currentIndex(this_v) + jgetf_currentIndex(l_list))));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_listSize = jgetf_currentIndex(l_list);
+    if (true) {
+        var l_index = 0ll;
+        var jfirst_N70110 = 1ll;
+        while (true) {
+            if ((!(jfirst_N70110 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N70110 = 0ll;
+            if ((!(((l_index < l_listSize) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            jr_aset(BasicArrayList__uget_objectArray(this_v), ji((BasicArrayList__uset_currentIndex(this_v, ji((BasicArrayList__uget_currentIndex(this_v) + 1ll))) - 1ll)), jr_aget(jgetf_objectArray(l_list), l_index));
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return 1ll;
+    0ll;
+}
+def BasicArrayList__m_addAllList_1__pO(this_v, p_list) {
+    var l_list = p_list;
+    var l_newObjectArray = jm_toArray_0(l_list);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return jm_addAll_1__hA(this_v, l_newObjectArray);
+    0ll;
+}
+def BasicArrayList__m_addAll_1__pA(this_v, p_newObjectArray) {
+    var l_newObjectArray = p_newObjectArray;
+    var l_numSize = jr_alen(l_newObjectArray);
+    jm_ensureCapacity_1__hI(this_v, ji((BasicArrayList__uget_currentIndex(this_v) + l_numSize)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jr_arraycopy(l_newObjectArray, 0ll, BasicArrayList__uget_objectArray(this_v), BasicArrayList__uget_currentIndex(this_v), l_numSize);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    BasicArrayList__uset_currentIndex(this_v, ji((BasicArrayList__uget_currentIndex(this_v) + l_numSize)));
+    return ((l_numSize != 0ll) ? 1ll : 0ll);
+    0ll;
+}
+def BasicArrayList__m_ensureCapacity_1__pI(this_v, p_minSize) {
+    var l_minSize = p_minSize;
+    var l_oldCapacity = jr_alen(BasicArrayList__uget_objectArray(this_v));
+    if ((((l_minSize > l_oldCapacity) ? 1ll : 0ll) != 0ll)) {
+        var l_newCapacity = ji(((jishr((ji((l_oldCapacity * 3ll))), 1ll)) + 1ll));
+        if ((((l_newCapacity < l_minSize) ? 1ll : 0ll) != 0ll)) {
+            l_newCapacity = l_minSize;
+        }
+        BasicArrayList__uset_objectArray(this_v, jm_copyOf_2__hAI(BasicArrayList__uget_arrayUtil(this_v), BasicArrayList__uget_objectArray(this_v), l_newCapacity));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+def BasicArrayList__m_trimToSize_0(this_v) {
+    var l_oldCapacity = jr_alen(BasicArrayList__uget_objectArray(this_v));
+    if ((((BasicArrayList__uget_currentIndex(this_v) < l_oldCapacity) ? 1ll : 0ll) != 0ll)) {
+        BasicArrayList__uset_objectArray(this_v, jm_copyOf_2__hAI(BasicArrayList__uget_arrayUtil(this_v), BasicArrayList__uget_objectArray(this_v), BasicArrayList__uget_currentIndex(this_v)));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+def BasicArrayList__m_indexOf_1__pO(this_v, p_anyType) {
+    var l_anyType = p_anyType;
+    if ((((l_anyType == 0ll) ? 1ll : 0ll) != 0ll)) {
+        if (true) {
+            var l_i = 0ll;
+            var jfirst_N71421 = 1ll;
+            while (true) {
+                if ((!(jfirst_N71421 != 0ll))) {
+                    l_i = ji((l_i + 1ll));
+                }
+                jfirst_N71421 = 0ll;
+                if ((!(((l_i < BasicArrayList__uget_currentIndex(this_v)) ? 1ll : 0ll) != 0ll))) {
+                    break;
+                }
+                if ((((jr_aget(BasicArrayList__uget_objectArray(this_v), l_i) == 0ll) ? 1ll : 0ll) != 0ll)) {
+                    return l_i;
+                }
+            }
+        }
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    } else {
+        if (true) {
+            var l_i = 0ll;
+            var jfirst_N71272 = 1ll;
+            while (true) {
+                if ((!(jfirst_N71272 != 0ll))) {
+                    l_i = ji((l_i + 1ll));
+                }
+                jfirst_N71272 = 0ll;
+                if ((!(((l_i < BasicArrayList__uget_currentIndex(this_v)) ? 1ll : 0ll) != 0ll))) {
+                    break;
+                }
+                if ((jm_equals_1__hO(l_anyType, jr_aget(BasicArrayList__uget_objectArray(this_v), l_i)) != 0ll)) {
+                    return l_i;
+                }
+            }
+        }
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    return ((0ll - 1ll));
+    0ll;
+}
+def BasicArrayList__m_lastIndexOf_1__pO(this_v, p_anyType) {
+    var l_anyType = p_anyType;
+    if ((((l_anyType == 0ll) ? 1ll : 0ll) != 0ll)) {
+        if (true) {
+            var l_i = ji((BasicArrayList__uget_currentIndex(this_v) - 1ll));
+            var jfirst_N71814 = 1ll;
+            while (true) {
+                if ((!(jfirst_N71814 != 0ll))) {
+                    l_i = ji((l_i - 1ll));
+                }
+                jfirst_N71814 = 0ll;
+                if ((!(((l_i >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                    break;
+                }
+                if ((((jr_aget(BasicArrayList__uget_objectArray(this_v), l_i) == 0ll) ? 1ll : 0ll) != 0ll)) {
+                    return l_i;
+                }
+            }
+        }
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    } else {
+        if (true) {
+            var l_i = ji((BasicArrayList__uget_currentIndex(this_v) - 1ll));
+            var jfirst_N71656 = 1ll;
+            while (true) {
+                if ((!(jfirst_N71656 != 0ll))) {
+                    l_i = ji((l_i - 1ll));
+                }
+                jfirst_N71656 = 0ll;
+                if ((!(((l_i >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                    break;
+                }
+                if ((jm_equals_1__hO(l_anyType, jr_aget(BasicArrayList__uget_objectArray(this_v), l_i)) != 0ll)) {
+                    return l_i;
+                }
+            }
+        }
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    return ((0ll - 1ll));
+    0ll;
+}
+def BasicArrayList__m_get_1__pI(this_v, p_index) {
+    var l_index = p_index;
+    if ((((l_index >= BasicArrayList__uget_currentIndex(this_v)) ? 1ll : 0ll) != 0ll)) {
+        var l_stringBuffer = StringMaker__new_0();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_append_1__hS(l_stringBuffer, jgetf_INDEX_LABEL(CommonLabels__s_getInstance_0()));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_appendint_1__hI(l_stringBuffer, l_index);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_append_1__hS(l_stringBuffer, BasicArrayList__sget_SIZE());
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_appendint_1__hI(l_stringBuffer, BasicArrayList__uget_currentIndex(this_v));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jthrow(IndexOutOfBoundsException__new_1(jm_toString_0(l_stringBuffer)));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    return jr_aget(BasicArrayList__uget_objectArray(this_v), l_index);
+    0ll;
+}
+def BasicArrayList__m_set_2__pIO(this_v, p_index, p_element) {
+    var l_index = p_index;
+    var l_element = p_element;
+    if ((((l_index >= BasicArrayList__uget_currentIndex(this_v)) ? 1ll : 0ll) != 0ll)) {
+        var l_stringBuffer = StringMaker__new_0();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_append_1__hS(l_stringBuffer, jgetf_INDEX_LABEL(CommonLabels__s_getInstance_0()));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_appendint_1__hI(l_stringBuffer, l_index);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_append_1__hS(l_stringBuffer, BasicArrayList__sget_SIZE());
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_appendint_1__hI(l_stringBuffer, BasicArrayList__uget_currentIndex(this_v));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jthrow(IndexOutOfBoundsException__new_1(jm_toString_0(l_stringBuffer)));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    var l_oldValue = jr_aget(BasicArrayList__uget_objectArray(this_v), l_index);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jr_aset(BasicArrayList__uget_objectArray(this_v), l_index, l_element);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return l_oldValue;
+    0ll;
+}
+def BasicArrayList__m_clear_0(this_v) {
+    if (true) {
+        var l_i = 0ll;
+        var jfirst_N72856 = 1ll;
+        while (true) {
+            if ((!(jfirst_N72856 != 0ll))) {
+                l_i = ji((l_i + 1ll));
+            }
+            jfirst_N72856 = 0ll;
+            if ((!(((l_i < BasicArrayList__uget_currentIndex(this_v)) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            jr_aset(BasicArrayList__uget_objectArray(this_v), l_i, 0ll);
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    BasicArrayList__uset_currentIndex(this_v, 0ll);
+    0ll;
+}
+def BasicArrayList__m_size_0(this_v) {
+    return BasicArrayList__uget_currentIndex(this_v);
+    0ll;
+}
+def BasicArrayList__m_isEmpty_0(this_v) {
+    return ((BasicArrayList__uget_currentIndex(this_v) == 0ll) ? 1ll : 0ll);
+    0ll;
+}
+def BasicArrayList__m_contains_1__pO(this_v, p_anyType) {
+    var l_anyType = p_anyType;
+    return ((jm_indexOf_1__hO(this_v, l_anyType) >= 0ll) ? 1ll : 0ll);
+    0ll;
+}
+def BasicArrayList__m_toArray_0(this_v) {
+    return jm_copyOf_2__hAI(BasicArrayList__uget_arrayUtil(this_v), BasicArrayList__uget_objectArray(this_v), BasicArrayList__uget_currentIndex(this_v));
+    0ll;
+}
+def BasicArrayList__m_toArrayType_1__pA(this_v, p_objectArray) {
+    var l_objectArray = p_objectArray;
+    if ((((jr_alen(l_objectArray) < BasicArrayList__uget_currentIndex(this_v)) ? 1ll : 0ll) != 0ll)) {
+        return jm_copyOfType_3__hAIU(BasicArrayList__uget_arrayUtil(this_v), BasicArrayList__uget_objectArray(this_v), BasicArrayList__uget_currentIndex(this_v), jr_classNameOf(l_objectArray));
+    }
+    jr_arraycopy(BasicArrayList__uget_objectArray(this_v), 0ll, l_objectArray, 0ll, BasicArrayList__uget_currentIndex(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((jr_alen(l_objectArray) > BasicArrayList__uget_currentIndex(this_v)) ? 1ll : 0ll) != 0ll)) {
+        jr_aset(l_objectArray, BasicArrayList__uget_currentIndex(this_v), 0ll);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    return l_objectArray;
+    0ll;
+}
+def BasicArrayList__m_clone_0(this_v) {
+    var l_size = jm_size_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_list = BasicArrayListS__new_1(l_size);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_anyType = 0ll;
+    if (true) {
+        var l_index = 0ll;
+        var jfirst_N73795 = 1ll;
+        while (true) {
+            if ((!(jfirst_N73795 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N73795 = 0ll;
+            if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            l_anyType = jr_aget(BasicArrayList__uget_objectArray(this_v), l_index);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_add_1__hO(l_list, l_anyType);
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return l_list;
+    0ll;
+}
+def BasicArrayList__m_toString_0(this_v) {
+    var l_COMMA_SEP = jgetf_COMMA_SEP(CommonSeps__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_stringBuffer = StringMaker__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if (true) {
+        var l_index = 0ll;
+        var jfirst_N74097 = 1ll;
+        while (true) {
+            if ((!(jfirst_N74097 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N74097 = 0ll;
+            if ((!(((l_index < BasicArrayList__uget_currentIndex(this_v)) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, jm_toString_0(jr_aget(BasicArrayList__uget_objectArray(this_v), l_index)));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, l_COMMA_SEP);
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return jm_toString_0(l_stringBuffer);
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_9d3c6fecc084386a"] = [44, 32, 83, 105, 122, 101, 58, 32];
+

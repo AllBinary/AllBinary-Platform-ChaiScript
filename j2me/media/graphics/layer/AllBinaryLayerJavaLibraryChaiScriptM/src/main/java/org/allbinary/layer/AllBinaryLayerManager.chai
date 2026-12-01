@@ -1,0 +1,262 @@
+//
+// * 
+// * AllBinary Open License Version 1 
+// * Copyright (c) 2011 AllBinary 
+// *  
+// * By agreeing to this license you and any business entity you represent are 
+// * legally bound to the AllBinary Open License Version 1 legal agreement. 
+// *  
+// * You may obtain the AllBinary Open License Version 1 legal agreement from 
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+// *  
+// * Created By: Travis Berthelot 
+// *   
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.layer
+// jclass AllBinaryLayerManager extends LayerManager
+// jfield AllBinaryLayerManager layerManagerEventHandler createLayerManagerEvent deleteLayerManagerEvent basicLayerProcessorArray
+global AllBinaryLayerManager__sinit = 0ll;
+def AllBinaryLayerManager__clinit() {
+    if ((AllBinaryLayerManager__sinit != 0ll)) {
+        return 0ll;
+    }
+    AllBinaryLayerManager__sinit = 1ll;
+    LayerManager__clinit();
+    0ll;
+}
+def AllBinaryLayerManager__initFields(this_v) {
+    AllBinaryLayerManager__uset_layerManagerEventHandler(this_v, LayerManagerEventHandler__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    AllBinaryLayerManager__uset_createLayerManagerEvent(this_v, LayerManagerEvent__new_2(this_v, jgetf_CREATE(AllBinaryLayerManager__uget_layerManagerEventHandler(this_v))));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    AllBinaryLayerManager__uset_deleteLayerManagerEvent(this_v, LayerManagerEvent__new_2(this_v, jgetf_DELETE(AllBinaryLayerManager__uget_layerManagerEventHandler(this_v))));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    AllBinaryLayerManager__uset_basicLayerProcessorArray(this_v, jr_newArray(0ll));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def AllBinaryLayerManager__init_0(this_v) {
+    LayerManager__init_1(this_v, LayerManagerNoDebug__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    AllBinaryLayerManager__initFields(this_v);
+    0ll;
+}
+def AllBinaryLayerManager__new_0() {
+    AllBinaryLayerManager__clinit();
+    var this_v = jnew(jcid_AllBinaryLayerManager, jsize_AllBinaryLayerManager);
+    AllBinaryLayerManager__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def AllBinaryLayerManager__m_getLayerProcessorArray_0(this_v) {
+    return AllBinaryLayerManager__uget_basicLayerProcessorArray(this_v);
+    0ll;
+}
+def AllBinaryLayerManager__m_setLayerProcessorArray_1__pA(this_v, p_layerProcessorArray) {
+    var l_layerProcessorArray = p_layerProcessorArray;
+    AllBinaryLayerManager__uset_basicLayerProcessorArray(this_v, l_layerProcessorArray);
+    0ll;
+}
+def AllBinaryLayerManager__m_log_0(this_v) {
+    var l_size = jr_alen(AllBinaryLayerManager__uget_basicLayerProcessorArray(this_v));
+    if (true) {
+        var l_index = 0ll;
+        var jfirst_N70008 = 1ll;
+        while (true) {
+            if ((!(jfirst_N70008 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N70008 = 0ll;
+            if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            var l_layerProcessorInterface = jr_aget(AllBinaryLayerManager__uget_basicLayerProcessorArray(this_v), l_index);
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def AllBinaryLayerManager__m_append_1__pO(this_v, p_layerInterface) {
+    var l_layerInterface = p_layerInterface;
+    if ((jnot(jm_contains_1__hO(this_v, l_layerInterface)) != 0ll)) {
+        jm_appendProcessors_1__hO(this_v, l_layerInterface);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        LayerManager__m_append_1__hO(this_v, l_layerInterface);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+def AllBinaryLayerManager__m_appendAt_2__pOI(this_v, p_layerInterface, p_index) {
+    var l_layerInterface = p_layerInterface;
+    var l_index = p_index;
+    if ((jnot(jm_contains_1__hO(this_v, l_layerInterface)) != 0ll)) {
+        jm_appendProcessors_1__hO(this_v, l_layerInterface);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        LayerManager__m_appendAt_2__hOI(this_v, l_layerInterface, l_index);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+def AllBinaryLayerManager__m_appendProcessors_1__pO(this_v, p_layerInterface) {
+    var l_layerInterface = p_layerInterface;
+    jm_setLayerInterface_1__hO(AllBinaryLayerManager__uget_createLayerManagerEvent(this_v), l_layerInterface);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_fireEvent_1__hO(AllBinaryLayerManager__uget_layerManagerEventHandler(this_v), AllBinaryLayerManager__uget_createLayerManagerEvent(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_layerProcessorInterface = 0ll;
+    if (true) {
+        var l_index = [jr_alen(AllBinaryLayerManager__uget_basicLayerProcessorArray(this_v))];
+        var jfirst_N70619 = 1ll;
+        while (true) {
+            jfirst_N70619 = 0ll;
+            if ((!(((jr_predec(l_index) >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            l_layerProcessorInterface = jr_aget(AllBinaryLayerManager__uget_basicLayerProcessorArray(this_v), l_index[0]);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            if ((jm_isProcessorLayer_1__hO(l_layerProcessorInterface, l_layerInterface) != 0ll)) {
+                jm_append_1__hO(jm_getLayerManager_0(l_layerProcessorInterface), l_layerInterface);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def AllBinaryLayerManager__m_remove_1__pO(this_v, p_layerInterface) {
+    var l_layerInterface = p_layerInterface;
+    jm_setLayerInterface_1__hO(AllBinaryLayerManager__uget_deleteLayerManagerEvent(this_v), l_layerInterface);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_fireDeleteEvent_1__hO(AllBinaryLayerManager__uget_layerManagerEventHandler(this_v), AllBinaryLayerManager__uget_deleteLayerManagerEvent(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_layerProcessorInterface = 0ll;
+    if (true) {
+        var l_index = [jr_alen(AllBinaryLayerManager__uget_basicLayerProcessorArray(this_v))];
+        var jfirst_N70987 = 1ll;
+        while (true) {
+            jfirst_N70987 = 0ll;
+            if ((!(((jr_predec(l_index) >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            l_layerProcessorInterface = jr_aget(AllBinaryLayerManager__uget_basicLayerProcessorArray(this_v), l_index[0]);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_remove_1__hO(jm_getLayerManager_0(l_layerProcessorInterface), l_layerInterface);
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    LayerManager__m_remove_1__hO(this_v, l_layerInterface);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def AllBinaryLayerManager__m_process_0(this_v) {
+    var l_layerProcessorInterface = 0ll;
+    var l_size = jr_alen(AllBinaryLayerManager__uget_basicLayerProcessorArray(this_v));
+    if (true) {
+        var l_index = 0ll;
+        var jfirst_N71317 = 1ll;
+        while (true) {
+            if ((!(jfirst_N71317 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N71317 = 0ll;
+            if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            l_layerProcessorInterface = jr_aget(AllBinaryLayerManager__uget_basicLayerProcessorArray(this_v), l_index);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_process_1__hO(l_layerProcessorInterface, this_v);
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def AllBinaryLayerManager__m_cleanup_0(this_v) {
+    var l_layerProcessorInterface = 0ll;
+    var l_size = jr_alen(AllBinaryLayerManager__uget_basicLayerProcessorArray(this_v));
+    if (true) {
+        var l_index = 0ll;
+        var jfirst_N71574 = 1ll;
+        while (true) {
+            if ((!(jfirst_N71574 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N71574 = 0ll;
+            if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            l_layerProcessorInterface = jr_aget(AllBinaryLayerManager__uget_basicLayerProcessorArray(this_v), l_index);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_cleanup_0(jm_getLayerManager_0(l_layerProcessorInterface));
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    LayerManager__m_cleanup_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+

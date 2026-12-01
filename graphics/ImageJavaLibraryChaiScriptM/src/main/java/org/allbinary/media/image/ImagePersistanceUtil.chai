@@ -1,0 +1,241 @@
+//
+// * 
+// * To change this license header, choose License Headers in Project Properties. 
+// * To change this template file, choose Tools | Templates 
+// * and open the template in the editor.  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.media.image
+// jclass ImagePersistanceUtil extends Object
+// jfield ImagePersistanceUtil logUtil commonStrings
+global ImagePersistanceUtil__sinit = 0ll;
+global ImagePersistanceUtil__sv_instance = 0ll;
+def ImagePersistanceUtil__sget_instance() {
+    ImagePersistanceUtil__clinit();
+    ImagePersistanceUtil__sv_instance;
+}
+def ImagePersistanceUtil__sset_instance(v) {
+    ImagePersistanceUtil__clinit();
+    ImagePersistanceUtil__sv_instance = v;
+    v;
+}
+def ImagePersistanceUtil__clinit() {
+    if ((ImagePersistanceUtil__sinit != 0ll)) {
+        return 0ll;
+    }
+    ImagePersistanceUtil__sinit = 1ll;
+    Object__clinit();
+    ImagePersistanceUtil__sv_instance = ImagePersistanceUtil__new_0();
+    0ll;
+}
+def ImagePersistanceUtil__initFields(this_v) {
+    ImagePersistanceUtil__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    ImagePersistanceUtil__uset_commonStrings(this_v, CommonStrings__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def ImagePersistanceUtil__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    ImagePersistanceUtil__initFields(this_v);
+}
+def ImagePersistanceUtil__new_0() {
+    ImagePersistanceUtil__clinit();
+    var this_v = jnew(jcid_ImagePersistanceUtil, jsize_ImagePersistanceUtil);
+    ImagePersistanceUtil__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def ImagePersistanceUtil__s_getInstance_0() {
+    ImagePersistanceUtil__clinit();
+    return ImagePersistanceUtil__sget_instance();
+    0ll;
+}
+def ImagePersistanceUtil__m_saveWithBatik_2__pOO(this_v, p_file, p_bufferedImage) {
+    var l_file = p_file;
+    var l_bufferedImage = p_bufferedImage;
+    var l_batikPNGImageWriter = PNGImageWriter__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_fileOutputStream = AbFileOutputStream__s_createFromAbFile_1__hO(l_file);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    while (true) {
+        jm_writeImage_2__hOO(l_batikPNGImageWriter, l_bufferedImage, l_fileOutputStream);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        break;
+    }
+    if (true) {
+        var jsave_N69321 = jexc;
+        jexc = 0ll;
+        jm_flush_0(l_fileOutputStream);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_close_1__hO(StreamUtil__s_getInstance_0(), l_fileOutputStream);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        if ((jexc == 0ll)) {
+            jexc = jsave_N69321;
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_putF_3__hSOS(ImagePersistanceUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_22a7280741b2877f")), jm_getAbsolutePath_0(l_file)), this_v, jgetf_SAVE(ImagePersistanceUtil__uget_commonStrings(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def ImagePersistanceUtil__m_saveWithImageIO_2__pSO(this_v, p_filePath, p_bufferedImage) {
+    var l_filePath = p_filePath;
+    var l_bufferedImage = p_bufferedImage;
+    jm_saveWithImageIO_2__hOO(this_v, File__new_1(l_filePath), l_bufferedImage);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def ImagePersistanceUtil__m_saveWithImageIO_2__pOO(this_v, p_file, p_bufferedImage) {
+    var l_file = p_file;
+    var l_bufferedImage = p_bufferedImage;
+    var l_writer = 0ll;
+    var l_ios = 0ll;
+    while (true) {
+        var l_iter = ImageIO__s_getImageWritersByFormatName_1__hS(jr_str(jr_lit("jls_056c0063afdc5546")));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        if ((jnot(jm_hasNext_0(l_iter)) != 0ll)) {
+            jm_putF_3__hSOS(ImagePersistanceUtil__uget_logUtil(this_v), jr_str(jr_lit("jls_bbacf508bb2d4ce7")), this_v, jgetf_SAVE(ImagePersistanceUtil__uget_commonStrings(this_v)));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            return 0ll;
+        }
+        l_writer = jm_next_0(l_iter);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        l_ios = ImageIO__s_createImageOutputStream_1__hO(l_file);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_setOutput_1__hO(l_writer, l_ios);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_iwp = jm_getDefaultWriteParam_0(l_writer);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_setCompressionMode_1__hU(l_iwp, ImageWriteParam__sget_MODE_EXPLICIT());
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_setCompressionQuality_1__hD(l_iwp, jdl_3fee666666666666);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_write_3__hNOO(l_writer, 0ll, IIOImage__new_3(l_bufferedImage, 0ll, 0ll), l_iwp);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_putF_3__hSOS(ImagePersistanceUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_22a7280741b2877f")), jm_getAbsolutePath_0(l_file)), this_v, jgetf_SAVE(ImagePersistanceUtil__uget_commonStrings(this_v)));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        jm_put_4__hSOSU(ImagePersistanceUtil__uget_logUtil(this_v), jgetf_EXCEPTION(ImagePersistanceUtil__uget_commonStrings(this_v)), this_v, jgetf_SAVE(ImagePersistanceUtil__uget_commonStrings(this_v)), l_e);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    if (true) {
+        var jsave_N69786 = jexc;
+        jexc = 0ll;
+        while (true) {
+            if ((((l_ios != 0ll) ? 1ll : 0ll) != 0ll)) {
+                jm_flush_0(l_ios);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                while (true) {
+                    if ((((l_ios != 0ll) ? 1ll : 0ll) != 0ll)) {
+                        jm_putF_3__hSOS(ImagePersistanceUtil__uget_logUtil(this_v), jm_toString_0(l_ios), l_ios, jgetf_CLOSE(ImagePersistanceUtil__uget_commonStrings(this_v)));
+                        if ((jexc != 0ll)) {
+                            break;
+                        }
+                        jm_close_0(l_ios);
+                        if ((jexc != 0ll)) {
+                            break;
+                        }
+                    }
+                    break;
+                }
+                if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+                    var l_e = jexc;
+                    jexc = 0ll;
+                    jm_put_4__hSOSU(ImagePersistanceUtil__uget_logUtil(this_v), jgetf_EXCEPTION(ImagePersistanceUtil__uget_commonStrings(this_v)), l_ios, jgetf_CLOSE(ImagePersistanceUtil__uget_commonStrings(this_v)), l_e);
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                }
+                if ((jexc != 0ll)) {
+                    break;
+                }
+            }
+            if ((((l_writer != 0ll) ? 1ll : 0ll) != 0ll)) {
+                jm_dispose_0(l_writer);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+            }
+            break;
+        }
+        if (((jexc != 0ll) && ((jr_catch(jcid_IOException)) != 0ll))) {
+            var l_e2 = jexc;
+            jexc = 0ll;
+            jm_put_4__hSOSU(ImagePersistanceUtil__uget_logUtil(this_v), jgetf_EXCEPTION(ImagePersistanceUtil__uget_commonStrings(this_v)), this_v, jgetf_SAVE(ImagePersistanceUtil__uget_commonStrings(this_v)), l_e2);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        if ((jexc == 0ll)) {
+            jexc = jsave_N69786;
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+// The double literals of this file (exact IEEE bits)
+global jdl_3fee666666666666 = jx_bitsd(4606732058837280358ll);
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_22a7280741b2877f"] = [87, 114, 111, 116, 101, 32, 73, 109, 97, 103, 101, 58, 32];
+jlsc["jls_056c0063afdc5546"] = [106, 112, 101, 103];
+jlsc["jls_bbacf508bb2d4ce7"] = [85, 110, 97, 98, 108, 101, 32, 116, 111, 32, 115, 97, 118, 101, 32, 105, 109, 97, 103, 101, 32, 116, 111, 32, 106, 112, 101, 103, 32, 102, 105, 108, 101, 32, 116, 121, 112, 101, 46];
+

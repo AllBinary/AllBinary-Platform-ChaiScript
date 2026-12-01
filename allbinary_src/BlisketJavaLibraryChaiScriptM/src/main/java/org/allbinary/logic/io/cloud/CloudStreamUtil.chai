@@ -1,0 +1,151 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.logic.io
+// jclass CloudStreamUtil extends Object
+// jfield CloudStreamUtil logUtil
+global CloudStreamUtil__sinit = 0ll;
+global CloudStreamUtil__sv_instance = 0ll;
+def CloudStreamUtil__sget_instance() {
+    CloudStreamUtil__clinit();
+    CloudStreamUtil__sv_instance;
+}
+def CloudStreamUtil__sset_instance(v) {
+    CloudStreamUtil__clinit();
+    CloudStreamUtil__sv_instance = v;
+    v;
+}
+def CloudStreamUtil__clinit() {
+    if ((CloudStreamUtil__sinit != 0ll)) {
+        return 0ll;
+    }
+    CloudStreamUtil__sinit = 1ll;
+    Object__clinit();
+    CloudStreamUtil__sv_instance = CloudStreamUtil__new_0();
+    0ll;
+}
+def CloudStreamUtil__initFields(this_v) {
+    CloudStreamUtil__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def CloudStreamUtil__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    CloudStreamUtil__initFields(this_v);
+}
+def CloudStreamUtil__new_0() {
+    CloudStreamUtil__clinit();
+    var this_v = jnew(jcid_CloudStreamUtil, jsize_CloudStreamUtil);
+    CloudStreamUtil__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def CloudStreamUtil__s_getInstance_0() {
+    CloudStreamUtil__clinit();
+    return CloudStreamUtil__sget_instance();
+    0ll;
+}
+def CloudStreamUtil__m_getFile_1__pO(this_v, p_file) {
+    var l_file = p_file;
+    var l_inputStream = AbFileInputStream__s_createFromAbFile_1__hO(l_file);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_available = jm_available_0(l_inputStream);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((l_available > 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            jm_putF_3__hSOS(CloudStreamUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_49d46e07f69e2972")), jr_strOfLong(l_available)), this_v, jr_str(jr_lit("jls_d391f95661861f72")));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
+    }
+    return l_inputStream;
+    0ll;
+}
+def CloudStreamUtil__m_getFileAnyWhere_1__pO(this_v, p_file) {
+    var l_file = p_file;
+    var l_inputStream = AbFileLocalInputStream__new_1(l_file);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_available = jm_available_0(l_inputStream);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((l_available > 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            jm_putF_3__hSOS(CloudStreamUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_31f5bf04f3110efc")), jr_strOfLong(l_available)), this_v, jr_str(jr_lit("jls_d391f95661861f72")));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
+    } else {
+        l_inputStream = AbFileInputStream__s_createFromAbFile_1__hO(l_file);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        l_available = jm_available_0(l_inputStream);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        if ((((l_available > 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+                jm_putF_3__hSOS(CloudStreamUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_49d46e07f69e2972")), jr_strOfLong(l_available)), this_v, jr_str(jr_lit("jls_d391f95661861f72")));
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
+            }
+        }
+    }
+    return l_inputStream;
+    0ll;
+}
+def CloudStreamUtil__m_getFileLocal_1__pO(this_v, p_file) {
+    var l_file = p_file;
+    var l_inputStream = AbFileLocalInputStream__new_1(l_file);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_available = jm_available_0(l_inputStream);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((l_available > 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            jm_putF_3__hSOS(CloudStreamUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_31f5bf04f3110efc")), jr_strOfLong(l_available)), this_v, jr_str(jr_lit("jls_d391f95661861f72")));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
+    }
+    return l_inputStream;
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_49d46e07f69e2972"] = [67, 108, 111, 117, 100, 32, 70, 105, 108, 101, 32, 66, 121, 116, 101, 115, 58, 32];
+jlsc["jls_d391f95661861f72"] = [112, 114, 111, 99, 101, 115, 115, 82, 101, 113, 117, 101, 115, 116, 40, 41];
+jlsc["jls_31f5bf04f3110efc"] = [76, 111, 99, 97, 108, 32, 70, 105, 108, 101, 32, 66, 121, 116, 101, 115, 58, 32];
+

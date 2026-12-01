@@ -1,0 +1,141 @@
+//
+// * 
+// * AllBinary Open License Version 1 
+// * Copyright (c) 2002 AllBinary 
+// *  
+// * By agreeing to this license you and any business entity you represent are 
+// * legally bound to the AllBinary Open License Version 1 legal agreement. 
+// *  
+// * You may obtain the AllBinary Open License Version 1 legal agreement from 
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+// *  
+// * Created By: Travis Berthelot  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.input.form
+// jclass BuildingAdvancedRTSFormInput extends BuildingRTSFormInput
+// jfield BuildingAdvancedRTSFormInput atLeastOneHouseGameNotificationEvent BUILD_BUILDING_RTS_LAYER_EVENT
+global BuildingAdvancedRTSFormInput__sinit = 0ll;
+def BuildingAdvancedRTSFormInput__clinit() {
+    if ((BuildingAdvancedRTSFormInput__sinit != 0ll)) {
+        return 0ll;
+    }
+    BuildingAdvancedRTSFormInput__sinit = 1ll;
+    BuildingRTSFormInput__clinit();
+    0ll;
+}
+def BuildingAdvancedRTSFormInput__initFields(this_v) {
+    BuildingAdvancedRTSFormInput__uset_BUILD_BUILDING_RTS_LAYER_EVENT(this_v, RTSLayerEvent__new_1(NullPathFindingLayer__sget_NULL_PATH_FINDING_LAYER()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def BuildingAdvancedRTSFormInput__init_2(this_v, p_groupInterface, p_isUnitProducer) {
+    var l_groupInterface = p_groupInterface;
+    var l_isUnitProducer = p_isUnitProducer;
+    BuildingRTSFormInput__init_2(this_v, l_groupInterface, l_isUnitProducer);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    BuildingAdvancedRTSFormInput__initFields(this_v);
+    var l_basicColorFactory = BasicColorFactory__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    BuildingAdvancedRTSFormInput__uset_atLeastOneHouseGameNotificationEvent(this_v, GameNotificationEvent__new_5(this_v, jr_str(jr_lit("jls_537cb83aba3ecbb0")), jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 2ll), jgetf_WHITE(l_basicColorFactory), jgetf_FALSE(BooleanFactory__s_getInstance_0())));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def BuildingAdvancedRTSFormInput__new_2(p_groupInterface, p_isUnitProducer) {
+    BuildingAdvancedRTSFormInput__clinit();
+    var this_v = jnew(jcid_BuildingAdvancedRTSFormInput, jsize_BuildingAdvancedRTSFormInput);
+    BuildingAdvancedRTSFormInput__init_2(this_v, p_groupInterface, p_isUnitProducer);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def BuildingAdvancedRTSFormInput__m_setAllBinaryGameLayerManager_1__pO(this_v, p_allBinaryGameLayerManager) {
+    var l_allBinaryGameLayerManager = p_allBinaryGameLayerManager;
+    BuildingRTSFormInput__m_setAllBinaryGameLayerManager_1__hO(this_v, l_allBinaryGameLayerManager);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_geographicMapCompositeInterface = l_allBinaryGameLayerManager;
+    var l_geographicMapInterface = jr_aget(jm_getGeographicMapInterface_0(l_geographicMapCompositeInterface), 0ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_setBasicColorP_1__hU(BuildingAdvancedRTSFormInput__uget_atLeastOneHouseGameNotificationEvent(this_v), jm_getForegroundBasicColor_0(l_geographicMapInterface));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def BuildingAdvancedRTSFormInput__m_isPositionBlocked_0(this_v) {
+    if (((((jm_isCellPositionWithDrop_1__hU(DropCellPositionHistory__s_getInstance_0(), jm_getSelectedGeographicCellPosition_0(this_v)) != 0ll) || (jm_isCellPositionWithDrop_1__hU(WaypointCellPositionHistory__s_getInstance_0(), jm_getSelectedGeographicCellPosition_0(this_v)) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        return 1ll;
+    } else {
+        return 0ll;
+    }
+    0ll;
+}
+def BuildingAdvancedRTSFormInput__m_isBuildAttemptValid_2__pOO(this_v, p_rtsPlayerLayerInterface, p_layerInterface) {
+    var l_rtsPlayerLayerInterface = p_rtsPlayerLayerInterface;
+    var l_layerInterface = p_layerInterface;
+    var l_advancedRTSPlayerLayerInterface = l_rtsPlayerLayerInterface;
+    var l_advancedPlayerOwnedRTSLayers = jm_getAdvancedPlayerOwnedRTSLayers_0(l_advancedRTSPlayerLayerInterface);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_totalHouses = jm_size_0(jm_getHouseList_0(l_advancedPlayerOwnedRTSLayers));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if (((((((l_totalHouses < 1ll) ? 1ll : 0ll) != 0ll) && (((jm_indexOf_1__hS(jm_getName_0(l_layerInterface), jr_str(jr_lit("jls_a98903ce33b8975e"))) < 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        jm_add_1__hU(l_rtsPlayerLayerInterface, ErrorSound__s_getInstance_0());
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        if ((jnot(jm_implmentsArtificialIntelligenceCompositeInterface_0(l_rtsPlayerLayerInterface)) != 0ll)) {
+            jm_fireEvent_1__hO(GameNotificationEventHandler__s_getInstance_0(), BuildingAdvancedRTSFormInput__uget_atLeastOneHouseGameNotificationEvent(this_v));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
+        return 0ll;
+    }
+    return BuildingRTSFormInput__m_isBuildAttemptValid_2__hOO(this_v, l_rtsPlayerLayerInterface, l_layerInterface);
+    0ll;
+}
+def BuildingAdvancedRTSFormInput__m_add_3__pOOO(this_v, p_rtsPlayerLayerInterface, p_layerManager, p_layerInterface) {
+    var l_rtsPlayerLayerInterface = p_rtsPlayerLayerInterface;
+    var l_layerManager = p_layerManager;
+    var l_layerInterface = p_layerInterface;
+    jm_setRtsLayer_1__hO(BuildingAdvancedRTSFormInput__uget_BUILD_BUILDING_RTS_LAYER_EVENT(this_v), l_layerInterface);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_fireEvent_1__hO(BuildingEventHandler__s_getInstance_0(), BuildingAdvancedRTSFormInput__uget_BUILD_BUILDING_RTS_LAYER_EVENT(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((jm_isLocalPlayer_0((l_rtsPlayerLayerInterface)) != 0ll)) {
+        jm_fireEvent_1__hO(LocalPlayerBuildingEventHandler__s_getInstance_0(), BuildingAdvancedRTSFormInput__uget_BUILD_BUILDING_RTS_LAYER_EVENT(this_v));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    BuildingRTSFormInput__m_add_3__hOOO(this_v, l_rtsPlayerLayerInterface, l_layerManager, l_layerInterface);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_537cb83aba3ecbb0"] = [66, 117, 105, 108, 100, 32, 65, 116, 32, 76, 101, 97, 115, 116, 32, 79, 110, 101, 32, 72, 111, 117, 115, 101, 32, 70, 105, 114, 115, 116];
+jlsc["jls_a98903ce33b8975e"] = [32, 72, 111, 117, 115, 101];
+

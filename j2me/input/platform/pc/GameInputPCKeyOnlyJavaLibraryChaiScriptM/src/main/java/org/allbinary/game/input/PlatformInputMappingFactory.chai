@@ -1,0 +1,99 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.input
+// jclass PlatformInputMappingFactory extends Object
+// jfield PlatformInputMappingFactory logUtil inputToGameKeyMapping
+global PlatformInputMappingFactory__sinit = 0ll;
+global PlatformInputMappingFactory__sv_instance = 0ll;
+def PlatformInputMappingFactory__sget_instance() {
+    PlatformInputMappingFactory__clinit();
+    PlatformInputMappingFactory__sv_instance;
+}
+def PlatformInputMappingFactory__sset_instance(v) {
+    PlatformInputMappingFactory__clinit();
+    PlatformInputMappingFactory__sv_instance = v;
+    v;
+}
+def PlatformInputMappingFactory__clinit() {
+    if ((PlatformInputMappingFactory__sinit != 0ll)) {
+        return 0ll;
+    }
+    PlatformInputMappingFactory__sinit = 1ll;
+    Object__clinit();
+    PlatformInputMappingFactory__sv_instance = PlatformInputMappingFactory__new_0();
+    0ll;
+}
+def PlatformInputMappingFactory__initFields(this_v) {
+    PlatformInputMappingFactory__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    PlatformInputMappingFactory__uset_inputToGameKeyMapping(this_v, PersistentInputMapping__s_getNullInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def PlatformInputMappingFactory__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    PlatformInputMappingFactory__initFields(this_v);
+}
+def PlatformInputMappingFactory__new_0() {
+    PlatformInputMappingFactory__clinit();
+    var this_v = jnew(jcid_PlatformInputMappingFactory, jsize_PlatformInputMappingFactory);
+    PlatformInputMappingFactory__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def PlatformInputMappingFactory__s_getInstance_0() {
+    PlatformInputMappingFactory__clinit();
+    return PlatformInputMappingFactory__sget_instance();
+    0ll;
+}
+def PlatformInputMappingFactory__m_getPersistentInputMappingInstance_0(this_v) {
+    while (true) {
+        if ((((PlatformInputMappingFactory__uget_inputToGameKeyMapping(this_v) == PersistentInputMapping__s_getNullInstance_0()) ? 1ll : 0ll) != 0ll)) {
+            PlatformInputMappingFactory__uset_inputToGameKeyMapping(this_v, LaptopGameInputMapping__new_0());
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        var l_commonStrings = CommonStrings__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_put_4__hSOSU(PlatformInputMappingFactory__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_GET_INSTANCE(l_commonStrings), l_e);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return PlatformInputMappingFactory__uget_inputToGameKeyMapping(this_v);
+    0ll;
+}
+

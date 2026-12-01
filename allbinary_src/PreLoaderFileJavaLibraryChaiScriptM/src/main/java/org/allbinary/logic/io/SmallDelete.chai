@@ -1,0 +1,173 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.logic.io
+// jclass SmallDelete extends Object
+// jfield SmallDelete logUtil commonStrings fileName string
+global SmallDelete__sinit = 0ll;
+def SmallDelete__clinit() {
+    if ((SmallDelete__sinit != 0ll)) {
+        return 0ll;
+    }
+    SmallDelete__sinit = 1ll;
+    Object__clinit();
+    0ll;
+}
+def SmallDelete__initFields(this_v) {
+    SmallDelete__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    SmallDelete__uset_commonStrings(this_v, CommonStrings__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def SmallDelete__init_1(this_v, p_fileName) {
+    var l_fileName = p_fileName;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    SmallDelete__initFields(this_v);
+    SmallDelete__uset_fileName(this_v, l_fileName);
+    SmallDelete__uset_string(this_v, jm_readAsString_1__hS(AbFileSystem__s_getInstance_0(), l_fileName));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def SmallDelete__new_1(p_fileName) {
+    SmallDelete__clinit();
+    var this_v = jnew(jcid_SmallDelete, jsize_SmallDelete);
+    SmallDelete__init_1(this_v, p_fileName);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def SmallDelete__m_deleteAtStart_2__pSS(this_v, p_start, p_end) {
+    var l_start = p_start;
+    var l_end = p_end;
+    while (true) {
+        var l_beginIndex = 0ll;
+        var l_endIndex = 0ll;
+        l_beginIndex = jm_indexOf_1__hS(SmallDelete__uget_string(this_v), l_start);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        l_endIndex = jm_indexOf_1__hS(SmallDelete__uget_string(this_v), l_end);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        if ((((((((((((((((l_endIndex > l_beginIndex) ? 1ll : 0ll) != 0ll) && (((l_beginIndex >= 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((l_endIndex >= 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((l_beginIndex < 10ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((l_endIndex < 525ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            var l_text = jm_substring_2__hII(SmallDelete__uget_string(this_v), l_endIndex, jm_length_0(SmallDelete__uget_string(this_v)));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_idFile = FileOutputStream__new_1(SmallDelete__uget_fileName(this_v));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_idOutData = DataOutputStream__new_1(l_idFile);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_writeBytes_1__hS(l_idOutData, l_text);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            return 1ll;
+        }
+        return 0ll;
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            jm_put_4__hSOSU(SmallDelete__uget_logUtil(this_v), jgetf_EXCEPTION(SmallDelete__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_deeee552501b4997")), l_e);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
+        return 0ll;
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def SmallDelete__m_deleteBetween_3__pSSS(this_v, p_start, p_end, p_newText) {
+    var l_start = p_start;
+    var l_end = p_end;
+    var l_newText = p_newText;
+    while (true) {
+        var l_beginIndex = 0ll;
+        var l_endIndex = 0ll;
+        l_beginIndex = jm_indexOf_1__hS(SmallDelete__uget_string(this_v), l_start);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        l_endIndex = jm_indexOf_1__hS(SmallDelete__uget_string(this_v), l_end);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        if ((((((((((((((((l_endIndex > l_beginIndex) ? 1ll : 0ll) != 0ll) && (((l_beginIndex >= 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((l_endIndex >= 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((l_beginIndex < 50ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((l_endIndex < 425ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            var l_newStart = jm_substring_2__hII(SmallDelete__uget_string(this_v), 0ll, l_beginIndex);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_text = jm_substring_2__hII(SmallDelete__uget_string(this_v), ji((l_endIndex + jm_length_0(l_end))), jm_length_0(SmallDelete__uget_string(this_v)));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_idFile = FileOutputStream__new_1(SmallDelete__uget_fileName(this_v));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_idOutData = DataOutputStream__new_1(l_idFile);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_writeBytes_1__hS(l_idOutData, jr_concat(jr_concat(l_newStart, l_newText), l_text));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            return 1ll;
+        }
+        return 0ll;
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            jm_put_4__hSOSU(SmallDelete__uget_logUtil(this_v), jgetf_EXCEPTION(SmallDelete__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_deeee552501b4997")), l_e);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
+        return 0ll;
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_deeee552501b4997"] = [100, 101, 108, 101, 116, 101, 65, 116, 83, 116, 97, 114, 116];
+

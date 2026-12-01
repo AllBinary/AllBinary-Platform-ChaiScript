@@ -1,0 +1,122 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.health
+// jclass HealthBarAnimation extends Animation
+// jfield HealthBarAnimation basicColorFactory x2 thickness location allbinaryLayer
+global HealthBarAnimation__sinit = 0ll;
+def HealthBarAnimation__clinit() {
+    if ((HealthBarAnimation__sinit != 0ll)) {
+        return 0ll;
+    }
+    HealthBarAnimation__sinit = 1ll;
+    Animation__clinit();
+    0ll;
+}
+def HealthBarAnimation__initFields(this_v) {
+    HealthBarAnimation__uset_basicColorFactory(this_v, BasicColorFactory__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def HealthBarAnimation__init_2(this_v, p_layerInterface, p_location) {
+    var l_layerInterface = p_layerInterface;
+    var l_location = p_location;
+    Animation__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    HealthBarAnimation__initFields(this_v);
+    HealthBarAnimation__uset_allbinaryLayer(this_v, l_layerInterface);
+    HealthBarAnimation__uset_location(this_v, l_location);
+    var l_basicHudFactory = BasicHudFactory__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if (((((((HealthBarAnimation__uget_location(this_v) != jgetf_TOPLEFT(l_basicHudFactory)) ? 1ll : 0ll) != 0ll) && (((HealthBarAnimation__uget_location(this_v) != jgetf_BOTTOMLEFT(l_basicHudFactory)) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        jthrow(Exception__new_1(jr_str(jr_lit("jls_09656b392f76d14a"))));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    if ((((jm_getWidth_0(l_layerInterface) > 40ll) ? 1ll : 0ll) != 0ll)) {
+        HealthBarAnimation__uset_thickness(this_v, 3ll);
+    } else if ((((jm_getWidth_0(l_layerInterface) > 20ll) ? 1ll : 0ll) != 0ll)) {
+        HealthBarAnimation__uset_thickness(this_v, 2ll);
+    } else {
+        HealthBarAnimation__uset_thickness(this_v, 1ll);
+    }
+    0ll;
+}
+def HealthBarAnimation__new_2(p_layerInterface, p_location) {
+    HealthBarAnimation__clinit();
+    var this_v = jnew(jcid_HealthBarAnimation, jsize_HealthBarAnimation);
+    HealthBarAnimation__init_2(this_v, p_layerInterface, p_location);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def HealthBarAnimation__m_onHealthChange_1__pI(this_v, p_newX2) {
+    var l_newX2 = p_newX2;
+    HealthBarAnimation__uset_x2(this_v, l_newX2);
+    var l_quarter = (jishr(jm_getWidth_0(HealthBarAnimation__uget_allbinaryLayer(this_v)), 2ll));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((HealthBarAnimation__uget_x2(this_v) > ji((l_quarter * 3ll))) ? 1ll : 0ll) != 0ll)) {
+        HealthBarAnimation__uset_basicColor(this_v, jgetf_GREEN(HealthBarAnimation__uget_basicColorFactory(this_v)));
+        HealthBarAnimation__uset_colorP(this_v, jm_intValue_0(HealthBarAnimation__uget_basicColor(this_v)));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    } else if ((((HealthBarAnimation__uget_x2(this_v) > ji((l_quarter * 2ll))) ? 1ll : 0ll) != 0ll)) {
+        HealthBarAnimation__uset_basicColor(this_v, jgetf_YELLOW(HealthBarAnimation__uget_basicColorFactory(this_v)));
+        HealthBarAnimation__uset_colorP(this_v, jm_intValue_0(HealthBarAnimation__uget_basicColor(this_v)));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    } else if ((((HealthBarAnimation__uget_x2(this_v) > l_quarter) ? 1ll : 0ll) != 0ll)) {
+        HealthBarAnimation__uset_basicColor(this_v, jgetf_ORANGE(HealthBarAnimation__uget_basicColorFactory(this_v)));
+        HealthBarAnimation__uset_colorP(this_v, jm_intValue_0(HealthBarAnimation__uget_basicColor(this_v)));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    } else {
+        HealthBarAnimation__uset_basicColor(this_v, jgetf_RED(HealthBarAnimation__uget_basicColorFactory(this_v)));
+        HealthBarAnimation__uset_colorP(this_v, jm_intValue_0(HealthBarAnimation__uget_basicColor(this_v)));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+def HealthBarAnimation__m_getY_0(this_v) {
+    var l_basicHudFactory = BasicHudFactory__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((HealthBarAnimation__uget_location(this_v) == jgetf_TOPLEFT(l_basicHudFactory)) ? 1ll : 0ll) != 0ll)) {
+        return ji((jm_getY_0(jm_getViewPosition_0(HealthBarAnimation__uget_allbinaryLayer(this_v))) - 4ll));
+    } else if ((((HealthBarAnimation__uget_location(this_v) == jgetf_BOTTOMLEFT(l_basicHudFactory)) ? 1ll : 0ll) != 0ll)) {
+        return ji((jm_getY2_0(jm_getViewPosition_0(HealthBarAnimation__uget_allbinaryLayer(this_v))) + 4ll));
+    }
+    return ((0ll - 1ll));
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_09656b392f76d14a"] = [76, 111, 99, 97, 116, 105, 111, 110, 32, 78, 111, 116, 32, 86, 97, 108, 105, 100];
+

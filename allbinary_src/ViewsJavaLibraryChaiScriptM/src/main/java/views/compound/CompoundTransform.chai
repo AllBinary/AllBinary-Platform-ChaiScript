@@ -1,0 +1,81 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage views.compound
+// jclass CompoundTransform extends AbTransformer
+// jfield CompoundTransform logUtil abeClientInformation
+global CompoundTransform__sinit = 0ll;
+def CompoundTransform__clinit() {
+    if ((CompoundTransform__sinit != 0ll)) {
+        return 0ll;
+    }
+    CompoundTransform__sinit = 1ll;
+    AbTransformer__clinit();
+    0ll;
+}
+def CompoundTransform__initFields(this_v) {
+    CompoundTransform__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    CompoundTransform__uset_abeClientInformation(this_v, ServiceClientInformationInterfaceFactory__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def CompoundTransform__init_1(this_v, p_transformInfoInterface) {
+    var l_transformInfoInterface = p_transformInfoInterface;
+    AbTransformer__init_1(this_v, l_transformInfoInterface);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    CompoundTransform__initFields(this_v);
+    jm_setURIResolver_1__hO(this_v, StoreUriResolver__new_2(jm_getTransformInfoInterface_0(this_v), jm_getURIResolver_0(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_objectConfig = CompoundContextTransformInfoObjectConfig__new_3(CompoundTransform__uget_abeClientInformation(this_v), jm_getTransformInfoInterface_0(this_v), jm_toXmlDoc_0(jm_getObjectConfigInterface_0(jm_getTransformInfoInterface_0(this_v))));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+        jm_putF_3__hSOS(CompoundTransform__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_0ee56e0f84524843")), jm_toString_0(l_objectConfig)), this_v, jgetf_CONSTRUCTOR(CompoundTransform__uget_commonStrings(this_v)));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    var l_templateInputStream = jm_createInputStream_0(l_objectConfig);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_setInputStream_1__hO(this_v, l_templateInputStream);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def CompoundTransform__new_1(p_transformInfoInterface) {
+    CompoundTransform__clinit();
+    var this_v = jnew(jcid_CompoundTransform, jsize_CompoundTransform);
+    CompoundTransform__init_1(this_v, p_transformInfoInterface);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_0ee56e0f84524843"] = [10, 79, 98, 106, 101, 99, 116, 67, 111, 110, 102, 105, 103, 58, 32, 10];
+

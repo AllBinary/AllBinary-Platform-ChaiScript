@@ -1,0 +1,106 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.graphics.form.item.validation
+// jclass TextItemUserIdentifierVisitor extends Visitor
+// jfield TextItemUserIdentifierVisitor logUtil
+global TextItemUserIdentifierVisitor__sinit = 0ll;
+def TextItemUserIdentifierVisitor__clinit() {
+    if ((TextItemUserIdentifierVisitor__sinit != 0ll)) {
+        return 0ll;
+    }
+    TextItemUserIdentifierVisitor__sinit = 1ll;
+    Visitor__clinit();
+    0ll;
+}
+def TextItemUserIdentifierVisitor__initFields(this_v) {
+    TextItemUserIdentifierVisitor__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def TextItemUserIdentifierVisitor__init_0(this_v) {
+    Visitor__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    TextItemUserIdentifierVisitor__initFields(this_v);
+    0ll;
+}
+def TextItemUserIdentifierVisitor__new_0() {
+    TextItemUserIdentifierVisitor__clinit();
+    var this_v = jnew(jcid_TextItemUserIdentifierVisitor, jsize_TextItemUserIdentifierVisitor);
+    TextItemUserIdentifierVisitor__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def TextItemUserIdentifierVisitor__m_visit_1__pO(this_v, p_anyType) {
+    var l_anyType = p_anyType;
+    var l_value = l_anyType;
+    if ((((jm_length_0(l_value) < 2ll) ? 1ll : 0ll) != 0ll)) {
+        var l_charValue = jm_charAt_1__hI(l_value, 0ll);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        var l_stringValidationUtil = StringValidationUtil__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        if ((jm_isNumber_1__hS(l_stringValidationUtil, l_value) != 0ll)) {
+            return jgetf_TRUE(BooleanFactory__s_getInstance_0());
+        } else if ((jm_isLetter_1__hC(this_v, l_charValue) != 0ll)) {
+            return jgetf_TRUE(BooleanFactory__s_getInstance_0());
+        } else {
+            while (true) {
+                jm_fireError_1__hS(TextNotificationUtil__s_getInstance_0(), jr_str(jr_lit("jls_39892b388e8e3f6a")));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                break;
+            }
+            if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+                var l_e = jexc;
+                jexc = 0ll;
+                var l_commonStrings = CommonStrings__s_getInstance_0();
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
+                jm_put_4__hSOSU(TextItemUserIdentifierVisitor__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_VISIT(l_commonStrings), l_e);
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
+            }
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            return jgetf_FALSE(BooleanFactory__s_getInstance_0());
+        }
+    } else {
+        return jgetf_FALSE(BooleanFactory__s_getInstance_0());
+    }
+    0ll;
+}
+def TextItemUserIdentifierVisitor__m_isLetter_1__pC(this_v, p_charValue) {
+    var l_charValue = p_charValue;
+    var l_value = l_charValue;
+    return (((((((((l_value > 64ll) ? 1ll : 0ll) != 0ll) && (((l_value < 91ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll)) != 0ll) || (((((((l_value > 96ll) ? 1ll : 0ll) != 0ll) && (((l_value < 123ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll)) != 0ll)) ? 1ll : 0ll);
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_39892b388e8e3f6a"] = [79, 110, 108, 121, 32, 76, 101, 116, 116, 101, 114, 115, 32, 38, 32, 78, 117, 109, 98, 101, 114, 115, 32, 65, 108, 108, 111, 119, 101, 100];
+

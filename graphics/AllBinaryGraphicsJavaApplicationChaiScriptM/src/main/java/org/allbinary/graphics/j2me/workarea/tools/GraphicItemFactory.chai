@@ -1,0 +1,127 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.graphics.j2me.workarea.tools
+// jclass GraphicItemFactory extends Object
+// jfield GraphicItemFactory graphicItems DEFAULT
+global GraphicItemFactory__sinit = 0ll;
+global GraphicItemFactory__sv_instance = 0ll;
+def GraphicItemFactory__sget_instance() {
+    GraphicItemFactory__clinit();
+    GraphicItemFactory__sv_instance;
+}
+def GraphicItemFactory__sset_instance(v) {
+    GraphicItemFactory__clinit();
+    GraphicItemFactory__sv_instance = v;
+    v;
+}
+def GraphicItemFactory__clinit() {
+    if ((GraphicItemFactory__sinit != 0ll)) {
+        return 0ll;
+    }
+    GraphicItemFactory__sinit = 1ll;
+    Object__clinit();
+    GraphicItemFactory__sv_instance = GraphicItemFactory__new_0();
+    0ll;
+}
+def GraphicItemFactory__initFields(this_v) {
+    GraphicItemFactory__uset_DEFAULT(this_v, SelectionToolFactory__new_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def GraphicItemFactory__s_getInstance_0() {
+    GraphicItemFactory__clinit();
+    return GraphicItemFactory__sget_instance();
+    0ll;
+}
+def GraphicItemFactory__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    GraphicItemFactory__initFields(this_v);
+    GraphicItemFactory__uset_graphicItems(this_v, jm_createHashMap_0(StdUtil__s_getInstance_0()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_put_2__hSO(GraphicItemFactory__uget_graphicItems(this_v), LinesGraphicItem__s_getStaticName_0(), LinesGraphicItemFactory__new_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def GraphicItemFactory__new_0() {
+    GraphicItemFactory__clinit();
+    var this_v = jnew(jcid_GraphicItemFactory, jsize_GraphicItemFactory);
+    GraphicItemFactory__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def GraphicItemFactory__m_getInstance_1__pS(this_v, p_itemName) {
+    var l_itemName = p_itemName;
+    var l_graphicsItemInterfaceFactoryInterface = jm_get_1__hS(GraphicItemFactory__uget_graphicItems(this_v), l_itemName);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((l_graphicsItemInterfaceFactoryInterface == 0ll) ? 1ll : 0ll) != 0ll)) {
+        l_graphicsItemInterfaceFactoryInterface = GraphicItemFactory__uget_DEFAULT(this_v);
+    }
+    return l_graphicsItemInterfaceFactoryInterface;
+    0ll;
+}
+def GraphicItemFactory__m_getInstance_1__pO(this_v, p_graphicItemNodeList) {
+    var l_graphicItemNodeList = p_graphicItemNodeList;
+    var l_numberOfItems = jm_size_0(l_graphicItemNodeList);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_graphicItemHashMap = jm_createHashMap_0(StdUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT()) != 0ll)) {
+    }
+    if (true) {
+        var l_index = 0ll;
+        var jfirst_N69971 = 1ll;
+        while (true) {
+            if ((!(jfirst_N69971 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N69971 = 0ll;
+            if ((!(((l_index < l_numberOfItems) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            var l_graphicItem = GraphicItemBuilder__s_getInstance_1__hO(jm_get_1__hI(l_graphicItemNodeList, l_index));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_put_2__hUO(l_graphicItemHashMap, jm_getTreeNode_0(l_graphicItem), l_graphicItem);
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return l_graphicItemHashMap;
+    0ll;
+}
+

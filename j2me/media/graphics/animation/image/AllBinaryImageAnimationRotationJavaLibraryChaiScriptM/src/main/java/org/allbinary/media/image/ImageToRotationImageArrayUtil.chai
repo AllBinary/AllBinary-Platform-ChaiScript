@@ -1,0 +1,103 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.media.image
+// jclass ImageToRotationImageArrayUtil extends Object
+global ImageToRotationImageArrayUtil__sinit = 0ll;
+global ImageToRotationImageArrayUtil__sv_instance = 0ll;
+def ImageToRotationImageArrayUtil__sget_instance() {
+    ImageToRotationImageArrayUtil__clinit();
+    ImageToRotationImageArrayUtil__sv_instance;
+}
+def ImageToRotationImageArrayUtil__sset_instance(v) {
+    ImageToRotationImageArrayUtil__clinit();
+    ImageToRotationImageArrayUtil__sv_instance = v;
+    v;
+}
+def ImageToRotationImageArrayUtil__clinit() {
+    if ((ImageToRotationImageArrayUtil__sinit != 0ll)) {
+        return 0ll;
+    }
+    ImageToRotationImageArrayUtil__sinit = 1ll;
+    Object__clinit();
+    ImageToRotationImageArrayUtil__sv_instance = ImageToRotationImageArrayUtil__new_0();
+    0ll;
+}
+def ImageToRotationImageArrayUtil__initFields(this_v) {
+    0ll;
+}
+def ImageToRotationImageArrayUtil__s_getInstance_0() {
+    ImageToRotationImageArrayUtil__clinit();
+    return ImageToRotationImageArrayUtil__sget_instance();
+    0ll;
+}
+def ImageToRotationImageArrayUtil__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    ImageToRotationImageArrayUtil__initFields(this_v);
+    0ll;
+}
+def ImageToRotationImageArrayUtil__new_0() {
+    ImageToRotationImageArrayUtil__clinit();
+    var this_v = jnew(jcid_ImageToRotationImageArrayUtil, jsize_ImageToRotationImageArrayUtil);
+    ImageToRotationImageArrayUtil__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def ImageToRotationImageArrayUtil__m_generate_3__pOII(this_v, p_image, p_angleIncrement, p_totalAngle) {
+    var l_image = p_image;
+    var l_angleIncrement = p_angleIncrement;
+    var l_totalAngle = p_totalAngle;
+    var l_imageRotationUtil = ImageRotationUtil__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_totalFrames = jidiv(l_totalAngle, l_angleIncrement);
+    var l_imageArray = jr_newArray(l_totalFrames);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jr_aset(l_imageArray, 0ll, l_image);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if (true) {
+        var l_index = 1ll;
+        var jfirst_N70815 = 1ll;
+        while (true) {
+            if ((!(jfirst_N70815 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N70815 = 0ll;
+            if ((!(((l_index < l_totalFrames) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            jr_aset(l_imageArray, l_index, jm_createRotatedImage_2__hOI(l_imageRotationUtil, l_image, ji((l_index * l_angleIncrement))));
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return l_imageArray;
+    0ll;
+}
+

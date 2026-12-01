@@ -1,0 +1,87 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.physics.movement
+// jclass XYOscillateVelocityMovement extends BasicConstantVelocityMovement
+// jfield XYOscillateVelocityMovement oscillateMin oscillateMax oscillate oscillatePositive
+global XYOscillateVelocityMovement__sinit = 0ll;
+def XYOscillateVelocityMovement__clinit() {
+    if ((XYOscillateVelocityMovement__sinit != 0ll)) {
+        return 0ll;
+    }
+    XYOscillateVelocityMovement__sinit = 1ll;
+    BasicConstantVelocityMovement__clinit();
+    0ll;
+}
+def XYOscillateVelocityMovement__initFields(this_v) {
+    0ll;
+}
+def XYOscillateVelocityMovement__init_3(this_v, p_speedBasicDecimal, p_oscillateMin, p_oscillateMax) {
+    var l_speedBasicDecimal = p_speedBasicDecimal;
+    var l_oscillateMin = p_oscillateMin;
+    var l_oscillateMax = p_oscillateMax;
+    BasicConstantVelocityMovement__init_2(this_v, l_speedBasicDecimal, VelocityProperties__new_2(ji(jm_getUnscaled_0(l_speedBasicDecimal)), ji(jm_getUnscaled_0(l_speedBasicDecimal))));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    XYOscillateVelocityMovement__initFields(this_v);
+    XYOscillateVelocityMovement__uset_oscillateMin(this_v, l_oscillateMin);
+    XYOscillateVelocityMovement__uset_oscillateMax(this_v, l_oscillateMax);
+    0ll;
+}
+def XYOscillateVelocityMovement__new_3(p_speedBasicDecimal, p_oscillateMin, p_oscillateMax) {
+    XYOscillateVelocityMovement__clinit();
+    var this_v = jnew(jcid_XYOscillateVelocityMovement, jsize_XYOscillateVelocityMovement);
+    XYOscillateVelocityMovement__init_3(this_v, p_speedBasicDecimal, p_oscillateMin, p_oscillateMax);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def XYOscillateVelocityMovement__m_process_1__pO(this_v, p_layer) {
+    var l_layer = p_layer;
+    BasicConstantVelocityMovement__m_process_1__hO(this_v, l_layer);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((XYOscillateVelocityMovement__uget_oscillate(this_v) < XYOscillateVelocityMovement__uget_oscillateMin(this_v)) ? 1ll : 0ll) != 0ll)) {
+        XYOscillateVelocityMovement__uset_oscillatePositive(this_v, 1ll);
+        jm_addint_1__hI(jm_getVelocityYBasicDecimalP_0(jm_getVelocityProperties_0(this_v)), 3000ll);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    } else if ((((XYOscillateVelocityMovement__uget_oscillate(this_v) > XYOscillateVelocityMovement__uget_oscillateMax(this_v)) ? 1ll : 0ll) != 0ll)) {
+        XYOscillateVelocityMovement__uset_oscillatePositive(this_v, 0ll);
+        jm_subtractint_1__hI(jm_getVelocityYBasicDecimalP_0(jm_getVelocityProperties_0(this_v)), 3000ll);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    if ((XYOscillateVelocityMovement__uget_oscillatePositive(this_v) != 0ll)) {
+        XYOscillateVelocityMovement__uset_oscillate(this_v, ji((XYOscillateVelocityMovement__uget_oscillate(this_v) + 1ll)));
+        jm_addint_1__hI(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0(this_v)), 5000ll);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    } else {
+        XYOscillateVelocityMovement__uset_oscillate(this_v, ji((XYOscillateVelocityMovement__uget_oscillate(this_v) - 1ll)));
+        jm_subtractint_1__hI(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0(this_v)), 5000ll);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+

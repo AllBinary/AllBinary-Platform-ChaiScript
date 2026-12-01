@@ -1,0 +1,118 @@
+//
+// * 
+// * AllBinary Open License Version 1 
+// * Copyright (c) 2022 AllBinary 
+// *  
+// * By agreeing to this license you and any business entity you represent are 
+// * legally bound to the AllBinary Open License Version 1 legal agreement. 
+// *  
+// * You may obtain the AllBinary Open License Version 1 legal agreement from 
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+// *  
+// * Created By: Travis Berthelot 
+// *   
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.media.image
+// jclass CanvasTrimUtil extends Object
+// jfield CanvasTrimUtil logUtil stringUtil
+global CanvasTrimUtil__sinit = 0ll;
+global CanvasTrimUtil__sv_instance = 0ll;
+def CanvasTrimUtil__sget_instance() {
+    CanvasTrimUtil__clinit();
+    CanvasTrimUtil__sv_instance;
+}
+def CanvasTrimUtil__sset_instance(v) {
+    CanvasTrimUtil__clinit();
+    CanvasTrimUtil__sv_instance = v;
+    v;
+}
+def CanvasTrimUtil__clinit() {
+    if ((CanvasTrimUtil__sinit != 0ll)) {
+        return 0ll;
+    }
+    CanvasTrimUtil__sinit = 1ll;
+    Object__clinit();
+    CanvasTrimUtil__sv_instance = CanvasTrimUtil__new_0();
+    0ll;
+}
+def CanvasTrimUtil__initFields(this_v) {
+    CanvasTrimUtil__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    CanvasTrimUtil__uset_stringUtil(this_v, StringUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def CanvasTrimUtil__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    CanvasTrimUtil__initFields(this_v);
+}
+def CanvasTrimUtil__new_0() {
+    CanvasTrimUtil__clinit();
+    var this_v = jnew(jcid_CanvasTrimUtil, jsize_CanvasTrimUtil);
+    CanvasTrimUtil__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def CanvasTrimUtil__s_getInstance_0() {
+    CanvasTrimUtil__clinit();
+    return CanvasTrimUtil__sget_instance();
+    0ll;
+}
+def CanvasTrimUtil__m_process_6__pOIIIIO(this_v, p_imageProcessorInput, p_cutCanvasFromLeftReduction, p_cutCanvasFromTopReduction, p_cutCanvasFromRightReduction, p_cutCanvasFromBottomReduction, p_visitor) {
+    var l_imageProcessorInput = p_imageProcessorInput;
+    var l_cutCanvasFromLeftReduction = p_cutCanvasFromLeftReduction;
+    var l_cutCanvasFromTopReduction = p_cutCanvasFromTopReduction;
+    var l_cutCanvasFromRightReduction = p_cutCanvasFromRightReduction;
+    var l_cutCanvasFromBottomReduction = p_cutCanvasFromBottomReduction;
+    var l_visitor = p_visitor;
+    var l_bufferedImageArray = jm_getBufferedImageArray_0(l_imageProcessorInput);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_subBufferedImageArray = jr_newArray(jr_alen(l_bufferedImageArray));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_size = jr_alen(l_bufferedImageArray);
+    var l_bufferedImage = 0ll;
+    if (true) {
+        var l_index = 0ll;
+        var jfirst_N67711 = 1ll;
+        while (true) {
+            if ((!(jfirst_N67711 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N67711 = 0ll;
+            if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            l_bufferedImage = jr_aget(l_bufferedImageArray, l_index);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jr_aset(l_subBufferedImageArray, l_index, jm_getSubimage_4__hIIUU(l_bufferedImage, l_cutCanvasFromLeftReduction, l_cutCanvasFromTopReduction, ji((ji((jm_getWidth_0(l_bufferedImage) - l_cutCanvasFromLeftReduction)) - l_cutCanvasFromRightReduction)), ji((ji((jm_getHeight_0(l_bufferedImage) - l_cutCanvasFromTopReduction)) - l_cutCanvasFromBottomReduction))));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_visit_3__hOSI(l_visitor, jr_aget(l_subBufferedImageArray, l_index), jgetf_EMPTY_STRING(CanvasTrimUtil__uget_stringUtil(this_v)), l_index);
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+

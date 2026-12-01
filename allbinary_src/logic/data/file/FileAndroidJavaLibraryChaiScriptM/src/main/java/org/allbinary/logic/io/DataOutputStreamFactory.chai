@@ -1,0 +1,93 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.logic.io
+// jclass DataOutputStreamFactory extends Object
+global DataOutputStreamFactory__sinit = 0ll;
+global DataOutputStreamFactory__sv_instance = 0ll;
+def DataOutputStreamFactory__sget_instance() {
+    DataOutputStreamFactory__clinit();
+    DataOutputStreamFactory__sv_instance;
+}
+def DataOutputStreamFactory__sset_instance(v) {
+    DataOutputStreamFactory__clinit();
+    DataOutputStreamFactory__sv_instance = v;
+    v;
+}
+def DataOutputStreamFactory__clinit() {
+    if ((DataOutputStreamFactory__sinit != 0ll)) {
+        return 0ll;
+    }
+    DataOutputStreamFactory__sinit = 1ll;
+    Object__clinit();
+    DataOutputStreamFactory__sv_instance = DataOutputStreamFactory__new_0();
+    0ll;
+}
+def DataOutputStreamFactory__initFields(this_v) {
+    0ll;
+}
+def DataOutputStreamFactory__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    DataOutputStreamFactory__initFields(this_v);
+}
+def DataOutputStreamFactory__new_0() {
+    DataOutputStreamFactory__clinit();
+    var this_v = jnew(jcid_DataOutputStreamFactory, jsize_DataOutputStreamFactory);
+    DataOutputStreamFactory__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def DataOutputStreamFactory__s_getInstance_0() {
+    DataOutputStreamFactory__clinit();
+    return DataOutputStreamFactory__sget_instance();
+    0ll;
+}
+def DataOutputStreamFactory__m_getInstanceForAbFile_1__pO(this_v, p_file) {
+    var l_file = p_file;
+    var l_idFileOutputStream = AbFileOutputStream__s_createFromAbFile_1__hO(l_file);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_idOutData = AbDataOutputStream__new_1(l_idFileOutputStream);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return l_idOutData;
+    0ll;
+}
+def DataOutputStreamFactory__m_getInstance_2__pSS(this_v, p_filePath, p_fileName) {
+    var l_filePath = p_filePath;
+    var l_fileName = p_fileName;
+    var l_fileStreamFactory = FileStreamFactory__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_fileOutputStream = jm_getFileOutputStreamInstance_2__hSS(l_fileStreamFactory, l_filePath, l_fileName);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_idOutData = AbDataOutputStream__new_1(l_fileOutputStream);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return l_idOutData;
+    0ll;
+}
+

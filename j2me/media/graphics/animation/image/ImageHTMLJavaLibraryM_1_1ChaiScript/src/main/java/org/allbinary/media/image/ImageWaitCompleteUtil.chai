@@ -1,0 +1,156 @@
+//
+// * 
+// * AllBinary Open License Version 1 
+// * Copyright (c) 2022 AllBinary 
+// *  
+// * By agreeing to this license you and any business entity you represent are 
+// * legally bound to the AllBinary Open License Version 1 legal agreement. 
+// *  
+// * You may obtain the AllBinary Open License Version 1 legal agreement from 
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+// *  
+// * Created By: Travis Berthelot 
+// *   
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.media.image
+// jclass ImageWaitCompleteUtil extends ImageCompleteUtil
+// jfield ImageWaitCompleteUtil logUtil timeDelayHelper allTimeDelayHelper
+global ImageWaitCompleteUtil__sinit = 0ll;
+def ImageWaitCompleteUtil__clinit() {
+    if ((ImageWaitCompleteUtil__sinit != 0ll)) {
+        return 0ll;
+    }
+    ImageWaitCompleteUtil__sinit = 1ll;
+    ImageCompleteUtil__clinit();
+    0ll;
+}
+def ImageWaitCompleteUtil__initFields(this_v) {
+    ImageWaitCompleteUtil__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    ImageWaitCompleteUtil__uset_timeDelayHelper(this_v, TimeDelayHelper__new_1(18000ll));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    ImageWaitCompleteUtil__uset_allTimeDelayHelper(this_v, TimeDelayHelper__new_1(120000ll));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def ImageWaitCompleteUtil__init_0(this_v) {
+    ImageCompleteUtil__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    ImageWaitCompleteUtil__initFields(this_v);
+    0ll;
+}
+def ImageWaitCompleteUtil__new_0() {
+    ImageWaitCompleteUtil__clinit();
+    var this_v = jnew(jcid_ImageWaitCompleteUtil, jsize_ImageWaitCompleteUtil);
+    ImageWaitCompleteUtil__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def ImageWaitCompleteUtil__m_waitForImage_2__pOS(this_v, p_image, p_name) {
+    var l_image = p_image;
+    var l_name = p_name;
+    jm_setStartTimeTNT_0(ImageWaitCompleteUtil__uget_timeDelayHelper(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_waitForATime_3__hOSO(this_v, l_image, l_name, ImageWaitCompleteUtil__uget_timeDelayHelper(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def ImageWaitCompleteUtil__m_handleTimeout_1__pS(this_v, p_name) {
+    var l_name = p_name;
+    if ((jm_isTimeTNT_0(ImageWaitCompleteUtil__uget_timeDelayHelper(this_v)) != 0ll)) {
+        jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_01e42fd499d2d745")), l_name)));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+def ImageWaitCompleteUtil__m_waitForATime_3__pOSO(this_v, p_image, p_name, p_timeDelayHelper) {
+    var l_image = p_image;
+    var l_name = p_name;
+    var l_timeDelayHelper = p_timeDelayHelper;
+    var l_playnImage = l_image;
+    var l_playnCoreImage = jm_getImage_0(l_playnImage);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    while (((((jnot(jm_isReady_0(l_playnCoreImage)) != 0ll) || (((jladd(jm_width_0(l_playnCoreImage), jm_height_0(l_playnCoreImage)) <= 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if ((jm_isTimeTNT_0(l_timeDelayHelper) != 0ll)) {
+            jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_aa0d66a9c9ecbb82")), l_name)));
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((jnot(jm_isReady_0(l_image)) != 0ll)) {
+        jm_init_1__hU(l_image, jm_getImage_0(l_image));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+def ImageWaitCompleteUtil__m_waitForAll_0(this_v) {
+    jm_setStartTimeTNT_0(ImageWaitCompleteUtil__uget_allTimeDelayHelper(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_hashtable = jm_getHashtableP_0(GameFeatureImageCacheFactory__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_objectArray = jm_getKeysAsArray_1__hO(HashtableUtil__s_getInstance_0(), l_hashtable);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_size = jr_alen(l_objectArray);
+    PreLogUtil__s_put_3__hSOS(jr_concat(jr_str(jr_lit("jls_4efc82ddb4596c97")), jr_strOfLong(l_size)), this_v, jr_str(jr_lit("jls_236217299fed2b11")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if (true) {
+        var l_index = 0ll;
+        var jfirst_N73918 = 1ll;
+        while (true) {
+            if ((!(jfirst_N73918 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N73918 = 0ll;
+            if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            jm_waitForATime_3__hOOO(this_v, jm_get_1__hO(l_hashtable, jr_aget(l_objectArray, l_index)), jr_aget(l_objectArray, l_index), ImageWaitCompleteUtil__uget_allTimeDelayHelper(this_v));
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_01e42fd499d2d745"] = [105, 115, 82, 101, 97, 100, 121, 58, 32, 84, 105, 109, 101, 111, 117, 116, 32, 87, 97, 105, 116, 105, 110, 103, 32, 111, 114, 32, 71, 97, 109, 101, 72, 116, 109, 108, 72, 97, 115, 76, 111, 97, 100, 101, 100, 82, 101, 115, 111, 117, 114, 99, 101, 115, 80, 114, 111, 99, 101, 115, 115, 111, 114, 32, 100, 111, 101, 115, 32, 110, 111, 116, 32, 104, 97, 118, 101, 32, 116, 104, 105, 115, 32, 73, 109, 97, 103, 101, 58, 32];
+jlsc["jls_aa0d66a9c9ecbb82"] = [119, 97, 105, 116, 70, 111, 114, 58, 32, 84, 105, 109, 101, 111, 117, 116, 32, 87, 97, 105, 116, 105, 110, 103, 32, 111, 114, 32, 71, 97, 109, 101, 72, 116, 109, 108, 72, 97, 115, 76, 111, 97, 100, 101, 100, 82, 101, 115, 111, 117, 114, 99, 101, 115, 80, 114, 111, 99, 101, 115, 115, 111, 114, 32, 100, 111, 101, 115, 32, 110, 111, 116, 32, 104, 97, 118, 101, 32, 116, 104, 105, 115, 32, 73, 109, 97, 103, 101, 58, 32];
+jlsc["jls_4efc82ddb4596c97"] = [73, 109, 97, 103, 101, 32, 84, 111, 116, 97, 108, 58, 32];
+jlsc["jls_236217299fed2b11"] = [119, 97, 105, 116, 70, 111, 114, 65, 108, 108];
+

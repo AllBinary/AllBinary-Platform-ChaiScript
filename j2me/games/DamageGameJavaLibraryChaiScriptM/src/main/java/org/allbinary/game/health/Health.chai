@@ -1,0 +1,253 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.health
+// jclass Health extends Object implements HealthInterface
+// jfield Health health maxHealth healthListenerInterface
+global Health__sinit = 0ll;
+global Health__sv_NULL_HEALTH = 0ll;
+def Health__sget_NULL_HEALTH() {
+    Health__clinit();
+    Health__sv_NULL_HEALTH;
+}
+def Health__sset_NULL_HEALTH(v) {
+    Health__clinit();
+    Health__sv_NULL_HEALTH = v;
+    v;
+}
+global Health__sv_NAME = 0ll;
+def Health__sget_NAME() {
+    Health__clinit();
+    Health__sv_NAME;
+}
+def Health__sset_NAME(v) {
+    Health__clinit();
+    Health__sv_NAME = v;
+    v;
+}
+global Health__sv_HEALTH_LABEL = 0ll;
+def Health__sget_HEALTH_LABEL() {
+    Health__clinit();
+    Health__sv_HEALTH_LABEL;
+}
+def Health__sset_HEALTH_LABEL(v) {
+    Health__clinit();
+    Health__sv_HEALTH_LABEL = v;
+    v;
+}
+global Health__sv_MAX_HEALTH_LABEL = 0ll;
+def Health__sget_MAX_HEALTH_LABEL() {
+    Health__clinit();
+    Health__sv_MAX_HEALTH_LABEL;
+}
+def Health__sset_MAX_HEALTH_LABEL(v) {
+    Health__clinit();
+    Health__sv_MAX_HEALTH_LABEL = v;
+    v;
+}
+def Health__clinit() {
+    if ((Health__sinit != 0ll)) {
+        return 0ll;
+    }
+    Health__sinit = 1ll;
+    Object__clinit();
+    Health__sv_NULL_HEALTH = Health__new_1(0ll);
+    Health__sv_NAME = jr_str(jr_lit("jls_62537609228b26ce"));
+    Health__sv_HEALTH_LABEL = jr_str(jr_lit("jls_833e406c3ab23d6e"));
+    Health__sv_MAX_HEALTH_LABEL = jr_str(jr_lit("jls_32ac30e3e7ff7a88"));
+    0ll;
+}
+def Health__initFields(this_v) {
+    Health__uset_healthListenerInterface(this_v, NullHealthListener__sget_NULL_HEALTH_LISTENER());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def Health__init_1(this_v, p_maxHealth) {
+    var l_maxHealth = p_maxHealth;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    Health__initFields(this_v);
+    jm_setMaxHealth_1__hI(this_v, l_maxHealth);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_setHealth_1__hI(this_v, l_maxHealth);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def Health__new_1(p_maxHealth) {
+    Health__clinit();
+    var this_v = jnew(jcid_Health, jsize_Health);
+    Health__init_1(this_v, p_maxHealth);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def Health__m_heal_1__pI(this_v, p_ahealth) {
+    var l_ahealth = p_ahealth;
+    var l_newHealth = ji((jm_getHealth_0(this_v) + l_ahealth));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((l_newHealth > jm_getMaxHealth_0(this_v)) ? 1ll : 0ll) != 0ll)) {
+        jm_setHealth_1__hI(this_v, jm_getMaxHealth_0(this_v));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    } else {
+        jm_setHealth_1__hI(this_v, l_newHealth);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+def Health__m_healMax_0(this_v) {
+    jm_setHealth_1__hI(this_v, jm_getMaxHealth_0(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def Health__m_isDamaged_0(this_v) {
+    if ((((jm_getHealth_0(this_v) != jm_getMaxHealth_0(this_v)) ? 1ll : 0ll) != 0ll)) {
+        return 1ll;
+    } else {
+        return 0ll;
+    }
+    0ll;
+}
+def Health__m_damage_1__pI(this_v, p_ahealth) {
+    var l_ahealth = p_ahealth;
+    if ((((l_ahealth < 0ll) ? 1ll : 0ll) != 0ll)) {
+        var l_stringBuffer = StringMaker__new_0();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_5d1afff1fe521892")));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_appendint_1__hI(l_stringBuffer, l_ahealth);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_append_1__hS(l_stringBuffer, jm_toString_0(this_v));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        ForcedLogUtil__s_log_2__hSO(jm_toString_0(l_stringBuffer), this_v);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        return 0ll;
+    }
+    var l_health = ji((jm_getHealth_0(this_v) - l_ahealth));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_setHealth_1__hI(this_v, l_health);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def Health__m_isAlive_0(this_v) {
+    if ((((jm_getHealth_0(this_v) <= 0ll) ? 1ll : 0ll) != 0ll)) {
+        return 0ll;
+    } else {
+        return 1ll;
+    }
+    0ll;
+}
+def Health__m_getMaxHealth_0(this_v) {
+    return Health__uget_maxHealth(this_v);
+    0ll;
+}
+def Health__m_setMaxHealth_1__pI(this_v, p_maxHealth) {
+    var l_maxHealth = p_maxHealth;
+    Health__uset_maxHealth(this_v, l_maxHealth);
+    0ll;
+}
+def Health__m_setHealth_1__pI(this_v, p_health) {
+    var l_health = p_health;
+    if ((((l_health > jm_getMaxHealth_0(this_v)) ? 1ll : 0ll) != 0ll)) {
+        Health__uset_health(this_v, jm_getMaxHealth_0(this_v));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    } else if ((((l_health < 0ll) ? 1ll : 0ll) != 0ll)) {
+        Health__uset_health(this_v, 0ll);
+    } else {
+        Health__uset_health(this_v, l_health);
+    }
+    if ((((Health__uget_healthListenerInterface(this_v) != 0ll) ? 1ll : 0ll) != 0ll)) {
+        jm_onHealthChange_0(Health__uget_healthListenerInterface(this_v));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+def Health__m_getHealth_0(this_v) {
+    return Health__uget_health(this_v);
+    0ll;
+}
+def Health__m_addListener_1__pO(this_v, p_healthGraphic) {
+    var l_healthGraphic = p_healthGraphic;
+    Health__uset_healthListenerInterface(this_v, l_healthGraphic);
+    0ll;
+}
+def Health__m_toString_0(this_v) {
+    var l_stringBuffer = StringMaker__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_stringBuffer, Health__sget_HEALTH_LABEL());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_appendint_1__hI(l_stringBuffer, Health__uget_health(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_stringBuffer, Health__sget_MAX_HEALTH_LABEL());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_appendint_1__hI(l_stringBuffer, Health__uget_maxHealth(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return jm_toString_0(l_stringBuffer);
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_62537609228b26ce"] = [72, 101, 97, 108, 116, 104, 32, 82, 101, 115, 111, 117, 114, 99, 101];
+jlsc["jls_833e406c3ab23d6e"] = [72, 101, 97, 108, 116, 104, 58, 32];
+jlsc["jls_32ac30e3e7ff7a88"] = [32, 77, 97, 120, 58, 32];
+jlsc["jls_5d1afff1fe521892"] = [42, 42, 42, 42, 42, 42, 42, 32, 84, 114, 121, 105, 110, 103, 32, 116, 111, 32, 104, 101, 97, 108, 32, 119, 104, 101, 110, 32, 100, 97, 109, 97, 103, 105, 110, 103, 46, 32, 68, 97, 109, 97, 103, 101, 58, 32];
+

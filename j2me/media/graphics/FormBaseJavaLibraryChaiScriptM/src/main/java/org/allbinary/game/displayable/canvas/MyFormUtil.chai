@@ -1,0 +1,122 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.displayable.canvas
+// jclass MyFormUtil extends Object
+// jfield MyFormUtil logUtil commonStrings popupMenuRectangle
+global MyFormUtil__sinit = 0ll;
+global MyFormUtil__sv_instance = 0ll;
+def MyFormUtil__sget_instance() {
+    MyFormUtil__clinit();
+    MyFormUtil__sv_instance;
+}
+def MyFormUtil__sset_instance(v) {
+    MyFormUtil__clinit();
+    MyFormUtil__sv_instance = v;
+    v;
+}
+def MyFormUtil__clinit() {
+    if ((MyFormUtil__sinit != 0ll)) {
+        return 0ll;
+    }
+    MyFormUtil__sinit = 1ll;
+    Object__clinit();
+    MyFormUtil__sv_instance = MyFormUtil__new_0();
+    0ll;
+}
+def MyFormUtil__initFields(this_v) {
+    MyFormUtil__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    MyFormUtil__uset_commonStrings(this_v, CommonStrings__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    MyFormUtil__uset_popupMenuRectangle(this_v, RectangleFactory__sget_SINGLETON());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def MyFormUtil__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    MyFormUtil__initFields(this_v);
+}
+def MyFormUtil__new_0() {
+    MyFormUtil__clinit();
+    var this_v = jnew(jcid_MyFormUtil, jsize_MyFormUtil);
+    MyFormUtil__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def MyFormUtil__s_getInstance_0() {
+    MyFormUtil__clinit();
+    return MyFormUtil__sget_instance();
+    0ll;
+}
+def MyFormUtil__m_updateMeasurement_1__pO(this_v, p_graphics) {
+    var l_graphics = p_graphics;
+    var l_font = jm_getFont_0(l_graphics);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_displayInfo = DisplayInfoSingleton__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_features = Features__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_isOpenGL = jm_isDefault_1__hU(l_features, jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_TOTAL_CHAR_WIDTH = (((((jm_isJOGL_0(SWTJOGLProcessor__s_getInstance_0()) != 0ll) && (l_isOpenGL != 0ll)) ? 1ll : 0ll) != 0ll) ? 2ll : 3ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_width = MyFontProcessor__s_defaultStringWidth_2__hOI(l_font, l_TOTAL_CHAR_WIDTH);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_pointFactory = PointFactory__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((jm_getLastHeight_0(l_displayInfo) < 320ll) ? 1ll : 0ll) != 0ll)) {
+        MyFormUtil__uset_popupMenuRectangle(this_v, Rectangle__new_3(jm_createXY_2__hII(l_pointFactory, 0ll, 25ll), l_width, ji(((ji((jm_getHeight_0(l_font) * 4ll))) + 2ll))));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    } else {
+        MyFormUtil__uset_popupMenuRectangle(this_v, Rectangle__new_3(jm_createXY_2__hII(l_pointFactory, 0ll, ji((jm_getLastHalfHeight_0(l_displayInfo) - 70ll))), l_width, (ji((jm_getHeight_0(l_font) * 5ll)))));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+def MyFormUtil__m_getPopupMenuRectangle_0(this_v) {
+    return MyFormUtil__uget_popupMenuRectangle(this_v);
+    0ll;
+}
+

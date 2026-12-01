@@ -1,0 +1,109 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.logic.communication.smtp.configuration.server
+// jclass EmailServerConfigurationView extends Object implements DomNodeInterface
+// jfield EmailServerConfigurationView emailServerConfigurationInterface
+global EmailServerConfigurationView__sinit = 0ll;
+def EmailServerConfigurationView__clinit() {
+    if ((EmailServerConfigurationView__sinit != 0ll)) {
+        return 0ll;
+    }
+    EmailServerConfigurationView__sinit = 1ll;
+    Object__clinit();
+    0ll;
+}
+def EmailServerConfigurationView__initFields(this_v) {
+    0ll;
+}
+def EmailServerConfigurationView__init_1(this_v, p_node) {
+    var l_node = p_node;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    EmailServerConfigurationView__initFields(this_v);
+    var l_childNodeList = jm_getChildNodes_0(l_node);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_server = DomNodeHelper__s_getTextNodeValue_2__hSO(EmailServerConfigurationData__sget_SERVER(), l_childNodeList);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_accountName = DomNodeHelper__s_getTextNodeValue_2__hSO(EmailServerConfigurationData__sget_ACCOUNT(), l_childNodeList);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_password = DomNodeHelper__s_getTextNodeValue_2__hSO(EmailServerConfigurationData__sget_PASSWORD(), l_childNodeList);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    EmailServerConfigurationView__uset_emailServerConfigurationInterface(this_v, EmailServerConfiguration__new_3(l_accountName, l_password, l_server));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def EmailServerConfigurationView__new_1(p_node) {
+    EmailServerConfigurationView__clinit();
+    var this_v = jnew(jcid_EmailServerConfigurationView, jsize_EmailServerConfigurationView);
+    EmailServerConfigurationView__init_1(this_v, p_node);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def EmailServerConfigurationView__init_b_1(this_v, p_emailServerConfigurationInterface) {
+    var l_emailServerConfigurationInterface = p_emailServerConfigurationInterface;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    EmailServerConfigurationView__initFields(this_v);
+    EmailServerConfigurationView__uset_emailServerConfigurationInterface(this_v, l_emailServerConfigurationInterface);
+    0ll;
+}
+def EmailServerConfigurationView__new_b_1(p_emailServerConfigurationInterface) {
+    EmailServerConfigurationView__clinit();
+    var this_v = jnew(jcid_EmailServerConfigurationView, jsize_EmailServerConfigurationView);
+    EmailServerConfigurationView__init_b_1(this_v, p_emailServerConfigurationInterface);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def EmailServerConfigurationView__m_getEmailConfigurationInterface_0(this_v) {
+    return EmailServerConfigurationView__uget_emailServerConfigurationInterface(this_v);
+    0ll;
+}
+def EmailServerConfigurationView__m_toXmlNode_1__pO(this_v, p_document) {
+    var l_document = p_document;
+    var l_emailConfigurationMapping = EmailServerConfigurationMapping__new_1(EmailServerConfigurationView__uget_emailServerConfigurationInterface(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_hashMap = jm_toHashMap_0(l_emailConfigurationMapping);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_node = ModDomHelper__s_createNodeWithValueNodes_3__hOSO(l_document, EmailServerConfigurationData__sget_NAME(), l_hashMap);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return l_node;
+    0ll;
+}
+

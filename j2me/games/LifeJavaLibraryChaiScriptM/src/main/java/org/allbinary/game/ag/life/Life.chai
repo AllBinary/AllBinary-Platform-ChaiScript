@@ -1,0 +1,158 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.ag.life
+// jclass Life extends Object implements LifeInterface
+// jfield Life lives startLives maxlives
+global Life__sinit = 0ll;
+global Life__sv_NO_LIFE = 0ll;
+def Life__sget_NO_LIFE() {
+    Life__clinit();
+    Life__sv_NO_LIFE;
+}
+def Life__sset_NO_LIFE(v) {
+    Life__clinit();
+    Life__sv_NO_LIFE = v;
+    v;
+}
+def Life__clinit() {
+    if ((Life__sinit != 0ll)) {
+        return 0ll;
+    }
+    Life__sinit = 1ll;
+    Object__clinit();
+    Life__sv_NO_LIFE = Life__s_createLife_0();
+    0ll;
+}
+def Life__initFields(this_v) {
+    0ll;
+}
+def Life__s_createLife_0() {
+    Life__clinit();
+    while (true) {
+        return Life__new_2(jr_i16(0ll), jr_i16(0ll));
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        jthrow(RuntimeException__new_0());
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def Life__init_2(this_v, p_lives, p_maxlives) {
+    var l_lives = p_lives;
+    var l_maxlives = p_maxlives;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    Life__initFields(this_v);
+    Life__uset_maxlives(this_v, l_maxlives);
+    if ((((l_lives > Life__uget_maxlives(this_v)) ? 1ll : 0ll) != 0ll)) {
+        jthrow(Exception__new_1(jr_str(jr_lit("jls_712764a25af0dff2"))));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    Life__uset_lives(this_v, l_lives);
+    Life__uset_startLives(this_v, l_lives);
+    0ll;
+}
+def Life__new_2(p_lives, p_maxlives) {
+    Life__clinit();
+    var this_v = jnew(jcid_Life, jsize_Life);
+    Life__init_2(this_v, p_lives, p_maxlives);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def Life__m_get_0(this_v) {
+    return Life__uget_lives(this_v);
+    0ll;
+}
+def Life__m_set_1__pI(this_v, p_lives) {
+    var l_lives = p_lives;
+    Life__uset_lives(this_v, l_lives);
+    0ll;
+}
+def Life__m_reset_0(this_v) {
+    Life__uset_lives(this_v, Life__uget_startLives(this_v));
+    0ll;
+}
+def Life__m_add_1__pI(this_v, p_lives) {
+    var l_lives = p_lives;
+    if ((jnot(jm_reachedLimit_0(this_v)) != 0ll)) {
+        if ((((ji((Life__uget_lives(this_v) + l_lives)) <= jm_getMaxlives_0(this_v)) ? 1ll : 0ll) != 0ll)) {
+            Life__uset_lives(this_v, jr_i16((ji((Life__uget_lives(this_v) + l_lives)))));
+        } else {
+            Life__uset_lives(this_v, jm_getMaxlives_0(this_v));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
+    }
+    0ll;
+}
+def Life__m_isAlive_0(this_v) {
+    if ((((Life__uget_lives(this_v) <= 0ll) ? 1ll : 0ll) != 0ll)) {
+        return 0ll;
+    } else {
+        return 1ll;
+    }
+    0ll;
+}
+def Life__m_getMaxlives_0(this_v) {
+    return Life__uget_maxlives(this_v);
+    0ll;
+}
+def Life__m_reachedLimit_0(this_v) {
+    if (((((((Life__uget_lives(this_v) > Life__uget_maxlives(this_v)) ? 1ll : 0ll) != 0ll) || (((Life__uget_lives(this_v) < 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        return 1ll;
+    } else {
+        return 0ll;
+    }
+    0ll;
+}
+def Life__m_deaths_1__pI(this_v, p_lives) {
+    var l_lives = p_lives;
+    if ((jnot(jm_reachedLimit_0(this_v)) != 0ll)) {
+        if ((((ji((Life__uget_lives(this_v) - l_lives)) >= 0ll) ? 1ll : 0ll) != 0ll)) {
+            Life__uset_lives(this_v, jr_i16((ji((Life__uget_lives(this_v) - l_lives)))));
+        } else {
+            Life__uset_lives(this_v, 0ll);
+        }
+    }
+    0ll;
+}
+def Life__m_getStartLives_0(this_v) {
+    return Life__uget_startLives(this_v);
+    0ll;
+}
+def Life__m_setStartLives_1__pI(this_v, p_startLives) {
+    var l_startLives = p_startLives;
+    Life__uset_startLives(this_v, l_startLives);
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_712764a25af0dff2"] = [84, 111, 32, 77, 97, 110, 121, 32, 76, 105, 118, 101, 115];
+

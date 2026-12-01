@@ -1,0 +1,410 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.input
+// jclass InputPersistance extends BasicPersitance
+// jfield InputPersistance tsUtil hashtableUtil
+global InputPersistance__sinit = 0ll;
+def InputPersistance__clinit() {
+    if ((InputPersistance__sinit != 0ll)) {
+        return 0ll;
+    }
+    InputPersistance__sinit = 1ll;
+    BasicPersitance__clinit();
+    0ll;
+}
+def InputPersistance__initFields(this_v) {
+    InputPersistance__uset_tsUtil(this_v, TsUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    InputPersistance__uset_hashtableUtil(this_v, HashtableUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def InputPersistance__init_1(this_v, p_name) {
+    var l_name = p_name;
+    BasicPersitance__init_1(this_v, l_name);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    InputPersistance__initFields(this_v);
+    0ll;
+}
+def InputPersistance__new_1(p_name) {
+    InputPersistance__clinit();
+    var this_v = jnew(jcid_InputPersistance, jsize_InputPersistance);
+    InputPersistance__init_1(this_v, p_name);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def InputPersistance__m_loadAll_1__pO(this_v, p_abeClientInformation) {
+    var l_abeClientInformation = p_abeClientInformation;
+    var l_recordStore = NullRecordStore__sget_NULL_RECORD_STORE();
+    while (true) {
+        l_recordStore = RecordStore__s_openRecordStore_2__hUZ(jm_getRecordId_1__hO(this_v, l_abeClientInformation), 1ll);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_recordEnum = jm_enumerateRecords_3__hUUZ(l_recordStore, NullRecordFilter__sget_NULL_RECORD_FILTER(), NullRecordComparator__sget_NULL_RECORD_COMPARATOR(), 1ll);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_gameActionInputId = 0ll;
+        var l_inputId = 0ll;
+        var l_gameActionInput = 0ll;
+        var l_input = 0ll;
+        var l_hashtable = 0ll;
+        var l_gameKeyFactory = GameKeyMappingFactory__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_stringBuffer = StringMaker__new_0();
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_inputFactory = InputFactory__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_smallIntegerSingletonFactory = SmallIntegerSingletonFactory__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_stdUtil = StdUtil__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_recordAsBytes = 0ll;
+        var l_byteArrayInputStream = 0ll;
+        var l_inputStream = 0ll;
+        while ((jm_hasNextElement_0(l_recordEnum) != 0ll)) {
+            var l_id = jm_nextRecordId_0(l_recordEnum);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_delete_2__hII(l_stringBuffer, 0ll, jm_length_0(l_stringBuffer));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_putF_3__hSOS(InputPersistance__uget_logUtil(this_v), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(l_stringBuffer, jgetf_LOADING_ID(InputPersistance__uget_persistanceStrings(this_v))), l_id)), this_v, jgetf_LOAD_ALL(InputPersistance__uget_persistanceStrings(this_v)));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            l_recordAsBytes = jm_getRecord_2__hOI(InputPersistance__uget_tsUtil(this_v), l_recordStore, l_id);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            if ((((l_recordAsBytes != 0ll) ? 1ll : 0ll) != 0ll)) {
+                l_byteArrayInputStream = ByteArrayInputStream__new_1(l_recordAsBytes);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                l_inputStream = DataInputStream__new_1(l_byteArrayInputStream);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                l_hashtable = jm_createHashtable_0(l_stdUtil);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                var l_value = 0ll;
+                while ((((jm_available_0(l_inputStream) > 0ll) ? 1ll : 0ll) != 0ll)) {
+                    var l_gameActionInputIdAsString = jm_readUTF_0(l_inputStream);
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                    l_value = Integer__s_parseInt_1__hS(l_gameActionInputIdAsString);
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                    l_gameActionInputId = l_value;
+                    jm_readUTF_0(l_inputStream);
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                    l_value = Integer__s_parseInt_1__hS(jm_readUTF_0(l_inputStream));
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                    l_inputId = l_value;
+                    l_gameActionInput = jm_getGameKey_1__hI(l_gameKeyFactory, ji(l_gameActionInputId));
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                    l_input = jm_getInstanceById_1__hI(l_inputFactory, ji(l_inputId));
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                    if (((((((l_input == jgetf_NO_INPUT(l_inputFactory)) ? 1ll : 0ll) != 0ll) || (((l_gameActionInput == 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+                        jm_delete_2__hII(l_stringBuffer, 0ll, jm_length_0(l_stringBuffer));
+                        if ((jexc != 0ll)) {
+                            break;
+                        }
+                        if ((((l_input == jgetf_NO_INPUT(l_inputFactory)) ? 1ll : 0ll) != 0ll)) {
+                            jm_append_1__hS(l_stringBuffer, jgetf_ERROR_LOADING_ID(InputPersistance__uget_persistanceStrings(this_v)));
+                            if ((jexc != 0ll)) {
+                                break;
+                            }
+                            jm_appendlong_1__hL(l_stringBuffer, l_inputId);
+                            if ((jexc != 0ll)) {
+                                break;
+                            }
+                            jm_append_1__hS(l_stringBuffer, jgetf_GAME_ACTION_INPUT(InputPersistance__uget_persistanceStrings(this_v)));
+                            if ((jexc != 0ll)) {
+                                break;
+                            }
+                            jm_appendlong_1__hL(l_stringBuffer, l_gameActionInputId);
+                            if ((jexc != 0ll)) {
+                                break;
+                            }
+                            PreLogUtil__s_put_3__hSOS(jm_toString_0(l_stringBuffer), this_v, jgetf_LOAD_ALL(InputPersistance__uget_persistanceStrings(this_v)));
+                            if ((jexc != 0ll)) {
+                                break;
+                            }
+                        }
+                        if ((((l_gameActionInput == 0ll) ? 1ll : 0ll) != 0ll)) {
+                            jm_delete_2__hII(l_stringBuffer, 0ll, jm_length_0(l_stringBuffer));
+                            if ((jexc != 0ll)) {
+                                break;
+                            }
+                            jm_append_1__hS(l_stringBuffer, jgetf_ERROR_LOADING(InputPersistance__uget_persistanceStrings(this_v)));
+                            if ((jexc != 0ll)) {
+                                break;
+                            }
+                            jm_appendlong_1__hL(l_stringBuffer, l_gameActionInputId);
+                            if ((jexc != 0ll)) {
+                                break;
+                            }
+                            jm_append_1__hS(l_stringBuffer, jgetf_ID(InputPersistance__uget_persistanceStrings(this_v)));
+                            if ((jexc != 0ll)) {
+                                break;
+                            }
+                            jm_appendlong_1__hL(l_stringBuffer, l_inputId);
+                            if ((jexc != 0ll)) {
+                                break;
+                            }
+                            PreLogUtil__s_put_3__hSOS(jm_toString_0(l_stringBuffer), this_v, jgetf_LOAD_ALL(InputPersistance__uget_persistanceStrings(this_v)));
+                            if ((jexc != 0ll)) {
+                                break;
+                            }
+                        }
+                    } else {
+                    }
+                    jm_put_2__hOO(l_hashtable, l_input, l_gameActionInput);
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                }
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_add_1__hO(InputPersistance__uget_valueList(this_v), l_hashtable);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_add_1__hU(InputPersistance__uget_idList(this_v), jm_getAt_1__hI(l_smallIntegerSingletonFactory, l_id));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+            } else {
+            }
+        }
+        if ((jexc != 0ll)) {
+            break;
+        }
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        jthrow(l_e);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    if (true) {
+        var jsave_N72849 = jexc;
+        jexc = 0ll;
+        if ((((l_recordStore != 0ll) ? 1ll : 0ll) != 0ll)) {
+            PreLogUtil__s_put_3__hSOS(jgetf_CLOSING_RECORDSTORE(InputPersistance__uget_persistanceStrings(this_v)), this_v, jgetf_LOAD_ALL(InputPersistance__uget_persistanceStrings(this_v)));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            jm_closeRecordStore_0(l_recordStore);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
+        if ((jexc == 0ll)) {
+            jexc = jsave_N72849;
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def InputPersistance__m_save_2__pOO(this_v, p_abeClientInformation, p_hashtable) {
+    var l_abeClientInformation = p_abeClientInformation;
+    var l_hashtable = p_hashtable;
+    var l_recordStore = NullRecordStore__sget_NULL_RECORD_STORE();
+    while (true) {
+        var l_stringBuffer = StringMaker__new_0();
+        if ((jexc != 0ll)) {
+            break;
+        }
+        PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(l_stringBuffer, jgetf_SAVING(InputPersistance__uget_persistanceStrings(this_v))), jm_toString_1__hO(StringUtil__s_getInstance_0(), l_hashtable))), this_v, jgetf_SAVE(InputPersistance__uget_commonStrings(this_v)));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        l_recordStore = RecordStore__s_openRecordStore_2__hUZ(jm_getRecordId_1__hO(this_v, l_abeClientInformation), 1ll);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_byteArrayOutputStream = ByteArrayOutputStream__new_0();
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_outputStream = DataOutputStream__new_1(l_byteArrayOutputStream);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_gameActionInput = 0ll;
+        var l_list = 0ll;
+        var l_input = 0ll;
+        var l_savedGameBytes = 0ll;
+        var l_commonSeps = CommonSeps__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_smallIntegerSingletonFactory = SmallIntegerSingletonFactory__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_inputObjectArray = jm_getKeysAsArray_1__hO(InputPersistance__uget_hashtableUtil(this_v), l_hashtable);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_size = jr_alen(l_inputObjectArray);
+        if (true) {
+            var l_index = 0ll;
+            var jfirst_N76155 = 1ll;
+            while (true) {
+                if ((!(jfirst_N76155 != 0ll))) {
+                    l_index = ji((l_index + 1ll));
+                }
+                jfirst_N76155 = 0ll;
+                if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
+                    break;
+                }
+                l_gameActionInput = jr_aget(l_inputObjectArray, l_index);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                l_list = jm_get_1__hO(l_hashtable, jr_aget(l_inputObjectArray, l_index));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                if (true) {
+                    var l_index2 = 0ll;
+                    var jfirst_N76292 = 1ll;
+                    while (true) {
+                        if ((!(jfirst_N76292 != 0ll))) {
+                            l_index2 = ji((l_index2 + 1ll));
+                        }
+                        jfirst_N76292 = 0ll;
+                        if ((!(((l_index2 < jm_size_0(l_list)) ? 1ll : 0ll) != 0ll))) {
+                            break;
+                        }
+                        var l_gameActionInputIdAsString = jm_toString_0(jm_getAt_1__hI(l_smallIntegerSingletonFactory, jm_getId_0(l_gameActionInput)));
+                        if ((jexc != 0ll)) {
+                            break;
+                        }
+                        jm_writeUTF_1__hS(l_outputStream, l_gameActionInputIdAsString);
+                        if ((jexc != 0ll)) {
+                            break;
+                        }
+                        jm_writeUTF_1__hS(l_outputStream, jgetf_EQUALS(l_commonSeps));
+                        if ((jexc != 0ll)) {
+                            break;
+                        }
+                        l_input = jr_aget(jgetf_objectArray(l_list), l_index2);
+                        if ((jexc != 0ll)) {
+                            break;
+                        }
+                        var l_inputIdAsString = jm_toString_0(jm_getAt_1__hI(l_smallIntegerSingletonFactory, jm_getId_0(l_input)));
+                        if ((jexc != 0ll)) {
+                            break;
+                        }
+                        jm_writeUTF_1__hS(l_outputStream, l_inputIdAsString);
+                        if ((jexc != 0ll)) {
+                            break;
+                        }
+                    }
+                }
+                if ((jexc != 0ll)) {
+                    break;
+                }
+            }
+        }
+        if ((jexc != 0ll)) {
+            break;
+        }
+        l_savedGameBytes = jm_toByteArray_0(l_byteArrayOutputStream);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_addRecord_3__hAII(l_recordStore, l_savedGameBytes, 0ll, jr_alen(l_savedGameBytes));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        jthrow(l_e);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    if (true) {
+        var jsave_N75367 = jexc;
+        jexc = 0ll;
+        if ((((l_recordStore != 0ll) ? 1ll : 0ll) != 0ll)) {
+            PreLogUtil__s_put_3__hSOS(jgetf_CLOSING_RECORDSTORE(InputPersistance__uget_persistanceStrings(this_v)), this_v, jgetf_SAVE(InputPersistance__uget_commonStrings(this_v)));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            jm_closeRecordStore_0(l_recordStore);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
+        if ((jexc == 0ll)) {
+            jexc = jsave_N75367;
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+

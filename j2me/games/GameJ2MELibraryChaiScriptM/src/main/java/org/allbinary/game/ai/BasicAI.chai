@@ -1,0 +1,159 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.ai
+// jclass BasicAI extends ArtificialIntelligence implements GameKeyEventSourceInterface
+// jfield BasicAI logUtil commonStrings gameKeyEventFactory ownerLayerInterface gameInput lastKey
+global BasicAI__sinit = 0ll;
+global BasicAI__sv_AI_VISITOR = 0ll;
+def BasicAI__sget_AI_VISITOR() {
+    BasicAI__clinit();
+    BasicAI__sv_AI_VISITOR;
+}
+def BasicAI__sset_AI_VISITOR(v) {
+    BasicAI__clinit();
+    BasicAI__sv_AI_VISITOR = v;
+    v;
+}
+global BasicAI__sv_ID = 0ll;
+def BasicAI__sget_ID() {
+    BasicAI__clinit();
+    BasicAI__sv_ID;
+}
+def BasicAI__sset_ID(v) {
+    BasicAI__clinit();
+    BasicAI__sv_ID = v;
+    v;
+}
+def BasicAI__clinit() {
+    if ((BasicAI__sinit != 0ll)) {
+        return 0ll;
+    }
+    BasicAI__sinit = 1ll;
+    ArtificialIntelligence__clinit();
+    BasicAI__sv_AI_VISITOR = jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 2ll);
+    BasicAI__sv_ID = jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 1ll);
+    0ll;
+}
+def BasicAI__initFields(this_v) {
+    BasicAI__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    BasicAI__uset_commonStrings(this_v, CommonStrings__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    BasicAI__uset_gameKeyEventFactory(this_v, GameKeyEventFactory__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    BasicAI__uset_lastKey(this_v, ((0ll - 1ll)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def BasicAI__init_2(this_v, p_ownerLayerInterface, p_gameInput) {
+    var l_ownerLayerInterface = p_ownerLayerInterface;
+    var l_gameInput = p_gameInput;
+    ArtificialIntelligence__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    BasicAI__initFields(this_v);
+    BasicAI__uset_ownerLayerInterface(this_v, l_ownerLayerInterface);
+    BasicAI__uset_gameInput(this_v, l_gameInput);
+    0ll;
+}
+def BasicAI__new_2(p_ownerLayerInterface, p_gameInput) {
+    BasicAI__clinit();
+    var this_v = jnew(jcid_BasicAI, jsize_BasicAI);
+    BasicAI__init_2(this_v, p_ownerLayerInterface, p_gameInput);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def BasicAI__m_processAI_1__pO(this_v, p_allBinaryLayerManager) {
+    var l_allBinaryLayerManager = p_allBinaryLayerManager;
+    jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(BasicAI__uget_commonStrings(this_v))));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def BasicAI__m_processKeyAI_1__pI(this_v, p_key) {
+    var l_key = p_key;
+    if ((((l_key != ((0ll - 1ll))) ? 1ll : 0ll) != 0ll)) {
+        jm_add_1__hU(BasicAI__uget_gameInput(this_v), jm_getInstanceForKey_2__hOI(BasicAI__uget_gameKeyEventFactory(this_v), this_v, l_key));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+def BasicAI__m_setLastKey_1__pI(this_v, p_lastKey) {
+    var l_lastKey = p_lastKey;
+    BasicAI__uset_lastKey(this_v, l_lastKey);
+    0ll;
+}
+def BasicAI__m_getLastKey_0(this_v) {
+    return BasicAI__uget_lastKey(this_v);
+    0ll;
+}
+def BasicAI__m_getOwnerLayerInterface_0(this_v) {
+    return BasicAI__uget_ownerLayerInterface(this_v);
+    0ll;
+}
+def BasicAI__m_getGameInput_0(this_v) {
+    return BasicAI__uget_gameInput(this_v);
+    0ll;
+}
+def BasicAI__m_getName_0(this_v) {
+    return jr_classNameOf(this_v);
+    0ll;
+}
+def BasicAI__m_toString_0(this_v) {
+    var l_stringBuffer = StringMaker__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(CommonSeps__s_getInstance_0()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_stringBuffer, jm_getName_0(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_79dbd2bf5bf0cc57")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_stringBuffer, CanvasUtil__s_getKeyName_1__hI(jm_getLastKey_0(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return jm_toString_0(l_stringBuffer);
+    0ll;
+}
+def BasicAI__m_getSourceId_0(this_v) {
+    return 1ll;
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_79dbd2bf5bf0cc57"] = [32, 76, 97, 115, 116, 75, 101, 121, 58, 32];
+

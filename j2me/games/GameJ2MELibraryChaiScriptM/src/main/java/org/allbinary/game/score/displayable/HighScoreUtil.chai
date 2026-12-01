@@ -1,0 +1,183 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.score.displayable
+// jclass HighScoreUtil extends Object implements HighScoresResultsListener
+// jfield HighScoreUtil logUtil commonStrings highScoresFactoryInterface highScoresArray highScore abeClientInformation gameInfo highScoresHelper firstTime
+global HighScoreUtil__sinit = 0ll;
+global HighScoreUtil__sv_SUBMIT_TEXTBOX_COMMAND = 0ll;
+def HighScoreUtil__sget_SUBMIT_TEXTBOX_COMMAND() {
+    HighScoreUtil__clinit();
+    HighScoreUtil__sv_SUBMIT_TEXTBOX_COMMAND;
+}
+def HighScoreUtil__sset_SUBMIT_TEXTBOX_COMMAND(v) {
+    HighScoreUtil__clinit();
+    HighScoreUtil__sv_SUBMIT_TEXTBOX_COMMAND = v;
+    v;
+}
+def HighScoreUtil__clinit() {
+    if ((HighScoreUtil__sinit != 0ll)) {
+        return 0ll;
+    }
+    HighScoreUtil__sinit = 1ll;
+    Object__clinit();
+    HighScoreUtil__sv_SUBMIT_TEXTBOX_COMMAND = Command__new_4(jr_str(jr_lit("jls_f3b1e21a5ceeeb83")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1ll);
+    0ll;
+}
+def HighScoreUtil__initFields(this_v) {
+    HighScoreUtil__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    HighScoreUtil__uset_commonStrings(this_v, CommonStrings__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    HighScoreUtil__uset_firstTime(this_v, 1ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def HighScoreUtil__init_7(this_v, p_highScoresFactoryInterface, p_highScoresHelper, p_abeClientInformation, p_gameInfo, p_cmdListener, p_name, p_highScore) {
+    var l_highScoresFactoryInterface = p_highScoresFactoryInterface;
+    var l_highScoresHelper = p_highScoresHelper;
+    var l_abeClientInformation = p_abeClientInformation;
+    var l_gameInfo = p_gameInfo;
+    var l_cmdListener = p_cmdListener;
+    var l_name = p_name;
+    var l_highScore = p_highScore;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    HighScoreUtil__initFields(this_v);
+    HighScoreUtil__uset_highScoresFactoryInterface(this_v, l_highScoresFactoryInterface);
+    HighScoreUtil__uset_highScoresHelper(this_v, l_highScoresHelper);
+    HighScoreUtil__uset_highScoresArray(this_v, jm_getHighScoresArray_0(HighScoreUtil__uget_highScoresHelper(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    HighScoreUtil__uset_highScore(this_v, l_highScore);
+    HighScoreUtil__uset_abeClientInformation(this_v, l_abeClientInformation);
+    HighScoreUtil__uset_gameInfo(this_v, l_gameInfo);
+    0ll;
+}
+def HighScoreUtil__new_7(p_highScoresFactoryInterface, p_highScoresHelper, p_abeClientInformation, p_gameInfo, p_cmdListener, p_name, p_highScore) {
+    HighScoreUtil__clinit();
+    var this_v = jnew(jcid_HighScoreUtil, jsize_HighScoreUtil);
+    HighScoreUtil__init_7(this_v, p_highScoresFactoryInterface, p_highScoresHelper, p_abeClientInformation, p_gameInfo, p_cmdListener, p_name, p_highScore);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def HighScoreUtil__m_setHighScoresArray_1__pA(this_v, p_highScoresArray) {
+    var l_highScoresArray = p_highScoresArray;
+    HighScoreUtil__uset_highScoresArray(this_v, l_highScoresArray);
+    HighScoreUtil__uset_firstTime(this_v, 0ll);
+    jm_saveHighScore_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def HighScoreUtil__m_update_1__pS(this_v, p_name) {
+    var l_name = p_name;
+    jm_save_3__hOOS(HighScoreNamePersistanceSingleton__s_getInstance_0(), HighScoreUtil__uget_abeClientInformation(this_v), HighScoreUtil__uget_gameInfo(this_v), l_name);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_setName_1__hS(HighScoreUtil__uget_highScore(this_v), l_name);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def HighScoreUtil__m_saveHighScore_0(this_v) {
+    jm_putF_3__hSOS(HighScoreUtil__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_START(HighScoreUtil__uget_commonStrings(this_v))), jm_toString_1__hO(StringUtil__s_getInstance_0(), HighScoreUtil__uget_highScore(this_v)))), this_v, jr_str(jr_lit("jls_a3e56dd859883685")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_size = jr_alen(HighScoreUtil__uget_highScoresArray(this_v));
+    if (((((HighScoreUtil__uget_firstTime(this_v) != 0ll) && (((l_size == 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        jm_putF_3__hSOS(HighScoreUtil__uget_logUtil(this_v), jr_str(jr_lit("jls_09b0612f2607d98c")), this_v, jr_str(jr_lit("jls_a3e56dd859883685")));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_fetchHighScores_2__hOO(HighScoreUtil__uget_highScoresFactoryInterface(this_v), HighScoreUtil__uget_gameInfo(this_v), this_v);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        return 0ll;
+    }
+    var l_highScores = 0ll;
+    var l_highScoresAsString = 0ll;
+    if (true) {
+        var l_index = 0ll;
+        var jfirst_N80081 = 1ll;
+        while (true) {
+            if ((!(jfirst_N80081 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N80081 = 0ll;
+            if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            l_highScores = jr_aget(HighScoreUtil__uget_highScoresArray(this_v), l_index);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_addHighScore_1__hO(l_highScores, HighScoreUtil__uget_highScore(this_v));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            l_highScoresAsString = jm_toString_0(l_highScores);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_putF_3__hSOS(HighScoreUtil__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_be407255949b5b85"))), l_highScoresAsString)), this_v, jr_str(jr_lit("jls_a3e56dd859883685")));
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_setHighScoresArray_1__hA(HighScoreUtil__uget_highScoresHelper(this_v), HighScoreUtil__uget_highScoresArray(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def HighScoreUtil__m_submit_1__pO(this_v, p_myCanvas) {
+    var l_myCanvas = p_myCanvas;
+    var l_commandListener = jm_getCustomCommandListener_0(l_myCanvas);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_commandAction_2__hOO(l_commandListener, HighScoreUtil__sget_SUBMIT_TEXTBOX_COMMAND(), l_myCanvas);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_f3b1e21a5ceeeb83"] = [83, 117, 98, 109, 105, 116];
+jlsc["jls_a3e56dd859883685"] = [115, 97, 118, 101, 72, 105, 103, 104, 83, 99, 111, 114, 101];
+jlsc["jls_09b0612f2607d98c"] = [71, 97, 109, 101, 115, 32, 99, 97, 110, 118, 97, 115, 32, 100, 105, 100, 32, 110, 111, 116, 32, 103, 105, 118, 101, 32, 117, 115, 32, 97, 110, 121, 32, 72, 105, 103, 104, 83, 99, 111, 114, 101, 115];
+jlsc["jls_be407255949b5b85"] = [65, 100, 100, 101, 100, 47, 65, 100, 100, 105, 110, 103, 32, 83, 99, 111, 114, 101, 58, 32];
+

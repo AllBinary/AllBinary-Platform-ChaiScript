@@ -1,0 +1,91 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.configuration.feature
+// jclass GameFeatureItemCommandListener extends Object implements ItemCommandListener
+// jfield GameFeatureItemCommandListener logUtil gameOptionsForm
+global GameFeatureItemCommandListener__sinit = 0ll;
+def GameFeatureItemCommandListener__clinit() {
+    if ((GameFeatureItemCommandListener__sinit != 0ll)) {
+        return 0ll;
+    }
+    GameFeatureItemCommandListener__sinit = 1ll;
+    Object__clinit();
+    0ll;
+}
+def GameFeatureItemCommandListener__initFields(this_v) {
+    GameFeatureItemCommandListener__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def GameFeatureItemCommandListener__init_1(this_v, p_gameOptionsForm) {
+    var l_gameOptionsForm = p_gameOptionsForm;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    GameFeatureItemCommandListener__initFields(this_v);
+    GameFeatureItemCommandListener__uset_gameOptionsForm(this_v, l_gameOptionsForm);
+    0ll;
+}
+def GameFeatureItemCommandListener__new_1(p_gameOptionsForm) {
+    GameFeatureItemCommandListener__clinit();
+    var this_v = jnew(jcid_GameFeatureItemCommandListener, jsize_GameFeatureItemCommandListener);
+    GameFeatureItemCommandListener__init_1(this_v, p_gameOptionsForm);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def GameFeatureItemCommandListener__m_commandAction_2__pOO(this_v, p_command, p_item) {
+    var l_command = p_command;
+    var l_item = p_item;
+    while (true) {
+        var l_itemLabel = jm_getLabel_0(l_item);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_putF_3__hSOS(GameFeatureItemCommandListener__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_ITEM_LABEL(CommonLabels__s_getInstance_0())), l_itemLabel)), this_v, jgetf_COMMAND_ACTION(MidletStrings__s_getInstance_0()));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        if ((jisa(jclass(l_item), jcid_GameConfigurationGauge) != 0ll)) {
+            jm_change_2__hOO(GameConfigurationUtil__s_getInstance_0(), GameFeatureItemCommandListener__uget_gameOptionsForm(this_v), l_item);
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        var l_commonStrings = CommonStrings__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_put_4__hSOSU(GameFeatureItemCommandListener__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_COMMAND_ACTION(MidletStrings__s_getInstance_0()), l_e);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+

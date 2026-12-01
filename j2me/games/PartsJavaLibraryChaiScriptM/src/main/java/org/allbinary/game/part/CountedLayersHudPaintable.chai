@@ -1,0 +1,195 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *   
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.part
+// jclass CountedLayersHudPaintable extends Object implements PaintableInterface UpdateMyFontInterface
+// jfield CountedLayersHudPaintable displayInfoSingleton partInterfaceArray countedTotalStringColor countedPartsBorder startIndex dropSize myFontProcessor height
+global CountedLayersHudPaintable__sinit = 0ll;
+global CountedLayersHudPaintable__sv_XXStringWidth = 0ll;
+def CountedLayersHudPaintable__sget_XXStringWidth() {
+    CountedLayersHudPaintable__clinit();
+    CountedLayersHudPaintable__sv_XXStringWidth;
+}
+def CountedLayersHudPaintable__sset_XXStringWidth(v) {
+    CountedLayersHudPaintable__clinit();
+    CountedLayersHudPaintable__sv_XXStringWidth = v;
+    v;
+}
+def CountedLayersHudPaintable__clinit() {
+    if ((CountedLayersHudPaintable__sinit != 0ll)) {
+        return 0ll;
+    }
+    CountedLayersHudPaintable__sinit = 1ll;
+    Object__clinit();
+    CountedLayersHudPaintable__sv_XXStringWidth = 0ll;
+    0ll;
+}
+def CountedLayersHudPaintable__initFields(this_v) {
+    CountedLayersHudPaintable__uset_displayInfoSingleton(this_v, DisplayInfoSingleton__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    CountedLayersHudPaintable__uset_myFontProcessor(this_v, UpdateMyFontProcessor__new_1(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def CountedLayersHudPaintable__init_5(this_v, p_partInterfaceArray, p_dropSize, p_startIndex, p_countedTotalStringColor, p_countedPartsBorder) {
+    var l_partInterfaceArray = p_partInterfaceArray;
+    var l_dropSize = p_dropSize;
+    var l_startIndex = p_startIndex;
+    var l_countedTotalStringColor = p_countedTotalStringColor;
+    var l_countedPartsBorder = p_countedPartsBorder;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    CountedLayersHudPaintable__initFields(this_v);
+    CountedLayersHudPaintable__uset_partInterfaceArray(this_v, l_partInterfaceArray);
+    CountedLayersHudPaintable__uset_startIndex(this_v, l_startIndex);
+    CountedLayersHudPaintable__uset_countedTotalStringColor(this_v, l_countedTotalStringColor);
+    CountedLayersHudPaintable__uset_countedPartsBorder(this_v, l_countedPartsBorder);
+    CountedLayersHudPaintable__uset_dropSize(this_v, l_dropSize);
+    0ll;
+}
+def CountedLayersHudPaintable__new_5(p_partInterfaceArray, p_dropSize, p_startIndex, p_countedTotalStringColor, p_countedPartsBorder) {
+    CountedLayersHudPaintable__clinit();
+    var this_v = jnew(jcid_CountedLayersHudPaintable, jsize_CountedLayersHudPaintable);
+    CountedLayersHudPaintable__init_5(this_v, p_partInterfaceArray, p_dropSize, p_startIndex, p_countedTotalStringColor, p_countedPartsBorder);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def CountedLayersHudPaintable__m_updateMeasurement_1__pO(this_v, p_graphics) {
+    var l_graphics = p_graphics;
+    var l_font = jm_getFont_0(l_graphics);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    CountedLayersHudPaintable__uset_height(this_v, jm_getHeight_0(l_font));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((CountedLayersHudPaintable__uget_dropSize(this_v) > jm_getHeight_0(l_font)) ? 1ll : 0ll) != 0ll)) {
+        CountedLayersHudPaintable__uset_height(this_v, CountedLayersHudPaintable__uget_dropSize(this_v));
+    }
+    if ((((CountedLayersHudPaintable__sget_XXStringWidth() == 0ll) ? 1ll : 0ll) != 0ll)) {
+        var l_XXString = jr_str(jr_lit("jls_42166a825ec84355"));
+        CountedLayersHudPaintable__sset_XXStringWidth(jm_stringWidth_1__hS(l_font, l_XXString));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    CountedLayersHudPaintable__uset_myFontProcessor(this_v, MyFontProcessor__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def CountedLayersHudPaintable__m_paint_1__pO(this_v, p_graphics) {
+    var l_graphics = p_graphics;
+    jm_process_1__hO(CountedLayersHudPaintable__uget_myFontProcessor(this_v), l_graphics);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_lastWidth = jm_getLastWidth_0(CountedLayersHudPaintable__uget_displayInfoSingleton(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_widthEdge = ji((l_lastWidth - CountedLayersHudPaintable__uget_dropSize(this_v)));
+    var l_size = jr_alen(CountedLayersHudPaintable__uget_partInterfaceArray(this_v));
+    var l_count = 0ll;
+    var l_y = 0ll;
+    var l_countedLayerInterfaceFactory = 0ll;
+    var l_pickedUpLayerInterfaceFactoryInterface = 0ll;
+    var l_layerInterface = 0ll;
+    var l_charArray = 0ll;
+    if (true) {
+        var l_index = CountedLayersHudPaintable__uget_startIndex(this_v);
+        var jfirst_N73070 = 1ll;
+        while (true) {
+            if ((!(jfirst_N73070 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N73070 = 0ll;
+            if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            l_countedLayerInterfaceFactory = jr_aget(CountedLayersHudPaintable__uget_partInterfaceArray(this_v), l_index);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            if ((((jm_getTotal_0(l_countedLayerInterfaceFactory) > 0ll) ? 1ll : 0ll) != 0ll)) {
+                l_pickedUpLayerInterfaceFactoryInterface = jm_getCountedPickedUpLayerInterfaceFactory_0(l_countedLayerInterfaceFactory);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                l_layerInterface = jm_getIconLayer_0(l_pickedUpLayerInterfaceFactoryInterface);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                l_y = ji((40ll + (ji((l_count * CountedLayersHudPaintable__uget_height(this_v))))));
+                jm_setPosition_3__hIII(l_layerInterface, l_widthEdge, l_y, jm_getZP_0(l_layerInterface));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_paint_1__hO(l_layerInterface, l_graphics);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_setColor_1__hI(l_graphics, CountedLayersHudPaintable__uget_countedTotalStringColor(this_v));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_paint_1__hO(l_countedLayerInterfaceFactory, l_graphics);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                l_charArray = jm_getTotalString_0(l_countedLayerInterfaceFactory);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_drawChars_6__hAIIIII(l_graphics, l_charArray, 0ll, jr_alen(l_charArray), ji((l_widthEdge - jm_getXOffset_0(l_countedLayerInterfaceFactory))), l_y, 0ll);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                l_count = ji((l_count + 1ll));
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((l_count > 0ll) ? 1ll : 0ll) != 0ll)) {
+        jm_setColor_1__hI(l_graphics, CountedLayersHudPaintable__uget_countedPartsBorder(this_v));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_drawRect_4__hIIII(l_graphics, ji((l_lastWidth - (ji((CountedLayersHudPaintable__sget_XXStringWidth() + CountedLayersHudPaintable__uget_dropSize(this_v)))))), 40ll, ji((CountedLayersHudPaintable__sget_XXStringWidth() + CountedLayersHudPaintable__uget_dropSize(this_v))), ji(((ji((l_count * CountedLayersHudPaintable__uget_height(this_v)))) + 3ll)));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+def CountedLayersHudPaintable__m_paintThreed_1__pO(this_v, p_graphics) {
+    var l_graphics = p_graphics;
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_42166a825ec84355"] = [88, 88];
+

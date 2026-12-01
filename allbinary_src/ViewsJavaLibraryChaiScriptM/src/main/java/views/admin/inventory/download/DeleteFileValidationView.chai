@@ -1,0 +1,185 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage views.admin.inventory.download
+// jclass DeleteFileValidationView extends DownloadableInventoryItemView implements ValidationComponentInterface
+// jfield DeleteFileValidationView downloadItemId
+global DeleteFileValidationView__sinit = 0ll;
+def DeleteFileValidationView__clinit() {
+    if ((DeleteFileValidationView__sinit != 0ll)) {
+        return 0ll;
+    }
+    DeleteFileValidationView__sinit = 1ll;
+    DownloadableInventoryItemView__clinit();
+    0ll;
+}
+def DeleteFileValidationView__initFields(this_v) {
+    0ll;
+}
+def DeleteFileValidationView__init_1(this_v, p_transformInfoInterface) {
+    var l_transformInfoInterface = p_transformInfoInterface;
+    DownloadableInventoryItemView__init_2(this_v, l_transformInfoInterface, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    DeleteFileValidationView__initFields(this_v);
+    jm_getFormData_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def DeleteFileValidationView__new_1(p_transformInfoInterface) {
+    DeleteFileValidationView__clinit();
+    var this_v = jnew(jcid_DeleteFileValidationView, jsize_DeleteFileValidationView);
+    DeleteFileValidationView__init_1(this_v, p_transformInfoInterface);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def DeleteFileValidationView__m_getFormData_0(this_v) {
+    var l_hashMap = jm_toHashMap_0(RequestParams__new_1(DeleteFileValidationView__uget_request(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((l_hashMap == 0ll) ? 1ll : 0ll) != 0ll)) {
+        jthrow(Exception__new_1(jr_str(jr_lit("jls_704423c7acbbc636"))));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    DeleteFileValidationView__uset_id(this_v, jm_get_1__hS(l_hashMap, jgetf_ID(DeleteFileValidationView__uget_basicItemData(this_v))));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    DeleteFileValidationView__uset_downloadItemId(this_v, jm_get_1__hS(l_hashMap, DownloadItemData__sget_ID()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def DeleteFileValidationView__m_isValid_0(this_v) {
+    while (true) {
+        if (((((((DeleteFileValidationView__uget_id(this_v) == 0ll) ? 1ll : 0ll) != 0ll) || (jnot(jm_isNumber_1__hU(StringValidationUtil__s_getInstance_0(), DeleteFileValidationView__uget_id(this_v))) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            return 0ll;
+        }
+        var l_inventoryEntity = jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0());
+        if ((jexc != 0ll)) {
+            break;
+        }
+        DeleteFileValidationView__uset_itemInterface(this_v, jm_getItem_1__hU(l_inventoryEntity, DeleteFileValidationView__uget_id(this_v)));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        if ((((DeleteFileValidationView__uget_itemInterface(this_v) == 0ll) ? 1ll : 0ll) != 0ll)) {
+            return 0ll;
+        }
+        var l_downloadItemsEntity = jm_getDownloadItemsEntityInstance_0(DownloadItemsEntityFactory__s_getInstance_0());
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_vector = jm_getForItem_2__hUS(l_downloadItemsEntity, DeleteFileValidationView__uget_id(this_v), DeleteFileValidationView__uget_downloadItemId(this_v));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        if ((((jm_size_0(l_vector) != 1ll) ? 1ll : 0ll) != 0ll)) {
+            return 0ll;
+        }
+        return 1ll;
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        return 0ll;
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def DeleteFileValidationView__m_toValidationInfoDoc_0(this_v) {
+    return 0ll;
+    0ll;
+}
+def DeleteFileValidationView__m_toValidationInfoNode_1__pO(this_v, p_document) {
+    var l_document = p_document;
+    return 0ll;
+    0ll;
+}
+def DeleteFileValidationView__m_validationInfo_0(this_v) {
+    while (true) {
+        var l_stringBuffer = StringMaker__new_0();
+        if ((jexc != 0ll)) {
+            break;
+        }
+        if (((((((DeleteFileValidationView__uget_id(this_v) == 0ll) ? 1ll : 0ll) != 0ll) || (jnot(jm_isNumber_1__hU(StringValidationUtil__s_getInstance_0(), DeleteFileValidationView__uget_id(this_v))) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_5a4fe8e98c6cc97f")));
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+        if ((((jm_getItem_1__hU(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0()), DeleteFileValidationView__uget_id(this_v)) == 0ll) ? 1ll : 0ll) != 0ll)) {
+            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_cec479ff5852a886")));
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+        var l_downloadItemsEntity = jm_getDownloadItemsEntityInstance_0(DownloadItemsEntityFactory__s_getInstance_0());
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_vector = jm_getForItem_2__hUS(l_downloadItemsEntity, DeleteFileValidationView__uget_id(this_v), DeleteFileValidationView__uget_downloadItemId(this_v));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        if ((((jm_size_0(l_vector) == 0ll) ? 1ll : 0ll) != 0ll)) {
+            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_4045ce7eaf5093a6")));
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+        if ((((jm_size_0(l_vector) > 1ll) ? 1ll : 0ll) != 0ll)) {
+            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_c6b01803bcc94fae")));
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+        return jm_toString_0(l_stringBuffer);
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        return jr_str(jr_lit("jls_4fb6c2d7d7089d7d"));
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def DeleteFileValidationView__m_getTransformInfoInterface_0(this_v) {
+    return DownloadableInventoryItemView__m_getTransformInfoInterface_0(this_v);
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_704423c7acbbc636"] = [78, 111, 32, 82, 101, 113, 117, 101, 115, 116, 32, 80, 97, 114, 97, 109, 115, 32, 70, 111, 117, 110, 100];
+jlsc["jls_5a4fe8e98c6cc97f"] = [73, 100, 32, 105, 115, 32, 110, 111, 116, 32, 118, 97, 108, 105, 100, 46, 60, 98, 114, 32, 47, 62];
+jlsc["jls_cec479ff5852a886"] = [73, 116, 101, 109, 32, 100, 111, 101, 115, 32, 110, 111, 116, 32, 101, 120, 105, 115, 116, 46, 60, 98, 114, 32, 47, 62];
+jlsc["jls_4045ce7eaf5093a6"] = [68, 111, 119, 110, 108, 111, 97, 100, 73, 116, 101, 109, 32, 100, 111, 101, 115, 32, 110, 111, 116, 32, 101, 120, 105, 115, 116, 46, 60, 98, 114, 32, 47, 62];
+jlsc["jls_c6b01803bcc94fae"] = [84, 111, 32, 77, 97, 110, 121, 32, 68, 111, 119, 110, 108, 111, 97, 100, 73, 116, 101, 109, 115, 32, 101, 120, 105, 115, 116, 46, 60, 98, 114, 32, 47, 62];
+jlsc["jls_4fb6c2d7d7089d7d"] = [85, 110, 107, 111, 119, 110, 32, 86, 97, 108, 105, 100, 97, 116, 105, 111, 110, 32, 69, 114, 114, 111, 114, 46, 60, 98, 114, 32, 47, 62];
+

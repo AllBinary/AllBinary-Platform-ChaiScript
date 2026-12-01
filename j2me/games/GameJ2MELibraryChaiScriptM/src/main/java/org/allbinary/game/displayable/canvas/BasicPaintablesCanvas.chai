@@ -1,0 +1,93 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.displayable.canvas
+// jclass BasicPaintablesCanvas extends GameCommandCanvas
+// jfield BasicPaintablesCanvas paintableArray colorFillPaintable
+global BasicPaintablesCanvas__sinit = 0ll;
+def BasicPaintablesCanvas__clinit() {
+    if ((BasicPaintablesCanvas__sinit != 0ll)) {
+        return 0ll;
+    }
+    BasicPaintablesCanvas__sinit = 1ll;
+    GameCommandCanvas__clinit();
+    0ll;
+}
+def BasicPaintablesCanvas__initFields(this_v) {
+    0ll;
+}
+def BasicPaintablesCanvas__init_4(this_v, p_cmdListener, p_name, p_allBinaryGameLayerManager, p_paintableArray) {
+    var l_cmdListener = p_cmdListener;
+    var l_name = p_name;
+    var l_allBinaryGameLayerManager = p_allBinaryGameLayerManager;
+    var l_paintableArray = p_paintableArray;
+    GameCommandCanvas__init_4(this_v, l_cmdListener, l_name, jm_getBackgroundBasicColor_0(l_allBinaryGameLayerManager), jm_getForegroundBasicColor_0(l_allBinaryGameLayerManager));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    BasicPaintablesCanvas__initFields(this_v);
+    BasicPaintablesCanvas__uset_paintableArray(this_v, l_paintableArray);
+    BasicPaintablesCanvas__uset_colorFillPaintable(this_v, jm_getInstance_2__hUZ(ColorFillPaintableFactory__s_getInstance_0(), jm_getBackgroundBasicColor_0(l_allBinaryGameLayerManager), 0ll));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def BasicPaintablesCanvas__new_4(p_cmdListener, p_name, p_allBinaryGameLayerManager, p_paintableArray) {
+    BasicPaintablesCanvas__clinit();
+    var this_v = jnew(jcid_BasicPaintablesCanvas, jsize_BasicPaintablesCanvas);
+    BasicPaintablesCanvas__init_4(this_v, p_cmdListener, p_name, p_allBinaryGameLayerManager, p_paintableArray);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def BasicPaintablesCanvas__m_paint_1__pO(this_v, p_graphics) {
+    var l_graphics = p_graphics;
+    jm_paint_1__hO(BasicPaintablesCanvas__uget_colorFillPaintable(this_v), l_graphics);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_setColor_1__hU(l_graphics, BasicPaintablesCanvas__uget_foregroundColor(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if (true) {
+        var l_index = ji((jr_alen(BasicPaintablesCanvas__uget_paintableArray(this_v)) - 1ll));
+        var jfirst_N78999 = 1ll;
+        while (true) {
+            if ((!(jfirst_N78999 != 0ll))) {
+                l_index = ji((l_index - 1ll));
+            }
+            jfirst_N78999 = 0ll;
+            if ((!(((l_index >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            jm_paint_1__hO(jr_aget(BasicPaintablesCanvas__uget_paintableArray(this_v), l_index), l_graphics);
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    GameCommandCanvas__m_paint_1__hO(this_v, l_graphics);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+

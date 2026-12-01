@@ -1,0 +1,211 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.input.automation.log
+// jclass FrameLog extends Object
+// jfield FrameLog frame infoStringBuffer actionsStringBuffer
+global FrameLog__sinit = 0ll;
+global FrameLog__sv_frameBytes = 0ll;
+def FrameLog__sget_frameBytes() {
+    FrameLog__clinit();
+    FrameLog__sv_frameBytes;
+}
+def FrameLog__sset_frameBytes(v) {
+    FrameLog__clinit();
+    FrameLog__sv_frameBytes = v;
+    v;
+}
+global FrameLog__sv_info = 0ll;
+def FrameLog__sget_info() {
+    FrameLog__clinit();
+    FrameLog__sv_info;
+}
+def FrameLog__sset_info(v) {
+    FrameLog__clinit();
+    FrameLog__sv_info = v;
+    v;
+}
+global FrameLog__sv_actions = 0ll;
+def FrameLog__sget_actions() {
+    FrameLog__clinit();
+    FrameLog__sv_actions;
+}
+def FrameLog__sset_actions(v) {
+    FrameLog__clinit();
+    FrameLog__sv_actions = v;
+    v;
+}
+def FrameLog__clinit() {
+    if ((FrameLog__sinit != 0ll)) {
+        return 0ll;
+    }
+    FrameLog__sinit = 1ll;
+    Object__clinit();
+    FrameLog__sv_frameBytes = jm_getBytes_0(jr_newString1(jr_str(jr_lit("jls_5d71473a3180b40a"))));
+    FrameLog__sv_info = jm_getBytes_0(jr_newString1(jr_str(jr_lit("jls_cac4f915f7245bee"))));
+    FrameLog__sv_actions = jm_getBytes_0(jr_newString1(jr_str(jr_lit("jls_6835187f1a1ad303"))));
+    0ll;
+}
+def FrameLog__initFields(this_v) {
+    FrameLog__uset_infoStringBuffer(this_v, StringMaker__new_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    FrameLog__uset_actionsStringBuffer(this_v, StringMaker__new_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def FrameLog__init_1(this_v, p_frame) {
+    var l_frame = p_frame;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    FrameLog__initFields(this_v);
+    FrameLog__uset_frame(this_v, l_frame);
+    0ll;
+}
+def FrameLog__new_1(p_frame) {
+    FrameLog__clinit();
+    var this_v = jnew(jcid_FrameLog, jsize_FrameLog);
+    FrameLog__init_1(this_v, p_frame);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def FrameLog__m_addInfo_1__pS(this_v, p_infoString) {
+    var l_infoString = p_infoString;
+    jm_append_1__hS(FrameLog__uget_infoStringBuffer(this_v), l_infoString);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def FrameLog__m_addActions_1__pO(this_v, p_vectorOfStrings) {
+    var l_vectorOfStrings = p_vectorOfStrings;
+    var l_size = jm_size_0(l_vectorOfStrings);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if (true) {
+        var l_index = 0ll;
+        var jfirst_N67990 = 1ll;
+        while (true) {
+            if ((!(jfirst_N67990 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N67990 = 0ll;
+            if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            jm_addAction_1__hO(this_v, jm_get_1__hI(l_vectorOfStrings, l_index));
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def FrameLog__m_addAction_1__pS(this_v, p_action) {
+    var l_action = p_action;
+    jm_append_1__hS(FrameLog__uget_actionsStringBuffer(this_v), l_action);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(FrameLog__uget_actionsStringBuffer(this_v), jgetf_NEW_LINE(CommonSeps__s_getInstance_0()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def FrameLog__m_write_0(this_v) {
+    var l_filePathStringBuffer = StringMaker__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_filePathStringBuffer, ImageOutputData__sget_SAVE_PATH());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_filePathStringBuffer, LongUtil__s_fillIn_1__hS(jm_toString_0(FrameLog__uget_frame(this_v))));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_filePathStringBuffer, jr_str(jr_lit("jls_36f5dcd36574f072")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_filePath = jm_toString_0(l_filePathStringBuffer);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_fileOutputStream = FileOutputStream__new_1(File__new_1(l_filePath));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_write_1__hA(l_fileOutputStream, FrameLog__sget_frameBytes());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_write_1__hU(l_fileOutputStream, jm_getBytes_0(jm_toString_0(FrameLog__u_getFrame_0(this_v))));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_write_1__hC(l_fileOutputStream, 10ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_write_1__hA(l_fileOutputStream, FrameLog__sget_info());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_write_1__hU(l_fileOutputStream, jm_getBytes_0(jm_toString_0(FrameLog__uget_infoStringBuffer(this_v))));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_write_1__hC(l_fileOutputStream, 10ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_write_1__hA(l_fileOutputStream, FrameLog__sget_actions());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_write_1__hU(l_fileOutputStream, jm_getBytes_0(jm_toString_0(FrameLog__uget_actionsStringBuffer(this_v))));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_close_0(l_fileOutputStream);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def FrameLog__m_getFrame_0(this_v) {
+    return FrameLog__uget_frame(this_v);
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_5d71473a3180b40a"] = [70, 114, 97, 109, 101, 58, 32];
+jlsc["jls_cac4f915f7245bee"] = [73, 110, 102, 111, 58, 32, 10];
+jlsc["jls_6835187f1a1ad303"] = [65, 99, 116, 105, 111, 110, 115, 58, 32, 10];
+jlsc["jls_36f5dcd36574f072"] = [46, 116, 120, 116];
+

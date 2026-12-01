@@ -1,0 +1,114 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.displayable.canvas
+// jclass DemoGameStartupRunnable extends ABRunnable
+// jfield DemoGameStartupRunnable logUtil demoCanvas
+global DemoGameStartupRunnable__sinit = 0ll;
+global DemoGameStartupRunnable__sv_TYPE = 0ll;
+def DemoGameStartupRunnable__sget_TYPE() {
+    DemoGameStartupRunnable__clinit();
+    DemoGameStartupRunnable__sv_TYPE;
+}
+def DemoGameStartupRunnable__sset_TYPE(v) {
+    DemoGameStartupRunnable__clinit();
+    DemoGameStartupRunnable__sv_TYPE = v;
+    v;
+}
+def DemoGameStartupRunnable__clinit() {
+    if ((DemoGameStartupRunnable__sinit != 0ll)) {
+        return 0ll;
+    }
+    DemoGameStartupRunnable__sinit = 1ll;
+    ABRunnable__clinit();
+    DemoGameStartupRunnable__sv_TYPE = 4ll;
+    0ll;
+}
+def DemoGameStartupRunnable__initFields(this_v) {
+    DemoGameStartupRunnable__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def DemoGameStartupRunnable__init_1(this_v, p_demoCanvas) {
+    var l_demoCanvas = p_demoCanvas;
+    ABRunnable__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    DemoGameStartupRunnable__initFields(this_v);
+    DemoGameStartupRunnable__uset_demoCanvas(this_v, l_demoCanvas);
+    0ll;
+}
+def DemoGameStartupRunnable__new_1(p_demoCanvas) {
+    DemoGameStartupRunnable__clinit();
+    var this_v = jnew(jcid_DemoGameStartupRunnable, jsize_DemoGameStartupRunnable);
+    DemoGameStartupRunnable__init_1(this_v, p_demoCanvas);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def DemoGameStartupRunnable__m_run_0(this_v) {
+    while (true) {
+        jm_setRunning_1__hZ(this_v, 1ll);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_stopGameDemo_0(DemoGameStartupRunnable__uget_demoCanvas(this_v));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_create_0(DemoGameStartupRunnable__uget_demoCanvas(this_v));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_start_0(DemoGameStartupRunnable__uget_demoCanvas(this_v));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_setRunning_1__hZ(this_v, 0ll);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        jm_setRunning_1__hZ(this_v, 0ll);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        var l_commonStrings = CommonStrings__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_put_4__hSOSU(DemoGameStartupRunnable__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_RUN(l_commonStrings), l_e);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def DemoGameStartupRunnable__m_getType_0(this_v) {
+    return DemoGameStartupRunnable__sget_TYPE();
+    0ll;
+}
+

@@ -1,0 +1,102 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.layer.hud.event
+// jclass GameNotificationEventHandler extends BasicEventHandler
+// jfield GameNotificationEventHandler enabled
+global GameNotificationEventHandler__sinit = 0ll;
+global GameNotificationEventHandler__sv_instance = 0ll;
+def GameNotificationEventHandler__sget_instance() {
+    GameNotificationEventHandler__clinit();
+    GameNotificationEventHandler__sv_instance;
+}
+def GameNotificationEventHandler__sset_instance(v) {
+    GameNotificationEventHandler__clinit();
+    GameNotificationEventHandler__sv_instance = v;
+    v;
+}
+def GameNotificationEventHandler__clinit() {
+    if ((GameNotificationEventHandler__sinit != 0ll)) {
+        return 0ll;
+    }
+    GameNotificationEventHandler__sinit = 1ll;
+    BasicEventHandler__clinit();
+    GameNotificationEventHandler__sv_instance = GameNotificationEventHandler__new_0();
+    0ll;
+}
+def GameNotificationEventHandler__initFields(this_v) {
+    GameNotificationEventHandler__uset_enabled(this_v, 1ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def GameNotificationEventHandler__init_0(this_v) {
+    BasicEventHandler__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    GameNotificationEventHandler__initFields(this_v);
+    0ll;
+}
+def GameNotificationEventHandler__new_0() {
+    GameNotificationEventHandler__clinit();
+    var this_v = jnew(jcid_GameNotificationEventHandler, jsize_GameNotificationEventHandler);
+    GameNotificationEventHandler__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def GameNotificationEventHandler__m_removeAllListeners_0(this_v) {
+    var l_eventListenerInterface = NullEventListener__sget_NULL_EVENT_LISTENER();
+    var l_list = GameNotificationEventHandler__uget_eventListenerInterfaceList(this_v);
+    if ((((jm_size_0(l_list) > 0ll) ? 1ll : 0ll) != 0ll)) {
+        l_eventListenerInterface = jr_aget(jgetf_objectArray(l_list), 0ll);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    BasicEventHandler__m_removeAllListeners_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((l_eventListenerInterface != NullEventListener__sget_NULL_EVENT_LISTENER()) ? 1ll : 0ll) != 0ll)) {
+        jm_addListenerInterface_1__hO(this_v, l_eventListenerInterface);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+def GameNotificationEventHandler__s_getInstance_0() {
+    GameNotificationEventHandler__clinit();
+    return GameNotificationEventHandler__sget_instance();
+    0ll;
+}
+def GameNotificationEventHandler__m_process_2__pOO(this_v, p_eventObject, p_eventListenerInterface) {
+    var l_eventObject = p_eventObject;
+    var l_eventListenerInterface = p_eventListenerInterface;
+    if ((jnot(GameNotificationEventHandler__uget_enabled(this_v)) != 0ll)) {
+        return 0ll;
+    }
+    var l_gameNotificationListenerInterface = l_eventListenerInterface;
+    jm_onGameNotificationEvent_1__hO(l_gameNotificationListenerInterface, l_eventObject);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+

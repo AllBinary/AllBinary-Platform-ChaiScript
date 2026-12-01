@@ -1,0 +1,153 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.data.tree.dom
+// jclass DomNodeHelper extends Object
+global DomNodeHelper__sinit = 0ll;
+def DomNodeHelper__clinit() {
+    if ((DomNodeHelper__sinit != 0ll)) {
+        return 0ll;
+    }
+    DomNodeHelper__sinit = 1ll;
+    Object__clinit();
+    0ll;
+}
+def DomNodeHelper__initFields(this_v) {
+    0ll;
+}
+def DomNodeHelper__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    DomNodeHelper__initFields(this_v);
+    0ll;
+}
+def DomNodeHelper__new_0() {
+    DomNodeHelper__clinit();
+    var this_v = jnew(jcid_DomNodeHelper, jsize_DomNodeHelper);
+    DomNodeHelper__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def DomNodeHelper__s_getFirstChildElement_1__pO(p_parentNode) {
+    DomNodeHelper__clinit();
+    var l_parentNode = p_parentNode;
+    var l_node = jm_getFirstChild_0(l_parentNode);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if (((((((l_node != 0ll) ? 1ll : 0ll) != 0ll) && (((jm_getNodeType_0(l_node) != Node__sget_ELEMENT_NODE()) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        var l_nodeList = jm_getChildNodes_0(l_parentNode);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        if (true) {
+            var l_index = 0ll;
+            var jfirst_N67243 = 1ll;
+            while (true) {
+                if ((!(jfirst_N67243 != 0ll))) {
+                    l_index = ji((l_index + 1ll));
+                }
+                jfirst_N67243 = 0ll;
+                if ((!(((l_index < jm_getLength_0(l_nodeList)) ? 1ll : 0ll) != 0ll))) {
+                    break;
+                }
+                l_node = jm_item_1__hI(l_nodeList, l_index);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                if ((((jm_getNodeType_0(l_node) == 1ll) ? 1ll : 0ll) != 0ll)) {
+                    break;
+                }
+            }
+        }
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    return l_node;
+    0ll;
+}
+def DomNodeHelper__s_getTextNodeValue_1__pO(p_node) {
+    DomNodeHelper__clinit();
+    var l_node = p_node;
+    var l_nodeTextNode = jm_getFirstChild_0(l_node);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((l_nodeTextNode != 0ll) ? 1ll : 0ll) != 0ll)) {
+        return jm_getNodeValue_0(l_nodeTextNode);
+    } else {
+        return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+    }
+    0ll;
+}
+def DomNodeHelper__s_getTextNodeValue_2__pSO(p_nodeName, p_nodeList) {
+    DomNodeHelper__clinit();
+    var l_nodeName = p_nodeName;
+    var l_nodeList = p_nodeList;
+    var l_node = DomSearchHelper__s_getNode_2__hSO(l_nodeName, l_nodeList);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return DomNodeHelper__s_getTextNodeValue_1__hO(l_node);
+    0ll;
+}
+def DomNodeHelper__s_getTextNodesValue_1__pO(p_node) {
+    DomNodeHelper__clinit();
+    var l_node = p_node;
+    var l_stringBuffer = StringMaker__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_nodeList = jm_getChildNodes_0(l_node);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if (true) {
+        var l_index = 0ll;
+        var jfirst_N67917 = 1ll;
+        while (true) {
+            if ((!(jfirst_N67917 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N67917 = 0ll;
+            if ((!(((l_index < jm_getLength_0(l_nodeList)) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            var l_nodeTextNode = jm_item_1__hI(l_nodeList, l_index);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            if ((((jm_getNodeType_0(l_nodeTextNode) == Node__sget_TEXT_NODE()) ? 1ll : 0ll) != 0ll)) {
+                if ((((l_nodeTextNode != 0ll) ? 1ll : 0ll) != 0ll)) {
+                    jm_append_1__hU(l_stringBuffer, jm_getNodeValue_0(l_nodeTextNode));
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return jm_toString_0(l_stringBuffer);
+    0ll;
+}
+

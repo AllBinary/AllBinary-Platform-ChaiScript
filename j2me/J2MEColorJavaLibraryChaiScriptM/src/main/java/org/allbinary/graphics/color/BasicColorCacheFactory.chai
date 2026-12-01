@@ -1,0 +1,95 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.graphics.color
+// jclass BasicColorCacheFactory extends Object
+// jfield BasicColorCacheFactory hashtable
+global BasicColorCacheFactory__sinit = 0ll;
+global BasicColorCacheFactory__sv_instance = 0ll;
+def BasicColorCacheFactory__sget_instance() {
+    BasicColorCacheFactory__clinit();
+    BasicColorCacheFactory__sv_instance;
+}
+def BasicColorCacheFactory__sset_instance(v) {
+    BasicColorCacheFactory__clinit();
+    BasicColorCacheFactory__sv_instance = v;
+    v;
+}
+def BasicColorCacheFactory__clinit() {
+    if ((BasicColorCacheFactory__sinit != 0ll)) {
+        return 0ll;
+    }
+    BasicColorCacheFactory__sinit = 1ll;
+    Object__clinit();
+    BasicColorCacheFactory__sv_instance = BasicColorCacheFactory__new_0();
+    0ll;
+}
+def BasicColorCacheFactory__initFields(this_v) {
+    BasicColorCacheFactory__uset_hashtable(this_v, jm_createHashtable_0(StdUtil__s_getInstance_0()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def BasicColorCacheFactory__s_getInstance_0() {
+    BasicColorCacheFactory__clinit();
+    return BasicColorCacheFactory__sget_instance();
+    0ll;
+}
+def BasicColorCacheFactory__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    BasicColorCacheFactory__initFields(this_v);
+    0ll;
+}
+def BasicColorCacheFactory__new_0() {
+    BasicColorCacheFactory__clinit();
+    var this_v = jnew(jcid_BasicColorCacheFactory, jsize_BasicColorCacheFactory);
+    BasicColorCacheFactory__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def BasicColorCacheFactory__m_add_1__pO(this_v, p_basicDefaultColor) {
+    var l_basicDefaultColor = p_basicDefaultColor;
+    jm_put_2__hOO(BasicColorCacheFactory__uget_hashtable(this_v), Integer__new_1(jm_intValue_0(l_basicDefaultColor)), l_basicDefaultColor);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def BasicColorCacheFactory__m_getAndOrCreate_1__pO(this_v, p_integer) {
+    var l_integer = p_integer;
+    var l_basicColor = jm_get_1__hO(BasicColorCacheFactory__uget_hashtable(this_v), l_integer);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((l_basicColor == 0ll) ? 1ll : 0ll) != 0ll)) {
+        l_basicColor = jm_createInstance_1__hI(BasicColorFactory__s_getInstance_0(), jm_intValue_0(l_integer));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_put_2__hOO(BasicColorCacheFactory__uget_hashtable(this_v), l_integer, l_basicColor);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    return l_basicColor;
+    0ll;
+}
+

@@ -1,0 +1,115 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.media.graphics.geography.map.drop
+// jclass AnyRandomDropCellPositionGenerator extends BaseDropCellPositionGenerator
+// jfield AnyRandomDropCellPositionGenerator list geographicMapInterface
+global AnyRandomDropCellPositionGenerator__sinit = 0ll;
+def AnyRandomDropCellPositionGenerator__clinit() {
+    if ((AnyRandomDropCellPositionGenerator__sinit != 0ll)) {
+        return 0ll;
+    }
+    AnyRandomDropCellPositionGenerator__sinit = 1ll;
+    BaseDropCellPositionGenerator__clinit();
+    0ll;
+}
+def AnyRandomDropCellPositionGenerator__initFields(this_v) {
+    AnyRandomDropCellPositionGenerator__uset_list(this_v, BasicArrayListD__new_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    AnyRandomDropCellPositionGenerator__uset_geographicMapInterface(this_v, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def AnyRandomDropCellPositionGenerator__init_0(this_v) {
+    BaseDropCellPositionGenerator__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    AnyRandomDropCellPositionGenerator__initFields(this_v);
+}
+def AnyRandomDropCellPositionGenerator__new_0() {
+    AnyRandomDropCellPositionGenerator__clinit();
+    var this_v = jnew(jcid_AnyRandomDropCellPositionGenerator, jsize_AnyRandomDropCellPositionGenerator);
+    AnyRandomDropCellPositionGenerator__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def AnyRandomDropCellPositionGenerator__m_update_2__pOO(this_v, p_allBinaryGameLayerManager, p_geographicMapInterface) {
+    var l_allBinaryGameLayerManager = p_allBinaryGameLayerManager;
+    var l_geographicMapInterface = p_geographicMapInterface;
+    AnyRandomDropCellPositionGenerator__uset_geographicMapInterface(this_v, l_geographicMapInterface);
+    var l_basicGeographicMapCellPositionFactory = jm_getGeographicMapCellPositionFactory_0(l_geographicMapInterface);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_randomFactory = MyRandomFactory__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_tiledLayer = jm_getAllBinaryTiledLayer_0(l_geographicMapInterface);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_total = ji((jm_getColumns_0(l_tiledLayer) * jm_getRows_0(l_tiledLayer)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_randomColumn = 0ll;
+    var l_randomRow = 0ll;
+    var l_geographicMapCellPosition = 0ll;
+    if (true) {
+        var l_index = [l_total];
+        var jfirst_N71238 = 1ll;
+        while (true) {
+            jfirst_N71238 = 0ll;
+            if ((!(((jr_predec(l_index) >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            l_randomColumn = jm_getAbsoluteNextInt_1__hI(l_randomFactory, jm_getColumns_0(l_tiledLayer));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            l_randomRow = jm_getAbsoluteNextInt_1__hI(l_randomFactory, jm_getRows_0(l_tiledLayer));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            l_geographicMapCellPosition = jm_getAt_2__hII(l_basicGeographicMapCellPositionFactory, l_randomColumn, l_randomRow);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            if ((jm_isDropAllowedAt_1__hO(this_v, l_geographicMapCellPosition) != 0ll)) {
+                jm_add_1__hO(AnyRandomDropCellPositionGenerator__uget_list(this_v), l_geographicMapCellPosition);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def AnyRandomDropCellPositionGenerator__m_processTick_1__pO(this_v, p_allBinaryLayerManager) {
+    var l_allBinaryLayerManager = p_allBinaryLayerManager;
+    0ll;
+}
+

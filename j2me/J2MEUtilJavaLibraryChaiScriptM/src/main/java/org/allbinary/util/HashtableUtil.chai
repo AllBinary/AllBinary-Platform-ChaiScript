@@ -1,0 +1,143 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.util
+// jclass HashtableUtil extends Object
+// jfield HashtableUtil enumerationUtil
+global HashtableUtil__sinit = 0ll;
+global HashtableUtil__sv_instance = 0ll;
+def HashtableUtil__sget_instance() {
+    HashtableUtil__clinit();
+    HashtableUtil__sv_instance;
+}
+def HashtableUtil__sset_instance(v) {
+    HashtableUtil__clinit();
+    HashtableUtil__sv_instance = v;
+    v;
+}
+def HashtableUtil__clinit() {
+    if ((HashtableUtil__sinit != 0ll)) {
+        return 0ll;
+    }
+    HashtableUtil__sinit = 1ll;
+    Object__clinit();
+    HashtableUtil__sv_instance = HashtableUtil__new_0();
+    0ll;
+}
+def HashtableUtil__initFields(this_v) {
+    HashtableUtil__uset_enumerationUtil(this_v, EnumerationUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def HashtableUtil__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    HashtableUtil__initFields(this_v);
+}
+def HashtableUtil__new_0() {
+    HashtableUtil__clinit();
+    var this_v = jnew(jcid_HashtableUtil, jsize_HashtableUtil);
+    HashtableUtil__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def HashtableUtil__s_getInstance_0() {
+    HashtableUtil__clinit();
+    return HashtableUtil__sget_instance();
+    0ll;
+}
+def HashtableUtil__m_putAll_2__pOO(this_v, p_fromHashtable, p_hashtable) {
+    var l_fromHashtable = p_fromHashtable;
+    var l_hashtable = p_hashtable;
+    var l_enumeration = jm_keys_0(l_fromHashtable);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_keyCanBeNull = 0ll;
+    var l_valueCanBeNull = 0ll;
+    while ((jm_hasMoreElements_1__hO(HashtableUtil__uget_enumerationUtil(this_v), l_enumeration) != 0ll)) {
+        l_keyCanBeNull = jm_nextElement_1__hO(HashtableUtil__uget_enumerationUtil(this_v), l_enumeration);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        l_valueCanBeNull = jm_get_1__hO(l_hashtable, l_keyCanBeNull);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        if ((((l_valueCanBeNull == 0ll) ? 1ll : 0ll) != 0ll)) {
+        } else {
+            jm_put_2__hOO(l_hashtable, l_keyCanBeNull, l_valueCanBeNull);
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def HashtableUtil__m_getKeysAsArray_1__pO(this_v, p_hashtable) {
+    var l_hashtable = p_hashtable;
+    var l_objectArray = jr_newArray(jm_size_0(l_hashtable));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_index = [0ll];
+    var l_enumeration = jm_keys_0(l_hashtable);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    while ((jm_hasMoreElements_1__hO(HashtableUtil__uget_enumerationUtil(this_v), l_enumeration) != 0ll)) {
+        jr_aset(l_objectArray, jr_postinc(l_index), jm_nextElement_1__hO(HashtableUtil__uget_enumerationUtil(this_v), l_enumeration));
+        if ((jexc != 0ll)) {
+            break;
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return l_objectArray;
+    0ll;
+}
+def HashtableUtil__m_getKeysAsList_1__pO(this_v, p_hashtable) {
+    var l_hashtable = p_hashtable;
+    var l_list = BasicArrayListS__new_1(jm_size_0(l_hashtable));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_enumeration = jm_keys_0(l_hashtable);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    while ((jm_hasMoreElements_1__hO(HashtableUtil__uget_enumerationUtil(this_v), l_enumeration) != 0ll)) {
+        jm_add_1__hU(l_list, jm_nextElement_1__hO(HashtableUtil__uget_enumerationUtil(this_v), l_enumeration));
+        if ((jexc != 0ll)) {
+            break;
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return l_list;
+    0ll;
+}
+

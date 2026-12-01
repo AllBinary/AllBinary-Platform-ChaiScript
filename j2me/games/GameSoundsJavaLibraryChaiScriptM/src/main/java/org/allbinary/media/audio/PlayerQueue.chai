@@ -1,0 +1,162 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.media.audio
+// jclass PlayerQueue extends Object
+// jfield PlayerQueue commonStrings list max
+global PlayerQueue__sinit = 0ll;
+global PlayerQueue__sv_TOTAL = 0ll;
+def PlayerQueue__sget_TOTAL() {
+    PlayerQueue__clinit();
+    PlayerQueue__sv_TOTAL;
+}
+def PlayerQueue__sset_TOTAL(v) {
+    PlayerQueue__clinit();
+    PlayerQueue__sv_TOTAL = v;
+    v;
+}
+def PlayerQueue__clinit() {
+    if ((PlayerQueue__sinit != 0ll)) {
+        return 0ll;
+    }
+    PlayerQueue__sinit = 1ll;
+    Object__clinit();
+    PlayerQueue__sv_TOTAL = jr_str(jr_lit("jls_25492d84f28266ff"));
+    0ll;
+}
+def PlayerQueue__initFields(this_v) {
+    PlayerQueue__uset_commonStrings(this_v, CommonStrings__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    PlayerQueue__uset_list(this_v, BasicArrayListD__new_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def PlayerQueue__init_1(this_v, p_max) {
+    var l_max = p_max;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    PlayerQueue__initFields(this_v);
+    PlayerQueue__uset_max(this_v, l_max);
+    0ll;
+}
+def PlayerQueue__new_1(p_max) {
+    PlayerQueue__clinit();
+    var this_v = jnew(jcid_PlayerQueue, jsize_PlayerQueue);
+    PlayerQueue__init_1(this_v, p_max);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def PlayerQueue__m_add_1__pO(this_v, p_sound) {
+    var l_sound = p_sound;
+    while (true) {
+        if ((jnot(jm_contains_1__hO(PlayerQueue__uget_list(this_v), l_sound)) != 0ll)) {
+            jm_add_1__hO(PlayerQueue__uget_list(this_v), l_sound);
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        PreLogUtil__s_put_3__hSOS(jgetf_EXCEPTION(PlayerQueue__uget_commonStrings(this_v)), this_v, jgetf_ADD(PlayerQueue__uget_commonStrings(this_v)));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def PlayerQueue__m_process_0(this_v) {
+    var l_sound = NoSound__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    while (true) {
+        var l_played = 0ll;
+        if ((((jm_size_0(PlayerQueue__uget_list(this_v)) > 0ll) ? 1ll : 0ll) != 0ll)) {
+            l_sound = jm_removeAt_1__hI(PlayerQueue__uget_list(this_v), 0ll);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            if ((((l_sound != 0ll) ? 1ll : 0ll) != 0ll)) {
+                jm_start_0(jm_getPlayerP_0(l_sound));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+            }
+            while ((((jm_size_0(PlayerQueue__uget_list(this_v)) > PlayerQueue__uget_max(this_v)) ? 1ll : 0ll) != 0ll)) {
+                jm_removeAt_1__hI(PlayerQueue__uget_list(this_v), 0ll);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+            }
+            if ((jexc != 0ll)) {
+                break;
+            }
+            l_played = 1ll;
+        }
+        return l_played;
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        var l_resource = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        if ((((l_sound != 0ll) ? 1ll : 0ll) != 0ll)) {
+            l_resource = jm_getResource_0(l_sound);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
+        PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_EXCEPTION_LABEL(PlayerQueue__uget_commonStrings(this_v))), l_resource)), this_v, jgetf_PROCESS(PlayerQueue__uget_commonStrings(this_v)));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        return 0ll;
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def PlayerQueue__m_clear_0(this_v) {
+    jm_clear_0(PlayerQueue__uget_list(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def PlayerQueue__m_toString_0(this_v) {
+    return jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), PlayerQueue__sget_TOTAL()), jm_size_0(PlayerQueue__uget_list(this_v))));
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_25492d84f28266ff"] = [83, 111, 117, 110, 100, 115, 32, 73, 110, 32, 81, 117, 101, 117, 101, 58, 32];
+

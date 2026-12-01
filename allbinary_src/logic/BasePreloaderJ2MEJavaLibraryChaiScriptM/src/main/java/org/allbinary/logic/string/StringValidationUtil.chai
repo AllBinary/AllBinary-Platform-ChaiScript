@@ -1,0 +1,182 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.logic.string
+// jclass StringValidationUtil extends Object
+// jfield StringValidationUtil stringUtil tsUtil
+global StringValidationUtil__sinit = 0ll;
+global StringValidationUtil__sv_instance = 0ll;
+def StringValidationUtil__sget_instance() {
+    StringValidationUtil__clinit();
+    StringValidationUtil__sv_instance;
+}
+def StringValidationUtil__sset_instance(v) {
+    StringValidationUtil__clinit();
+    StringValidationUtil__sv_instance = v;
+    v;
+}
+def StringValidationUtil__clinit() {
+    if ((StringValidationUtil__sinit != 0ll)) {
+        return 0ll;
+    }
+    StringValidationUtil__sinit = 1ll;
+    Object__clinit();
+    StringValidationUtil__sv_instance = StringValidationUtil__new_0();
+    0ll;
+}
+def StringValidationUtil__initFields(this_v) {
+    StringValidationUtil__uset_stringUtil(this_v, StringUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    StringValidationUtil__uset_tsUtil(this_v, TsUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def StringValidationUtil__s_getInstance_0() {
+    StringValidationUtil__clinit();
+    return StringValidationUtil__sget_instance();
+    0ll;
+}
+def StringValidationUtil__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    StringValidationUtil__initFields(this_v);
+    0ll;
+}
+def StringValidationUtil__new_0() {
+    StringValidationUtil__clinit();
+    var this_v = jnew(jcid_StringValidationUtil, jsize_StringValidationUtil);
+    StringValidationUtil__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def StringValidationUtil__m_containsSpaces_1__pS(this_v, p_value) {
+    var l_value = p_value;
+    if ((((String__m_indexOfChar_1(l_value, 32ll) >= 0ll) ? 1ll : 0ll) != 0ll)) {
+        return 1ll;
+    }
+    return 0ll;
+    0ll;
+}
+def StringValidationUtil__m_isNumber_1__pS(this_v, p_value) {
+    var l_value = p_value;
+    var l_numberOfDecimalPoints = 0ll;
+    if (true) {
+        var l_index = 0ll;
+        var jfirst_N66526 = 1ll;
+        while (true) {
+            if ((!(jfirst_N66526 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N66526 = 0ll;
+            if ((!(((l_index < jm_length_0(l_value)) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            var l_digit = jm_charAt_1__hI(l_value, l_index);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            if (((((jnot(jm_isNumberFromChar_1__hC(this_v, l_digit)) != 0ll) && (((l_digit != 46ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+                return 0ll;
+            }
+            if ((((l_digit == 46ll) ? 1ll : 0ll) != 0ll)) {
+                l_numberOfDecimalPoints = ji((l_numberOfDecimalPoints + 1ll));
+                if ((((l_numberOfDecimalPoints > 1ll) ? 1ll : 0ll) != 0ll)) {
+                    return 0ll;
+                }
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return 1ll;
+    0ll;
+}
+def StringValidationUtil__m_isNumberFromChar_1__pC(this_v, p_digit) {
+    var l_digit = p_digit;
+    if (((((((((((((((((((((((((((((((l_digit != 48ll) ? 1ll : 0ll) != 0ll) && (((l_digit != 49ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((l_digit != 50ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((l_digit != 51ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((l_digit != 52ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((l_digit != 53ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((l_digit != 54ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((l_digit != 55ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((l_digit != 56ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((l_digit != 57ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        return 0ll;
+    }
+    return 1ll;
+    0ll;
+}
+def StringValidationUtil__m_isValidRequired_3__pSII(this_v, p_value, p_min, p_max) {
+    var l_value = p_value;
+    var l_min = p_min;
+    var l_max = p_max;
+    if (((((((jm_length_0(l_value) < l_min) ? 1ll : 0ll) != 0ll) || (((jm_length_0(l_value) > l_max) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        return 0ll;
+    }
+    return 1ll;
+    0ll;
+}
+def StringValidationUtil__m_isValidRequiredNumber_3__pSII(this_v, p_value, p_min, p_max) {
+    var l_value = p_value;
+    var l_min = p_min;
+    var l_max = p_max;
+    if ((((((((jm_isEmpty_1__hS(this_v, l_value) != 0ll) || (((jm_length_0(l_value) < l_min) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) || (((jm_length_0(l_value) > l_max) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        return 0ll;
+    }
+    if ((jnot(jm_isNumber_1__hS(this_v, l_value)) != 0ll)) {
+        return 0ll;
+    }
+    return 1ll;
+    0ll;
+}
+def StringValidationUtil__m_isValidNotRequired_3__pSII(this_v, p_value, p_min, p_max) {
+    var l_value = p_value;
+    var l_min = p_min;
+    var l_max = p_max;
+    if ((((jm_length_0(l_value) > 0ll) ? 1ll : 0ll) != 0ll)) {
+        if (((((((jm_length_0(l_value) < l_min) ? 1ll : 0ll) != 0ll) || (((jm_length_0(l_value) > l_max) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            return 0ll;
+        }
+    }
+    return 1ll;
+    0ll;
+}
+def StringValidationUtil__m_isValidNotRequiredNumber_3__pSII(this_v, p_value, p_min, p_max) {
+    var l_value = p_value;
+    var l_min = p_min;
+    var l_max = p_max;
+    if ((((jm_length_0(l_value) > 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((((((jm_compareTo_2__hSS(StringValidationUtil__uget_tsUtil(this_v), l_value, jgetf_NULL_STRING(StringValidationUtil__uget_stringUtil(this_v))) == 0ll) ? 1ll : 0ll) != 0ll) || (((jm_length_0(l_value) < l_min) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) || (((jm_length_0(l_value) > l_max) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            return 0ll;
+        }
+        if ((jnot(jm_isNumber_1__hS(this_v, l_value)) != 0ll)) {
+            return 0ll;
+        }
+    }
+    return 1ll;
+    0ll;
+}
+def StringValidationUtil__m_isEmpty_1__pS(this_v, p_string) {
+    var l_string = p_string;
+    if (((((((jm_compareTo_2__hSS(StringValidationUtil__uget_tsUtil(this_v), l_string, jgetf_NULL_STRING(StringValidationUtil__uget_stringUtil(this_v))) != 0ll) ? 1ll : 0ll) != 0ll) && (((jm_compareTo_2__hSS(StringValidationUtil__uget_tsUtil(this_v), l_string, jgetf_EMPTY_STRING(StringValidationUtil__uget_stringUtil(this_v))) != 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        return 0ll;
+    } else {
+        return 1ll;
+    }
+    0ll;
+}
+

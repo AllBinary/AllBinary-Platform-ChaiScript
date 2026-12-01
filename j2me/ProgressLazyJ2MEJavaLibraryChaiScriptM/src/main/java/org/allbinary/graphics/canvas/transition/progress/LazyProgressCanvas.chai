@@ -1,0 +1,119 @@
+//
+// * 
+// * AllBinary Open License Version 1 
+// * Copyright (c) 2022 AllBinary 
+// *  
+// * By agreeing to this license you and any business entity you represent are 
+// * legally bound to the AllBinary Open License Version 1 legal agreement. 
+// *  
+// * You may obtain the AllBinary Open License Version 1 legal agreement from 
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+// *  
+// * Created By: Travis Berthelot 
+// *   
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.graphics.canvas.transition.progress
+// jclass LazyProgressCanvas extends ProgressCanvas
+global LazyProgressCanvas__sinit = 0ll;
+def LazyProgressCanvas__clinit() {
+    if ((LazyProgressCanvas__sinit != 0ll)) {
+        return 0ll;
+    }
+    LazyProgressCanvas__sinit = 1ll;
+    ProgressCanvas__clinit();
+    0ll;
+}
+def LazyProgressCanvas__initFields(this_v) {
+    0ll;
+}
+def LazyProgressCanvas__init_3(this_v, p_title, p_backgroundBasicColor, p_foregroundBasicColor) {
+    var l_title = p_title;
+    var l_backgroundBasicColor = p_backgroundBasicColor;
+    var l_foregroundBasicColor = p_foregroundBasicColor;
+    ProgressCanvas__init_3(this_v, l_title, l_backgroundBasicColor, l_foregroundBasicColor);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    LazyProgressCanvas__initFields(this_v);
+    0ll;
+}
+def LazyProgressCanvas__new_3(p_title, p_backgroundBasicColor, p_foregroundBasicColor) {
+    LazyProgressCanvas__clinit();
+    var this_v = jnew(jcid_LazyProgressCanvas, jsize_LazyProgressCanvas);
+    LazyProgressCanvas__init_3(this_v, p_title, p_backgroundBasicColor, p_foregroundBasicColor);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def LazyProgressCanvas__m_start_0(this_v) {
+    ProgressCanvas__m_start_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    LazyProgressCanvas__uset_hasPainted(this_v, 0ll);
+    0ll;
+}
+def LazyProgressCanvas__m_end_0(this_v) {
+    while (true) {
+        jm_putF_3__hSOS(LazyProgressCanvas__uget_logUtil(this_v), jgetf_START(LazyProgressCanvas__uget_commonStrings(this_v)), this_v, jgetf_END_METHOD_NAME(LazyProgressCanvas__uget_commonStrings(this_v)));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_endActual_0(this_v);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        LazyProgressCanvas__uset_paintable(this_v, LazyProgressCanvas__uget_GAUGE_PAINTABLE(this_v));
+        jm_runTask_0(ImageCacheFactory__s_getInstance_0());
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_progressEnded_0(ImageCacheFactory__s_getInstance_0());
+        if ((jexc != 0ll)) {
+            break;
+        }
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        jm_putF_3__hSOS(LazyProgressCanvas__uget_logUtil(this_v), jgetf_EXCEPTION(LazyProgressCanvas__uget_commonStrings(this_v)), this_v, jgetf_END_METHOD_NAME(LazyProgressCanvas__uget_commonStrings(this_v)));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def LazyProgressCanvas__m_inGame_0(this_v) {
+    LazyProgressCanvas__uset_inGameProcessor(this_v, Processor__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def LazyProgressCanvas__m_endFromInitialLazyLoadingComplete_0(this_v) {
+    ProgressCanvas__m_endFromInitialLazyLoadingComplete_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    LazyProgressCanvas__uset_paintable(this_v, NullPaintable__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def LazyProgressCanvas__m_endIfPaintedSinceStart_0(this_v) {
+    if (((((((LazyProgressCanvas__uget_paintable(this_v) == LazyProgressCanvas__uget_GAUGE_PAINTABLE(this_v)) ? 1ll : 0ll) != 0ll) && (LazyProgressCanvas__uget_hasPainted(this_v) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        jm_endFromInitialLazyLoadingComplete_0(this_v);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+

@@ -1,0 +1,134 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.logic.communication.log
+// jclass XmlRpcRemoteLogClient extends XmlRpcAbeClient
+// jfield XmlRpcRemoteLogClient noCrypt
+global XmlRpcRemoteLogClient__sinit = 0ll;
+def XmlRpcRemoteLogClient__clinit() {
+    if ((XmlRpcRemoteLogClient__sinit != 0ll)) {
+        return 0ll;
+    }
+    XmlRpcRemoteLogClient__sinit = 1ll;
+    XmlRpcAbeClient__clinit();
+    0ll;
+}
+def XmlRpcRemoteLogClient__initFields(this_v) {
+    XmlRpcRemoteLogClient__uset_noCrypt(this_v, NoCrypt__new_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def XmlRpcRemoteLogClient__init_1(this_v, p_clientInfo) {
+    var l_clientInfo = p_clientInfo;
+    XmlRpcAbeClient__init_2(this_v, l_clientInfo, jr_str(jr_lit("jls_1307f9f02ad9182f")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    XmlRpcRemoteLogClient__initFields(this_v);
+    0ll;
+}
+def XmlRpcRemoteLogClient__new_1(p_clientInfo) {
+    XmlRpcRemoteLogClient__clinit();
+    var this_v = jnew(jcid_XmlRpcRemoteLogClient, jsize_XmlRpcRemoteLogClient);
+    XmlRpcRemoteLogClient__init_1(this_v, p_clientInfo);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def XmlRpcRemoteLogClient__m_get_1__pO(this_v, p_anyType) {
+    var l_anyType = p_anyType;
+    while (true) {
+        var l_param = BasicArrayListD__new_0();
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_serverUrl = jm_getLicenseServer_1__hI(XmlRpcRemoteLogClient__u_getClientInfo_0(this_v), jm_getServer_0(this_v));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_index = jm_lastIndexOf_1__hS(l_serverUrl, jr_str(jr_lit("jls_885bf69dc0168f36")));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        l_serverUrl = jr_concat(jm_substring_2__hII(l_serverUrl, 0ll, ji((l_index + 1ll))), jr_str(jr_lit("jls_ae3821ee5cdd6b8b")));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_xmlRpcClient = XmlRpcClient__new_1(l_serverUrl);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_setClient_1__hO(this_v, l_xmlRpcClient);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_setBasicAuthentication_2__hSS(l_xmlRpcClient, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_hashtable = l_anyType;
+        jm_add_1__hO(l_param, l_hashtable);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_result = jm_executeWithCrypt_3__hUOO(l_xmlRpcClient, jm_getRemoteMethod_0(this_v), l_param, XmlRpcRemoteLogClient__uget_noCrypt(this_v));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jr_println(jr_concat(jr_concat(jgetf_RESULT_(CommonLabels__s_getInstance_0()), jgetf_NEW_LINE(CommonSeps__s_getInstance_0())), jm_toString_0(l_result)));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        return l_result;
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_IOException)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        jr_println(jr_str(jr_lit("jls_1790bec878515247")));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        if ((jnot(jm_startsWith_1__hU(jm_getMessage_0(l_e), XmlRpcRemoteLogClient__uget_HOST_NOT_RESOLVED(this_v))) != 0ll)) {
+            return jm_tryAnother_1__hO(this_v, l_anyType);
+        } else {
+            jthrow(Exception__new_1(XmlRpcRemoteLogClient__uget_HOST_NOT_RESOLVED_MSG(this_v)));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
+    } else if (((jexc != 0ll) && ((jr_catch(jcid_XmlRpcException)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        return jm_tryAnother_1__hO(this_v, l_anyType);
+    } else if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        return jm_tryAnother_1__hO(this_v, l_anyType);
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_1307f9f02ad9182f"] = [83, 83, 76, 76, 111, 103, 83, 101, 114, 118, 46, 108, 111, 103, 85, 116, 105, 108];
+jlsc["jls_885bf69dc0168f36"] = [47];
+jlsc["jls_ae3821ee5cdd6b8b"] = [108, 111, 103, 115, 101, 114, 118, 115, 115, 108, 46, 112, 104, 112];
+jlsc["jls_1790bec878515247"] = [73, 79, 69, 120, 99, 101, 112, 116, 105, 111, 110, 32, 84, 114, 121, 105, 110, 103, 32, 79, 116, 104, 101, 114, 32, 83, 101, 114, 118, 101, 114, 115];
+

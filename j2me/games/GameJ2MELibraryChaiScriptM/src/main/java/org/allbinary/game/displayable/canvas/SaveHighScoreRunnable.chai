@@ -1,0 +1,98 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// *
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// *
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// *
+// * Created By: Travis Berthelot
+// * 
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.displayable.canvas
+// jclass SaveHighScoreRunnable extends Object implements Runnable
+// jfield SaveHighScoreRunnable progressCanvas isLast textBox
+global SaveHighScoreRunnable__sinit = 0ll;
+def SaveHighScoreRunnable__clinit() {
+    if ((SaveHighScoreRunnable__sinit != 0ll)) {
+        return 0ll;
+    }
+    SaveHighScoreRunnable__sinit = 1ll;
+    Object__clinit();
+    0ll;
+}
+def SaveHighScoreRunnable__initFields(this_v) {
+    SaveHighScoreRunnable__uset_progressCanvas(this_v, ProgressCanvasFactory__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def SaveHighScoreRunnable__init_2(this_v, p_isLast, p_textBox) {
+    var l_isLast = p_isLast;
+    var l_textBox = p_textBox;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    SaveHighScoreRunnable__initFields(this_v);
+    SaveHighScoreRunnable__uset_isLast(this_v, l_isLast);
+    SaveHighScoreRunnable__uset_textBox(this_v, l_textBox);
+    0ll;
+}
+def SaveHighScoreRunnable__new_2(p_isLast, p_textBox) {
+    SaveHighScoreRunnable__clinit();
+    var this_v = jnew(jcid_SaveHighScoreRunnable, jsize_SaveHighScoreRunnable);
+    SaveHighScoreRunnable__init_2(this_v, p_isLast, p_textBox);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def SaveHighScoreRunnable__m_run_0(this_v) {
+    var l_logUtil = LogUtil__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    while (true) {
+        if ((SaveHighScoreRunnable__uget_isLast(this_v) != 0ll)) {
+            jm_submit_0(SaveHighScoreRunnable__uget_textBox(this_v));
+            if ((jexc != 0ll)) {
+                break;
+            }
+        } else {
+            jm_saveHighScore_0(SaveHighScoreRunnable__uget_textBox(this_v));
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        var l_commonStrings = CommonStrings__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_put_4__hSOSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), this_v, jr_str(jr_lit("jls_d972d20c69bbc75d")), l_e);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_end_0(SaveHighScoreRunnable__uget_progressCanvas(this_v));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_d972d20c69bbc75d"] = [114, 117, 110];
+

@@ -1,0 +1,116 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.ag.layer.weapon.mine
+// jclass MineLayer extends SimpleWeaponLayer
+// jfield MineLayer viewPositionEventHandler
+global MineLayer__sinit = 0ll;
+global MineLayer__sv_NAME = 0ll;
+def MineLayer__sget_NAME() {
+    MineLayer__clinit();
+    MineLayer__sv_NAME;
+}
+def MineLayer__sset_NAME(v) {
+    MineLayer__clinit();
+    MineLayer__sv_NAME = v;
+    v;
+}
+def MineLayer__clinit() {
+    if ((MineLayer__sinit != 0ll)) {
+        return 0ll;
+    }
+    MineLayer__sinit = 1ll;
+    SimpleWeaponLayer__clinit();
+    MineLayer__sv_NAME = jr_str(jr_lit("jls_70ecd7b9968a092d"));
+    0ll;
+}
+def MineLayer__initFields(this_v) {
+    MineLayer__uset_viewPositionEventHandler(this_v, ViewPositionEventHandler__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def MineLayer__init_1(this_v, p_viewPosition) {
+    var l_viewPosition = p_viewPosition;
+    SimpleWeaponLayer__init_8(this_v, MineLayer__sget_NAME(), RemoteInfo__sget_REMOTE_INFO(), ((0ll - 1ll)), jm_getMovmentInstance_0(NoMovementFactory__s_getInstance_0()), jm_getInstance_1__hI(jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0(), jgetf_RESOURCE(MineWeaponResources__s_getInstance_0())), 0ll), SimpleWeaponLayer__s_createDestroyed_0(), Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), 10ll, 10ll), l_viewPosition);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    MineLayer__initFields(this_v);
+    0ll;
+}
+def MineLayer__new_1(p_viewPosition) {
+    MineLayer__clinit();
+    var this_v = jnew(jcid_MineLayer, jsize_MineLayer);
+    MineLayer__init_1(this_v, p_viewPosition);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def MineLayer__m_initXYZ_3__pIII(this_v, p_x, p_y, p_z) {
+    var l_x = p_x;
+    var l_y = p_y;
+    var l_z = p_z;
+    jm_setPosition_3__hIII(this_v, ji((l_x + 5ll)), ji((l_y + 5ll)), l_z);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_addListener_1__hO(MineLayer__uget_viewPositionEventHandler(this_v), this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_add_1__hU(SecondaryPlayerQueueFactory__s_getInstance_0(), DropWeaponSound__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def MineLayer__m_damage_2__pII(this_v, p_damage, p_damageType) {
+    var l_damage = p_damage;
+    var l_damageType = p_damageType;
+    MineLayer__uset_totalDamage(this_v, ji((jm_getInitDamage_0(this_v) + 1ll)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def MineLayer__m_getDamage_1__pI(this_v, p_damageType) {
+    var l_damageType = p_damageType;
+    SimpleWeaponLayer__m_getDamage_1__hI(this_v, l_damageType);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return jm_getInitDamage_0(this_v);
+    0ll;
+}
+def MineLayer__m_setDestroyed_1__pZ(this_v, p_destroyed) {
+    var l_destroyed = p_destroyed;
+    SimpleWeaponLayer__m_setDestroyed_1__hZ(this_v, l_destroyed);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((jm_isDestroyed_0(this_v) != 0ll)) {
+        jm_removeListener_1__hO(MineLayer__uget_viewPositionEventHandler(this_v), this_v);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_70ecd7b9968a092d"] = [77, 105, 110, 101, 76, 97, 121, 101, 114];
+

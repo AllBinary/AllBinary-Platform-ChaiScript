@@ -1,0 +1,267 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.logic.communication.xmlrpc
+// jclass XmlRpcAbeClient extends Object
+// jfield XmlRpcAbeClient logUtil commonStrings remoteMethod clientInfo client server start maxServers isDone START_SERVER TRYING SEP CLIENT_INFO RESULT INVALID EXCEPTION_IN_CLIENT SERVER_REPORTED_ERROR UNKNOWN_ERROR TRYING_OTHER_SERVERS HOST_NOT_RESOLVED_MSG HOST_NOT_RESOLVED myRandomFactory
+global XmlRpcAbeClient__sinit = 0ll;
+global XmlRpcAbeClient__sv_isOnline = 0ll;
+def XmlRpcAbeClient__sget_isOnline() {
+    XmlRpcAbeClient__clinit();
+    XmlRpcAbeClient__sv_isOnline;
+}
+def XmlRpcAbeClient__sset_isOnline(v) {
+    XmlRpcAbeClient__clinit();
+    XmlRpcAbeClient__sv_isOnline = v;
+    v;
+}
+def XmlRpcAbeClient__clinit() {
+    if ((XmlRpcAbeClient__sinit != 0ll)) {
+        return 0ll;
+    }
+    XmlRpcAbeClient__sinit = 1ll;
+    Object__clinit();
+    XmlRpcAbeClient__sv_isOnline = 1ll;
+    0ll;
+}
+def XmlRpcAbeClient__initFields(this_v) {
+    XmlRpcAbeClient__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    XmlRpcAbeClient__uset_commonStrings(this_v, CommonStrings__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    XmlRpcAbeClient__uset_client(this_v, NullXmlRpcHandler__sget_NULL_XML_RPC_HANDLER());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    XmlRpcAbeClient__uset_START_SERVER(this_v, jr_str(jr_lit("jls_20ad46961a16b35a")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    XmlRpcAbeClient__uset_TRYING(this_v, jr_str(jr_lit("jls_167d2c3f62dad672")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    XmlRpcAbeClient__uset_SEP(this_v, jgetf_COLON_SEP(CommonLabels__s_getInstance_0()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    XmlRpcAbeClient__uset_CLIENT_INFO(this_v, jr_str(jr_lit("jls_ce9cf44045b328ce")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    XmlRpcAbeClient__uset_RESULT(this_v, jr_concat(jgetf_RESULT_(CommonLabels__s_getInstance_0()), jgetf_NEW_LINE(CommonSeps__s_getInstance_0())));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    XmlRpcAbeClient__uset_INVALID(this_v, jr_str(jr_lit("jls_0741c1acc24144b6")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    XmlRpcAbeClient__uset_EXCEPTION_IN_CLIENT(this_v, jr_str(jr_lit("jls_714b2ee4f32b85f9")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    XmlRpcAbeClient__uset_SERVER_REPORTED_ERROR(this_v, jr_str(jr_lit("jls_b3c246ac60c66229")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    XmlRpcAbeClient__uset_UNKNOWN_ERROR(this_v, jr_str(jr_lit("jls_a546676324512652")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    XmlRpcAbeClient__uset_TRYING_OTHER_SERVERS(this_v, jr_str(jr_lit("jls_1790bec878515247")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    XmlRpcAbeClient__uset_HOST_NOT_RESOLVED_MSG(this_v, jr_str(jr_lit("jls_2a275565213723a9")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    XmlRpcAbeClient__uset_HOST_NOT_RESOLVED(this_v, jr_str(jr_lit("jls_12de4d50ad4f4bfc")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    XmlRpcAbeClient__uset_myRandomFactory(this_v, MyRandomFactory__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def XmlRpcAbeClient__init_2(this_v, p_clientInfo, p_remoteMethod) {
+    var l_clientInfo = p_clientInfo;
+    var l_remoteMethod = p_remoteMethod;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    XmlRpcAbeClient__initFields(this_v);
+    XmlRpcAbeClient__uset_remoteMethod(this_v, l_remoteMethod);
+    XmlRpcAbeClient__uset_clientInfo(this_v, l_clientInfo);
+    if ((((jm_getNumberOfLicenseServers_0(l_clientInfo) > 1ll) ? 1ll : 0ll) != 0ll)) {
+        XmlRpcAbeClient__uset_maxServers(this_v, ji((jm_getNumberOfLicenseServers_0(l_clientInfo) - 2ll)));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        XmlRpcAbeClient__uset_start(this_v, ji((jm_getAbsoluteNextInt_1__hI(XmlRpcAbeClient__uget_myRandomFactory(this_v), XmlRpcAbeClient__uget_maxServers(this_v)) + 1ll)));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    } else if ((((jm_getNumberOfLicenseServers_0(l_clientInfo) == 1ll) ? 1ll : 0ll) != 0ll)) {
+        XmlRpcAbeClient__uset_maxServers(this_v, 0ll);
+        XmlRpcAbeClient__uset_start(this_v, 0ll);
+    }
+    XmlRpcAbeClient__uset_isDone(this_v, 0ll);
+    XmlRpcAbeClient__uset_server(this_v, XmlRpcAbeClient__uget_start(this_v));
+    var l_stringBuffer = StringMaker__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_stringBuffer, XmlRpcAbeClient__uget_START_SERVER(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_appendint_1__hI(l_stringBuffer, jm_getServer_0(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_stringBuffer, XmlRpcAbeClient__uget_SEP(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_stringBuffer, jm_getLicenseServer_1__hI(l_clientInfo, jm_getServer_0(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_putF_3__hSOS(XmlRpcAbeClient__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_CONSTRUCTOR(XmlRpcAbeClient__uget_commonStrings(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def XmlRpcAbeClient__new_2(p_clientInfo, p_remoteMethod) {
+    XmlRpcAbeClient__clinit();
+    var this_v = jnew(jcid_XmlRpcAbeClient, jsize_XmlRpcAbeClient);
+    XmlRpcAbeClient__init_2(this_v, p_clientInfo, p_remoteMethod);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def XmlRpcAbeClient__m_get_1__pO(this_v, p_anyType) {
+    var l_anyType = p_anyType;
+    ForcedLogUtil__s_log_2__hSO(jgetf_NOT_IMPLEMENTED(XmlRpcAbeClient__uget_commonStrings(this_v)), this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    0ll;
+}
+def XmlRpcAbeClient__m_tryAnother_1__pO(this_v, p_anyType) {
+    var l_anyType = p_anyType;
+    if ((((XmlRpcAbeClient__u_getServer_0(this_v) < XmlRpcAbeClient__u_getMaxServers_0(this_v)) ? 1ll : 0ll) != 0ll)) {
+        jm_setServer_1__hI(this_v, ji((XmlRpcAbeClient__u_getServer_0(this_v) + 1ll)));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    } else {
+        jm_setServer_1__hI(this_v, 0ll);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    if (((((((XmlRpcAbeClient__u_getServer_0(this_v) != XmlRpcAbeClient__u_getStart_0(this_v)) ? 1ll : 0ll) != 0ll) && (jnot(XmlRpcAbeClient__u_isIsDone_0(this_v)) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        return jm_get_1__hO(this_v, l_anyType);
+    } else {
+        jm_setIsDone_1__hZ(this_v, 1ll);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    jthrow(Exception__new_1(jr_str(jr_lit("jls_4e2dcda2d4c23dd0"))));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def XmlRpcAbeClient__m_getClientInfo_0(this_v) {
+    return XmlRpcAbeClient__uget_clientInfo(this_v);
+    0ll;
+}
+def XmlRpcAbeClient__m_getClient_0(this_v) {
+    return XmlRpcAbeClient__uget_client(this_v);
+    0ll;
+}
+def XmlRpcAbeClient__m_setClient_1__pO(this_v, p_client) {
+    var l_client = p_client;
+    XmlRpcAbeClient__uset_client(this_v, l_client);
+    0ll;
+}
+def XmlRpcAbeClient__m_getServer_0(this_v) {
+    return XmlRpcAbeClient__uget_server(this_v);
+    0ll;
+}
+def XmlRpcAbeClient__m_setServer_1__pI(this_v, p_server) {
+    var l_server = p_server;
+    XmlRpcAbeClient__uset_server(this_v, l_server);
+    0ll;
+}
+def XmlRpcAbeClient__m_getStart_0(this_v) {
+    return XmlRpcAbeClient__uget_start(this_v);
+    0ll;
+}
+def XmlRpcAbeClient__m_setStart_1__pI(this_v, p_start) {
+    var l_start = p_start;
+    XmlRpcAbeClient__uset_start(this_v, l_start);
+    0ll;
+}
+def XmlRpcAbeClient__m_getMaxServers_0(this_v) {
+    return XmlRpcAbeClient__uget_maxServers(this_v);
+    0ll;
+}
+def XmlRpcAbeClient__m_setMaxServers_1__pI(this_v, p_maxServers) {
+    var l_maxServers = p_maxServers;
+    XmlRpcAbeClient__uset_maxServers(this_v, l_maxServers);
+    0ll;
+}
+def XmlRpcAbeClient__m_isIsDone_0(this_v) {
+    return XmlRpcAbeClient__uget_isDone(this_v);
+    0ll;
+}
+def XmlRpcAbeClient__m_setIsDone_1__pZ(this_v, p_isDone) {
+    var l_isDone = p_isDone;
+    XmlRpcAbeClient__uset_isDone(this_v, l_isDone);
+    0ll;
+}
+def XmlRpcAbeClient__m_getRemoteMethod_0(this_v) {
+    return XmlRpcAbeClient__uget_remoteMethod(this_v);
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_20ad46961a16b35a"] = [83, 116, 97, 114, 116, 32, 87, 105, 116, 104, 32, 83, 101, 114, 118, 101, 114, 32, 35];
+jlsc["jls_167d2c3f62dad672"] = [84, 114, 121, 105, 110, 103, 32, 83, 101, 114, 118, 101, 114, 32, 35];
+jlsc["jls_ce9cf44045b328ce"] = [67, 108, 105, 101, 110, 116, 32, 73, 110, 102, 111, 58, 32, 10];
+jlsc["jls_0741c1acc24144b6"] = [76, 105, 99, 101, 110, 115, 101, 32, 100, 97, 116, 97, 32, 105, 115, 32, 73, 110, 118, 97, 108, 105, 100, 32, 84, 114, 121, 105, 110, 103, 32, 79, 116, 104, 101, 114, 32, 83, 101, 114, 118, 101, 114, 115];
+jlsc["jls_714b2ee4f32b85f9"] = [69, 120, 99, 101, 112, 116, 105, 111, 110, 32, 105, 110, 32, 99, 108, 105, 101, 110, 116];
+jlsc["jls_b3c246ac60c66229"] = [83, 101, 114, 118, 101, 114, 32, 114, 101, 112, 111, 114, 116, 101, 100, 32, 101, 114, 114, 111, 114];
+jlsc["jls_a546676324512652"] = [85, 110, 107, 110, 111, 119, 110, 32, 76, 105, 99, 101, 110, 115, 101, 32, 82, 101, 116, 114, 105, 101, 118, 97, 108, 32, 70, 97, 105, 108, 117, 114, 101];
+jlsc["jls_1790bec878515247"] = [73, 79, 69, 120, 99, 101, 112, 116, 105, 111, 110, 32, 84, 114, 121, 105, 110, 103, 32, 79, 116, 104, 101, 114, 32, 83, 101, 114, 118, 101, 114, 115];
+jlsc["jls_2a275565213723a9"] = [78, 111, 116, 32, 84, 114, 121, 105, 110, 103, 32, 65, 103, 97, 105, 110, 32, 83, 105, 110, 99, 101, 32, 72, 111, 115, 116, 32, 85, 110, 114, 101, 115, 111, 108, 118, 101, 100];
+jlsc["jls_12de4d50ad4f4bfc"] = [72, 111, 115, 116, 32, 105, 115, 32, 117, 110, 114, 101, 115, 111, 108, 118, 101, 100];
+jlsc["jls_4e2dcda2d4c23dd0"] = [84, 114, 105, 101, 100, 32, 65, 108, 108, 32, 83, 101, 114, 118, 101, 114, 115, 32, 66, 117, 116, 32, 83, 116, 105, 108, 108, 32, 70, 97, 105, 108, 101, 100];
+

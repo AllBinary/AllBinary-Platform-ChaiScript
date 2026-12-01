@@ -1,0 +1,158 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.input.media.image.capture
+// jclass ScreenCaptureImagesWorker extends BasicEventHandler implements CaptureWorkerInterface
+// jfield ScreenCaptureImagesWorker logUtil commonStrings running screenScavangerRobot
+global ScreenCaptureImagesWorker__sinit = 0ll;
+global ScreenCaptureImagesWorker__sv_index = 0ll;
+def ScreenCaptureImagesWorker__sget_index() {
+    ScreenCaptureImagesWorker__clinit();
+    ScreenCaptureImagesWorker__sv_index;
+}
+def ScreenCaptureImagesWorker__sset_index(v) {
+    ScreenCaptureImagesWorker__clinit();
+    ScreenCaptureImagesWorker__sv_index = v;
+    v;
+}
+def ScreenCaptureImagesWorker__clinit() {
+    if ((ScreenCaptureImagesWorker__sinit != 0ll)) {
+        return 0ll;
+    }
+    ScreenCaptureImagesWorker__sinit = 1ll;
+    BasicEventHandler__clinit();
+    0ll;
+}
+def ScreenCaptureImagesWorker__initFields(this_v) {
+    ScreenCaptureImagesWorker__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    ScreenCaptureImagesWorker__uset_commonStrings(this_v, CommonStrings__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def ScreenCaptureImagesWorker__init_0(this_v) {
+    BasicEventHandler__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    ScreenCaptureImagesWorker__initFields(this_v);
+    ScreenCaptureImagesWorker__uset_screenScavangerRobot(this_v, ScreenScavangerRobot__new_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    ScreenCaptureImagesWorker__sset_index(ProcessingFrameIndexFactory__s_next_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def ScreenCaptureImagesWorker__new_0() {
+    ScreenCaptureImagesWorker__clinit();
+    var this_v = jnew(jcid_ScreenCaptureImagesWorker, jsize_ScreenCaptureImagesWorker);
+    ScreenCaptureImagesWorker__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def ScreenCaptureImagesWorker__m_isRunning_0(this_v) {
+    return ScreenCaptureImagesWorker__uget_running(this_v);
+    0ll;
+}
+def ScreenCaptureImagesWorker__m_setRunning_1__pZ(this_v, p_running) {
+    var l_running = p_running;
+    ScreenCaptureImagesWorker__uset_running(this_v, l_running);
+    0ll;
+}
+def ScreenCaptureImagesWorker__m_setThread_1__pO(this_v, p_thread) {
+    var l_thread = p_thread;
+    0ll;
+}
+def ScreenCaptureImagesWorker__m_run_0(this_v) {
+    while (true) {
+        jm_putF_3__hSOS(ScreenCaptureImagesWorker__uget_logUtil(this_v), jgetf_START(ScreenCaptureImagesWorker__uget_commonStrings(this_v)), this_v, jgetf_RUN(ScreenCaptureImagesWorker__uget_commonStrings(this_v)));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_setRunning_1__hZ(this_v, 1ll);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_timeHelper = TimeDelayHelper__new_1(1000ll);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        while ((ScreenCaptureImagesWorker__u_isRunning_0(this_v) != 0ll)) {
+            jm_setStartTimeTNT_0(l_timeHelper);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_bufferedImage = jr_aget(jm_getScreenAsBufferedImages_0(ScreenCaptureImagesWorker__uget_screenScavangerRobot(this_v)), 0ll);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_frame = Long__new_1(ScreenCaptureImagesWorker__uget_index(this_v));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            ScreenCaptureImagesWorker__sset_index(jladd(ScreenCaptureImagesWorker__sget_index(), 1ll));
+            jm_add_1__hO(CapturedBufferedImagesCacheSingleton__s_getInstance_0(), BufferedImageFrameCacheable__new_2(l_bufferedImage, l_frame));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_capturedImageEvent = CapturedImageWorkerResultsEvent__new_3(this_v, l_frame, l_bufferedImage);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            ScreenCaptureImagesWorker__u_fireEvent_1__hO(this_v, l_capturedImageEvent);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_putF_3__hSOS(ScreenCaptureImagesWorker__uget_logUtil(this_v), jr_concat(jgetf_ELAPSED(CommonLabels__s_getInstance_0()), jr_strOfLong(jm_getElapsedTNT_0(l_timeHelper))), this_v, jgetf_RUN(ScreenCaptureImagesWorker__uget_commonStrings(this_v)));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_setRunning_1__hZ(this_v, 0ll);
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_putF_3__hSOS(ScreenCaptureImagesWorker__uget_logUtil(this_v), jgetf_END(ScreenCaptureImagesWorker__uget_commonStrings(this_v)), this_v, jgetf_RUN(ScreenCaptureImagesWorker__uget_commonStrings(this_v)));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        jm_put_4__hSOSU(ScreenCaptureImagesWorker__uget_logUtil(this_v), jgetf_EXCEPTION(ScreenCaptureImagesWorker__uget_commonStrings(this_v)), this_v, jgetf_RUN(ScreenCaptureImagesWorker__uget_commonStrings(this_v)), l_e);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+

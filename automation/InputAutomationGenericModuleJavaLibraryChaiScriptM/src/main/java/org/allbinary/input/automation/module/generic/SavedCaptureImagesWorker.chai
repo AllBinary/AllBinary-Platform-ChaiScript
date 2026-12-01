@@ -1,0 +1,198 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.input.automation.module.generic
+// jclass SavedCaptureImagesWorker extends BasicEventHandler implements CaptureWorkerInterface
+// jfield SavedCaptureImagesWorker logUtil commonStrings running screenScavangerRobot savedCaptureGenericProfileDataWorkerType
+global SavedCaptureImagesWorker__sinit = 0ll;
+global SavedCaptureImagesWorker__sv_index = 0ll;
+def SavedCaptureImagesWorker__sget_index() {
+    SavedCaptureImagesWorker__clinit();
+    SavedCaptureImagesWorker__sv_index;
+}
+def SavedCaptureImagesWorker__sset_index(v) {
+    SavedCaptureImagesWorker__clinit();
+    SavedCaptureImagesWorker__sv_index = v;
+    v;
+}
+def SavedCaptureImagesWorker__clinit() {
+    if ((SavedCaptureImagesWorker__sinit != 0ll)) {
+        return 0ll;
+    }
+    SavedCaptureImagesWorker__sinit = 1ll;
+    BasicEventHandler__clinit();
+    0ll;
+}
+def SavedCaptureImagesWorker__initFields(this_v) {
+    SavedCaptureImagesWorker__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    SavedCaptureImagesWorker__uset_commonStrings(this_v, CommonStrings__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def SavedCaptureImagesWorker__init_1(this_v, p_savedCaptureGenericProfileDataWorkerType) {
+    var l_savedCaptureGenericProfileDataWorkerType = p_savedCaptureGenericProfileDataWorkerType;
+    BasicEventHandler__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    SavedCaptureImagesWorker__initFields(this_v);
+    SavedCaptureImagesWorker__uset_savedCaptureGenericProfileDataWorkerType(this_v, l_savedCaptureGenericProfileDataWorkerType);
+    SavedCaptureImagesWorker__uset_screenScavangerRobot(this_v, ScreenScavangerRobot__new_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    SavedCaptureImagesWorker__sset_index(ProcessingFrameIndexFactory__s_next_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def SavedCaptureImagesWorker__new_1(p_savedCaptureGenericProfileDataWorkerType) {
+    SavedCaptureImagesWorker__clinit();
+    var this_v = jnew(jcid_SavedCaptureImagesWorker, jsize_SavedCaptureImagesWorker);
+    SavedCaptureImagesWorker__init_1(this_v, p_savedCaptureGenericProfileDataWorkerType);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def SavedCaptureImagesWorker__m_setThread_1__pO(this_v, p_thread) {
+    var l_thread = p_thread;
+    0ll;
+}
+def SavedCaptureImagesWorker__m_isRunning_0(this_v) {
+    return SavedCaptureImagesWorker__uget_running(this_v);
+    0ll;
+}
+def SavedCaptureImagesWorker__m_setRunning_1__pZ(this_v, p_running) {
+    var l_running = p_running;
+    SavedCaptureImagesWorker__uset_running(this_v, l_running);
+    0ll;
+}
+def SavedCaptureImagesWorker__m_run_0(this_v) {
+    while (true) {
+        jm_putF_3__hSOS(SavedCaptureImagesWorker__uget_logUtil(this_v), jgetf_START(SavedCaptureImagesWorker__uget_commonStrings(this_v)), this_v, jgetf_RUN(SavedCaptureImagesWorker__uget_commonStrings(this_v)));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_setRunning_1__hZ(this_v, 1ll);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_timeHelper = TimeDelayHelper__new_1(1000ll);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        while ((jm_isRunning_0(this_v) != 0ll)) {
+            jm_setStartTimeTNT_0(l_timeHelper);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_frame = Long__new_1(SavedCaptureImagesWorker__uget_index(this_v));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_filePathStringBuffer = StringMaker__new_0();
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_append_1__hS(l_filePathStringBuffer, jm_getPath_0(SavedCaptureImagesWorker__uget_savedCaptureGenericProfileDataWorkerType(this_v)));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_append_1__hS(l_filePathStringBuffer, LongUtil__s_fillIn_1__hS(jm_toString_0(l_frame)));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_append_1__hS(l_filePathStringBuffer, jm_getExtension_0(jgetf_JPG(MediaDataFactory__s_getInstance_0())));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_filePath = jm_toString_0(l_filePathStringBuffer);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_putF_3__hSOS(SavedCaptureImagesWorker__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_ea53f42ac41d9bfd")), l_filePath), this_v, jgetf_RUN(SavedCaptureImagesWorker__uget_commonStrings(this_v)));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_file = File__new_1(l_filePath);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            if ((jm_isFile_0(l_file) != 0ll)) {
+                var l_bufferedImage = ImageIO__s_read_1__hO(l_file);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                SavedCaptureImagesWorker__sset_index(jladd(SavedCaptureImagesWorker__sget_index(), 1ll));
+                jm_add_1__hO(CapturedBufferedImagesCacheSingleton__s_getInstance_0(), BufferedImageFrameCacheable__new_2(l_bufferedImage, l_frame));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                var l_capturedImageEvent = CapturedImageWorkerResultsEvent__new_3(this_v, l_frame, l_bufferedImage);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_fireEvent_1__hO(this_v, l_capturedImageEvent);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+            } else {
+                jm_putF_3__hSOS(SavedCaptureImagesWorker__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_856adb16d4b6ed9d")), l_filePath), this_v, jgetf_RUN(SavedCaptureImagesWorker__uget_commonStrings(this_v)));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+            }
+            jm_putF_3__hSOS(SavedCaptureImagesWorker__uget_logUtil(this_v), jr_concat(jgetf_ELAPSED(CommonLabels__s_getInstance_0()), jr_strOfLong(jm_getElapsedTNT_0(l_timeHelper))), this_v, jgetf_RUN(SavedCaptureImagesWorker__uget_commonStrings(this_v)));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_setRunning_1__hZ(this_v, 0ll);
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_putF_3__hSOS(SavedCaptureImagesWorker__uget_logUtil(this_v), jgetf_END(SavedCaptureImagesWorker__uget_commonStrings(this_v)), this_v, jgetf_RUN(SavedCaptureImagesWorker__uget_commonStrings(this_v)));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        jm_put_4__hSOSU(SavedCaptureImagesWorker__uget_logUtil(this_v), jgetf_EXCEPTION(SavedCaptureImagesWorker__uget_commonStrings(this_v)), this_v, jgetf_RUN(SavedCaptureImagesWorker__uget_commonStrings(this_v)), l_e);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_ea53f42ac41d9bfd"] = [76, 111, 97, 100, 105, 110, 103, 32, 73, 109, 97, 103, 101, 32, 70, 105, 108, 101, 32, 80, 97, 116, 104, 58, 32];
+jlsc["jls_856adb16d4b6ed9d"] = [67, 111, 117, 108, 100, 32, 78, 111, 116, 32, 76, 111, 97, 100, 32, 70, 105, 108, 101, 58, 32];
+

@@ -1,0 +1,82 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.android.input
+// jclass VirtualKeyboardFactory extends Object
+global VirtualKeyboardFactory__sinit = 0ll;
+global VirtualKeyboardFactory__sv_virtualKeyboard = 0ll;
+def VirtualKeyboardFactory__sget_virtualKeyboard() {
+    VirtualKeyboardFactory__clinit();
+    VirtualKeyboardFactory__sv_virtualKeyboard;
+}
+def VirtualKeyboardFactory__sset_virtualKeyboard(v) {
+    VirtualKeyboardFactory__clinit();
+    VirtualKeyboardFactory__sv_virtualKeyboard = v;
+    v;
+}
+def VirtualKeyboardFactory__clinit() {
+    if ((VirtualKeyboardFactory__sinit != 0ll)) {
+        return 0ll;
+    }
+    VirtualKeyboardFactory__sinit = 1ll;
+    Object__clinit();
+    VirtualKeyboardFactory__sv_virtualKeyboard = VirtualKeyboard__sget_NULL_VIRTUAL_KEYBOARD();
+    0ll;
+}
+def VirtualKeyboardFactory__initFields(this_v) {
+    0ll;
+}
+def VirtualKeyboardFactory__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    VirtualKeyboardFactory__initFields(this_v);
+}
+def VirtualKeyboardFactory__new_0() {
+    VirtualKeyboardFactory__clinit();
+    var this_v = jnew(jcid_VirtualKeyboardFactory, jsize_VirtualKeyboardFactory);
+    VirtualKeyboardFactory__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def VirtualKeyboardFactory__s_init_1__pO(p_activity) {
+    VirtualKeyboardFactory__clinit();
+    var l_activity = p_activity;
+    var l_SDK_VERSION = jm_getVersion_0(AndroidInfoFactory__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((l_SDK_VERSION <= 2ll) ? 1ll : 0ll) != 0ll)) {
+        VirtualKeyboardFactory__sset_virtualKeyboard(VirtualKeyboardAPI1__new_1(l_activity));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    } else {
+        VirtualKeyboardFactory__sset_virtualKeyboard(VirtualKeyboardAPI3__new_1(l_activity));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+def VirtualKeyboardFactory__s_getInstance_0() {
+    VirtualKeyboardFactory__clinit();
+    return VirtualKeyboardFactory__sget_virtualKeyboard();
+    0ll;
+}
+

@@ -1,0 +1,271 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.logic.system.security.licensing
+// jclass LicenseClientAndServerTest extends Object
+// jfield LicenseClientAndServerTest logUtil vector
+global LicenseClientAndServerTest__sinit = 0ll;
+def LicenseClientAndServerTest__clinit() {
+    if ((LicenseClientAndServerTest__sinit != 0ll)) {
+        return 0ll;
+    }
+    LicenseClientAndServerTest__sinit = 1ll;
+    Object__clinit();
+    0ll;
+}
+def LicenseClientAndServerTest__initFields(this_v) {
+    LicenseClientAndServerTest__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    LicenseClientAndServerTest__uset_vector(this_v, BasicArrayListD__new_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def LicenseClientAndServerTest__init_1(this_v, p_options) {
+    var l_options = p_options;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    LicenseClientAndServerTest__initFields(this_v);
+    jm_setFilePath_1__hS(LicenseInitInfoUtil__s_getInstance_0(), jr_concat(PrintLicenseInitInfo__sget_PATH(), jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0())));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if (true) {
+        var l_index = 1ll;
+        var jfirst_N69568 = 1ll;
+        while (true) {
+            if ((!(jfirst_N69568 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N69568 = 0ll;
+            if ((!(((l_index < jr_alen(l_options)) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            jm_add_1__hS(LicenseClientAndServerTest__uget_vector(this_v), jr_aget(l_options, l_index));
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((jr_alen(l_options) < 2ll) ? 1ll : 0ll) != 0ll)) {
+        var l_file = File__new_1(jr_concat(PrintLicenseInitInfo__sget_PATH(), jr_str(jr_lit("jls_b9264004a460d3e7"))));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        var l_reader = FileReader__new_1(l_file);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        var l_lineNumberReader = LineNumberReader__new_1(l_reader);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        while ((jm_ready_0(l_lineNumberReader) != 0ll)) {
+            jm_add_1__hU(LicenseClientAndServerTest__uget_vector(this_v), jm_readLine_0(l_lineNumberReader));
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+def LicenseClientAndServerTest__new_1(p_options) {
+    LicenseClientAndServerTest__clinit();
+    var this_v = jnew(jcid_LicenseClientAndServerTest, jsize_LicenseClientAndServerTest);
+    LicenseClientAndServerTest__init_1(this_v, p_options);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def LicenseClientAndServerTest__m_test_0(this_v) {
+    var l_stringBuffer = StringMaker__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    while (true) {
+        var l_list = BasicArrayListD__new_0();
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_TESTING = jr_str(jr_lit("jls_90155d9b835c3286"));
+        var l_PROCESSING = jr_str(jr_lit("jls_b3b36e479e745f70"));
+        var l_END = jr_str(jr_lit("jls_c5c56e707e4d41cd"));
+        var l_RESULT = jr_str(jr_lit("jls_560ad90b8c0b51f8"));
+        var l_size = jm_size_0(LicenseClientAndServerTest__uget_vector(this_v));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        if (true) {
+            var l_index = 0ll;
+            var jfirst_N70317 = 1ll;
+            while (true) {
+                if ((!(jfirst_N70317 != 0ll))) {
+                    l_index = ji((l_index + 1ll));
+                }
+                jfirst_N70317 = 0ll;
+                if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
+                    break;
+                }
+                jm_append_1__hS(l_stringBuffer, l_TESTING);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                var l_serverName = jm_get_1__hI(LicenseClientAndServerTest__uget_vector(this_v), l_index);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                while (true) {
+                    var l_licenseInitInfo = LicenseInitInfo__new_0();
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                    jm_addServer_1__hS(l_licenseInitInfo, l_serverName);
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                    jm_write_1__hO(LicenseInitInfoUtil__s_getInstance_0(), l_licenseInitInfo);
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                    var l_abeClientInformation = AbeClientInformationInterfaceFactory__s_getInstance_0();
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                    var l_xmlRpcAbeLicenseClient = XmlRpcAbeLicenseRetrievalClient__new_1(l_abeClientInformation);
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                    var l_abeLicenseInterface = jm_get_1__hN(l_xmlRpcAbeLicenseClient, 0ll);
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                    if ((((l_abeLicenseInterface != 0ll) ? 1ll : 0ll) != 0ll)) {
+                        jm_append_1__hS(l_stringBuffer, l_PROCESSING);
+                        if ((jexc != 0ll)) {
+                            break;
+                        }
+                        jm_append_1__hS(l_stringBuffer, jm_toString_0(l_abeLicenseInterface));
+                        if ((jexc != 0ll)) {
+                            break;
+                        }
+                    }
+                    jm_append_1__hS(l_stringBuffer, l_END);
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                    jm_putF_3__hSOS(LicenseClientAndServerTest__uget_logUtil(this_v), jr_concat(l_RESULT, jm_toString_0(l_stringBuffer)), this_v, jr_str(jr_lit("jls_f89cb77d46507afe")));
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                    jm_delete_2__hII(l_stringBuffer, 0ll, jm_length_0(l_stringBuffer));
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                    break;
+                }
+                if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+                    var l_e = jexc;
+                    jexc = 0ll;
+                    jm_add_1__hS(l_list, l_serverName);
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                    jm_put_4__hSOSU(LicenseClientAndServerTest__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_7b1adaf17d260ebe")), jm_toString_0(l_stringBuffer)), this_v, jr_str(jr_lit("jls_f89cb77d46507afe")), l_e);
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                }
+                if ((jexc != 0ll)) {
+                    break;
+                }
+            }
+        }
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_putF_3__hSOS(LicenseClientAndServerTest__uget_logUtil(this_v), jr_concat(jr_concat(jr_concat(jr_str(jr_lit("jls_69e122b6b6f32a2d")), jr_strOfLong(jm_size_0(l_list))), jr_str(jr_lit("jls_f7f00b2cf4a9fef2"))), jm_toString_0(l_list)), this_v, jr_str(jr_lit("jls_f89cb77d46507afe")));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        jm_put_4__hSOSU(LicenseClientAndServerTest__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_7b1adaf17d260ebe")), jm_toString_0(l_stringBuffer)), this_v, jr_str(jr_lit("jls_f89cb77d46507afe")), l_e);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def LicenseClientAndServerTest__s_main_1__pA(p_args) {
+    LicenseClientAndServerTest__clinit();
+    var l_args = p_args;
+    while (true) {
+        var l_licensingTest = LicenseClientAndServerTest__new_1(l_args);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_test_0(l_licensingTest);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        var l_logUtil = LogUtil__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_put_4__hSSSU(l_logUtil, jgetf_EXCEPTION(CommonStrings__s_getInstance_0()), jr_str(jr_lit("jls_6788bd4276f8e2c9")), jr_str(jr_lit("jls_6788bd4276f8e2c9")), l_e);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_b9264004a460d3e7"] = [116, 101, 115, 116, 108, 105, 99, 101, 110, 115, 101, 115, 101, 114, 118, 101, 114, 115, 46, 116, 120, 116];
+jlsc["jls_90155d9b835c3286"] = [84, 101, 115, 116, 105, 110, 103, 32, 119, 105, 116, 104, 32, 110, 101, 119, 32, 108, 105, 99, 101, 110, 99, 101, 58, 60, 98, 114, 47, 62];
+jlsc["jls_b3b36e479e745f70"] = [80, 114, 111, 99, 101, 115, 115, 105, 110, 103, 58, 32, 60, 98, 114, 47, 62];
+jlsc["jls_c5c56e707e4d41cd"] = [60, 98, 114, 47, 62, 69, 110, 100, 60, 98, 114, 47, 62];
+jlsc["jls_560ad90b8c0b51f8"] = [84, 101, 115, 116, 32, 82, 101, 115, 117, 108, 116, 58, 32];
+jlsc["jls_f89cb77d46507afe"] = [116, 101, 115, 116];
+jlsc["jls_7b1adaf17d260ebe"] = [84, 101, 115, 116, 32, 69, 114, 114, 111, 114, 58, 32];
+jlsc["jls_69e122b6b6f32a2d"] = [84, 111, 116, 97, 108, 32, 83, 101, 114, 118, 101, 114, 115, 32, 70, 97, 105, 108, 101, 100, 58, 32];
+jlsc["jls_f7f00b2cf4a9fef2"] = [32, 70, 97, 105, 108, 101, 100, 32, 83, 101, 114, 118, 101, 114, 115, 58, 32];
+jlsc["jls_6788bd4276f8e2c9"] = [109, 97, 105, 110, 40, 41];
+

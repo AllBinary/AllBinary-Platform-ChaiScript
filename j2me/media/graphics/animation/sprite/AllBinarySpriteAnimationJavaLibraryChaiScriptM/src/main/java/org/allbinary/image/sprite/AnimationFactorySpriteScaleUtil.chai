@@ -1,0 +1,155 @@
+//
+// * 
+// * AllBinary Open License Version 1 
+// * Copyright (c) 2022 AllBinary 
+// *  
+// * By agreeing to this license you and any business entity you represent are 
+// * legally bound to the AllBinary Open License Version 1 legal agreement. 
+// *  
+// * You may obtain the AllBinary Open License Version 1 legal agreement from 
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+// *  
+// * Created By: Travis Berthelot 
+// *   
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.image.sprite
+// jclass AnimationFactorySpriteScaleUtil extends Object
+// jfield AnimationFactorySpriteScaleUtil imageCache imageScaleUtil openGLUtil j2seMath openGLESImageExclusionUtil
+global AnimationFactorySpriteScaleUtil__sinit = 0ll;
+global AnimationFactorySpriteScaleUtil__sv_instance = 0ll;
+def AnimationFactorySpriteScaleUtil__sget_instance() {
+    AnimationFactorySpriteScaleUtil__clinit();
+    AnimationFactorySpriteScaleUtil__sv_instance;
+}
+def AnimationFactorySpriteScaleUtil__sset_instance(v) {
+    AnimationFactorySpriteScaleUtil__clinit();
+    AnimationFactorySpriteScaleUtil__sv_instance = v;
+    v;
+}
+def AnimationFactorySpriteScaleUtil__clinit() {
+    if ((AnimationFactorySpriteScaleUtil__sinit != 0ll)) {
+        return 0ll;
+    }
+    AnimationFactorySpriteScaleUtil__sinit = 1ll;
+    Object__clinit();
+    AnimationFactorySpriteScaleUtil__sv_instance = AnimationFactorySpriteScaleUtil__new_0();
+    0ll;
+}
+def AnimationFactorySpriteScaleUtil__initFields(this_v) {
+    AnimationFactorySpriteScaleUtil__uset_imageCache(this_v, ImageCacheFactory__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    AnimationFactorySpriteScaleUtil__uset_imageScaleUtil(this_v, ImageScaleUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    AnimationFactorySpriteScaleUtil__uset_openGLUtil(this_v, OpenGLUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    AnimationFactorySpriteScaleUtil__uset_j2seMath(this_v, J2SEMath__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    AnimationFactorySpriteScaleUtil__uset_openGLESImageExclusionUtil(this_v, OpenGLESImageExclusionUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def AnimationFactorySpriteScaleUtil__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    AnimationFactorySpriteScaleUtil__initFields(this_v);
+}
+def AnimationFactorySpriteScaleUtil__new_0() {
+    AnimationFactorySpriteScaleUtil__clinit();
+    var this_v = jnew(jcid_AnimationFactorySpriteScaleUtil, jsize_AnimationFactorySpriteScaleUtil);
+    AnimationFactorySpriteScaleUtil__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def AnimationFactorySpriteScaleUtil__s_getInstance_0() {
+    AnimationFactorySpriteScaleUtil__clinit();
+    return AnimationFactorySpriteScaleUtil__sget_instance();
+    0ll;
+}
+def AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII(this_v, p_image, p_width, p_height, p_scaleWidth, p_scaleHeight) {
+    var l_image = p_image;
+    var l_width = p_width;
+    var l_height = p_height;
+    var l_scaleWidth = p_scaleWidth;
+    var l_scaleHeight = p_scaleHeight;
+    var l_spriteFactory = SpriteFactory__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_sprite = 0ll;
+    var l_scaledImage = 0ll;
+    if (((((((l_scaleWidth != 0ll) ? 1ll : 0ll) != 0ll) && (((l_scaleHeight != 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        var l_scaleX = jr_f32(jr_ddiv(jx_real((jr_f32(l_scaleWidth))), jx_real((jr_f32(l_width)))));
+        var l_scaleY = jr_f32(jr_ddiv(jx_real((jr_f32(l_scaleHeight))), jx_real((jr_f32(l_height)))));
+        if (((((((((((jx_real(l_scaleX) == jx_real(1.0)) ? 1ll : 0ll) != 0ll) && (((jx_real(l_scaleY) == jx_real(1.0)) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll)) != 0ll) || (((((((jx_real(l_scaleX) == jx_real(0.0)) ? 1ll : 0ll) != 0ll) || (((jx_real(l_scaleY) == jx_real(0.0)) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll)) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            l_scaledImage = jm_addImage_1__hO(AnimationFactorySpriteScaleUtil__uget_openGLUtil(this_v), l_image);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            l_sprite = jm_createSprite_3__hOII(l_spriteFactory, l_scaledImage, l_width, l_height);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else {
+            if ((jm_isCustomScaling_1__hO(AnimationFactorySpriteScaleUtil__uget_openGLESImageExclusionUtil(this_v), l_image) != 0ll)) {
+                var l_width2 = jm_round_1__hD(AnimationFactorySpriteScaleUtil__uget_j2seMath(this_v), jr_f32((jx_real(jr_f32((l_scaleWidth))) - jx_real(jdl_3fe0000000000000))));
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
+                var l_height2 = jm_round_1__hD(AnimationFactorySpriteScaleUtil__uget_j2seMath(this_v), jr_f32((jx_real(jr_f32((l_scaleHeight))) - jx_real(jdl_3fe0000000000000))));
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
+                var l_multiplesOf16Width = jidiv(l_width2, 16ll);
+                var l_by16Width = ji((l_multiplesOf16Width * 16ll));
+                l_scaleX = jr_f32(jr_ddiv(jx_real((jr_f32(l_by16Width))), jx_real(jr_f32(l_width))));
+                var l_multiplesOf16Height = jidiv(l_height2, 16ll);
+                var l_by16Height = ji((l_multiplesOf16Height * 16ll));
+                l_scaleY = jr_f32(jr_ddiv(jx_real((jr_f32(l_by16Height))), jx_real(jr_f32(l_height))));
+                if ((((l_scaleWidth < l_width) ? 1ll : 0ll) != 0ll)) {
+                    l_scaleX = jr_f32((jx_real(l_scaleX) * jx_real(jdl_4002cccccccccccd)));
+                }
+                if ((((l_scaleHeight < l_height) ? 1ll : 0ll) != 0ll)) {
+                    l_scaleY = jr_f32((jx_real(l_scaleY) * jx_real(jdl_4002cccccccccccd)));
+                }
+            }
+            l_scaledImage = jm_createImage2_7__hOODDDDZ(AnimationFactorySpriteScaleUtil__uget_imageScaleUtil(this_v), AnimationFactorySpriteScaleUtil__uget_imageCache(this_v), l_image, l_scaleX, 1.0, l_scaleY, 1.0, 1ll);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            l_sprite = jm_createSprite_3__hOII(l_spriteFactory, l_scaledImage, jr_d2i((jr_f32((jx_real(jr_f32(l_width)) * jx_real(l_scaleX))))), jr_d2i((jr_f32((jx_real(jr_f32(l_height)) * jx_real(l_scaleY))))));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
+    } else {
+        l_scaledImage = jm_addImage_1__hO(AnimationFactorySpriteScaleUtil__uget_openGLUtil(this_v), l_image);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        l_sprite = jm_createSprite_3__hOII(l_spriteFactory, l_scaledImage, l_width, l_height);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    return l_sprite;
+    0ll;
+}
+// The double literals of this file (exact IEEE bits)
+global jdl_3fe0000000000000 = jx_bitsd(4602678819172646912ll);
+global jdl_4002cccccccccccd = jx_bitsd(4612474148362177741ll);
+

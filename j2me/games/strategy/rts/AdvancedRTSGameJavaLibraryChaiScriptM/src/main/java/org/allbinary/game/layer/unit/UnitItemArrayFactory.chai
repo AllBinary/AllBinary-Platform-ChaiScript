@@ -1,0 +1,137 @@
+//
+// * 
+// * AllBinary Open License Version 1 
+// * Copyright (c) 2006 AllBinary 
+// *  
+// * By agreeing to this license you and any business entity you represent are 
+// * legally bound to the AllBinary Open License Version 1 legal agreement. 
+// *  
+// * You may obtain the AllBinary Open License Version 1 legal agreement from 
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+// *  
+// * Created By: Travis Berthelot 
+// *   
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.layer.unit
+// jclass UnitItemArrayFactory extends Object implements ItemArraySingletonFactoryInterface
+// jfield UnitItemArrayFactory commonSeps basicColor resources
+global UnitItemArrayFactory__sinit = 0ll;
+global UnitItemArrayFactory__sv_ITEMS = 0ll;
+def UnitItemArrayFactory__sget_ITEMS() {
+    UnitItemArrayFactory__clinit();
+    UnitItemArrayFactory__sv_ITEMS;
+}
+def UnitItemArrayFactory__sset_ITEMS(v) {
+    UnitItemArrayFactory__clinit();
+    UnitItemArrayFactory__sv_ITEMS = v;
+    v;
+}
+def UnitItemArrayFactory__clinit() {
+    if ((UnitItemArrayFactory__sinit != 0ll)) {
+        return 0ll;
+    }
+    UnitItemArrayFactory__sinit = 1ll;
+    Object__clinit();
+    UnitItemArrayFactory__sv_ITEMS = jgetf_CUSTOM_ITEM_ARRAY(CustomItemUtil__s_getInstance_0());
+    0ll;
+}
+def UnitItemArrayFactory__initFields(this_v) {
+    UnitItemArrayFactory__uset_commonSeps(this_v, CommonSeps__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    UnitItemArrayFactory__uset_basicColor(this_v, jgetf_WHITE(BasicColorFactory__s_getInstance_0()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def UnitItemArrayFactory__init_1(this_v, p_resources) {
+    var l_resources = p_resources;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    UnitItemArrayFactory__initFields(this_v);
+    UnitItemArrayFactory__uset_resources(this_v, l_resources);
+    0ll;
+}
+def UnitItemArrayFactory__new_1(p_resources) {
+    UnitItemArrayFactory__clinit();
+    var this_v = jnew(jcid_UnitItemArrayFactory, jsize_UnitItemArrayFactory);
+    UnitItemArrayFactory__init_1(this_v, p_resources);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def UnitItemArrayFactory__m_createFlagItem_2__pOO(this_v, p_flagResources, p_layerInterfaceFactoryInterface) {
+    var l_flagResources = p_flagResources;
+    var l_layerInterfaceFactoryInterface = p_layerInterfaceFactoryInterface;
+    var l_name = jgetf_NAME(l_flagResources);
+    var l_index = jm_indexOf_1__hS(l_name, jgetf_SPACE(UnitItemArrayFactory__uget_commonSeps(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((l_index >= 0ll) ? 1ll : 0ll) != 0ll)) {
+        l_name = jm_substring_1__hI(l_name, l_index);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    return jm_createNamedFlagItem_3__hOSO(this_v, l_flagResources, l_name, l_layerInterfaceFactoryInterface);
+    0ll;
+}
+def UnitItemArrayFactory__m_createNamedFlagItem_3__pOSO(this_v, p_flagResources, p_name, p_layerInterfaceFactoryInterface) {
+    var l_flagResources = p_flagResources;
+    var l_name = p_name;
+    var l_layerInterfaceFactoryInterface = p_layerInterfaceFactoryInterface;
+    var l_IMAGE_CACHE = GameFeatureImageCacheFactory__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_image = jm_getWithKey_1__hS(l_IMAGE_CACHE, jgetf_RESOURCE_ICON(l_flagResources));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_item = LayerInterfaceFactoryImageItem__new_7(l_name, l_image, LcduiImageItem__sget_LAYOUT_DEFAULT(), jgetf_NAME(l_flagResources), UnitItemArrayFactory__uget_basicColor(this_v), jr_arrayOfL([RTSLayerTextAnimation__new_2(jgetf_DRAGGABLE(RTSGameStrings__s_getInstance_0()), l_image)]), l_layerInterfaceFactoryInterface);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return l_item;
+    0ll;
+}
+def UnitItemArrayFactory__m_getItems_0(this_v) {
+    return UnitItemArrayFactory__sget_ITEMS();
+    0ll;
+}
+def UnitItemArrayFactory__m_getResources_0(this_v) {
+    return UnitItemArrayFactory__uget_resources(this_v);
+    0ll;
+}
+def UnitItemArrayFactory__m_indexOf_1__pO(this_v, p_basicGameResources) {
+    var l_basicGameResources = p_basicGameResources;
+    if (true) {
+        var l_index = ji((jr_alen(UnitItemArrayFactory__uget_resources(this_v)) - 1ll));
+        var jfirst_N78789 = 1ll;
+        while (true) {
+            if ((!(jfirst_N78789 != 0ll))) {
+                l_index = ji((l_index - 1ll));
+            }
+            jfirst_N78789 = 0ll;
+            if ((!(((l_index >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            if ((((jr_aget(UnitItemArrayFactory__uget_resources(this_v), l_index) == l_basicGameResources) ? 1ll : 0ll) != 0ll)) {
+                return l_index;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return ((0ll - 1ll));
+    0ll;
+}
+

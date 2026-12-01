@@ -1,0 +1,282 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game
+// jclass GameInfo extends Object
+// jfield GameInfo logUtil gameInfoData gameType gameMode playerType highestLevel currentLevel NEW_LEVEL SET_CURRENT_LEVEL NEXT_GAME_LEVEL
+global GameInfo__sinit = 0ll;
+global GameInfo__sv_NONE = 0ll;
+def GameInfo__sget_NONE() {
+    GameInfo__clinit();
+    GameInfo__sv_NONE;
+}
+def GameInfo__sset_NONE(v) {
+    GameInfo__clinit();
+    GameInfo__sv_NONE = v;
+    v;
+}
+global GameInfo__sv_LEVEL_NAME = 0ll;
+def GameInfo__sget_LEVEL_NAME() {
+    GameInfo__clinit();
+    GameInfo__sv_LEVEL_NAME;
+}
+def GameInfo__sset_LEVEL_NAME(v) {
+    GameInfo__clinit();
+    GameInfo__sv_LEVEL_NAME = v;
+    v;
+}
+def GameInfo__clinit() {
+    if ((GameInfo__sinit != 0ll)) {
+        return 0ll;
+    }
+    GameInfo__sinit = 1ll;
+    Object__clinit();
+    GameInfo__sv_NONE = GameInfo__new_5(jgetf_NONE(GameTypeFactory__s_getInstance_0()), GameMode__sget_NONE(), jgetf_PLAYER_TYPE_ONE(PlayerTypesFactory__s_getInstance_0()), ((0ll - 1ll)), ((0ll - 1ll)));
+    GameInfo__sv_LEVEL_NAME = jr_str(jr_lit("jls_fd94b48ea1a93cff"));
+    0ll;
+}
+def GameInfo__initFields(this_v) {
+    GameInfo__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    GameInfo__uset_gameInfoData(this_v, GameInfoData__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    GameInfo__uset_NEW_LEVEL(this_v, jr_str(jr_lit("jls_c510b5dbb6cba992")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    GameInfo__uset_SET_CURRENT_LEVEL(this_v, jr_str(jr_lit("jls_cba2a4228740222d")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    GameInfo__uset_NEXT_GAME_LEVEL(this_v, jr_str(jr_lit("jls_13b48b8d6d01b42c")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def GameInfo__init_5(this_v, p_gameType, p_gameMode, p_playerType, p_highestLevel, p_currentLevel) {
+    var l_gameType = p_gameType;
+    var l_gameMode = p_gameMode;
+    var l_playerType = p_playerType;
+    var l_highestLevel = p_highestLevel;
+    var l_currentLevel = p_currentLevel;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    GameInfo__initFields(this_v);
+    GameInfo__uset_gameType(this_v, l_gameType);
+    GameInfo__uset_gameMode(this_v, l_gameMode);
+    jm_setHighestLevel_1__hI(this_v, l_highestLevel);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    GameInfo__uset_currentLevel(this_v, l_currentLevel);
+    GameInfo__uset_playerType(this_v, l_playerType);
+    0ll;
+}
+def GameInfo__new_5(p_gameType, p_gameMode, p_playerType, p_highestLevel, p_currentLevel) {
+    GameInfo__clinit();
+    var this_v = jnew(jcid_GameInfo, jsize_GameInfo);
+    GameInfo__init_5(this_v, p_gameType, p_gameMode, p_playerType, p_highestLevel, p_currentLevel);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def GameInfo__m_getGameType_0(this_v) {
+    return GameInfo__uget_gameType(this_v);
+    0ll;
+}
+def GameInfo__m_getGameMode_0(this_v) {
+    return GameInfo__uget_gameMode(this_v);
+    0ll;
+}
+def GameInfo__m_getPlayerType_0(this_v) {
+    return GameInfo__uget_playerType(this_v);
+    0ll;
+}
+def GameInfo__m_getHighestLevel_0(this_v) {
+    return GameInfo__uget_highestLevel(this_v);
+    0ll;
+}
+def GameInfo__m_setHighestLevel_1__pI(this_v, p_highestLevel) {
+    var l_highestLevel = p_highestLevel;
+    GameInfo__uset_highestLevel(this_v, l_highestLevel);
+    0ll;
+}
+def GameInfo__m_getCurrentLevel_0(this_v) {
+    return GameInfo__uget_currentLevel(this_v);
+    0ll;
+}
+def GameInfo__m_setCurrentLevel_1__pI(this_v, p_currentLevel) {
+    var l_currentLevel = p_currentLevel;
+    GameInfo__uset_currentLevel(this_v, l_currentLevel);
+    jm_putF_3__hSOS(GameInfo__uget_logUtil(this_v), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), GameInfo__uget_NEW_LEVEL(this_v)), jm_getCurrentLevel_0(this_v))), this_v, GameInfo__uget_SET_CURRENT_LEVEL(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def GameInfo__m_nextGameLevel_0(this_v) {
+    if ((((jm_getCurrentLevel_0(this_v) < jm_getHighestLevel_0(this_v)) ? 1ll : 0ll) != 0ll)) {
+        GameInfo__uset_currentLevel(this_v, ji((GameInfo__uget_currentLevel(this_v) + 1ll)));
+    }
+    jm_putF_3__hSOS(GameInfo__uget_logUtil(this_v), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_NEXT(CommonLabels__s_getInstance_0())), jgetf_SPACE(CommonSeps__s_getInstance_0())), GameInfo__uget_NEW_LEVEL(this_v)), jm_getCurrentLevel_0(this_v))), this_v, GameInfo__uget_NEXT_GAME_LEVEL(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def GameInfo__m_previousGameLevel_0(this_v) {
+    if ((((jm_getCurrentLevel_0(this_v) > 1ll) ? 1ll : 0ll) != 0ll)) {
+        GameInfo__uset_currentLevel(this_v, ji((GameInfo__uget_currentLevel(this_v) - 1ll)));
+    }
+    0ll;
+}
+def GameInfo__m_isLastLevel_0(this_v) {
+    if ((((jm_getCurrentLevel_0(this_v) >= jm_getHighestLevel_0(this_v)) ? 1ll : 0ll) != 0ll)) {
+        return 1ll;
+    } else {
+        return 0ll;
+    }
+    0ll;
+}
+def GameInfo__m_toHashtable_0(this_v) {
+    var l_hashtable = jm_createHashtable_0(StdUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_put_2__hSS(l_hashtable, jgetf_GAME_TYPE(GameInfo__uget_gameInfoData(this_v)), jm_toString_0(jm_getGameType_0(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_put_2__hSS(l_hashtable, jgetf_GAME_MODE(GameInfo__uget_gameInfoData(this_v)), jm_toString_0(GameInfo__uget_gameMode(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_put_2__hSS(l_hashtable, jgetf_PLAYER_TYPE(GameInfo__uget_gameInfoData(this_v)), jm_toString_0(GameInfo__uget_playerType(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_put_2__hSS(l_hashtable, jgetf_HIGHEST_LEVEL(GameInfo__uget_gameInfoData(this_v)), jr_strOfLong(jm_getHighestLevel_0(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_put_2__hSS(l_hashtable, jgetf_CURRENT_LEVEL(GameInfo__uget_gameInfoData(this_v)), jr_strOfLong(GameInfo__uget_currentLevel(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return l_hashtable;
+    0ll;
+}
+def GameInfo__m_toString_0(this_v) {
+    var l_stringBuffer = StringMaker__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_commonSeps = CommonSeps__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_GAME_TYPE(GameInfo__uget_gameInfoData(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_EQUALS(l_commonSeps));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_getGameType_0(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_COMMA_SEP(l_commonSeps));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_GAME_MODE(GameInfo__uget_gameInfoData(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_EQUALS(l_commonSeps));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_stringBuffer, jm_toString_0(GameInfo__uget_gameMode(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_COMMA_SEP(l_commonSeps));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_PLAYER_TYPE(GameInfo__uget_gameInfoData(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_EQUALS(l_commonSeps));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(StringUtil__s_getInstance_0(), GameInfo__uget_playerType(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_COMMA_SEP(l_commonSeps));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_HIGHEST_LEVEL(GameInfo__uget_gameInfoData(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_EQUALS(l_commonSeps));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_appendint_1__hI(l_stringBuffer, jm_getHighestLevel_0(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_COMMA_SEP(l_commonSeps));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_CURRENT_LEVEL(GameInfo__uget_gameInfoData(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_append_1__hS(l_stringBuffer, jgetf_EQUALS(l_commonSeps));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_appendint_1__hI(l_stringBuffer, GameInfo__uget_currentLevel(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return jm_toString_0(l_stringBuffer);
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_fd94b48ea1a93cff"] = [76, 69, 86, 69, 76];
+jlsc["jls_c510b5dbb6cba992"] = [78, 101, 119, 32, 76, 101, 118, 101, 108, 58, 32];
+jlsc["jls_cba2a4228740222d"] = [115, 101, 116, 67, 117, 114, 114, 101, 110, 116, 76, 101, 118, 101, 108];
+jlsc["jls_13b48b8d6d01b42c"] = [110, 101, 120, 116, 71, 97, 109, 101, 76, 101, 118, 101, 108];
+

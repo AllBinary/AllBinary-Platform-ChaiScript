@@ -1,0 +1,114 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.animation.caption
+// jclass CaptionAnimationHelper extends CaptionAnimationHelperBase
+// jfield CaptionAnimationHelper timeHelper textAnimation captionAnimation animation
+global CaptionAnimationHelper__sinit = 0ll;
+def CaptionAnimationHelper__clinit() {
+    if ((CaptionAnimationHelper__sinit != 0ll)) {
+        return 0ll;
+    }
+    CaptionAnimationHelper__sinit = 1ll;
+    CaptionAnimationHelperBase__clinit();
+    0ll;
+}
+def CaptionAnimationHelper__initFields(this_v) {
+    CaptionAnimationHelper__uset_timeHelper(this_v, TimeDelayHelper__new_1(620ll));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    CaptionAnimationHelper__uset_textAnimation(this_v, TextAnimation__new_2(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), AnimationBehavior__s_getInstance_0()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    CaptionAnimationHelper__uset_animation(this_v, jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0(), 0ll));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def CaptionAnimationHelper__init_5(this_v, p_captionAnimation, p_captionDx, p_captionDy, p_dx, p_dy) {
+    var l_captionAnimation = p_captionAnimation;
+    var l_captionDx = p_captionDx;
+    var l_captionDy = p_captionDy;
+    var l_dx = p_dx;
+    var l_dy = p_dy;
+    CaptionAnimationHelperBase__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    CaptionAnimationHelper__initFields(this_v);
+    CaptionAnimationHelper__uset_captionAnimation(this_v, CaptionAnimation__new_6(l_captionAnimation, CaptionAnimationHelper__uget_textAnimation(this_v), l_captionDx, l_captionDy, l_dx, l_dy));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def CaptionAnimationHelper__new_5(p_captionAnimation, p_captionDx, p_captionDy, p_dx, p_dy) {
+    CaptionAnimationHelper__clinit();
+    var this_v = jnew(jcid_CaptionAnimationHelper, jsize_CaptionAnimationHelper);
+    CaptionAnimationHelper__init_5(this_v, p_captionAnimation, p_captionDx, p_captionDy, p_dx, p_dy);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def CaptionAnimationHelper__m_isShowing_0(this_v) {
+    if ((((CaptionAnimationHelper__uget_animation(this_v) == CaptionAnimationHelper__uget_captionAnimation(this_v)) ? 1ll : 0ll) != 0ll)) {
+        return 1ll;
+    } else {
+        return 0ll;
+    }
+    0ll;
+}
+def CaptionAnimationHelper__m_tick_0(this_v) {
+    if ((jm_isTime_1__hL(CaptionAnimationHelper__uget_timeHelper(this_v), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0())) != 0ll)) {
+        CaptionAnimationHelper__uset_animation(this_v, jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0(), 0ll));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+def CaptionAnimationHelper__m_update_2__pSO(this_v, p_message, p_basicColor) {
+    var l_message = p_message;
+    var l_basicColor = p_basicColor;
+    jm_setBasicColorP_1__hO(CaptionAnimationHelper__uget_textAnimation(this_v), l_basicColor);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_setText_1__hS(CaptionAnimationHelper__uget_textAnimation(this_v), l_message);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    CaptionAnimationHelper__uset_animation(this_v, CaptionAnimationHelper__uget_captionAnimation(this_v));
+    jm_setStartTimeTNT_0(CaptionAnimationHelper__uget_timeHelper(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def CaptionAnimationHelper__m_paintXY_3__pOII(this_v, p_graphics, p_x, p_y) {
+    var l_graphics = p_graphics;
+    var l_x = p_x;
+    var l_y = p_y;
+    jm_paintXY_3__hOII(CaptionAnimationHelper__uget_animation(this_v), l_graphics, l_x, l_y);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+

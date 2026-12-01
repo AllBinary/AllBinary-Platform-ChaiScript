@@ -1,0 +1,91 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *   
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.math
+// jclass AngleIncrementInfoFactory extends Object
+// jfield AngleIncrementInfoFactory angleIncrementInfo
+global AngleIncrementInfoFactory__sinit = 0ll;
+global AngleIncrementInfoFactory__sv_instance = 0ll;
+def AngleIncrementInfoFactory__sget_instance() {
+    AngleIncrementInfoFactory__clinit();
+    AngleIncrementInfoFactory__sv_instance;
+}
+def AngleIncrementInfoFactory__sset_instance(v) {
+    AngleIncrementInfoFactory__clinit();
+    AngleIncrementInfoFactory__sv_instance = v;
+    v;
+}
+def AngleIncrementInfoFactory__clinit() {
+    if ((AngleIncrementInfoFactory__sinit != 0ll)) {
+        return 0ll;
+    }
+    AngleIncrementInfoFactory__sinit = 1ll;
+    Object__clinit();
+    AngleIncrementInfoFactory__sv_instance = AngleIncrementInfoFactory__new_0();
+    0ll;
+}
+def AngleIncrementInfoFactory__initFields(this_v) {
+    AngleIncrementInfoFactory__uset_angleIncrementInfo(this_v, jr_newArray(jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0())));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def AngleIncrementInfoFactory__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    AngleIncrementInfoFactory__initFields(this_v);
+}
+def AngleIncrementInfoFactory__new_0() {
+    AngleIncrementInfoFactory__clinit();
+    var this_v = jnew(jcid_AngleIncrementInfoFactory, jsize_AngleIncrementInfoFactory);
+    AngleIncrementInfoFactory__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def AngleIncrementInfoFactory__s_getInstance_0() {
+    AngleIncrementInfoFactory__clinit();
+    return AngleIncrementInfoFactory__sget_instance();
+    0ll;
+}
+def AngleIncrementInfoFactory__m_getAt_1__pI(this_v, p_angleIncrement) {
+    var l_angleIncrement = p_angleIncrement;
+    var l_halfAngleIncrement = (jishr(l_angleIncrement, 1ll));
+    var l_angleIncrementInfo = 0ll;
+    var l_angleIncrementInfoCanBeNull = jr_aget(AngleIncrementInfoFactory__uget_angleIncrementInfo(this_v), l_halfAngleIncrement);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((l_angleIncrementInfoCanBeNull == 0ll) ? 1ll : 0ll) != 0ll)) {
+        l_angleIncrementInfo = AngleIncrementInfo__new_1(l_angleIncrement);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jr_aset(AngleIncrementInfoFactory__uget_angleIncrementInfo(this_v), l_halfAngleIncrement, l_angleIncrementInfo);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        return l_angleIncrementInfo;
+    } else {
+        l_angleIncrementInfo = l_angleIncrementInfoCanBeNull;
+    }
+    return l_angleIncrementInfo;
+    0ll;
+}
+

@@ -1,0 +1,195 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *   
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.logic.string.tokens
+// jclass Tokenizer extends Object
+// jfield Tokenizer sep endSep
+global Tokenizer__sinit = 0ll;
+def Tokenizer__clinit() {
+    if ((Tokenizer__sinit != 0ll)) {
+        return 0ll;
+    }
+    Tokenizer__sinit = 1ll;
+    Object__clinit();
+    0ll;
+}
+def Tokenizer__initFields(this_v) {
+    Tokenizer__uset_endSep(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def Tokenizer__init_1(this_v, p_sep) {
+    var l_sep = p_sep;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    Tokenizer__initFields(this_v);
+    if ((((jm_compareTo_2__hSS(TsUtil__s_getInstance_0(), l_sep, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())) == 0ll) ? 1ll : 0ll) != 0ll)) {
+        jthrow(Exception__new_1(jr_str(jr_lit("jls_746702c97fc49886"))));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    Tokenizer__uset_sep(this_v, l_sep);
+    0ll;
+}
+def Tokenizer__new_1(p_sep) {
+    Tokenizer__clinit();
+    var this_v = jnew(jcid_Tokenizer, jsize_Tokenizer);
+    Tokenizer__init_1(this_v, p_sep);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def Tokenizer__m_setSep_1__pS(this_v, p_sep) {
+    var l_sep = p_sep;
+    Tokenizer__uset_sep(this_v, l_sep);
+    0ll;
+}
+def Tokenizer__m_setEndSep_1__pS(this_v, p_endSep) {
+    var l_endSep = p_endSep;
+    Tokenizer__uset_endSep(this_v, l_endSep);
+    0ll;
+}
+def Tokenizer__m_getInsideSep_1__pS(this_v, p_string) {
+    var l_string = p_string;
+    var l_tokenList = BasicArrayListD__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_index = 0ll;
+    var l_size = jm_length_0(l_string);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    while ((((l_index < l_size) ? 1ll : 0ll) != 0ll)) {
+        l_index = jm_indexOf_2__hSI(l_string, Tokenizer__uget_sep(this_v), l_index);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        if ((((l_index != ((0ll - 1ll))) ? 1ll : 0ll) != 0ll)) {
+            var l_end = jm_indexOf_2__hSI(l_string, Tokenizer__uget_endSep(this_v), ji((l_index + jm_length_0(Tokenizer__uget_sep(this_v)))));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            if ((((l_end != ((0ll - 1ll))) ? 1ll : 0ll) != 0ll)) {
+                jm_add_1__hS(l_tokenList, jm_substring_2__hII(l_string, ji((l_index + jm_length_0(Tokenizer__uget_sep(this_v)))), ji((l_end - (ji((jm_length_0(Tokenizer__uget_endSep(this_v)) - 1ll)))))));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                l_index = ji((l_end + jm_length_0(Tokenizer__uget_endSep(this_v))));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+            } else {
+            }
+        } else {
+            break;
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return l_tokenList;
+    0ll;
+}
+def Tokenizer__m_getTokensFromString_2__pSO(this_v, p_string, p_tokenVector) {
+    var l_string = p_string;
+    var l_tokenVector = p_tokenVector;
+    var l_index = 0ll;
+    var l_end = 0ll;
+    while ((((l_index < jm_length_0(l_string)) ? 1ll : 0ll) != 0ll)) {
+        l_end = jm_indexOf_2__hSI(l_string, Tokenizer__uget_sep(this_v), l_index);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        if ((((l_end != ((0ll - 1ll))) ? 1ll : 0ll) != 0ll)) {
+            jm_add_1__hS(l_tokenVector, jm_substring_2__hII(l_string, l_index, l_end));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            l_index = ji((l_end + jm_length_0(Tokenizer__uget_sep(this_v))));
+            if ((jexc != 0ll)) {
+                break;
+            }
+        } else {
+            jm_add_1__hS(l_tokenVector, jm_substring_2__hII(l_string, l_index, jm_length_0(l_string)));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            break;
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return l_tokenVector;
+    0ll;
+}
+def Tokenizer__m_getTokens_1__pO(this_v, p_stringVector) {
+    var l_stringVector = p_stringVector;
+    var l_tokenHashtable = jm_createHashtable_0(StdUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_string = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_end = 0ll;
+    var l_size = jm_size_0(l_stringVector);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if (true) {
+        var l_index = 0ll;
+        var jfirst_N69647 = 1ll;
+        while (true) {
+            if ((!(jfirst_N69647 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N69647 = 0ll;
+            if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            l_string = jr_aget(jgetf_objectArray(l_stringVector), l_index);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            l_end = jm_indexOf_1__hS(l_string, Tokenizer__uget_sep(this_v));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            if ((((l_end >= 0ll) ? 1ll : 0ll) != 0ll)) {
+                jm_put_2__hSS(l_tokenHashtable, jm_substring_2__hII(l_string, 0ll, l_end), jm_substring_2__hII(l_string, ji((l_end + 1ll)), jm_length_0(l_string)));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return l_tokenHashtable;
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_746702c97fc49886"] = [83, 101, 112, 32, 112, 114, 111, 118, 105, 100, 101, 100, 32, 105, 115, 32, 110, 111, 116, 32, 118, 97, 108, 105, 100];
+

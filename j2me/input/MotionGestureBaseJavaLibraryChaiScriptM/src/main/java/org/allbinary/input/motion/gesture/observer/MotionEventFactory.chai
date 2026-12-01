@@ -1,0 +1,83 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.input.motion.gesture.observer
+// jclass MotionEventFactory extends Object implements AllBinaryEventObjectFactoryInterface
+// jfield MotionEventFactory source id
+global MotionEventFactory__sinit = 0ll;
+global MotionEventFactory__sv_index = 0ll;
+def MotionEventFactory__sget_index() {
+    MotionEventFactory__clinit();
+    MotionEventFactory__sv_index;
+}
+def MotionEventFactory__sset_index(v) {
+    MotionEventFactory__clinit();
+    MotionEventFactory__sv_index = v;
+    v;
+}
+def MotionEventFactory__clinit() {
+    if ((MotionEventFactory__sinit != 0ll)) {
+        return 0ll;
+    }
+    MotionEventFactory__sinit = 1ll;
+    Object__clinit();
+    MotionEventFactory__sv_index = 0ll;
+    0ll;
+}
+def MotionEventFactory__initFields(this_v) {
+    0ll;
+}
+def MotionEventFactory__init_2(this_v, p_source, p_id) {
+    var l_source = p_source;
+    var l_id = p_id;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    MotionEventFactory__initFields(this_v);
+    MotionEventFactory__uset_source(this_v, l_source);
+    MotionEventFactory__uset_id(this_v, l_id);
+    MotionEventFactory__sset_index(jm_getId_0(jgetf_LAST_MOTION(TouchMotionGestureFactory__s_getInstance_0())));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def MotionEventFactory__new_2(p_source, p_id) {
+    MotionEventFactory__clinit();
+    var this_v = jnew(jcid_MotionEventFactory, jsize_MotionEventFactory);
+    MotionEventFactory__init_2(this_v, p_source, p_id);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def MotionEventFactory__m_getInstance_0(this_v) {
+    var l_inputFactory = InputFactory__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_input = jm_getInstanceById_1__hI(l_inputFactory, ji((MotionEventFactory__sset_index(ji((MotionEventFactory__sget_index() + 1ll))) - 1ll)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((l_input == jgetf_NO_INPUT(l_inputFactory)) ? 1ll : 0ll) != 0ll)) {
+        return MotionGestureEvent__new_3(MotionEventFactory__uget_source(this_v), MotionEventFactory__uget_id(this_v), jgetf_NO_MOTION(TouchMotionGestureFactory__s_getInstance_0()));
+    } else {
+        return MotionGestureEvent__new_3(MotionEventFactory__uget_source(this_v), MotionEventFactory__uget_id(this_v), l_input);
+    }
+    0ll;
+}
+

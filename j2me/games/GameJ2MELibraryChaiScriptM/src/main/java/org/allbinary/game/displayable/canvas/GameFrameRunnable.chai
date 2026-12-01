@@ -1,0 +1,102 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.displayable.canvas
+// jclass GameFrameRunnable extends GameRunnable
+// jfield GameFrameRunnable logUtil gameTickDisplayInfoSingleton allBinaryGameCanvas gameTickTimeDelayHelper
+global GameFrameRunnable__sinit = 0ll;
+def GameFrameRunnable__clinit() {
+    if ((GameFrameRunnable__sinit != 0ll)) {
+        return 0ll;
+    }
+    GameFrameRunnable__sinit = 1ll;
+    GameRunnable__clinit();
+    0ll;
+}
+def GameFrameRunnable__initFields(this_v) {
+    GameFrameRunnable__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    GameFrameRunnable__uset_gameTickDisplayInfoSingleton(this_v, GameTickDisplayInfoSingleton__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    GameFrameRunnable__uset_gameTickTimeDelayHelper(this_v, GameTickTimeDelayHelperFactory__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def GameFrameRunnable__init_1(this_v, p_allBinaryGameCanvas) {
+    var l_allBinaryGameCanvas = p_allBinaryGameCanvas;
+    GameRunnable__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    GameFrameRunnable__initFields(this_v);
+    GameFrameRunnable__uset_allBinaryGameCanvas(this_v, l_allBinaryGameCanvas);
+    0ll;
+}
+def GameFrameRunnable__new_1(p_allBinaryGameCanvas) {
+    GameFrameRunnable__clinit();
+    var this_v = jnew(jcid_GameFrameRunnable, jsize_GameFrameRunnable);
+    GameFrameRunnable__init_1(this_v, p_allBinaryGameCanvas);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def GameFrameRunnable__m_run_0(this_v) {
+    while (true) {
+        var l_allBinaryGameCanvas = GameFrameRunnable__uget_allBinaryGameCanvas(this_v);
+        jm_setStartTime_1__hL(jm_getLoopTimeHelperP_0(l_allBinaryGameCanvas), jm_setStartTime_0(GameFrameRunnable__uget_gameTickTimeDelayHelper(this_v)));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_update_0(GameFrameRunnable__uget_gameTickDisplayInfoSingleton(this_v));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_processGame_0(l_allBinaryGameCanvas);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        if (((((jnot(jm_isRunning_0(l_allBinaryGameCanvas)) != 0ll) || (jm_isPaused_0(l_allBinaryGameCanvas) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            jm_notifyDonePainting_0(l_allBinaryGameCanvas);
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        var l_commonStrings = CommonStrings__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_put_4__hSOSU(GameFrameRunnable__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_RUN(l_commonStrings), l_e);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+

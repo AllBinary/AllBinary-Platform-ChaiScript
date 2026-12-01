@@ -1,0 +1,149 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.media.image
+// jclass ImageScaleUtil extends Object
+// jfield ImageScaleUtil playnUtil
+global ImageScaleUtil__sinit = 0ll;
+global ImageScaleUtil__sv_instance = 0ll;
+def ImageScaleUtil__sget_instance() {
+    ImageScaleUtil__clinit();
+    ImageScaleUtil__sv_instance;
+}
+def ImageScaleUtil__sset_instance(v) {
+    ImageScaleUtil__clinit();
+    ImageScaleUtil__sv_instance = v;
+    v;
+}
+def ImageScaleUtil__clinit() {
+    if ((ImageScaleUtil__sinit != 0ll)) {
+        return 0ll;
+    }
+    ImageScaleUtil__sinit = 1ll;
+    Object__clinit();
+    ImageScaleUtil__sv_instance = ImageScaleUtil__new_0();
+    0ll;
+}
+def ImageScaleUtil__initFields(this_v) {
+    ImageScaleUtil__uset_playnUtil(this_v, HTMLPlaynUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def ImageScaleUtil__s_getInstance_0() {
+    ImageScaleUtil__clinit();
+    return ImageScaleUtil__sget_instance();
+    0ll;
+}
+def ImageScaleUtil__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    ImageScaleUtil__initFields(this_v);
+    0ll;
+}
+def ImageScaleUtil__new_0() {
+    ImageScaleUtil__clinit();
+    var this_v = jnew(jcid_ImageScaleUtil, jsize_ImageScaleUtil);
+    ImageScaleUtil__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def ImageScaleUtil__m_createImage2_7__pOODDDDZ(this_v, p_imageCache, p_originalImage, p_scaleNominatorX, p_scaleDenominatorX, p_scaleNominatorY, p_scaleDenominatorY, p_cached) {
+    var l_imageCache = p_imageCache;
+    var l_originalImage = p_originalImage;
+    var l_scaleNominatorX = p_scaleNominatorX;
+    var l_scaleDenominatorX = p_scaleDenominatorX;
+    var l_scaleNominatorY = p_scaleNominatorY;
+    var l_scaleDenominatorY = p_scaleDenominatorY;
+    var l_cached = p_cached;
+    return jm_createImage3_8__hOODDDDZZ(this_v, l_imageCache, l_originalImage, l_scaleNominatorX, l_scaleDenominatorX, l_scaleNominatorY, l_scaleDenominatorY, l_cached, 1ll);
+    0ll;
+}
+def ImageScaleUtil__m_createImage3_8__pOODDDDZZ(this_v, p_imageCache, p_originalImage, p_scaleNominatorX, p_scaleDenominatorX, p_scaleNominatorY, p_scaleDenominatorY, p_cached, p_mutable) {
+    var l_imageCache = p_imageCache;
+    var l_originalImage = p_originalImage;
+    var l_scaleNominatorX = p_scaleNominatorX;
+    var l_scaleDenominatorX = p_scaleDenominatorX;
+    var l_scaleNominatorY = p_scaleNominatorY;
+    var l_scaleDenominatorY = p_scaleDenominatorY;
+    var l_cached = p_cached;
+    var l_mutable = p_mutable;
+    var l_scaleX = jr_f32(jr_ddiv(jx_real(l_scaleNominatorX), jx_real(l_scaleDenominatorX)));
+    var l_scaleY = jr_f32(jr_ddiv(jx_real(l_scaleNominatorY), jx_real(l_scaleDenominatorY)));
+    return jm_createImage_5__hOODDZ(this_v, l_imageCache, l_originalImage, l_scaleX, l_scaleY, l_cached);
+    0ll;
+}
+def ImageScaleUtil__m_createImage_5__pOODDZ(this_v, p_imageCache, p_originalImage, p_scaleX, p_scaleY, p_cached) {
+    var l_imageCache = p_imageCache;
+    var l_originalImage = p_originalImage;
+    var l_scaleX = p_scaleX;
+    var l_scaleY = p_scaleY;
+    var l_cached = p_cached;
+    return jm_createImageInternal_3__hODD(this_v, l_originalImage, l_scaleX, l_scaleY);
+    0ll;
+}
+def ImageScaleUtil__m_createImageInternal_3__pODD(this_v, p_originalImage, p_scaleX, p_scaleY) {
+    var l_originalImage = p_originalImage;
+    var l_scaleX = p_scaleX;
+    var l_scaleY = p_scaleY;
+    var l_image = jm_createImageWH_2__hII(ImageCreationUtil__s_getInstance_0(), jr_d2i((jr_f32((jx_real(jr_f32(jm_getWidth_0(l_originalImage))) * jx_real(l_scaleX))))), jr_d2i((jr_f32((jx_real(jr_f32(jm_getHeight_0(l_originalImage))) * jx_real(l_scaleY))))));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((jm_isMutable_0(l_image) != 0ll)) {
+        var l_originalPlayNImage = 0ll;
+        if ((jm_isMutable_0(l_originalImage) != 0ll)) {
+            var l_originalHTMLImage = l_originalImage;
+            l_originalPlayNImage = jm_getImage_0(l_originalHTMLImage);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else {
+            var l_originalHTMLImage = l_originalImage;
+            l_originalPlayNImage = jm_getImage_0(l_originalHTMLImage);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
+        var l_htmlImage = l_image;
+        var l_canvasImage = jm_getImage_0(l_htmlImage);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        var l_canvas = jm_getCanvas_1__hO(ImageScaleUtil__uget_playnUtil(this_v), l_canvasImage);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_drawScale_9__hOIIIIIIII(l_canvas, l_originalPlayNImage, 0ll, 0ll, jm_getWidth_0(l_image), jm_getHeight_0(l_image), 0ll, 0ll, jm_getWidth_0(l_originalImage), jm_getHeight_0(l_originalImage));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        return l_image;
+    } else {
+        jthrow(Exception__new_1(jr_str(jr_lit("jls_dea9fd9f3fc99b3a"))));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_dea9fd9f3fc99b3a"] = [78, 111, 116, 32, 77, 117, 116, 97, 98, 108, 101];
+

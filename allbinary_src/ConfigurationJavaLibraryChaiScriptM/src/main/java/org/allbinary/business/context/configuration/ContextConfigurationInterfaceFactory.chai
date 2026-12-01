@@ -1,0 +1,97 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.business.context.configuration
+// jclass ContextConfigurationInterfaceFactory extends Object
+global ContextConfigurationInterfaceFactory__sinit = 0ll;
+global ContextConfigurationInterfaceFactory__sv_instance = 0ll;
+def ContextConfigurationInterfaceFactory__sget_instance() {
+    ContextConfigurationInterfaceFactory__clinit();
+    ContextConfigurationInterfaceFactory__sv_instance;
+}
+def ContextConfigurationInterfaceFactory__sset_instance(v) {
+    ContextConfigurationInterfaceFactory__clinit();
+    ContextConfigurationInterfaceFactory__sv_instance = v;
+    v;
+}
+def ContextConfigurationInterfaceFactory__clinit() {
+    if ((ContextConfigurationInterfaceFactory__sinit != 0ll)) {
+        return 0ll;
+    }
+    ContextConfigurationInterfaceFactory__sinit = 1ll;
+    Object__clinit();
+    ContextConfigurationInterfaceFactory__sv_instance = ContextConfigurationInterfaceFactory__new_0();
+    0ll;
+}
+def ContextConfigurationInterfaceFactory__initFields(this_v) {
+    0ll;
+}
+def ContextConfigurationInterfaceFactory__s_getInstance_0() {
+    ContextConfigurationInterfaceFactory__clinit();
+    return ContextConfigurationInterfaceFactory__sget_instance();
+    0ll;
+}
+def ContextConfigurationInterfaceFactory__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    ContextConfigurationInterfaceFactory__initFields(this_v);
+    0ll;
+}
+def ContextConfigurationInterfaceFactory__new_0() {
+    ContextConfigurationInterfaceFactory__clinit();
+    var this_v = jnew(jcid_ContextConfigurationInterfaceFactory, jsize_ContextConfigurationInterfaceFactory);
+    ContextConfigurationInterfaceFactory__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def ContextConfigurationInterfaceFactory__m_getInstance_1__pO(this_v, p_document) {
+    var l_document = p_document;
+    var l_contextConfigurationData = ContextConfigurationData__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_contextConfigurationNode = DomSearchHelper__s_getNode_2__hSU(jgetf_NAME(l_contextConfigurationData), jm_getChildNodes_0(l_document));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return jm_getContextConfigurationInterface_0(ContextConfigurationView__new_1(l_contextConfigurationNode));
+    0ll;
+}
+def ContextConfigurationInterfaceFactory__m_getInstance_1__pS(this_v, p_contextName) {
+    var l_contextName = p_contextName;
+    var l_abPath = ContextConfigurationPathUtil__s_getAbPath_1__hS(l_contextName);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_contextConfigurationData = ContextConfigurationData__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_documentString = jm_get_1__hO(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(l_contextConfigurationData), jgetf_ENCRYPTED_EXTENSION(l_contextConfigurationData)), l_abPath);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_document = DomDocumentHelper__s_create_1__hS(l_documentString);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return jm_getInstance_1__hO(this_v, l_document);
+    0ll;
+}
+

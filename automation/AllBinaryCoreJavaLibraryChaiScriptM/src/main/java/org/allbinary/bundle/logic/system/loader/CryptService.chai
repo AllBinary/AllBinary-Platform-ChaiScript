@@ -1,0 +1,170 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.bundle.logic.system.loader
+// jclass CryptService extends Object
+// jfield CryptService logUtil commonStrings abCryptUtil
+global CryptService__sinit = 0ll;
+def CryptService__clinit() {
+    if ((CryptService__sinit != 0ll)) {
+        return 0ll;
+    }
+    CryptService__sinit = 1ll;
+    Object__clinit();
+    0ll;
+}
+def CryptService__initFields(this_v) {
+    CryptService__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    CryptService__uset_commonStrings(this_v, CommonStrings__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    CryptService__uset_abCryptUtil(this_v, AbCryptUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def CryptService__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    CryptService__initFields(this_v);
+    jm_init_2__hUS(Globals__s_getInstance_0(), jm_getClassLoader_0(jr_classNameOf(this_v)), jr_str(jr_lit("jls_75cee90185b1b7ee")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_putF_3__hSOS(CryptService__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_f8feddfcb7af80ec")), URLGLOBALS__s_getWebappPath_0()), this_v, jgetf_CONSTRUCTOR(CryptService__uget_commonStrings(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def CryptService__new_0() {
+    CryptService__clinit();
+    var this_v = jnew(jcid_CryptService, jsize_CryptService);
+    CryptService__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def CryptService__m_getDecryptedInputStream_3__pOSO(this_v, p_abeClientInformation, p_name, p_inputStream) {
+    var l_abeClientInformation = p_abeClientInformation;
+    var l_name = p_name;
+    var l_inputStream = p_inputStream;
+    while (true) {
+        var l_key = jm_getKey_2__hOS(AbKeys__s_getInstance_0(), l_abeClientInformation, l_name);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_decrypted = jm_decrypt_2__hOS(CryptService__uget_abCryptUtil(this_v), l_inputStream, l_key);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        return ByteArrayInputStream__new_1(l_decrypted);
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_LicensingException)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        jm_showLicenseDialog_2__hOU(this_v, l_abeClientInformation, l_e);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    } else if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        jm_showLicenseDialog_2__hOU(this_v, l_abeClientInformation, l_e);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return 0ll;
+    0ll;
+}
+def CryptService__m_showLicenseDialog_2__pOO(this_v, p_abeClientInformation, p_e) {
+    var l_abeClientInformation = p_abeClientInformation;
+    var l_e = p_e;
+    while (true) {
+        jm_put_4__hSOSO(CryptService__uget_logUtil(this_v), jgetf_EXCEPTION(CryptService__uget_commonStrings(this_v)), this_v, jgetf_INIT(CryptService__uget_commonStrings(this_v)), l_e);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_basicTextJDialog = BasicTextJDialog__new_1(jm_getMessage_0(l_e));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        while (true) {
+            var l_abeLicenseInterface = jm_getLicenseInstance_1__hO(AbeLicenseInterfaceFactory__s_getInstance_0(), l_abeClientInformation);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            if ((((l_abeLicenseInterface != AbeNoLicense__s_getInstance_0()) ? 1ll : 0ll) != 0ll)) {
+                if ((jm_isValid_0(l_abeLicenseInterface) != 0ll)) {
+                    jm_setText_1__hS(l_basicTextJDialog, jr_str(jr_lit("jls_e5701a0172f9eb75")));
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                }
+            }
+            break;
+        }
+        if (((jexc != 0ll) && ((jr_catch(jcid_LicensingException)) != 0ll))) {
+            var l_e2 = jexc;
+            jexc = 0ll;
+            jm_put_4__hSOSU(CryptService__uget_logUtil(this_v), jgetf_EXCEPTION(CryptService__uget_commonStrings(this_v)), this_v, jgetf_INIT(CryptService__uget_commonStrings(this_v)), l_e2);
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_addCloseListener_1__hO(l_basicTextJDialog, ExitCloseListener__new_0());
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_setVisible_1__hZ(l_basicTextJDialog, 1ll);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e3 = jexc;
+        jexc = 0ll;
+        jm_put_4__hSOSU(CryptService__uget_logUtil(this_v), jgetf_EXCEPTION(CryptService__uget_commonStrings(this_v)), this_v, jgetf_INIT(CryptService__uget_commonStrings(this_v)), l_e3);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_75cee90185b1b7ee"] = [46, 47];
+jlsc["jls_f8feddfcb7af80ec"] = [83, 101, 116, 32, 71, 108, 111, 98, 97, 108, 115, 58, 32];
+jlsc["jls_e5701a0172f9eb75"] = [83, 117, 98, 115, 99, 114, 105, 112, 116, 105, 111, 110, 32, 73, 110, 118, 97, 108, 105, 100];
+

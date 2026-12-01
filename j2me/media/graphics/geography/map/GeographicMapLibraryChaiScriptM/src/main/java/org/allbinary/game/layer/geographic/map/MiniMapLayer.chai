@@ -1,0 +1,253 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *   
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.layer.geographic.map
+// jclass MiniMapLayer extends AllBinaryLayer implements GeographicMapCellPositionEventListenerInterface
+// jfield MiniMapLayer allBinaryTiledLayer geographicMapCellPositionFactory list basicColorList positionList animationInterface
+global MiniMapLayer__sinit = 0ll;
+def MiniMapLayer__clinit() {
+    if ((MiniMapLayer__sinit != 0ll)) {
+        return 0ll;
+    }
+    MiniMapLayer__sinit = 1ll;
+    AllBinaryLayer__clinit();
+    0ll;
+}
+def MiniMapLayer__initFields(this_v) {
+    0ll;
+}
+def MiniMapLayer__init_2(this_v, p_geographicMapInterface, p_viewPosition) {
+    var l_geographicMapInterface = p_geographicMapInterface;
+    var l_viewPosition = p_viewPosition;
+    AllBinaryLayer__init_3(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Rectangle__new_3(jm_createXY_2__hII(PointFactory__s_getInstance_0(), 0ll, jm_getY_0(l_viewPosition)), jm_getWidth_0(jm_getAllBinaryTiledLayer_0(l_geographicMapInterface)), jm_getHeight_0(jm_getAllBinaryTiledLayer_0(l_geographicMapInterface))), l_viewPosition);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    MiniMapLayer__initFields(this_v);
+    MiniMapLayer__uset_allBinaryTiledLayer(this_v, jm_getAllBinaryTiledLayer_0(l_geographicMapInterface));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    MiniMapLayer__uset_geographicMapCellPositionFactory(this_v, jm_getGeographicMapCellPositionFactory_0(l_geographicMapInterface));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    MiniMapLayer__uset_animationInterface(this_v, CircleFilledAnimation__new_3(jm_getCellWidth_0(MiniMapLayer__uget_allBinaryTiledLayer(this_v)), jm_getCellHeight_0(MiniMapLayer__uget_allBinaryTiledLayer(this_v)), jgetf_WHITE(BasicColorFactory__s_getInstance_0())));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    MiniMapLayer__uset_list(this_v, BasicArrayListD__new_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    MiniMapLayer__uset_basicColorList(this_v, BasicArrayListD__new_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    MiniMapLayer__uset_positionList(this_v, BasicArrayListD__new_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_addListener_1__hO(GeographicMapCellPositionEventHandler__s_getInstance_0(), this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def MiniMapLayer__new_2(p_geographicMapInterface, p_viewPosition) {
+    MiniMapLayer__clinit();
+    var this_v = jnew(jcid_MiniMapLayer, jsize_MiniMapLayer);
+    MiniMapLayer__init_2(this_v, p_geographicMapInterface, p_viewPosition);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def MiniMapLayer__m_init_0(this_v) {
+    jm_setPosition_3__hUUU(MiniMapLayer__uget_allBinaryTiledLayer(this_v), MiniMapLayer__uget_x(this_v), MiniMapLayer__uget_y(this_v), MiniMapLayer__uget_z(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def MiniMapLayer__m_onEvent_1__pO(this_v, p_eventObject) {
+    var l_eventObject = p_eventObject;
+    ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def MiniMapLayer__m_onRemoveGeographicMapCellPositionEvent_1__pO(this_v, p_geographicMapCellPositionEvent) {
+    var l_geographicMapCellPositionEvent = p_geographicMapCellPositionEvent;
+    var l_colorCompositeInterface = jm_getSource_0(l_geographicMapCellPositionEvent);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_index = jm_indexOf_1__hO(MiniMapLayer__uget_list(this_v), l_colorCompositeInterface);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((l_index >= 0ll) ? 1ll : 0ll) != 0ll)) {
+        jm_removeAt_1__hI(MiniMapLayer__uget_list(this_v), l_index);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_removeAt_1__hI(MiniMapLayer__uget_basicColorList(this_v), l_index);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_removeAt_1__hI(MiniMapLayer__uget_positionList(this_v), l_index);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+def MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO(this_v, p_geographicMapCellPositionEvent) {
+    var l_geographicMapCellPositionEvent = p_geographicMapCellPositionEvent;
+    var l_colorCompositeInterface = jm_getSource_0(l_geographicMapCellPositionEvent);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_layerIndex = ((0ll - 1ll));
+    var l_size = jm_size_0(MiniMapLayer__uget_list(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_nextColorCompositeInterface = 0ll;
+    if (true) {
+        var l_index = 0ll;
+        var jfirst_N73839 = 1ll;
+        while (true) {
+            if ((!(jfirst_N73839 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N73839 = 0ll;
+            if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            l_nextColorCompositeInterface = jm_get_1__hI(MiniMapLayer__uget_list(this_v), l_index);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            if ((((l_nextColorCompositeInterface == l_colorCompositeInterface) ? 1ll : 0ll) != 0ll)) {
+                l_layerIndex = l_index;
+                break;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_geographicMapCellPosition = jm_getInstance_1__hU(MiniMapLayer__uget_geographicMapCellPositionFactory(this_v), jm_getGeographicMapCellPosition_0(l_geographicMapCellPositionEvent));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_point = jm_getPoint_0(l_geographicMapCellPosition);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((l_layerIndex == ((0ll - 1ll))) ? 1ll : 0ll) != 0ll)) {
+        jm_add_1__hO(MiniMapLayer__uget_list(this_v), l_colorCompositeInterface);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        var l_basicColor = jm_getBasicColorP_0(l_colorCompositeInterface);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_add_1__hO(MiniMapLayer__uget_basicColorList(this_v), l_basicColor);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_add_1__hO(MiniMapLayer__uget_positionList(this_v), l_point);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        l_layerIndex = ji((jm_size_0(MiniMapLayer__uget_basicColorList(this_v)) - 1ll));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    } else {
+        jm_set_2__hIO(MiniMapLayer__uget_positionList(this_v), l_layerIndex, l_point);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+def MiniMapLayer__m_paintDots_1__pO(this_v, p_graphics) {
+    var l_graphics = p_graphics;
+    var l_localPositionList = MiniMapLayer__uget_positionList(this_v);
+    var l_localBasicColorList = MiniMapLayer__uget_basicColorList(this_v);
+    var l_length = jm_size_0(l_localPositionList);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_point = 0ll;
+    var l_basicColor = 0ll;
+    if (true) {
+        var l_index = [l_length];
+        var jfirst_N74695 = 1ll;
+        while (true) {
+            jfirst_N74695 = 0ll;
+            if ((!(((jr_predec(l_index) >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            l_point = jm_get_1__hI(l_localPositionList, l_index[0]);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            l_basicColor = jm_get_1__hI(l_localBasicColorList, l_index[0]);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_setColor_1__hI(l_graphics, jm_intValue_0(l_basicColor));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_setBasicColorP_1__hO(MiniMapLayer__uget_animationInterface(this_v), l_basicColor);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_paintXY_3__hOUU(MiniMapLayer__uget_animationInterface(this_v), l_graphics, ji((jm_getX_0(l_point) + MiniMapLayer__uget_x(this_v))), ji((jm_getY_0(l_point) + MiniMapLayer__uget_y(this_v))));
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def MiniMapLayer__m_paint_1__pO(this_v, p_graphics) {
+    var l_graphics = p_graphics;
+    jm_paint_1__hO(MiniMapLayer__uget_allBinaryTiledLayer(this_v), l_graphics);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_paintDots_1__hO(this_v, l_graphics);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+

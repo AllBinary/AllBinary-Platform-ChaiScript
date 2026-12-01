@@ -1,0 +1,225 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.input.automation.module
+// jclass ImageComparatorConstraints extends Object implements ImageComparatorConstraintsInterface
+// jfield ImageComparatorConstraints logUtil avoidVector maxNonMatchingPixelDeltas doImageComparisonEveryNthFrame
+global ImageComparatorConstraints__sinit = 0ll;
+def ImageComparatorConstraints__clinit() {
+    if ((ImageComparatorConstraints__sinit != 0ll)) {
+        return 0ll;
+    }
+    ImageComparatorConstraints__sinit = 1ll;
+    Object__clinit();
+    0ll;
+}
+def ImageComparatorConstraints__initFields(this_v) {
+    ImageComparatorConstraints__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def ImageComparatorConstraints__init_1(this_v, p_doImageComparisonEveryNthFrame) {
+    var l_doImageComparisonEveryNthFrame = p_doImageComparisonEveryNthFrame;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    ImageComparatorConstraints__initFields(this_v);
+    ImageComparatorConstraints__uset_doImageComparisonEveryNthFrame(this_v, l_doImageComparisonEveryNthFrame);
+    jm_setAvoidVector_1__hO(this_v, BasicArrayListD__new_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def ImageComparatorConstraints__new_1(p_doImageComparisonEveryNthFrame) {
+    ImageComparatorConstraints__clinit();
+    var this_v = jnew(jcid_ImageComparatorConstraints, jsize_ImageComparatorConstraints);
+    ImageComparatorConstraints__init_1(this_v, p_doImageComparisonEveryNthFrame);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def ImageComparatorConstraints__m_getAvoidVector_0(this_v) {
+    return ImageComparatorConstraints__uget_avoidVector(this_v);
+    0ll;
+}
+def ImageComparatorConstraints__m_isColorAllowed_3__pIOO(this_v, p_frame, p_point, p_color) {
+    var l_frame = p_frame;
+    var l_point = p_point;
+    var l_color = p_color;
+    jthrow(RuntimeException__new_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO(this_v, p_rectangle) {
+    var l_rectangle = p_rectangle;
+    var l_isCollsionWithAvoidRectangles = 0ll;
+    var l_avoidVector = jm_getAvoidVector_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_size = jm_size_0(l_avoidVector);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if (true) {
+        var l_index = 0ll;
+        var jfirst_N69179 = 1ll;
+        while (true) {
+            if ((!(jfirst_N69179 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N69179 = 0ll;
+            if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            var l_avoidRectangle = jm_get_1__hI(l_avoidVector, l_index);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            if ((RectangleCollisionUtil__s_isCollision_2__hOO(l_avoidRectangle, l_rectangle) != 0ll)) {
+                l_isCollsionWithAvoidRectangles = 1ll;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return l_isCollsionWithAvoidRectangles;
+    0ll;
+}
+def ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO(this_v, p_point) {
+    var l_point = p_point;
+    var l_isCollsionWithAvoidRectangles = 0ll;
+    var l_avoidVector = jm_getAvoidVector_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_size = jm_size_0(l_avoidVector);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if (true) {
+        var l_index = 0ll;
+        var jfirst_N69566 = 1ll;
+        while (true) {
+            if ((!(jfirst_N69566 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N69566 = 0ll;
+            if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            var l_avoidRectangle = jm_get_1__hI(l_avoidVector, l_index);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            if ((RectangleCollisionUtil__s_isCollision_2__hOO(l_avoidRectangle, l_point) != 0ll)) {
+                l_isCollsionWithAvoidRectangles = 1ll;
+                break;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return l_isCollsionWithAvoidRectangles;
+    0ll;
+}
+def ImageComparatorConstraints__m_setAvoidVector_1__pO(this_v, p_avoidVector) {
+    var l_avoidVector = p_avoidVector;
+    ImageComparatorConstraints__uset_avoidVector(this_v, l_avoidVector);
+    0ll;
+}
+def ImageComparatorConstraints__m_getMaxNonMatchingPixelDeltas_0(this_v) {
+    return ImageComparatorConstraints__uget_maxNonMatchingPixelDeltas(this_v);
+    0ll;
+}
+def ImageComparatorConstraints__m_setMaxNonMatchingPixelDeltas_1__pI(this_v, p_maxNonMatchingPixelDeltas) {
+    var l_maxNonMatchingPixelDeltas = p_maxNonMatchingPixelDeltas;
+    ImageComparatorConstraints__uset_maxNonMatchingPixelDeltas(this_v, l_maxNonMatchingPixelDeltas);
+    0ll;
+}
+def ImageComparatorConstraints__m_isFrameAllowed_1__pI(this_v, p_frame) {
+    var l_frame = p_frame;
+    var l_remainder = (jirem((ji((l_frame + 1ll))), ImageComparatorConstraints__uget_doImageComparisonEveryNthFrame(this_v)));
+    jm_putF_3__hSOS(ImageComparatorConstraints__uget_logUtil(this_v), jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_str(jr_lit("jls_fba78a80810c6ddb")), jr_strOfLong(l_frame)), jr_str(jr_lit("jls_e73cdfbcc8c0a0a2"))), jr_strOfLong(l_remainder)), jr_str(jr_lit("jls_bf879fb0f039e451"))), jr_strOfLong(ImageComparatorConstraints__uget_doImageComparisonEveryNthFrame(this_v))), this_v, jr_str(jr_lit("jls_09d37914b2caa47b")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((l_remainder == 0ll) ? 1ll : 0ll) != 0ll)) {
+        return 1ll;
+    } else {
+        return 0ll;
+    }
+    0ll;
+}
+def ImageComparatorConstraints__m_isImageValid_1__pO(this_v, p_bufferedImage) {
+    var l_bufferedImage = p_bufferedImage;
+    jthrow(RuntimeException__new_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def ImageComparatorConstraints__m_log_0(this_v) {
+    var l_avoidVector = jm_getAvoidVector_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_size = jm_size_0(l_avoidVector);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if (true) {
+        var l_index = 0ll;
+        var jfirst_N70439 = 1ll;
+        while (true) {
+            if ((!(jfirst_N70439 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N70439 = 0ll;
+            if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            var l_avoidRectangle = jm_get_1__hI(l_avoidVector, l_index);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_putF_3__hSOS(ImageComparatorConstraints__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_25473e23847dd7fa")), jr_strOf(l_avoidRectangle)), this_v, jr_str(jr_lit("jls_1e40a02eb4fde725")));
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_fba78a80810c6ddb"] = [32, 70, 114, 97, 109, 101, 58, 32];
+jlsc["jls_e73cdfbcc8c0a0a2"] = [32, 114, 101, 109, 97, 105, 110, 100, 101, 114, 58, 32];
+jlsc["jls_bf879fb0f039e451"] = [32, 116, 104, 105, 115, 46, 100, 111, 73, 109, 97, 103, 101, 67, 111, 109, 112, 97, 114, 105, 115, 111, 110, 69, 118, 101, 114, 121, 78, 116, 104, 70, 114, 97, 109, 101, 58, 32];
+jlsc["jls_09d37914b2caa47b"] = [105, 115, 67, 111, 108, 108, 105, 115, 105, 111, 110, 87, 105, 116, 104, 65, 118, 111, 105, 100, 82, 101, 99, 116, 97, 110, 103, 108, 101, 115];
+jlsc["jls_25473e23847dd7fa"] = [65, 118, 111, 105, 100, 32, 82, 101, 99, 116, 97, 110, 103, 108, 101, 58, 32];
+jlsc["jls_1e40a02eb4fde725"] = [108, 111, 103];
+

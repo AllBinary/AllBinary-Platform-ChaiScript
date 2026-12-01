@@ -1,0 +1,158 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.animation
+// jclass RotationAnimation extends IndexedAnimation implements RotationAnimationInterface
+// jfield RotationAnimation frameUtil directionUtil angleInfo circularIndexUtil
+global RotationAnimation__sinit = 0ll;
+def RotationAnimation__clinit() {
+    if ((RotationAnimation__sinit != 0ll)) {
+        return 0ll;
+    }
+    RotationAnimation__sinit = 1ll;
+    IndexedAnimation__clinit();
+    0ll;
+}
+def RotationAnimation__initFields(this_v) {
+    RotationAnimation__uset_frameUtil(this_v, FrameUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    RotationAnimation__uset_directionUtil(this_v, DirectionUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def RotationAnimation__init_3(this_v, p_angleInfo, p_circularIndexUtil, p_animationBehavior) {
+    var l_angleInfo = p_angleInfo;
+    var l_circularIndexUtil = p_circularIndexUtil;
+    var l_animationBehavior = p_animationBehavior;
+    IndexedAnimation__init_1(this_v, l_animationBehavior);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    RotationAnimation__initFields(this_v);
+    RotationAnimation__uset_angleInfo(this_v, l_angleInfo);
+    RotationAnimation__uset_circularIndexUtil(this_v, l_circularIndexUtil);
+    0ll;
+}
+def RotationAnimation__new_3(p_angleInfo, p_circularIndexUtil, p_animationBehavior) {
+    RotationAnimation__clinit();
+    var this_v = jnew(jcid_RotationAnimation, jsize_RotationAnimation);
+    RotationAnimation__init_3(this_v, p_angleInfo, p_circularIndexUtil, p_animationBehavior);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def RotationAnimation__m_nextRotationX_0(this_v) {
+    0ll;
+}
+def RotationAnimation__m_previousRotationX_0(this_v) {
+    0ll;
+}
+def RotationAnimation__m_nextRotation_0(this_v) {
+    jm_adjustAngle_1__hI(RotationAnimation__uget_angleInfo(this_v), jm_next_0(RotationAnimation__uget_circularIndexUtil(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def RotationAnimation__m_previousRotation_0(this_v) {
+    jm_adjustAngle_1__hI(RotationAnimation__uget_angleInfo(this_v), jm_previous_0(RotationAnimation__uget_circularIndexUtil(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def RotationAnimation__m_nextRotationZ_0(this_v) {
+    0ll;
+}
+def RotationAnimation__m_previousRotationZ_0(this_v) {
+    0ll;
+}
+def RotationAnimation__m_setFrame_1__pI(this_v, p_index) {
+    var l_index = p_index;
+    jm_setIndex_1__hI(RotationAnimation__uget_circularIndexUtil(this_v), l_index);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_newFrame = jm_getIndex_0(RotationAnimation__uget_circularIndexUtil(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_adjustAngle_1__hI(RotationAnimation__uget_angleInfo(this_v), l_newFrame);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def RotationAnimation__m_setFrameByDirection_1__pO(this_v, p_direction) {
+    var l_direction = p_direction;
+    var l_angle = jm_getFrameAngle_1__hO(RotationAnimation__uget_directionUtil(this_v), l_direction);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_adjustFrameToAngle_1__hO(this_v, l_angle);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def RotationAnimation__m_setFrameToAngle_1__pO(this_v, p_angle) {
+    var l_angle = p_angle;
+    jm_adjustFrameToAngle_1__hO(this_v, l_angle);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def RotationAnimation__m_adjustFrameToAngle_1__pO(this_v, p_angle) {
+    var l_angle = p_angle;
+    jm_adjustFrame_1__hI(this_v, jm_getValue_0(l_angle));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def RotationAnimation__m_adjustFrame_1__pI(this_v, p_angle) {
+    var l_angle = p_angle;
+    jm_setFrame_1__hI(this_v, jm_getFrameForAngle_2__hII(RotationAnimation__uget_frameUtil(this_v), l_angle, jm_getAngleIncrement_0(jm_getAngleIncrementInfo_0(RotationAnimation__uget_angleInfo(this_v)))));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def RotationAnimation__m_getFrame_0(this_v) {
+    return jm_getIndex_0(RotationAnimation__uget_circularIndexUtil(this_v));
+    0ll;
+}
+def RotationAnimation__m_getSize_0(this_v) {
+    return jm_getSize_0(RotationAnimation__uget_circularIndexUtil(this_v));
+    0ll;
+}
+def RotationAnimation__m_getAngleInfoP_0(this_v) {
+    return RotationAnimation__uget_angleInfo(this_v);
+    0ll;
+}
+def RotationAnimation__m_toString_0(this_v) {
+    return jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), IndexedAnimation__m_toString_0(this_v)), jr_str(jr_lit("jls_79a8a9dee4534c9f"))), jm_toString_0(RotationAnimation__uget_circularIndexUtil(this_v))), jr_str(jr_lit("jls_8defdbe07ef28d48"))), jm_toString_0(RotationAnimation__uget_angleInfo(this_v))));
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_79a8a9dee4534c9f"] = [99, 105, 114, 99, 117, 108, 97, 114, 73, 110, 100, 101, 120, 85, 116, 105, 108, 58, 32];
+jlsc["jls_8defdbe07ef28d48"] = [97, 110, 103, 108, 101, 73, 110, 102, 111, 58, 32];
+

@@ -1,0 +1,105 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.logic.io
+// jclass FileStreamFactory extends Object
+// jfield FileStreamFactory context
+global FileStreamFactory__sinit = 0ll;
+global FileStreamFactory__sv_SINGLETON = 0ll;
+def FileStreamFactory__sget_SINGLETON() {
+    FileStreamFactory__clinit();
+    FileStreamFactory__sv_SINGLETON;
+}
+def FileStreamFactory__sset_SINGLETON(v) {
+    FileStreamFactory__clinit();
+    FileStreamFactory__sv_SINGLETON = v;
+    v;
+}
+def FileStreamFactory__clinit() {
+    if ((FileStreamFactory__sinit != 0ll)) {
+        return 0ll;
+    }
+    FileStreamFactory__sinit = 1ll;
+    Object__clinit();
+    FileStreamFactory__sv_SINGLETON = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    0ll;
+}
+def FileStreamFactory__initFields(this_v) {
+    0ll;
+}
+def FileStreamFactory__s_getInstance_0() {
+    FileStreamFactory__clinit();
+    if ((((FileStreamFactory__sget_SINGLETON() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) {
+        FileStreamFactory__sset_SINGLETON(FileStreamFactory__new_1(jm_getContext_0(ResourceUtil__s_getInstance_0())));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    return FileStreamFactory__sget_SINGLETON();
+    0ll;
+}
+def FileStreamFactory__init_1(this_v, p_context) {
+    var l_context = p_context;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    FileStreamFactory__initFields(this_v);
+    FileStreamFactory__uset_context(this_v, l_context);
+    0ll;
+}
+def FileStreamFactory__new_1(p_context) {
+    FileStreamFactory__clinit();
+    var this_v = jnew(jcid_FileStreamFactory, jsize_FileStreamFactory);
+    FileStreamFactory__init_1(this_v, p_context);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def FileStreamFactory__m_getFileInputStreamInstance_2__pSS(this_v, p_path, p_fileName) {
+    var l_path = p_path;
+    var l_fileName = p_fileName;
+    return AbFileInputStream__new_1(jm_openFileInput_1__hS(jm_getContext_0(this_v), l_fileName));
+    0ll;
+}
+def FileStreamFactory__m_getFileOutputStreamInstance_2__pSS(this_v, p_path, p_fileName) {
+    var l_path = p_path;
+    var l_fileName = p_fileName;
+    var l_context = jm_getContext_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_deleteFile_1__hS(l_context, l_fileName);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return AbFileOutputStream__new_1(jm_openFileOutput_2__hSI(l_context, l_fileName, 0ll));
+    0ll;
+}
+def FileStreamFactory__m_delete_2__pSS(this_v, p_path, p_fileName) {
+    var l_path = p_path;
+    var l_fileName = p_fileName;
+    jm_deleteFile_1__hS(jm_getContext_0(this_v), l_fileName);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def FileStreamFactory__m_getContext_0(this_v) {
+    return FileStreamFactory__uget_context(this_v);
+    0ll;
+}
+

@@ -1,0 +1,105 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.ag.ai
+// jclass LurchRotationAI extends LurchAI
+// jfield LurchRotationAI rotationAnimationInterface
+global LurchRotationAI__sinit = 0ll;
+def LurchRotationAI__clinit() {
+    if ((LurchRotationAI__sinit != 0ll)) {
+        return 0ll;
+    }
+    LurchRotationAI__sinit = 1ll;
+    LurchAI__clinit();
+    0ll;
+}
+def LurchRotationAI__initFields(this_v) {
+    0ll;
+}
+def LurchRotationAI__init_2(this_v, p_ownerLayerInterface, p_gameInput) {
+    var l_ownerLayerInterface = p_ownerLayerInterface;
+    var l_gameInput = p_gameInput;
+    LurchAI__init_2(this_v, l_ownerLayerInterface, l_gameInput);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    LurchRotationAI__initFields(this_v);
+    var l_rotationAnimationInterfaceCompositeInterface = jm_getOwnerLayerInterface_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    LurchRotationAI__uset_rotationAnimationInterface(this_v, jm_getRotationAnimationInterface_0(l_rotationAnimationInterfaceCompositeInterface));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_update_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def LurchRotationAI__new_2(p_ownerLayerInterface, p_gameInput) {
+    LurchRotationAI__clinit();
+    var this_v = jnew(jcid_LurchRotationAI, jsize_LurchRotationAI);
+    LurchRotationAI__init_2(this_v, p_ownerLayerInterface, p_gameInput);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def LurchRotationAI__m_reverse_0(this_v) {
+    LurchAI__m_reverse_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_update_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def LurchRotationAI__m_update_0(this_v) {
+    if ((((LurchRotationAI__uget_currentRelativeAngle(this_v) == 0ll) ? 1ll : 0ll) != 0ll)) {
+        var l_rotationAnimationInterface = LurchRotationAI__uget_rotationAnimationInterface(this_v);
+        var l_angleIncrementInfo = jm_getAngleIncrementInfo_0(jm_getAngleInfoP_0(l_rotationAnimationInterface));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        var l_rotationAnimationInterfaceCompositeInterface = jm_getOwnerLayerInterface_0(this_v);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_setFrame_1__hI(l_rotationAnimationInterfaceCompositeInterface, jm_intValue_0(jgetf_RIGHT_FRAME(l_angleIncrementInfo)));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    } else if ((((LurchRotationAI__uget_currentRelativeAngle(this_v) == 180ll) ? 1ll : 0ll) != 0ll)) {
+        var l_rotationAnimationInterface = LurchRotationAI__uget_rotationAnimationInterface(this_v);
+        var l_angleIncrementInfo = jm_getAngleIncrementInfo_0(jm_getAngleInfoP_0(l_rotationAnimationInterface));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        var l_rotationAnimationInterfaceCompositeInterface = jm_getOwnerLayerInterface_0(this_v);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_setFrame_1__hI(l_rotationAnimationInterfaceCompositeInterface, jm_intValue_0(jgetf_LEFT_FRAME(l_angleIncrementInfo)));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+

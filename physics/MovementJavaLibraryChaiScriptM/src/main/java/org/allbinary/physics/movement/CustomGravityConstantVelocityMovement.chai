@@ -1,0 +1,75 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.physics.movement
+// jclass CustomGravityConstantVelocityMovement extends BasicConstantVelocityMovement
+// jfield CustomGravityConstantVelocityMovement customGravity gravityUtil
+global CustomGravityConstantVelocityMovement__sinit = 0ll;
+def CustomGravityConstantVelocityMovement__clinit() {
+    if ((CustomGravityConstantVelocityMovement__sinit != 0ll)) {
+        return 0ll;
+    }
+    CustomGravityConstantVelocityMovement__sinit = 1ll;
+    BasicConstantVelocityMovement__clinit();
+    0ll;
+}
+def CustomGravityConstantVelocityMovement__initFields(this_v) {
+    CustomGravityConstantVelocityMovement__uset_gravityUtil(this_v, GravityUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def CustomGravityConstantVelocityMovement__init_2(this_v, p_speedBasicDecimal, p_customGravity) {
+    var l_speedBasicDecimal = p_speedBasicDecimal;
+    var l_customGravity = p_customGravity;
+    BasicConstantVelocityMovement__init_2(this_v, l_speedBasicDecimal, VelocityProperties__new_2(ji(jm_getUnscaled_0(l_speedBasicDecimal)), ji(jm_getUnscaled_0(l_speedBasicDecimal))));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    CustomGravityConstantVelocityMovement__initFields(this_v);
+    CustomGravityConstantVelocityMovement__uset_customGravity(this_v, l_customGravity);
+    0ll;
+}
+def CustomGravityConstantVelocityMovement__new_2(p_speedBasicDecimal, p_customGravity) {
+    CustomGravityConstantVelocityMovement__clinit();
+    var this_v = jnew(jcid_CustomGravityConstantVelocityMovement, jsize_CustomGravityConstantVelocityMovement);
+    CustomGravityConstantVelocityMovement__init_2(this_v, p_speedBasicDecimal, p_customGravity);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def CustomGravityConstantVelocityMovement__m_process_1__pO(this_v, p_layer) {
+    var l_layer = p_layer;
+    BasicConstantVelocityMovement__m_process_1__hO(this_v, l_layer);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_process_2__hUI(CustomGravityConstantVelocityMovement__uget_gravityUtil(this_v), jm_getVelocityProperties_0(this_v), CustomGravityConstantVelocityMovement__uget_customGravity(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_velocityProperties = jm_getVelocityProperties_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_limitMaxYForwardVelocity_0(l_velocityProperties);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+

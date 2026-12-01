@@ -1,0 +1,97 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.displayable.canvas
+// jclass CommandRunnable extends Object implements Runnable
+// jfield CommandRunnable logUtil commonStrings commandFormInputProcessor command
+global CommandRunnable__sinit = 0ll;
+def CommandRunnable__clinit() {
+    if ((CommandRunnable__sinit != 0ll)) {
+        return 0ll;
+    }
+    CommandRunnable__sinit = 1ll;
+    Object__clinit();
+    0ll;
+}
+def CommandRunnable__initFields(this_v) {
+    CommandRunnable__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    CommandRunnable__uset_commonStrings(this_v, CommonStrings__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def CommandRunnable__init_2(this_v, p_commandFormInputProcessor, p_command) {
+    var l_commandFormInputProcessor = p_commandFormInputProcessor;
+    var l_command = p_command;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    CommandRunnable__initFields(this_v);
+    CommandRunnable__uset_commandFormInputProcessor(this_v, l_commandFormInputProcessor);
+    CommandRunnable__uset_command(this_v, l_command);
+    0ll;
+}
+def CommandRunnable__new_2(p_commandFormInputProcessor, p_command) {
+    CommandRunnable__clinit();
+    var this_v = jnew(jcid_CommandRunnable, jsize_CommandRunnable);
+    CommandRunnable__init_2(this_v, p_commandFormInputProcessor, p_command);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def CommandRunnable__m_run_0(this_v) {
+    while (true) {
+        jm_putF_3__hSOS(CommandRunnable__uget_logUtil(this_v), jgetf_START_RUNNABLE(CommandRunnable__uget_commonStrings(this_v)), this_v, jgetf_RUN(CommandRunnable__uget_commonStrings(this_v)));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_canvas = jm_getCanvas_0(CommandRunnable__uget_commandFormInputProcessor(this_v));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_commandListener = jm_getCustomCommandListener_0(l_canvas);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_commandAction_2__hOO(l_commandListener, CommandRunnable__uget_command(this_v), l_canvas);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_putF_3__hSOS(CommandRunnable__uget_logUtil(this_v), jgetf_END_RUNNABLE(CommandRunnable__uget_commonStrings(this_v)), this_v, jgetf_RUN(CommandRunnable__uget_commonStrings(this_v)));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        jm_put_4__hSOSU(CommandRunnable__uget_logUtil(this_v), jgetf_EXCEPTION(CommandRunnable__uget_commonStrings(this_v)), this_v, jgetf_RUN(CommandRunnable__uget_commonStrings(this_v)), l_e);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+

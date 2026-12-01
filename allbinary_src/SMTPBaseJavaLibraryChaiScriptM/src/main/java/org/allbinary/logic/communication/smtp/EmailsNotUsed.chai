@@ -1,0 +1,137 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.logic.communication.smtp
+// jclass EmailsNotUsed extends Object implements DomNodeInterface
+// jfield EmailsNotUsed logUtil commonStrings emailInfoVector
+global EmailsNotUsed__sinit = 0ll;
+def EmailsNotUsed__clinit() {
+    if ((EmailsNotUsed__sinit != 0ll)) {
+        return 0ll;
+    }
+    EmailsNotUsed__sinit = 1ll;
+    Object__clinit();
+    0ll;
+}
+def EmailsNotUsed__initFields(this_v) {
+    EmailsNotUsed__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    EmailsNotUsed__uset_commonStrings(this_v, CommonStrings__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def EmailsNotUsed__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    EmailsNotUsed__initFields(this_v);
+    EmailsNotUsed__uset_emailInfoVector(this_v, BasicArrayListD__new_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def EmailsNotUsed__new_0() {
+    EmailsNotUsed__clinit();
+    var this_v = jnew(jcid_EmailsNotUsed, jsize_EmailsNotUsed);
+    EmailsNotUsed__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def EmailsNotUsed__m_toXmlNode_1__pO(this_v, p_document) {
+    var l_document = p_document;
+    while (true) {
+        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PAYMENT(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            jm_putF_3__hSOS(EmailsNotUsed__uget_logUtil(this_v), jgetf_START(EmailsNotUsed__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_54c2c814e0bd60a8")));
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+        var l_node = jm_createElement_1__hS(l_document, EmailData__sget_NAME());
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_size = jm_size_0(EmailsNotUsed__uget_emailInfoVector(this_v));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        if (true) {
+            var l_index = 0ll;
+            var jfirst_N70765 = 1ll;
+            while (true) {
+                if ((!(jfirst_N70765 != 0ll))) {
+                    l_index = ji((l_index + 1ll));
+                }
+                jfirst_N70765 = 0ll;
+                if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
+                    break;
+                }
+                var l_email = jm_get_1__hI(EmailsNotUsed__uget_emailInfoVector(this_v), l_index);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                var l_emailNode = jm_toXmlNode_1__hO(l_email, l_document);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                if ((((l_emailNode != 0ll) ? 1ll : 0ll) != 0ll)) {
+                    jm_appendChild_1__hO(l_node, l_emailNode);
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                }
+            }
+        }
+        if ((jexc != 0ll)) {
+            break;
+        }
+        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PAYMENT(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            jm_putF_3__hSOS(EmailsNotUsed__uget_logUtil(this_v), jgetf_END(EmailsNotUsed__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_dd783253a05324a0")));
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+        return l_node;
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            jm_put_4__hSOSU(EmailsNotUsed__uget_logUtil(this_v), jgetf_EXCEPTION(EmailsNotUsed__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_dd783253a05324a0")), l_e);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
+        var l_error = jr_str(jr_lit("jls_35e801f25e335d1d"));
+        return BasicErrorNodeUtil__s_get_2__hOS(l_document, l_error);
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_54c2c814e0bd60a8"] = [116, 111, 88, 109, 108, 78, 111, 100, 101];
+jlsc["jls_dd783253a05324a0"] = [116, 111, 88, 109, 108, 78, 111, 100, 101, 40, 41];
+jlsc["jls_35e801f25e335d1d"] = [69, 114, 114, 111, 114, 32, 80, 114, 111, 99, 101, 115, 115, 105, 110, 103, 32, 79, 114, 100, 101, 114, 46, 32, 32, 80, 108, 101, 97, 115, 101, 32, 99, 111, 110, 116, 97, 99, 116, 32, 117, 115, 32, 105, 102, 32, 101, 114, 114, 111, 114, 32, 112, 101, 114, 115, 105, 115, 116, 115, 46, 60, 112, 47, 62];
+

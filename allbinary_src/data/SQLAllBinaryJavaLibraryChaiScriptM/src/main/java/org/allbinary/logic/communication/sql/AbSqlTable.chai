@@ -1,0 +1,152 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.logic.communication.sql
+// jclass AbSqlTable extends AbSqlBasic
+// jfield AbSqlTable logUtil tableName METHOD_CREATED_TABLE METHOD_DROP_TABLE TABLE_CREATION_SUCCESS DROPPED_SUCCESS
+global AbSqlTable__sinit = 0ll;
+def AbSqlTable__clinit() {
+    if ((AbSqlTable__sinit != 0ll)) {
+        return 0ll;
+    }
+    AbSqlTable__sinit = 1ll;
+    AbSqlBasic__clinit();
+    0ll;
+}
+def AbSqlTable__initFields(this_v) {
+    AbSqlTable__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    AbSqlTable__uset_METHOD_CREATED_TABLE(this_v, jr_str(jr_lit("jls_327c8a1acb5ac804")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    AbSqlTable__uset_METHOD_DROP_TABLE(this_v, jr_str(jr_lit("jls_d17e9bbdd1e9ac41")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    AbSqlTable__uset_TABLE_CREATION_SUCCESS(this_v, jr_str(jr_lit("jls_19edb4f6074744d0")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    AbSqlTable__uset_DROPPED_SUCCESS(this_v, jr_str(jr_lit("jls_4a4fc01449a39cda")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def AbSqlTable__init_1(this_v, p_databaseConnectionInfoInterface) {
+    var l_databaseConnectionInfoInterface = p_databaseConnectionInfoInterface;
+    AbSqlBasic__init_1(this_v, l_databaseConnectionInfoInterface);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    AbSqlTable__initFields(this_v);
+    0ll;
+}
+def AbSqlTable__new_1(p_databaseConnectionInfoInterface) {
+    AbSqlTable__clinit();
+    var this_v = jnew(jcid_AbSqlTable, jsize_AbSqlTable);
+    AbSqlTable__init_1(this_v, p_databaseConnectionInfoInterface);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def AbSqlTable__m_setTableName_1__pS(this_v, p_tableName) {
+    var l_tableName = p_tableName;
+    AbSqlTable__uset_tableName(this_v, l_tableName);
+    0ll;
+}
+def AbSqlTable__m_getTableName_0(this_v) {
+    return AbSqlTable__uget_tableName(this_v);
+    0ll;
+}
+def AbSqlTable__m_createTable_1__pS(this_v, p_data) {
+    var l_data = p_data;
+    while (true) {
+        jm_executeSQLStatement_1__hS(this_v, l_data);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            jm_putF_3__hSOS(AbSqlTable__uget_logUtil(this_v), jr_concat(jr_concat(jr_concat(AbSqlTable__uget_TABLE_CREATION_SUCCESS(this_v), AbSqlTable__uget_tableName(this_v)), jr_str(jr_lit("jls_206d87189bbf8614"))), l_data), this_v, AbSqlTable__uget_METHOD_CREATED_TABLE(this_v));
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+        return jr_concat(AbSqlTable__uget_tableName(this_v), jgetf_CREATE_RETURN(AbSqlTable__uget_sqlStrings(this_v)));
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            jm_put_4__hSOSU(AbSqlTable__uget_logUtil(this_v), jr_concat(jr_concat(jr_concat(jr_str(jr_lit("jls_c86f8eee20025c11")), AbSqlTable__uget_tableName(this_v)), jr_str(jr_lit("jls_206d87189bbf8614"))), l_data), this_v, AbSqlTable__uget_METHOD_CREATED_TABLE(this_v), l_e);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
+        return jr_concat(jr_concat(jr_str(jr_lit("jls_f7f5874577abbb50")), AbSqlTable__uget_tableName(this_v)), jr_str(jr_lit("jls_e9d1626921d30690")));
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def AbSqlTable__m_dropTable_0(this_v) {
+    var l_sqlStatement = jr_concat(jgetf_DROP_TABLE(AbSqlTable__uget_sqlStrings(this_v)), AbSqlTable__uget_tableName(this_v));
+    while (true) {
+        jm_executeSQLStatement_1__hS(this_v, l_sqlStatement);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            jm_putF_3__hSOS(AbSqlTable__uget_logUtil(this_v), jr_concat(jr_strOf(AbSqlTable__uget_SUCCESS_SQL_STATEMENT(this_v)), l_sqlStatement), this_v, AbSqlTable__uget_METHOD_DROP_TABLE(this_v));
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+        return jr_concat(AbSqlTable__uget_tableName(this_v), AbSqlTable__uget_DROPPED_SUCCESS(this_v));
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            jm_put_4__hSOSU(AbSqlTable__uget_logUtil(this_v), jr_concat(jr_strOf(AbSqlTable__uget_FAILED_SQL_STATEMENT(this_v)), l_sqlStatement), this_v, AbSqlTable__uget_METHOD_DROP_TABLE(this_v), l_e);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
+        return jr_concat(jr_concat(jr_str(jr_lit("jls_03ae5000dc358b6b")), AbSqlTable__uget_tableName(this_v)), jr_str(jr_lit("jls_e9d1626921d30690")));
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_327c8a1acb5ac804"] = [99, 114, 101, 97, 116, 101, 84, 97, 98, 108, 101, 40, 41];
+jlsc["jls_d17e9bbdd1e9ac41"] = [100, 114, 111, 112, 84, 97, 98, 108, 101, 40, 41];
+jlsc["jls_19edb4f6074744d0"] = [84, 97, 98, 108, 101, 32, 67, 114, 101, 97, 116, 105, 111, 110, 32, 83, 117, 99, 99, 101, 115, 115, 102, 117, 108, 58, 32];
+jlsc["jls_4a4fc01449a39cda"] = [32, 68, 114, 111, 112, 112, 101, 100, 32, 83, 117, 99, 99, 101, 115, 115, 102, 117, 108, 108, 121];
+jlsc["jls_206d87189bbf8614"] = [32, 119, 105, 116, 104, 32, 115, 116, 97, 116, 101, 109, 101, 110, 116, 58, 32];
+jlsc["jls_c86f8eee20025c11"] = [84, 97, 98, 108, 101, 32, 67, 114, 101, 97, 116, 105, 111, 110, 32, 70, 97, 105, 108, 101, 100, 58, 32];
+jlsc["jls_f7f5874577abbb50"] = [70, 97, 105, 108, 101, 100, 32, 116, 111, 32, 67, 114, 101, 97, 116, 101, 32];
+jlsc["jls_e9d1626921d30690"] = [32, 116, 97, 98, 108, 101, 46];
+jlsc["jls_03ae5000dc358b6b"] = [70, 97, 105, 108, 101, 100, 32, 116, 111, 32, 68, 114, 111, 112, 32];
+

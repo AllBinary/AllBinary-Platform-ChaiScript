@@ -1,0 +1,113 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.animation.image
+// jclass BottomToTopImageAnimation extends ImageSegmentAnimation
+// jfield BottomToTopImageAnimation startHeight currentHeight anchor
+global BottomToTopImageAnimation__sinit = 0ll;
+def BottomToTopImageAnimation__clinit() {
+    if ((BottomToTopImageAnimation__sinit != 0ll)) {
+        return 0ll;
+    }
+    BottomToTopImageAnimation__sinit = 1ll;
+    ImageSegmentAnimation__clinit();
+    0ll;
+}
+def BottomToTopImageAnimation__initFields(this_v) {
+    BottomToTopImageAnimation__uset_anchor(this_v, Anchor__sget_TOP_LEFT());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def BottomToTopImageAnimation__init_2(this_v, p_image, p_animationBehavior) {
+    var l_image = p_image;
+    var l_animationBehavior = p_animationBehavior;
+    ImageSegmentAnimation__init_3(this_v, l_image, PrimitiveIntUtil__s_getArrayInstance_0(), l_animationBehavior);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    BottomToTopImageAnimation__initFields(this_v);
+    jm_setFrame_1__hI(this_v, ji((jm_getSize_0(this_v) - 1ll)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def BottomToTopImageAnimation__new_2(p_image, p_animationBehavior) {
+    BottomToTopImageAnimation__clinit();
+    var this_v = jnew(jcid_BottomToTopImageAnimation, jsize_BottomToTopImageAnimation);
+    BottomToTopImageAnimation__init_2(this_v, p_image, p_animationBehavior);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def BottomToTopImageAnimation__m_nextFrame_0(this_v) {
+    ImageSegmentAnimation__m_previousFrame_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_update_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def BottomToTopImageAnimation__m_previousFrame_0(this_v) {
+    ImageSegmentAnimation__m_nextFrame_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_update_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def BottomToTopImageAnimation__m_setFrame_1__pI(this_v, p_index) {
+    var l_index = p_index;
+    ImageSegmentAnimation__m_setFrame_1__hI(this_v, l_index);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_update_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def BottomToTopImageAnimation__m_update_0(this_v) {
+    BottomToTopImageAnimation__uset_startHeight(this_v, jidiv(ji((jm_getDrawHeight_0(this_v) * jm_getFrame_0(this_v))), jm_getSize_0(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    BottomToTopImageAnimation__uset_currentHeight(this_v, ji((jm_getDrawHeight_0(this_v) - BottomToTopImageAnimation__uget_startHeight(this_v))));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def BottomToTopImageAnimation__m_paintXY_3__pOII(this_v, p_graphics, p_x, p_y) {
+    var l_graphics = p_graphics;
+    var l_x = p_x;
+    var l_y = p_y;
+    jm_drawRegion_9__hUIIIIIIII(l_graphics, jm_getImage_0(this_v), jm_getStartX_0(this_v), BottomToTopImageAnimation__uget_startHeight(this_v), jm_getDrawWidth_0(this_v), BottomToTopImageAnimation__uget_currentHeight(this_v), Sprite__sget_TRANS_NONE(), l_x, ji((l_y + BottomToTopImageAnimation__uget_startHeight(this_v))), BottomToTopImageAnimation__uget_anchor(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+

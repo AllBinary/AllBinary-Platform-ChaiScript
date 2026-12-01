@@ -1,0 +1,72 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.displayable.canvas
+// jclass PreGameLockablePaintable extends LockablePaintable
+// jfield PreGameLockablePaintable halfWidth paintableForm
+global PreGameLockablePaintable__sinit = 0ll;
+def PreGameLockablePaintable__clinit() {
+    if ((PreGameLockablePaintable__sinit != 0ll)) {
+        return 0ll;
+    }
+    PreGameLockablePaintable__sinit = 1ll;
+    LockablePaintable__clinit();
+    0ll;
+}
+def PreGameLockablePaintable__initFields(this_v) {
+    0ll;
+}
+def PreGameLockablePaintable__init_2(this_v, p_paintableForm, p_lockedIndex) {
+    var l_paintableForm = p_paintableForm;
+    var l_lockedIndex = p_lockedIndex;
+    LockablePaintable__init_1(this_v, l_lockedIndex);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    PreGameLockablePaintable__initFields(this_v);
+    PreGameLockablePaintable__uset_paintableForm(this_v, l_paintableForm);
+    PreGameLockablePaintable__uset_halfWidth(this_v, jidiv(jm_getWidth_0(jm_getWithKey_1__hS(GameFeatureImageCacheFactory__s_getInstance_0(), jgetf_LOCKED_DEMO_GAME_FEATURE_RESOURCE(LockedResources__s_getInstance_0()))), 2ll));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def PreGameLockablePaintable__new_2(p_paintableForm, p_lockedIndex) {
+    PreGameLockablePaintable__clinit();
+    var this_v = jnew(jcid_PreGameLockablePaintable, jsize_PreGameLockablePaintable);
+    PreGameLockablePaintable__init_2(this_v, p_paintableForm, p_lockedIndex);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def PreGameLockablePaintable__m_paint_4__pOIII(this_v, p_graphics, p_currentIndex, p_x, p_y) {
+    var l_graphics = p_graphics;
+    var l_currentIndex = p_currentIndex;
+    var l_x = p_x;
+    var l_y = p_y;
+    if (((((jm_isLocked_0(LockedUtil__s_getInstance_0()) != 0ll) && (((jm_getSelectedIndex_0(jm_getPaintableForm_0(this_v)) >= jm_getLockedIndex_0(this_v)) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        jm_paintXY_3__hOII(jm_getAnimation_0(this_v), l_graphics, ji((jm_getDx_0(jm_getPaintableForm_0(this_v)) - PreGameLockablePaintable__uget_halfWidth(this_v))), ji((jm_getDy_0(jm_getPaintableForm_0(this_v)) + 34ll)));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+def PreGameLockablePaintable__m_getPaintableForm_0(this_v) {
+    return PreGameLockablePaintable__uget_paintableForm(this_v);
+    0ll;
+}
+

@@ -1,0 +1,137 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.logic.io.file.directory
+// jclass SubDirectory extends Object
+// jfield SubDirectory directory
+global SubDirectory__sinit = 0ll;
+global SubDirectory__sv_instance = 0ll;
+def SubDirectory__sget_instance() {
+    SubDirectory__clinit();
+    SubDirectory__sv_instance;
+}
+def SubDirectory__sset_instance(v) {
+    SubDirectory__clinit();
+    SubDirectory__sv_instance = v;
+    v;
+}
+def SubDirectory__clinit() {
+    if ((SubDirectory__sinit != 0ll)) {
+        return 0ll;
+    }
+    SubDirectory__sinit = 1ll;
+    Object__clinit();
+    SubDirectory__sv_instance = SubDirectory__new_0();
+    0ll;
+}
+def SubDirectory__initFields(this_v) {
+    SubDirectory__uset_directory(this_v, Directory__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def SubDirectory__s_getInstance_0() {
+    SubDirectory__clinit();
+    return SubDirectory__sget_instance();
+    0ll;
+}
+def SubDirectory__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    SubDirectory__initFields(this_v);
+    0ll;
+}
+def SubDirectory__new_0() {
+    SubDirectory__clinit();
+    var this_v = jnew(jcid_SubDirectory, jsize_SubDirectory);
+    SubDirectory__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def SubDirectory__m_search_2__pOO(this_v, p_fileFilter, p_file) {
+    var l_fileFilter = p_fileFilter;
+    var l_file = p_file;
+    return jm_search_3__hOOZ(SubDirectory__uget_directory(this_v), l_fileFilter, l_file, 1ll);
+    0ll;
+}
+def SubDirectory__m_search_1__pO(this_v, p_file) {
+    var l_file = p_file;
+    return jm_search_2__hOZ(SubDirectory__uget_directory(this_v), l_file, 1ll);
+    0ll;
+}
+def SubDirectory__m_search_2__pSO(this_v, p_searchValue, p_file) {
+    var l_searchValue = p_searchValue;
+    var l_file = p_file;
+    return jm_search_3__hSOZ(SubDirectory__uget_directory(this_v), l_searchValue, l_file, 1ll);
+    0ll;
+}
+def SubDirectory__m_search_2__pIO(this_v, p_level, p_file) {
+    var l_level = p_level;
+    var l_file = p_file;
+    return jm_search_3__hIOZ(SubDirectory__uget_directory(this_v), l_level, l_file, 1ll);
+    0ll;
+}
+def SubDirectory__s_toString_1__pO(p_files) {
+    SubDirectory__clinit();
+    var l_files = p_files;
+    var l_stringBuffer = StringMaker__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_NEW_LINE = jgetf_NEW_LINE(CommonSeps__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_size = jm_size_0(l_files);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if (true) {
+        var l_index = 0ll;
+        var jfirst_N68567 = 1ll;
+        while (true) {
+            if ((!(jfirst_N68567 != 0ll))) {
+                l_index = ji((l_index + 1ll));
+            }
+            jfirst_N68567 = 0ll;
+            if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            var l_file = jm_get_1__hI(l_files, l_index);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, jm_getPath_0(l_file));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_append_1__hS(l_stringBuffer, l_NEW_LINE);
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return jm_toString_0(l_stringBuffer);
+    0ll;
+}
+

@@ -1,0 +1,172 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.input.automation.actions.script.condition.processors.input
+// jclass KeyboardInputAutomationProcessor extends Object
+global KeyboardInputAutomationProcessor__sinit = 0ll;
+def KeyboardInputAutomationProcessor__clinit() {
+    if ((KeyboardInputAutomationProcessor__sinit != 0ll)) {
+        return 0ll;
+    }
+    KeyboardInputAutomationProcessor__sinit = 1ll;
+    Object__clinit();
+    0ll;
+}
+def KeyboardInputAutomationProcessor__initFields(this_v) {
+    0ll;
+}
+def KeyboardInputAutomationProcessor__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    KeyboardInputAutomationProcessor__initFields(this_v);
+    0ll;
+}
+def KeyboardInputAutomationProcessor__new_0() {
+    KeyboardInputAutomationProcessor__clinit();
+    var this_v = jnew(jcid_KeyboardInputAutomationProcessor, jsize_KeyboardInputAutomationProcessor);
+    KeyboardInputAutomationProcessor__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def KeyboardInputAutomationProcessor__s_process_1__pO(p_keyActionScriptInputInterface) {
+    KeyboardInputAutomationProcessor__clinit();
+    var l_keyActionScriptInputInterface = p_keyActionScriptInputInterface;
+    var l_logUtil = LogUtil__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_commonStrings = CommonStrings__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_putF_3__hSSS(l_logUtil, jr_concat(jgetf_START(CommonLabels__s_getInstance_0()), jm_toString_0(l_keyActionScriptInputInterface)), jr_str(jr_lit("jls_c2b0bf51d26afaba")), jgetf_PROCESS(l_commonStrings));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_inputRobotInterface = jm_getInputRobotInterface_0(l_keyActionScriptInputInterface);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_integer = jm_getKeyArray_0(l_keyActionScriptInputInterface);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((jm_getDelayBetweenKeys_0(l_keyActionScriptInputInterface) == 0ll) ? 1ll : 0ll) != 0ll)) {
+        if (true) {
+            var l_index = 0ll;
+            var jfirst_N70549 = 1ll;
+            while (true) {
+                if ((!(jfirst_N70549 != 0ll))) {
+                    l_index = ji((l_index + 1ll));
+                }
+                jfirst_N70549 = 0ll;
+                if ((!(((l_index < jr_alen(jm_getKeyArray_0(l_keyActionScriptInputInterface))) ? 1ll : 0ll) != 0ll))) {
+                    break;
+                }
+                if ((jm_isPress_0(l_keyActionScriptInputInterface) != 0ll)) {
+                    jm_keyPress_1__hO(l_inputRobotInterface, jr_aget(l_integer, l_index));
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                }
+            }
+        }
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        Thread__s_sleep_1__hU(jm_getTime_0(l_keyActionScriptInputInterface));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        if (true) {
+            var l_index = ji((jr_alen(jm_getKeyArray_0(l_keyActionScriptInputInterface)) - 1ll));
+            var jfirst_N70748 = 1ll;
+            while (true) {
+                if ((!(jfirst_N70748 != 0ll))) {
+                    l_index = ji((l_index - 1ll));
+                }
+                jfirst_N70748 = 0ll;
+                if ((!(((l_index >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                    break;
+                }
+                if ((jm_isRelease_0(l_keyActionScriptInputInterface) != 0ll)) {
+                    jm_keyRelease_1__hO(l_inputRobotInterface, jr_aget(l_integer, l_index));
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                }
+            }
+        }
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    } else {
+        if (true) {
+            var l_index = 0ll;
+            var jfirst_N70090 = 1ll;
+            while (true) {
+                if ((!(jfirst_N70090 != 0ll))) {
+                    l_index = ji((l_index + 1ll));
+                }
+                jfirst_N70090 = 0ll;
+                if ((!(((l_index < jr_alen(jm_getKeyArray_0(l_keyActionScriptInputInterface))) ? 1ll : 0ll) != 0ll))) {
+                    break;
+                }
+                if ((jm_isPress_0(l_keyActionScriptInputInterface) != 0ll)) {
+                    jm_keyPress_1__hO(l_inputRobotInterface, jr_aget(l_integer, l_index));
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                }
+                Thread__s_sleep_1__hU(jm_getTime_0(l_keyActionScriptInputInterface));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                if ((jm_isRelease_0(l_keyActionScriptInputInterface) != 0ll)) {
+                    jm_keyRelease_1__hO(l_inputRobotInterface, jr_aget(l_integer, l_index));
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                }
+                var l_timeHelper = TimeDelayHelper__new_1(jm_getDelayBetweenKeys_0(l_keyActionScriptInputInterface));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                var l_toLong = 0ll;
+                while (((((jnot(jm_isTimeTNT_0(l_timeHelper)) != 0ll) || (((l_toLong > 6000ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+                    l_toLong = ji((l_toLong + 1ll));
+                    Thread__s_sleep_1__hI(50ll);
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                }
+                if ((jexc != 0ll)) {
+                    break;
+                }
+            }
+        }
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_c2b0bf51d26afaba"] = [75, 101, 121, 73, 110, 112, 117, 116, 65, 117, 116, 111, 109, 97, 116, 105, 111, 110, 80, 114, 111, 99, 101, 115, 115, 111, 114];
+

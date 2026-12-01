@@ -1,0 +1,100 @@
+//
+// * 
+// * AllBinary Open License Version 1 
+// * Copyright (c) 2006 AllBinary 
+// *  
+// * By agreeing to this license you and any business entity you represent are 
+// * legally bound to the AllBinary Open License Version 1 legal agreement. 
+// *  
+// * You may obtain the AllBinary Open License Version 1 legal agreement from 
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+// *  
+// * Created By: Travis Berthelot 
+// *   
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.input
+// jclass SelectAdvancedRTSLayerVisitor extends Visitor
+// jfield SelectAdvancedRTSLayerVisitor selectedRTSLayersPlayerGameInput
+global SelectAdvancedRTSLayerVisitor__sinit = 0ll;
+def SelectAdvancedRTSLayerVisitor__clinit() {
+    if ((SelectAdvancedRTSLayerVisitor__sinit != 0ll)) {
+        return 0ll;
+    }
+    SelectAdvancedRTSLayerVisitor__sinit = 1ll;
+    Visitor__clinit();
+    0ll;
+}
+def SelectAdvancedRTSLayerVisitor__initFields(this_v) {
+    0ll;
+}
+def SelectAdvancedRTSLayerVisitor__init_1(this_v, p_selectedRTSLayersPlayerGameInput) {
+    var l_selectedRTSLayersPlayerGameInput = p_selectedRTSLayersPlayerGameInput;
+    Visitor__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    SelectAdvancedRTSLayerVisitor__initFields(this_v);
+    SelectAdvancedRTSLayerVisitor__uset_selectedRTSLayersPlayerGameInput(this_v, l_selectedRTSLayersPlayerGameInput);
+    0ll;
+}
+def SelectAdvancedRTSLayerVisitor__new_1(p_selectedRTSLayersPlayerGameInput) {
+    SelectAdvancedRTSLayerVisitor__clinit();
+    var this_v = jnew(jcid_SelectAdvancedRTSLayerVisitor, jsize_SelectAdvancedRTSLayerVisitor);
+    SelectAdvancedRTSLayerVisitor__init_1(this_v, p_selectedRTSLayersPlayerGameInput);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def SelectAdvancedRTSLayerVisitor__m_visit_1__pO(this_v, p_anyType) {
+    var l_anyType = p_anyType;
+    var l_selectedLayer = l_anyType;
+    if (((((((l_selectedLayer != CollidableDestroyableDamageableLayer__s_getNullInstance_0()) ? 1ll : 0ll) != 0ll) && (((jm_getType_0(l_selectedLayer) == BuildingLayer__s_getStaticType_0()) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        var l_rtsGameLayer = l_selectedLayer;
+        var l_assignWaypointsUtil = AssignWaypointsUtil__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        var l_list = jm_getSelectedBasicArrayList_0(SelectAdvancedRTSLayerVisitor__uget_selectedRTSLayersPlayerGameInput(this_v));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        var l_currentRTSLayer = 0ll;
+        var l_unitLayer = 0ll;
+        if (true) {
+            var l_index = ji((jm_size_0(l_list) - 1ll));
+            var jfirst_N78922 = 1ll;
+            while (true) {
+                if ((!(jfirst_N78922 != 0ll))) {
+                    l_index = ji((l_index - 1ll));
+                }
+                jfirst_N78922 = 0ll;
+                if ((!(((l_index >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                    break;
+                }
+                l_currentRTSLayer = jm_get_1__hI(l_list, l_index);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                if ((((jm_getType_0(l_currentRTSLayer) == UnitLayer__s_getStaticType_0()) ? 1ll : 0ll) != 0ll)) {
+                    l_unitLayer = l_currentRTSLayer;
+                    jm_setParentLayer_1__hO(l_unitLayer, l_rtsGameLayer);
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                    jm_set_2__hOO(l_assignWaypointsUtil, l_unitLayer, l_rtsGameLayer);
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                }
+            }
+        }
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    return jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    0ll;
+}
+

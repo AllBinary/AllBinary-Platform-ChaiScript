@@ -1,0 +1,93 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// *
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// *
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// *
+// * Created By: Travis Berthelot
+// * 
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.input.motion.button
+// jclass ReleaseHelper extends Object
+// jfield ReleaseHelper touchButtonRecognizer
+global ReleaseHelper__sinit = 0ll;
+def ReleaseHelper__clinit() {
+    if ((ReleaseHelper__sinit != 0ll)) {
+        return 0ll;
+    }
+    ReleaseHelper__sinit = 1ll;
+    Object__clinit();
+    0ll;
+}
+def ReleaseHelper__initFields(this_v) {
+    0ll;
+}
+def ReleaseHelper__init_1(this_v, p_touchButtonRecognizer) {
+    var l_touchButtonRecognizer = p_touchButtonRecognizer;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    ReleaseHelper__initFields(this_v);
+    ReleaseHelper__uset_touchButtonRecognizer(this_v, l_touchButtonRecognizer);
+    0ll;
+}
+def ReleaseHelper__new_1(p_touchButtonRecognizer) {
+    ReleaseHelper__clinit();
+    var this_v = jnew(jcid_ReleaseHelper, jsize_ReleaseHelper);
+    ReleaseHelper__init_1(this_v, p_touchButtonRecognizer);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def ReleaseHelper__m_release_2__pOI(this_v, p_touchButtonInput, p_deviceId) {
+    var l_touchButtonInput = p_touchButtonInput;
+    var l_deviceId = p_deviceId;
+    var l_nextTouchButtonInput = 0ll;
+    var l_gameKeyEvent = 0ll;
+    if (true) {
+        var l_index = ji((jm_size_0(jgetf_currentlyPressedTouchButtonSingleton(ReleaseHelper__uget_touchButtonRecognizer(this_v))) - 1ll));
+        var jfirst_N67207 = 1ll;
+        while (true) {
+            if ((!(jfirst_N67207 != 0ll))) {
+                l_index = ji((l_index - 1ll));
+            }
+            jfirst_N67207 = 0ll;
+            if ((!(((l_index >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                break;
+            }
+            l_nextTouchButtonInput = jm_get_1__hI(jgetf_currentlyPressedTouchButtonSingleton(ReleaseHelper__uget_touchButtonRecognizer(this_v)), l_index);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            l_gameKeyEvent = jm_getGameKeyEvent_0(l_nextTouchButtonInput);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_fireEvent_1__hO(jgetf_upGameKeyEventHandler(ReleaseHelper__uget_touchButtonRecognizer(this_v)), l_gameKeyEvent);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_fireEvent_1__hO(jm_getInstanceForDevice_1__hI(jgetf_upGameKeyEventHandler(ReleaseHelper__uget_touchButtonRecognizer(this_v)), l_deviceId), l_gameKeyEvent);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_removeAt_1__hI(jgetf_currentlyPressedTouchButtonSingleton(ReleaseHelper__uget_touchButtonRecognizer(this_v)), l_index);
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+

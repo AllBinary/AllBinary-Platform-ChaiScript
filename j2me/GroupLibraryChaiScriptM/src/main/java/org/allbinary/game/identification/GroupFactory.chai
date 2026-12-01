@@ -1,0 +1,153 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *   
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.identification
+// jclass GroupFactory extends Object
+// jfield GroupFactory logUtil NULL_GROUP_ARRAY list index
+global GroupFactory__sinit = 0ll;
+global GroupFactory__sv_instance = 0ll;
+def GroupFactory__sget_instance() {
+    GroupFactory__clinit();
+    GroupFactory__sv_instance;
+}
+def GroupFactory__sset_instance(v) {
+    GroupFactory__clinit();
+    GroupFactory__sv_instance = v;
+    v;
+}
+def GroupFactory__clinit() {
+    if ((GroupFactory__sinit != 0ll)) {
+        return 0ll;
+    }
+    GroupFactory__sinit = 1ll;
+    Object__clinit();
+    GroupFactory__sv_instance = GroupFactory__new_0();
+    0ll;
+}
+def GroupFactory__initFields(this_v) {
+    GroupFactory__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    GroupFactory__uset_NULL_GROUP_ARRAY(this_v, jr_newArray(0ll));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    GroupFactory__uset_list(this_v, BasicArrayListD__new_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    GroupFactory__uset_index(this_v, 0ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def GroupFactory__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    GroupFactory__initFields(this_v);
+}
+def GroupFactory__new_0() {
+    GroupFactory__clinit();
+    var this_v = jnew(jcid_GroupFactory, jsize_GroupFactory);
+    GroupFactory__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def GroupFactory__s_getInstance_0() {
+    GroupFactory__clinit();
+    return GroupFactory__sget_instance();
+    0ll;
+}
+def GroupFactory__m_getNextGroup_0(this_v) {
+    var l_group = jr_aget(jgetf_objectArray(GroupFactory__uget_list(this_v)), GroupFactory__uget_index(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    GroupFactory__uset_index(this_v, ji((GroupFactory__uget_index(this_v) + 1ll)));
+    return l_group;
+    0ll;
+}
+def GroupFactory__m_getNextGroupByName_1__pS(this_v, p_name) {
+    var l_name = p_name;
+    var l_group = jm_getNextGroup_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_setName_1__hS(l_group, l_name);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    return l_group;
+    0ll;
+}
+def GroupFactory__m_init_2__pIA(this_v, p_groups, p_nameArray) {
+    var l_groups = p_groups;
+    var l_nameArray = p_nameArray;
+    var l_stringMaker = StringMaker__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_stringUtil = StringUtil__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_TEAM = jr_str(jr_lit("jls_c421f4ced73caa42"));
+    jm_clear_0(GroupFactory__uget_list(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    GroupFactory__uset_index(this_v, 0ll);
+    var l_size = jm_size_0(GroupFactory__uget_list(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_name = 0ll;
+    while ((((l_size < l_groups) ? 1ll : 0ll) != 0ll)) {
+        l_name = jgetf_EMPTY_STRING(l_stringUtil);
+        if ((((l_size < jr_alen(l_nameArray)) ? 1ll : 0ll) != 0ll)) {
+            l_name = jr_aget(l_nameArray, l_size);
+            if ((jexc != 0ll)) {
+                break;
+            }
+        } else {
+            jm_delete_2__hII(l_stringMaker, 0ll, jm_length_0(l_stringMaker));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            l_name = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(l_stringMaker, l_TEAM), l_size));
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+        jm_add_1__hO(GroupFactory__uget_list(this_v), Group__new_2(l_name, jr_i16((ji((l_size + 3ll))))));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        l_size = ji((l_size + 1ll));
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_c421f4ced73caa42"] = [84, 101, 97, 109, 32];
+

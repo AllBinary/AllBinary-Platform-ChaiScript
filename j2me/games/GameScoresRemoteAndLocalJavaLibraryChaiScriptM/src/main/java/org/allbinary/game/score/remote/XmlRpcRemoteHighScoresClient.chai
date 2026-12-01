@@ -1,0 +1,174 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.score.remote
+// jclass XmlRpcRemoteHighScoresClient extends XmlRpcAbeClient
+// jfield XmlRpcRemoteHighScoresClient logUtil page
+global XmlRpcRemoteHighScoresClient__sinit = 0ll;
+def XmlRpcRemoteHighScoresClient__clinit() {
+    if ((XmlRpcRemoteHighScoresClient__sinit != 0ll)) {
+        return 0ll;
+    }
+    XmlRpcRemoteHighScoresClient__sinit = 1ll;
+    XmlRpcAbeClient__clinit();
+    0ll;
+}
+def XmlRpcRemoteHighScoresClient__initFields(this_v) {
+    XmlRpcRemoteHighScoresClient__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def XmlRpcRemoteHighScoresClient__init_3(this_v, p_clientInfo, p_page, p_remoteMethod) {
+    var l_clientInfo = p_clientInfo;
+    var l_page = p_page;
+    var l_remoteMethod = p_remoteMethod;
+    XmlRpcAbeClient__init_2(this_v, l_clientInfo, l_remoteMethod);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    XmlRpcRemoteHighScoresClient__initFields(this_v);
+    XmlRpcRemoteHighScoresClient__uset_page(this_v, l_page);
+    jm_setServer_1__hI(this_v, 0ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def XmlRpcRemoteHighScoresClient__new_3(p_clientInfo, p_page, p_remoteMethod) {
+    XmlRpcRemoteHighScoresClient__clinit();
+    var this_v = jnew(jcid_XmlRpcRemoteHighScoresClient, jsize_XmlRpcRemoteHighScoresClient);
+    XmlRpcRemoteHighScoresClient__init_3(this_v, p_clientInfo, p_page, p_remoteMethod);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def XmlRpcRemoteHighScoresClient__m_get_2__pOO(this_v, p_anyType, p_cryptInterface) {
+    var l_anyType = p_anyType;
+    var l_cryptInterface = p_cryptInterface;
+    while (true) {
+        var l_param = BasicArrayListD__new_0();
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_serverUrl = jm_getLicenseServer_1__hI(XmlRpcRemoteHighScoresClient__u_getClientInfo_0(this_v), jm_getServer_0(this_v));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_index = String__m_lastIndexOfChar_1(l_serverUrl, 47ll);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        l_serverUrl = jr_concat(jm_substring_2__hII(l_serverUrl, 0ll, ji((l_index + 1ll))), XmlRpcRemoteHighScoresClient__uget_page(this_v));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_stringBuffer = StringMaker__new_0();
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_append_1__hU(l_stringBuffer, XmlRpcRemoteHighScoresClient__uget_TRYING(this_v));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_appendint_1__hI(l_stringBuffer, jm_getServer_0(this_v));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_append_1__hU(l_stringBuffer, XmlRpcRemoteHighScoresClient__uget_SEP(this_v));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_append_1__hS(l_stringBuffer, l_serverUrl);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_putF_3__hSOS(XmlRpcRemoteHighScoresClient__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_GET(XmlRpcRemoteHighScoresClient__uget_commonStrings(this_v)));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_xmlRpcClient = XmlRpcClient__new_1(l_serverUrl);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_setClient_1__hO(this_v, l_xmlRpcClient);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_setBasicAuthentication_2__hSS(l_xmlRpcClient, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_hashtable = l_anyType;
+        jm_putF_3__hSOS(XmlRpcRemoteHighScoresClient__uget_logUtil(this_v), jr_concat(jr_strOf(XmlRpcRemoteHighScoresClient__uget_CLIENT_INFO(this_v)), jm_toString_0(l_hashtable)), this_v, jgetf_GET(XmlRpcRemoteHighScoresClient__uget_commonStrings(this_v)));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_add_1__hO(l_param, l_hashtable);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_result = jm_executeWithCrypt_3__hUOO(l_xmlRpcClient, jm_getRemoteMethod_0(this_v), l_param, l_cryptInterface);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_putF_3__hSOS(XmlRpcRemoteHighScoresClient__uget_logUtil(this_v), jr_concat(jr_strOf(XmlRpcRemoteHighScoresClient__uget_RESULT(this_v)), jm_toString_0(l_result)), this_v, jgetf_GET(XmlRpcRemoteHighScoresClient__uget_commonStrings(this_v)));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        XmlRpcRemoteHighScoresClient__uset_isOnline(this_v, 1ll);
+        return l_result;
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_IOException)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        jm_put_4__hSOSU(XmlRpcRemoteHighScoresClient__uget_logUtil(this_v), jr_concat(jr_strOf(XmlRpcRemoteHighScoresClient__uget_TRYING_OTHER_SERVERS(this_v)), jm_getStackTrace_1__hU(ExceptionUtil__s_getInstance_0(), l_e)), this_v, jgetf_GET(XmlRpcRemoteHighScoresClient__uget_commonStrings(this_v)), l_e);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        if ((jnot(jm_startsWith_1__hU(jm_getMessage_0(l_e), XmlRpcRemoteHighScoresClient__uget_HOST_NOT_RESOLVED(this_v))) != 0ll)) {
+            return jm_tryAnother_1__hO(this_v, l_anyType);
+        } else {
+            jthrow(Exception__new_1(XmlRpcRemoteHighScoresClient__uget_HOST_NOT_RESOLVED_MSG(this_v)));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
+    } else if (((jexc != 0ll) && ((jr_catch(jcid_XmlRpcException)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        jm_put_4__hUOSU(XmlRpcRemoteHighScoresClient__uget_logUtil(this_v), XmlRpcRemoteHighScoresClient__uget_SERVER_REPORTED_ERROR(this_v), this_v, jgetf_GET(XmlRpcRemoteHighScoresClient__uget_commonStrings(this_v)), l_e);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        return jm_tryAnother_1__hO(this_v, l_anyType);
+    } else if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        jm_put_4__hUOSU(XmlRpcRemoteHighScoresClient__uget_logUtil(this_v), XmlRpcRemoteHighScoresClient__uget_UNKNOWN_ERROR(this_v), this_v, jgetf_GET(XmlRpcRemoteHighScoresClient__uget_commonStrings(this_v)), l_e);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        return jm_tryAnother_1__hO(this_v, l_anyType);
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+

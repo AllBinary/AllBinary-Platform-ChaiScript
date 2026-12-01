@@ -1,0 +1,87 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.logic.visual.transform.template.customizer.widgets.logo
+// jclass LogoImageFileUtil extends Object
+// jfield LogoImageFileUtil directory fileName imageFileAbPath
+global LogoImageFileUtil__sinit = 0ll;
+def LogoImageFileUtil__clinit() {
+    if ((LogoImageFileUtil__sinit != 0ll)) {
+        return 0ll;
+    }
+    LogoImageFileUtil__sinit = 1ll;
+    Object__clinit();
+    0ll;
+}
+def LogoImageFileUtil__initFields(this_v) {
+    LogoImageFileUtil__uset_directory(this_v, Directory__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def LogoImageFileUtil__init_2(this_v, p_imageAbPath, p_imageFile) {
+    var l_imageAbPath = p_imageAbPath;
+    var l_imageFile = p_imageFile;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    LogoImageFileUtil__initFields(this_v);
+    LogoImageFileUtil__uset_fileName(this_v, l_imageFile);
+    LogoImageFileUtil__uset_imageFileAbPath(this_v, l_imageAbPath);
+    0ll;
+}
+def LogoImageFileUtil__new_2(p_imageAbPath, p_imageFile) {
+    LogoImageFileUtil__clinit();
+    var this_v = jnew(jcid_LogoImageFileUtil, jsize_LogoImageFileUtil);
+    LogoImageFileUtil__init_2(this_v, p_imageAbPath, p_imageFile);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def LogoImageFileUtil__m_saveFiles_1__pO(this_v, p_fileItem) {
+    var l_fileItem = p_fileItem;
+    if ((((LogoImageFileUtil__uget_fileName(this_v) == 0ll) ? 1ll : 0ll) != 0ll)) {
+        jthrow(Exception__new_1(jr_str(jr_lit("jls_0ff2c2928b05618e"))));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    if ((jnot(jm_create_1__hO(LogoImageFileUtil__uget_directory(this_v), LogoImageFileUtil__uget_imageFileAbPath(this_v))) != 0ll)) {
+        jthrow(Exception__new_1(jr_str(jr_lit("jls_d0259dc23d1b881f"))));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    var l_originalImageFile = AbFile__s_createAbFile_1__hS(jr_concat(jm_toString_0(LogoImageFileUtil__uget_imageFileAbPath(this_v)), LogoImageFileUtil__uget_fileName(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_createNewFile_0(l_originalImageFile);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_write_2__hOO(FileUtil__s_getInstance_0(), ByteArrayInputStream__new_1(jm_get_0(l_fileItem)), l_originalImageFile);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_0ff2c2928b05618e"] = [73, 109, 97, 103, 101, 32, 70, 105, 108, 101, 32, 78, 97, 109, 101, 32, 87, 97, 115, 32, 78, 117, 108, 108];
+jlsc["jls_d0259dc23d1b881f"] = [85, 110, 97, 98, 108, 101, 32, 116, 111, 32, 115, 97, 118, 101, 32, 102, 105, 108, 101, 32, 116, 111, 32, 110, 111, 110, 32, 99, 114, 101, 97, 116, 97, 98, 108, 101, 32, 100, 105, 114, 101, 99, 116, 111, 114, 121];
+

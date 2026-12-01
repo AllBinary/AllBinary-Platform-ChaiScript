@@ -1,0 +1,183 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *   
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.logic.communication.log
+// jclass LogUtil extends Object
+// jfield LogUtil logger logFormatUtil
+global LogUtil__sinit = 0ll;
+global LogUtil__sv_instance = 0ll;
+def LogUtil__sget_instance() {
+    LogUtil__clinit();
+    LogUtil__sv_instance;
+}
+def LogUtil__sset_instance(v) {
+    LogUtil__clinit();
+    LogUtil__sv_instance = v;
+    v;
+}
+def LogUtil__clinit() {
+    if ((LogUtil__sinit != 0ll)) {
+        return 0ll;
+    }
+    LogUtil__sinit = 1ll;
+    Object__clinit();
+    LogUtil__sv_instance = LogUtil__new_0();
+    0ll;
+}
+def LogUtil__initFields(this_v) {
+    LogUtil__uset_logger(this_v, Logger__s_getLogger_1__hS(jm_getName_0(jr_str(jr_lit("jls_ac92a2f7dce787e0")))));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    LogUtil__uset_logFormatUtil(this_v, LogFormatUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def LogUtil__s_getInstance_0() {
+    LogUtil__clinit();
+    return LogUtil__sget_instance();
+    0ll;
+}
+def LogUtil__init_0(this_v) {
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    LogUtil__initFields(this_v);
+    0ll;
+}
+def LogUtil__new_0() {
+    LogUtil__clinit();
+    var this_v = jnew(jcid_LogUtil, jsize_LogUtil);
+    LogUtil__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def LogUtil__m_init_0(this_v) {
+    PreLogUtil__s_put_3__hSOS(jr_str(jr_lit("jls_36b8e535286dd6bc")), this_v, jr_str(jr_lit("jls_a089df1990628c84")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def LogUtil__m_putL_1__pO(this_v, p_log) {
+    var l_log = p_log;
+    var l_exception = jm_getThrowable_0(l_log);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    while (true) {
+        if ((((l_exception != 0ll) ? 1ll : 0ll) != 0ll)) {
+            var l_specialMessage = jm_getSpecialMessage_0(l_log);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_anyType = jm_getObject_0(l_log);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_functionName = jm_getFunctionName_0(l_log);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_className = jgetf_EMPTY(CommonStrings__s_getInstance_0());
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_clazz = jr_classNameOf(l_anyType);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            if ((((jm_getName_0(l_clazz) != 0ll) ? 1ll : 0ll) != 0ll)) {
+                l_className = jm_getName_0(l_clazz);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+            }
+            var l_message = jm_get_4__hSSSO(LogUtil__uget_logFormatUtil(this_v), l_className, l_functionName, l_specialMessage, l_exception);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_log_2__hUS(LogUtil__uget_logger(this_v), Level__sget_INFO(), l_message);
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def LogUtil__m_put_4__pSOSO(this_v, p_specialMessage, p_anyType, p_functionName, p_exception) {
+    var l_specialMessage = p_specialMessage;
+    var l_anyType = p_anyType;
+    var l_functionName = p_functionName;
+    var l_exception = p_exception;
+    while (true) {
+        var l_className = jgetf_EMPTY(CommonStrings__s_getInstance_0());
+        if ((jexc != 0ll)) {
+            break;
+        }
+        var l_clazz = jr_classNameOf(l_anyType);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        if ((((jm_getName_0(l_clazz) != 0ll) ? 1ll : 0ll) != 0ll)) {
+            l_className = jm_getName_0(l_clazz);
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+        var l_message = jm_getS_3__hSSS(LogUtil__uget_logFormatUtil(this_v), l_className, l_functionName, l_specialMessage);
+        if ((jexc != 0ll)) {
+            break;
+        }
+        if ((((l_exception != 0ll) ? 1ll : 0ll) != 0ll)) {
+            jm_log_3__hUSO(LogUtil__uget_logger(this_v), Level__sget_SEVERE(), l_message, l_exception);
+            if ((jexc != 0ll)) {
+                break;
+            }
+        } else {
+            jm_log_2__hUS(LogUtil__uget_logger(this_v), Level__sget_INFO(), l_message);
+            if ((jexc != 0ll)) {
+                break;
+            }
+        }
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_ac92a2f7dce787e0"] = [76, 111, 103, 85, 116, 105, 108];
+jlsc["jls_36b8e535286dd6bc"] = [76, 111, 103, 103, 105, 110, 32, 73, 110, 105, 116, 105, 97, 108, 105, 122, 101, 100];
+jlsc["jls_a089df1990628c84"] = [105, 110, 105, 116, 40, 41];
+

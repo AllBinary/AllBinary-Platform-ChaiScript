@@ -1,0 +1,429 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *   
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.graphics.hud
+// jclass BasicHud_1 extends Object implements UpdateMyFontInterface
+// jfield BasicHud_1 logUtil commonStrings canvasStrings basicSetColorUtil displayInfo updateMyFontProcessor myFontProcessor location direction bufferZone hudGraphicsPosition x y basicColor color updateMaxWidth updateMaxHeight offsetY
+global BasicHud_1__sinit = 0ll;
+def BasicHud_1__clinit() {
+    if ((BasicHud_1__sinit != 0ll)) {
+        return 0ll;
+    }
+    BasicHud_1__sinit = 1ll;
+    Object__clinit();
+    0ll;
+}
+def BasicHud_1__initFields(this_v) {
+    BasicHud_1__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    BasicHud_1__uset_commonStrings(this_v, CommonStrings__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    BasicHud_1__uset_canvasStrings(this_v, CanvasStrings__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    BasicHud_1__uset_basicSetColorUtil(this_v, BasicColorSetUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    BasicHud_1__uset_displayInfo(this_v, DisplayInfoSingleton__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    BasicHud_1__uset_updateMyFontProcessor(this_v, UpdateMyFontProcessor__new_1(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    BasicHud_1__uset_myFontProcessor(this_v, BasicHud_1__uget_updateMyFontProcessor(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    BasicHud_1__uset_hudGraphicsPosition(this_v, HudGraphicsPosition__sget_NULL_HUD_GRAPHICS_POSITION());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    BasicHud_1__uset_basicColor(this_v, jgetf_BLACK(BasicColorFactory__s_getInstance_0()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def BasicHud_1__init_4(this_v, p_location, p_direction, p_bufferZone, p_basicColor) {
+    var l_location = p_location;
+    var l_direction = p_direction;
+    var l_bufferZone = p_bufferZone;
+    var l_basicColor = p_basicColor;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    BasicHud_1__initFields(this_v);
+    jm_setLocation_1__hI(this_v, l_location);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_setDirection_1__hI(this_v, l_direction);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_setBufferZone_1__hI(this_v, l_bufferZone);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_onDisplayChangeEvent_1__hU(this_v, jgetf_displayChangeEvent(DisplayInfoSingleton__s_getInstance_0()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_setBasicColorP_1__hO(this_v, l_basicColor);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    BasicHud_1__uset_color(this_v, jm_intValue_0(l_basicColor));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def BasicHud_1__new_4(p_location, p_direction, p_bufferZone, p_basicColor) {
+    BasicHud_1__clinit();
+    var this_v = jnew(jcid_BasicHud_1, jsize_BasicHud_1);
+    BasicHud_1__init_4(this_v, p_location, p_direction, p_bufferZone, p_basicColor);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def BasicHud_1__m_updateMeasurement_1__pO(this_v, p_graphics) {
+    var l_graphics = p_graphics;
+    while (true) {
+        BasicHud_1__uset_hudGraphicsPosition(this_v, jm_getHudGraphicsPositionWH_4__hIIII(this_v, jm_getLastWidth_0(BasicHud_1__uget_displayInfo(this_v)), jm_getLastHeight_0(BasicHud_1__uget_displayInfo(this_v)), BasicHud_1__uget_updateMaxWidth(this_v), BasicHud_1__uget_updateMaxHeight(this_v)));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        BasicHud_1__uset_x(this_v, jm_getX_0(jm_getPoint_0(BasicHud_1__uget_hudGraphicsPosition(this_v))));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        jm_setY_1__hU(this_v, jm_getY_0(jm_getPoint_0(BasicHud_1__uget_hudGraphicsPosition(this_v))));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        var l_commonStrings = CommonStrings__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_put_4__hSOSU(BasicHud_1__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_ON_DISPLAY_CHANGE_EVENT(BasicHud_1__uget_canvasStrings(this_v)), l_e);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    BasicHud_1__uset_myFontProcessor(this_v, MyFontProcessor__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def BasicHud_1__m_getLocation_0(this_v) {
+    return BasicHud_1__uget_location(this_v);
+    0ll;
+}
+def BasicHud_1__m_getDirection_0(this_v) {
+    return BasicHud_1__uget_direction(this_v);
+    0ll;
+}
+def BasicHud_1__m_getHudGraphicsPositionWH_4__pIIII(this_v, p_width, p_height, p_maxWidth, p_maxHeight) {
+    var l_width = p_width;
+    var l_height = p_height;
+    var l_maxWidth = p_maxWidth;
+    var l_maxHeight = p_maxHeight;
+    var l_x = 0ll;
+    var l_y = 0ll;
+    var l_anchor = 0ll;
+    var l_basicHudFactory = BasicHudFactory__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((jgetf_BOTTOMLEFT(l_basicHudFactory) == jm_getLocation_0(this_v)) ? 1ll : 0ll) != 0ll)) {
+        l_x = ji((BasicHud_1__uget_bufferZone(this_v) + 2ll));
+        l_y = ji((ji((l_height - l_maxHeight)) - BasicHud_1__uget_bufferZone(this_v)));
+        l_anchor = ((Graphics__sget_BOTTOM() & Graphics__sget_LEFT()));
+    } else if ((((jgetf_BOTTOMRIGHT(l_basicHudFactory) == jm_getLocation_0(this_v)) ? 1ll : 0ll) != 0ll)) {
+        l_x = ji((l_width - l_maxWidth));
+        l_y = ji((ji((l_height - l_maxHeight)) - BasicHud_1__uget_bufferZone(this_v)));
+        l_anchor = ((Graphics__sget_BOTTOM() & Graphics__sget_RIGHT()));
+    } else if ((((jgetf_TOPLEFT(l_basicHudFactory) == jm_getLocation_0(this_v)) ? 1ll : 0ll) != 0ll)) {
+        l_x = ji((BasicHud_1__uget_bufferZone(this_v) + 2ll));
+        l_y = ji((BasicHud_1__uget_bufferZone(this_v) + 5ll));
+        l_anchor = Anchor__sget_TOP_LEFT();
+    } else if ((((jgetf_TOPRIGHT(l_basicHudFactory) == jm_getLocation_0(this_v)) ? 1ll : 0ll) != 0ll)) {
+        l_x = ji((l_width - l_maxWidth));
+        l_y = ji((BasicHud_1__uget_bufferZone(this_v) + 5ll));
+        l_anchor = ((Graphics__sget_TOP() & Graphics__sget_RIGHT()));
+    } else if ((((jgetf_TOPCENTER(l_basicHudFactory) == jm_getLocation_0(this_v)) ? 1ll : 0ll) != 0ll)) {
+        l_x = (jidiv((ji((l_width - l_maxWidth))), 2ll));
+        l_y = ji((BasicHud_1__uget_bufferZone(this_v) + 5ll));
+        l_anchor = ((Graphics__sget_TOP() & Graphics__sget_HCENTER()));
+    } else if ((((jgetf_BOTTOMCENTER(l_basicHudFactory) == jm_getLocation_0(this_v)) ? 1ll : 0ll) != 0ll)) {
+        l_x = (jidiv((ji((l_width - l_maxWidth))), 2ll));
+        l_y = ji((ji((l_height - l_maxHeight)) - BasicHud_1__uget_bufferZone(this_v)));
+        l_anchor = ((Graphics__sget_BOTTOM() & Graphics__sget_HCENTER()));
+    } else if ((((jgetf_ABSOLUTE(l_basicHudFactory) == jm_getLocation_0(this_v)) ? 1ll : 0ll) != 0ll)) {
+        l_x = l_maxHeight;
+        l_y = l_maxWidth;
+        l_anchor = 0ll;
+    }
+    return HudGraphicsPosition__new_2(jm_getPoint_2__hII(this_v, l_x, l_y), l_anchor);
+    0ll;
+}
+def BasicHud_1__m_onEvent_1__pO(this_v, p_eventObject) {
+    var l_eventObject = p_eventObject;
+    ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def BasicHud_1__m_onDisplayChangeEvent_1__pO(this_v, p_displayChangeEvent) {
+    var l_displayChangeEvent = p_displayChangeEvent;
+    BasicHud_1__uset_myFontProcessor(this_v, BasicHud_1__uget_updateMyFontProcessor(this_v));
+    0ll;
+}
+def BasicHud_1__m_getPoint_2__pII(this_v, p_x, p_y) {
+    var l_x = p_x;
+    var l_y = p_y;
+    return jm_createXY_2__hII(PointFactory__s_getInstance_0(), l_x, l_y);
+    0ll;
+}
+def BasicHud_1__m_getBufferZone_0(this_v) {
+    return BasicHud_1__uget_bufferZone(this_v);
+    0ll;
+}
+def BasicHud_1__m_setBufferZone_1__pI(this_v, p_bufferZone) {
+    var l_bufferZone = p_bufferZone;
+    BasicHud_1__uset_bufferZone(this_v, l_bufferZone);
+    0ll;
+}
+def BasicHud_1__m_setLocation_1__pI(this_v, p_location) {
+    var l_location = p_location;
+    BasicHud_1__uset_location(this_v, l_location);
+    0ll;
+}
+def BasicHud_1__m_setDirection_1__pI(this_v, p_direction) {
+    var l_direction = p_direction;
+    BasicHud_1__uset_direction(this_v, l_direction);
+    0ll;
+}
+def BasicHud_1__m_getHudGraphicsPosition_0(this_v) {
+    return BasicHud_1__uget_hudGraphicsPosition(this_v);
+    0ll;
+}
+def BasicHud_1__m_getColor_0(this_v) {
+    return BasicHud_1__uget_color(this_v);
+    0ll;
+}
+def BasicHud_1__m_getX_0(this_v) {
+    return BasicHud_1__uget_x(this_v);
+    0ll;
+}
+def BasicHud_1__m_setX_1__pI(this_v, p_x) {
+    var l_x = p_x;
+    BasicHud_1__uset_x(this_v, l_x);
+    0ll;
+}
+def BasicHud_1__m_setBasicColorP_1__pO(this_v, p_basicColor) {
+    var l_basicColor = p_basicColor;
+    BasicHud_1__uset_basicColor(this_v, l_basicColor);
+    0ll;
+}
+def BasicHud_1__m_getBasicColorP_0(this_v) {
+    return BasicHud_1__uget_basicColor(this_v);
+    0ll;
+}
+def BasicHud_1__m_setY_1__pI(this_v, p_y) {
+    var l_y = p_y;
+    BasicHud_1__uset_y(this_v, l_y);
+    0ll;
+}
+def BasicHud_1__m_getY_0(this_v) {
+    return BasicHud_1__uget_y(this_v);
+    0ll;
+}
+def BasicHud_1__m_paintSSO_4__pOSSI(this_v, p_graphics, p_string, p_string2, p_offset) {
+    var l_graphics = p_graphics;
+    var l_string = p_string;
+    var l_string2 = p_string2;
+    var l_offset = p_offset;
+    jm_process_1__hO(BasicHud_1__uget_myFontProcessor(this_v), l_graphics);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_setBasicColorP_2__hOO(BasicHud_1__uget_basicSetColorUtil(this_v), l_graphics, jm_getBasicColorP_0(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_drawString_4__hSIII(l_graphics, l_string, BasicHud_1__uget_x(this_v), jm_getY_0(this_v), jm_getAnchor_0(BasicHud_1__uget_hudGraphicsPosition(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_drawString_4__hSIII(l_graphics, l_string2, ji((BasicHud_1__uget_x(this_v) + l_offset)), jm_getY_0(this_v), jm_getAnchor_0(BasicHud_1__uget_hudGraphicsPosition(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def BasicHud_1__m_paintSSOO_5__pOSSII(this_v, p_graphics, p_string, p_string2, p_offset, p_offset2) {
+    var l_graphics = p_graphics;
+    var l_string = p_string;
+    var l_string2 = p_string2;
+    var l_offset = p_offset;
+    var l_offset2 = p_offset2;
+    jm_process_1__hO(BasicHud_1__uget_myFontProcessor(this_v), l_graphics);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_setColor_1__hI(l_graphics, jm_getColor_0(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_drawString_4__hSIII(l_graphics, l_string, ji((BasicHud_1__uget_x(this_v) + l_offset)), jm_getY_0(this_v), jm_getAnchor_0(BasicHud_1__uget_hudGraphicsPosition(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_drawString_4__hSIII(l_graphics, l_string2, ji((BasicHud_1__uget_x(this_v) + l_offset2)), jm_getY_0(this_v), jm_getAnchor_0(BasicHud_1__uget_hudGraphicsPosition(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def BasicHud_1__m_paintDXY_9__pOAIIAIIII(this_v, p_graphics, p_charArray, p_offset, p_len, p_charArray2, p_offset2, p_len2, p_xOffset, p_xOffset2) {
+    var l_graphics = p_graphics;
+    var l_charArray = p_charArray;
+    var l_offset = p_offset;
+    var l_len = p_len;
+    var l_charArray2 = p_charArray2;
+    var l_offset2 = p_offset2;
+    var l_len2 = p_len2;
+    var l_xOffset = p_xOffset;
+    var l_xOffset2 = p_xOffset2;
+    jm_process_1__hO(BasicHud_1__uget_myFontProcessor(this_v), l_graphics);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_setBasicColorP_2__hOO(BasicHud_1__uget_basicSetColorUtil(this_v), l_graphics, jm_getBasicColorP_0(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_y = jm_getY_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_drawChars_6__hAIIIII(l_graphics, l_charArray, l_offset, l_len, ji((BasicHud_1__uget_x(this_v) + l_xOffset)), l_y, jm_getAnchor_0(BasicHud_1__uget_hudGraphicsPosition(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_drawChars_6__hAIIIII(l_graphics, l_charArray2, l_offset2, l_len2, ji((BasicHud_1__uget_x(this_v) + l_xOffset2)), l_y, jm_getAnchor_0(BasicHud_1__uget_hudGraphicsPosition(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def BasicHud_1__m_paintDX_8__pOAIIAIII(this_v, p_graphics, p_charArray, p_offset, p_len, p_charArray2, p_offset2, p_len2, p_xOffset) {
+    var l_graphics = p_graphics;
+    var l_charArray = p_charArray;
+    var l_offset = p_offset;
+    var l_len = p_len;
+    var l_charArray2 = p_charArray2;
+    var l_offset2 = p_offset2;
+    var l_len2 = p_len2;
+    var l_xOffset = p_xOffset;
+    jm_process_1__hO(BasicHud_1__uget_myFontProcessor(this_v), l_graphics);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_setBasicColorP_2__hOO(BasicHud_1__uget_basicSetColorUtil(this_v), l_graphics, jm_getBasicColorP_0(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_y = jm_getY_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_drawChars_6__hAIIIII(l_graphics, l_charArray, l_offset, l_len, BasicHud_1__uget_x(this_v), l_y, jm_getAnchor_0(BasicHud_1__uget_hudGraphicsPosition(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_drawChars_6__hAIIIII(l_graphics, l_charArray2, l_offset2, l_len2, ji((BasicHud_1__uget_x(this_v) + l_xOffset)), l_y, jm_getAnchor_0(BasicHud_1__uget_hudGraphicsPosition(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def BasicHud_1__m_paintOffsetAndLength_4__pOAII(this_v, p_graphics, p_charArray, p_offset, p_len) {
+    var l_graphics = p_graphics;
+    var l_charArray = p_charArray;
+    var l_offset = p_offset;
+    var l_len = p_len;
+    jm_process_1__hO(BasicHud_1__uget_myFontProcessor(this_v), l_graphics);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_setBasicColorP_2__hOO(BasicHud_1__uget_basicSetColorUtil(this_v), l_graphics, jm_getBasicColorP_0(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_y = jm_getY_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_drawChars_6__hAIIIII(l_graphics, l_charArray, l_offset, l_len, BasicHud_1__uget_x(this_v), l_y, jm_getAnchor_0(BasicHud_1__uget_hudGraphicsPosition(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def BasicHud_1__m_paintString_2__pOS(this_v, p_graphics, p_string) {
+    var l_graphics = p_graphics;
+    var l_string = p_string;
+    jm_process_1__hO(BasicHud_1__uget_myFontProcessor(this_v), l_graphics);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_setBasicColorP_2__hOO(BasicHud_1__uget_basicSetColorUtil(this_v), l_graphics, jm_getBasicColorP_0(this_v));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_y = ji((jm_getY_0(this_v) + BasicHud_1__uget_offsetY(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_drawString_4__hSIII(l_graphics, l_string, BasicHud_1__uget_x(this_v), l_y, jm_getAnchor_0(BasicHud_1__uget_hudGraphicsPosition(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+

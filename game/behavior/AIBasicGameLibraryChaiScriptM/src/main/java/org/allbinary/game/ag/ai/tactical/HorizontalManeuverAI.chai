@@ -1,0 +1,148 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.ag.ai.tactical
+// jclass HorizontalManeuverAI extends BasicAI
+// jfield HorizontalManeuverAI currentRelativeAngle currentSpeed
+global HorizontalManeuverAI__sinit = 0ll;
+def HorizontalManeuverAI__clinit() {
+    if ((HorizontalManeuverAI__sinit != 0ll)) {
+        return 0ll;
+    }
+    HorizontalManeuverAI__sinit = 1ll;
+    BasicAI__clinit();
+    0ll;
+}
+def HorizontalManeuverAI__initFields(this_v) {
+    HorizontalManeuverAI__uset_currentRelativeAngle(this_v, 0ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def HorizontalManeuverAI__init_2(this_v, p_ownerLayerInterface, p_gameInput) {
+    var l_ownerLayerInterface = p_ownerLayerInterface;
+    var l_gameInput = p_gameInput;
+    BasicAI__init_2(this_v, l_ownerLayerInterface, l_gameInput);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    HorizontalManeuverAI__initFields(this_v);
+    HorizontalManeuverAI__uset_currentSpeed(this_v, 5ll);
+    0ll;
+}
+def HorizontalManeuverAI__new_2(p_ownerLayerInterface, p_gameInput) {
+    HorizontalManeuverAI__clinit();
+    var this_v = jnew(jcid_HorizontalManeuverAI, jsize_HorizontalManeuverAI);
+    HorizontalManeuverAI__init_2(this_v, p_ownerLayerInterface, p_gameInput);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def HorizontalManeuverAI__m_processAI_1__pO(this_v, p_allBinaryLayerManager) {
+    var l_allBinaryLayerManager = p_allBinaryLayerManager;
+    var l_ownerLayerInterface = jm_getOwnerLayerInterface_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_x = jm_getXP_0(l_ownerLayerInterface);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((ji((jm_getXP_0(l_ownerLayerInterface) - HorizontalManeuverAI__uget_currentSpeed(this_v))) <= 0ll) ? 1ll : 0ll) != 0ll)) {
+        jm_reverse_0(this_v);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_drop_0(this_v);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    if ((((ji((jm_getX2_0(l_ownerLayerInterface) + HorizontalManeuverAI__uget_currentSpeed(this_v))) > jm_getLastWidth_0(DisplayInfoSingleton__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) {
+        jm_reverse_0(this_v);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_accelerate_0(this_v);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_drop_0(this_v);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    if ((((HorizontalManeuverAI__uget_currentRelativeAngle(this_v) == 0ll) ? 1ll : 0ll) != 0ll)) {
+        l_x = ji((l_x + HorizontalManeuverAI__uget_currentSpeed(this_v)));
+    } else if ((((HorizontalManeuverAI__uget_currentRelativeAngle(this_v) == 180ll) ? 1ll : 0ll) != 0ll)) {
+        l_x = ji((l_x - HorizontalManeuverAI__uget_currentSpeed(this_v)));
+    }
+    jm_setPosition_3__hIII(l_ownerLayerInterface, l_x, jm_getYP_0(l_ownerLayerInterface), jm_getZP_0(l_ownerLayerInterface));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((HorizontalManeuverAI__uget_currentRelativeAngle(this_v) == 0ll) ? 1ll : 0ll) != 0ll)) {
+        BasicAI__m_processKeyAI_1__hI(this_v, Canvas__sget_KEY_NUM0());
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    } else if ((((HorizontalManeuverAI__uget_currentRelativeAngle(this_v) == 180ll) ? 1ll : 0ll) != 0ll)) {
+        BasicAI__m_processKeyAI_1__hI(this_v, Canvas__sget_KEY_POUND());
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+def HorizontalManeuverAI__m_reverse_0(this_v) {
+    if ((((HorizontalManeuverAI__uget_currentRelativeAngle(this_v) == 180ll) ? 1ll : 0ll) != 0ll)) {
+        HorizontalManeuverAI__uset_currentRelativeAngle(this_v, 0ll);
+    } else if ((((HorizontalManeuverAI__uget_currentRelativeAngle(this_v) == 0ll) ? 1ll : 0ll) != 0ll)) {
+        HorizontalManeuverAI__uset_currentRelativeAngle(this_v, 180ll);
+    }
+    0ll;
+}
+def HorizontalManeuverAI__m_accelerate_0(this_v) {
+    if ((((HorizontalManeuverAI__uget_currentSpeed(this_v) < 20ll) ? 1ll : 0ll) != 0ll)) {
+        HorizontalManeuverAI__uset_currentSpeed(this_v, ji((HorizontalManeuverAI__uget_currentSpeed(this_v) + 1ll)));
+    }
+    0ll;
+}
+def HorizontalManeuverAI__m_drop_0(this_v) {
+    var l_ownerLayerInterface = jm_getOwnerLayerInterface_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_y = jm_getYP_0(l_ownerLayerInterface);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    if ((((ji((jm_getY2_0(l_ownerLayerInterface) + jm_getHeight_0(l_ownerLayerInterface))) > jm_getLastHeight_0(DisplayInfoSingleton__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) {
+        l_y = 0ll;
+    } else {
+        l_y = ji((l_y + ji((jm_getHeight_0(l_ownerLayerInterface) + 1ll))));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    jm_setPosition_3__hIII(l_ownerLayerInterface, jm_getXP_0(l_ownerLayerInterface), l_y, jm_getZP_0(l_ownerLayerInterface));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+

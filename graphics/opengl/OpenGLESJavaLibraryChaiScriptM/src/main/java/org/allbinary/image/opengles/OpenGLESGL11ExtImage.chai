@@ -1,0 +1,142 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.image.opengles
+// jclass OpenGLESGL11ExtImage extends OpenGLESImage
+// jfield OpenGLESGL11ExtImage logUtil a rectangle
+global OpenGLESGL11ExtImage__sinit = 0ll;
+def OpenGLESGL11ExtImage__clinit() {
+    if ((OpenGLESGL11ExtImage__sinit != 0ll)) {
+        return 0ll;
+    }
+    OpenGLESGL11ExtImage__sinit = 1ll;
+    OpenGLESImage__clinit();
+    0ll;
+}
+def OpenGLESGL11ExtImage__initFields(this_v) {
+    OpenGLESGL11ExtImage__uset_logUtil(this_v, LogUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def OpenGLESGL11ExtImage__init_3(this_v, p_image, p_bitmapFactory, p_textureFactory) {
+    var l_image = p_image;
+    var l_bitmapFactory = p_bitmapFactory;
+    var l_textureFactory = p_textureFactory;
+    OpenGLESImage__init_3(this_v, l_image, l_bitmapFactory, l_textureFactory);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    OpenGLESGL11ExtImage__initFields(this_v);
+    jm_onDisplayChangeEvent_1__hU(this_v, jgetf_displayChangeEvent(DisplayInfoSingleton__s_getInstance_0()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    OpenGLESGL11ExtImage__uset_rectangle(this_v, jr_arrayOfL([0ll, jm_getHeight_0(this_v), jm_getWidth_0(this_v), ji((0ll - jm_getHeight_0(this_v)))]));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def OpenGLESGL11ExtImage__new_3(p_image, p_bitmapFactory, p_textureFactory) {
+    OpenGLESGL11ExtImage__clinit();
+    var this_v = jnew(jcid_OpenGLESGL11ExtImage, jsize_OpenGLESGL11ExtImage);
+    OpenGLESGL11ExtImage__init_3(this_v, p_image, p_bitmapFactory, p_textureFactory);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def OpenGLESGL11ExtImage__m_onDisplayChangeEvent_1__pO(this_v, p_displayChangeEvent) {
+    var l_displayChangeEvent = p_displayChangeEvent;
+    while (true) {
+        jm_putF_3__hSOS(OpenGLESGL11ExtImage__uget_logUtil(this_v), jgetf_START(OpenGLESGL11ExtImage__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_6f0d074cc9ee7961")));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        OpenGLESGL11ExtImage__uset_a(this_v, ji((jm_getLastHeight_0(DisplayInfoSingleton__s_getInstance_0()) - jm_getHeight_0(this_v))));
+        if ((jexc != 0ll)) {
+            break;
+        }
+        break;
+    }
+    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+        var l_e = jexc;
+        jexc = 0ll;
+        jm_put_4__hSOSU(OpenGLESGL11ExtImage__uget_logUtil(this_v), jgetf_EXCEPTION(OpenGLESGL11ExtImage__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_6f0d074cc9ee7961")), l_e);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def OpenGLESGL11ExtImage__m_set_1__pO(this_v, p_gl) {
+    var l_gl = p_gl;
+    jm_onDisplayChangeEvent_1__hU(this_v, jgetf_displayChangeEvent(DisplayInfoSingleton__s_getInstance_0()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_gl11 = l_gl;
+    if ((OpenGLESImage__m_initTexture_1__hO(this_v, l_gl11) != 0ll)) {
+        jm_load_6__hOIIOIZ(OpenGLESGL11ExtImage__uget_textureFactory(this_v), l_gl11, GL10__sget_GL_TEXTURE_2D(), 0ll, this_v, 0ll, 1ll);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_glTexParameteriv_4__hIIAI(l_gl11, GL10__sget_GL_TEXTURE_2D(), GL11Ext__sget_GL_TEXTURE_CROP_RECT_OES(), OpenGLESGL11ExtImage__uget_rectangle(this_v), 0ll);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_glDisable_1__hI(l_gl11, GL10__sget_GL_TEXTURE_2D());
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_logError_2__hOO(OpenGLLogUtil__s_getInstance_0(), l_gl11, this_v);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+def OpenGLESGL11ExtImage__m_draw_4__pOIII(this_v, p_gl, p_x, p_y, p_z) {
+    var l_gl = p_gl;
+    var l_x = p_x;
+    var l_y = p_y;
+    var l_z = p_z;
+    jm_glEnable_1__hI(l_gl, GL10__sget_GL_TEXTURE_2D());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_glBindTexture_2__hII(l_gl, GL10__sget_GL_TEXTURE_2D(), jgetf_textureID(OpenGLESGL11ExtImage__uget_openGLESImageProperties(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    var l_gl11Ext = l_gl;
+    jm_glDrawTexfOES_5__hDDDDD(l_gl11Ext, jr_f32(l_x), jr_f32((ji((OpenGLESGL11ExtImage__uget_a(this_v) - l_y)))), jr_f32(l_z), jr_f32(jm_getWidth_0(this_v)), jr_f32(jm_getHeight_0(this_v)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    jm_glDisable_1__hI(l_gl, GL10__sget_GL_TEXTURE_2D());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_6f0d074cc9ee7961"] = [111, 110, 82, 101, 115, 105, 122, 101];
+

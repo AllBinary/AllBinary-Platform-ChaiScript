@@ -1,0 +1,124 @@
+//
+// *
+// * AllBinary Open License Version 1
+// * Copyright (c) 2011 AllBinary
+// * 
+// * By agreeing to this license you and any business entity you represent are
+// * legally bound to the AllBinary Open License Version 1 legal agreement.
+// * 
+// * You may obtain the AllBinary Open License Version 1 legal agreement from
+// * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+// * 
+// * Created By: Travis Berthelot
+// *  
+// 
+// Generated Code Do Not Modify
+// jpackage org.allbinary.game.ag.layer.hud.basic.time
+// jclass HudTimer extends Object
+// jfield HudTimer startTime hundredthTime maxTime modifier hundrethsString totalDigits primitiveLongUtil MAX gameTickTimeDelayHelper
+global HudTimer__sinit = 0ll;
+def HudTimer__clinit() {
+    if ((HudTimer__sinit != 0ll)) {
+        return 0ll;
+    }
+    HudTimer__sinit = 1ll;
+    Object__clinit();
+    0ll;
+}
+def HudTimer__initFields(this_v) {
+    HudTimer__uset_startTime(this_v, ((0ll - 1ll)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    HudTimer__uset_hundrethsString(this_v, jgetf_ZERO(PrimitiveLongSingleton__s_getInstance_0()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    HudTimer__uset_totalDigits(this_v, 1ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    HudTimer__uset_MAX(this_v, jr_arrayOfL([76ll, 79ll, 76ll]));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    HudTimer__uset_gameTickTimeDelayHelper(this_v, GameTickTimeDelayHelperFactory__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def HudTimer__init_1(this_v, p_maxTime) {
+    var l_maxTime = p_maxTime;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    HudTimer__initFields(this_v);
+    HudTimer__uset_primitiveLongUtil(this_v, PrimitiveLongUtil__s_createPowerOfTen_1__hI(l_maxTime));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    HudTimer__uset_maxTime(this_v, l_maxTime);
+    0ll;
+}
+def HudTimer__new_1(p_maxTime) {
+    HudTimer__clinit();
+    var this_v = jnew(jcid_HudTimer, jsize_HudTimer);
+    HudTimer__init_1(this_v, p_maxTime);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def HudTimer__m_start_0(this_v) {
+    HudTimer__uset_hundredthTime(this_v, 0ll);
+    HudTimer__uset_startTime(this_v, jgetf_startTime(HudTimer__uget_gameTickTimeDelayHelper(this_v)));
+    0ll;
+}
+def HudTimer__m_get_0(this_v) {
+    return HudTimer__uget_hundredthTime(this_v);
+    0ll;
+}
+def HudTimer__m_update_0(this_v) {
+    var l_lastLowerTime = HudTimer__uget_hundredthTime(this_v);
+    var l_currentTime = (jlsub((jladd(HudTimer__uget_modifier(this_v), jgetf_startTime(HudTimer__uget_gameTickTimeDelayHelper(this_v)))), HudTimer__uget_startTime(this_v)));
+    if ((((l_currentTime < 0ll) ? 1ll : 0ll) != 0ll)) {
+        l_currentTime = 0ll;
+    }
+    HudTimer__uset_hundredthTime(this_v, jldiv(l_currentTime, 100ll));
+    if ((((HudTimer__uget_hundredthTime(this_v) >= HudTimer__uget_maxTime(this_v)) ? 1ll : 0ll) != 0ll)) {
+        if ((((HudTimer__uget_startTime(this_v) > 0ll) ? 1ll : 0ll) != 0ll)) {
+            HudTimer__uset_hundrethsString(this_v, HudTimer__uget_MAX(this_v));
+        }
+    } else if ((((l_lastLowerTime != HudTimer__uget_hundredthTime(this_v)) ? 1ll : 0ll) != 0ll)) {
+        HudTimer__uset_hundrethsString(this_v, jm_getCharArray_1__hI(HudTimer__uget_primitiveLongUtil(this_v), ji(HudTimer__uget_hundredthTime(this_v))));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        HudTimer__uset_totalDigits(this_v, jm_getCurrentTotalDigits_0(HudTimer__uget_primitiveLongUtil(this_v)));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    }
+    0ll;
+}
+def HudTimer__m_reduce_1__pI(this_v, p_value) {
+    var l_value = p_value;
+    HudTimer__uset_modifier(this_v, jlsub(HudTimer__uget_modifier(this_v), l_value));
+    0ll;
+}
+def HudTimer__m_add_1__pI(this_v, p_value) {
+    var l_value = p_value;
+    HudTimer__uset_modifier(this_v, jladd(HudTimer__uget_modifier(this_v), l_value));
+    0ll;
+}
+def HudTimer__m_getTimeChars_0(this_v) {
+    return HudTimer__uget_hundrethsString(this_v);
+    0ll;
+}
+def HudTimer__m_getCurrentTotalDigits_0(this_v) {
+    return HudTimer__uget_totalDigits(this_v);
+    0ll;
+}
+
