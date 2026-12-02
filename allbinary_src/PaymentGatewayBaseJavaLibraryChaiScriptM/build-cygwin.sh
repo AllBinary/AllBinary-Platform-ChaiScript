@@ -10,7 +10,10 @@
 # host allbinary_chai_check (a chaiscript::ChaiScript engine with the runtime's jx_ natives) parses the whole program (a
 # syntax error stops it before anything runs; the error line is mapped back to its file) and runs it: the runtime setup,
 # the String literals and every static initializer, then "ChaiScript program initialized". A ChaiScript error (an unknown
-# function, a wrong argument count or type ...) or the time limit fails the module.
+# function, a wrong argument count or type ...) or the time limit fails the module. An exception a static initializer
+# leaves is reported ("ChaiScript static initializer X__clinit left exception ...", every such line is printed) and reset,
+# not fatal (Tier 3, as Hare and GNU Awk); the run must end with "ChaiScript static initializers run: N (K left an
+# exception)", else the module fails.
 # This project's sources are written to <output>/src.
 # Arguments: source_dir output_dir object_dir dependency_dir runtime_dir compiler "flags" artifactId fail_on_error
 # compiler: the host's C++ source allbinary_chai_check.cpp (build_host.sh next to it builds the host once into a cache
@@ -139,13 +142,15 @@ errors=$((errors + findings))
 # literals and every static initializer (a ChaiScript error exits 1, the time limit 2)
 output="$(timeout $((run_seconds + 30)) "$host" jprogram.chai "$run_seconds" < /dev/null 2>&1)"
 status=$?
-echo "$output" | head -60
+# Every reset static initializer exception line, then the first 60 other lines
+echo "$output" | grep "^ChaiScript static initializer .* left exception "
+echo "$output" | grep -v "^ChaiScript static initializer .* left exception " | head -60
 line="$(echo "$output" | grep '^ChaiScript error' | grep -o -E '[0-9]+, [0-9]+\)' | head -1 | sed -E 's/^([0-9]+),.*/\1/')"
 if [ -n "$line" ]; then
     echo "ChaiScript error in: $(head -n "$line" jprogram.chai | grep '^// jfile ' | tail -1 | sed 's|^// jfile ||') (program line $line)"
     sed -n "${line}p" jprogram.chai | cut -c1-300
 fi
-if [ "$status" != "0" ] || ! echo "$output" | grep -q "^ChaiScript program initialized"; then
+if [ "$status" != "0" ] || ! echo "$output" | grep -q "^ChaiScript static initializers run: " || ! echo "$output" | grep -q "^ChaiScript program initialized"; then
     errors=$((errors + 1))
 fi
 if [ "$errors" = "0" ]; then
