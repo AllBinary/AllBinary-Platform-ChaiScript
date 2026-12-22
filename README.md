@@ -26,3 +26,10 @@ Travis Berthelot travisberthelot@allbinary.com
 ## Instructions
 
 Use the instructions from https://github.com/AllBinary/AllBinary-Platform
+
+<!-- polyglot-cards -->
+## Language Honors
+
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/JasonTurner_ChaiScript.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/JasonTurner_ChaiScript.png" width="310" alt="Jason Turner — ChaiScript"></a>
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/JonathanTurner_ChaiScript.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/JonathanTurner_ChaiScript.png" width="310" alt="Jonathan Turner — ChaiScript"></a>
+<!-- /polyglot-cards -->
