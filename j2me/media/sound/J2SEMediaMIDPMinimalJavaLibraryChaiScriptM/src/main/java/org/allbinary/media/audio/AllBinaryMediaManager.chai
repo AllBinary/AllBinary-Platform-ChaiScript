@@ -16,6 +16,16 @@
 // jpackage org.allbinary.media.audio
 // jclass AllBinaryMediaManager extends Object
 global AllBinaryMediaManager__sinit = 0ll;
+global AllBinaryMediaManager__sv_CLASS_LOCK_OBJECT = 0ll;
+def AllBinaryMediaManager__sget_CLASS_LOCK_OBJECT() {
+    AllBinaryMediaManager__clinit();
+    AllBinaryMediaManager__sv_CLASS_LOCK_OBJECT;
+}
+def AllBinaryMediaManager__sset_CLASS_LOCK_OBJECT(v) {
+    AllBinaryMediaManager__clinit();
+    AllBinaryMediaManager__sv_CLASS_LOCK_OBJECT = v;
+    v;
+}
 global AllBinaryMediaManager__sv_THIS = 0ll;
 def AllBinaryMediaManager__sget_THIS() {
     AllBinaryMediaManager__clinit();
@@ -42,8 +52,9 @@ def AllBinaryMediaManager__clinit() {
     }
     AllBinaryMediaManager__sinit = 1ll;
     Object__clinit();
-    AllBinaryMediaManager__sv_THIS = jr_str(jr_lit("jls_5754207a68de9cb3"));
-    AllBinaryMediaManager__sv_CREATE_PLAYER = jr_str(jr_lit("jls_ddeabf4d307a47a1"));
+    AllBinaryMediaManager__sv_CLASS_LOCK_OBJECT = SynchObject__new_0();
+    AllBinaryMediaManager__sv_THIS = jr_str(jr_lit("jls_65_108_108_66_105_110_97_114_121_77_101_100_105_97_77_97_110_97_103_101_114_80_67"));
+    AllBinaryMediaManager__sv_CREATE_PLAYER = jr_str(jr_lit("jls_99_114_101_97_116_101_80_108_97_121_101_114"));
     0ll;
 }
 def AllBinaryMediaManager__initFields(this_v) {
@@ -68,7 +79,7 @@ def AllBinaryMediaManager__new_0() {
 }
 def AllBinaryMediaManager__s_isMuted_0() {
     AllBinaryMediaManager__clinit();
-    return 0ll;
+        return 0ll;
     0ll;
 }
 def AllBinaryMediaManager__s_setMuted_1__pZ(p_aMuted) {
@@ -78,102 +89,106 @@ def AllBinaryMediaManager__s_setMuted_1__pZ(p_aMuted) {
 }
 def AllBinaryMediaManager__s_update_0() {
     AllBinaryMediaManager__clinit();
-    return 1ll;
+        return 1ll;
     0ll;
 }
 def AllBinaryMediaManager__s_init_1__pO(p_soundsFactoryInterface) {
     AllBinaryMediaManager__clinit();
     var l_soundsFactoryInterface = p_soundsFactoryInterface;
-    var l_logUtil = LogUtil__s_getInstance_0();
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    var l_commonString = CommonStrings__s_getInstance_0();
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    jm_putF_3__hSSS(l_logUtil, jgetf_START(l_commonString), AllBinaryMediaManager__sget_THIS(), jgetf_INIT(l_commonString));
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    jm_addNormalPortion_2__hIS(ProgressCanvasFactory__s_getInstance_0(), 50ll, jr_str(jr_lit("jls_3621519a98122eba")));
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    jm_init_0(Sounds__new_1(l_soundsFactoryInterface));
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
+        var l_logUtil = LogUtil__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        var l_commonString = CommonStrings__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_putF_3__hSSS(l_logUtil, jgetf_START(l_commonString), AllBinaryMediaManager__sget_THIS(), jgetf_INIT(l_commonString));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_addNormalPortion_2__hIS(ProgressCanvasFactory__s_getInstance_0(), 50ll, jr_str(jr_lit("jls_77_101_100_105_97_32_77_97_110_97_103_101_114")));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_init_0(Sounds__new_1(l_soundsFactoryInterface));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
     0ll;
 }
 def AllBinaryMediaManager__s_shutdown_1__pO(p_soundsFactoryInterface) {
     AllBinaryMediaManager__clinit();
     var l_soundsFactoryInterface = p_soundsFactoryInterface;
-    jm_stopAll_0(Sounds__new_1(l_soundsFactoryInterface));
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    jm_closeAll_0(Sounds__new_1(l_soundsFactoryInterface));
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    jm_gc_0(TsUtil__s_getInstance_0());
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
+        jm_stopAll_0(Sounds__new_1(l_soundsFactoryInterface));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_closeAll_0(Sounds__new_1(l_soundsFactoryInterface));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_gc_0(TsUtil__s_getInstance_0());
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
     0ll;
 }
 def AllBinaryMediaManager__s_createPlayer_1__pS(p_resource) {
     AllBinaryMediaManager__clinit();
     var l_resource = p_resource;
-    if ((jm_startsWith_1__hS(l_resource, Manager__sget_TONE_DEVICE_LOCATOR()) != 0ll)) {
-        return AllBinaryMediaManager__s_createPlayerFromInputStream_2__hOS(ByteArrayInputStream__new_1(jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0())), jm_getName_0(jgetf_MIME_AUDIO_TONE(AudioContentTypeDataFactory__s_getInstance_0())));
-    } else if ((jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_SOUND(GameFeatureFactory__s_getInstance_0())) != 0ll)) {
-        while (true) {
-            var l_inputStream = jm_getResourceAsStream_1__hS(ResourceUtil__s_getInstance_0(), l_resource);
-            if ((jexc != 0ll)) {
+        if ((((((((((l_resource != 0ll) ? 1ll : 0ll) != 0ll) && (((Manager__sget_TONE_DEVICE_LOCATOR() != 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jm_startsWith_1__hS(l_resource, Manager__sget_TONE_DEVICE_LOCATOR()) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            return AllBinaryMediaManager__s_createPlayerFromInputStream_2__hOS(ByteArrayInputStream__new_1(jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0())), jm_getName_0(jgetf_MIME_AUDIO_TONE(AudioContentTypeDataFactory__s_getInstance_0())));
+        } else if ((jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_SOUND(GameFeatureFactory__s_getInstance_0())) != 0ll)) {
+            while (true) {
+                var l_inputStream = jm_getResourceAsStream_1__hS(ResourceUtil__s_getInstance_0(), l_resource);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                var l_bufferedInputStream = BufferedInputStream__new_1(l_inputStream);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                var jret_N87398 = PCClipWavPlayer__new_1(l_bufferedInputStream);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                return jret_N87398;
                 break;
             }
-            var l_bufferedInputStream = BufferedInputStream__new_1(l_inputStream);
-            if ((jexc != 0ll)) {
-                break;
+            if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+                var l_e = jexc;
+                jexc = 0ll;
+                var l_logUtil = LogUtil__s_getInstance_0();
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
+                var l_commonString = CommonStrings__s_getInstance_0();
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
+                jm_put_4__hSSSU(l_logUtil, jgetf_EXCEPTION(l_commonString), AllBinaryMediaManager__sget_THIS(), AllBinaryMediaManager__uget_CREATE_PLAYER(0ll), l_e);
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
+                return NoPlayer__sget_NO_PLAYER();
             }
-            return PCClipWavPlayer__new_1(l_bufferedInputStream);
-            break;
-        }
-        if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
-            var l_e = jexc;
-            jexc = 0ll;
-            var l_logUtil = LogUtil__s_getInstance_0();
-            if ((jexc != 0ll)) {
-                return 0ll;
-            }
-            var l_commonString = CommonStrings__s_getInstance_0();
-            if ((jexc != 0ll)) {
-                return 0ll;
-            }
-            jm_put_4__hSSSU(l_logUtil, jgetf_EXCEPTION(l_commonString), AllBinaryMediaManager__sget_THIS(), AllBinaryMediaManager__uget_CREATE_PLAYER(0ll), l_e);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else {
             return NoPlayer__sget_NO_PLAYER();
         }
-        if ((jexc != 0ll)) {
-            return 0ll;
-        }
-    } else {
-        return NoPlayer__sget_NO_PLAYER();
-    }
     0ll;
 }
 def AllBinaryMediaManager__s_createPlayerFromInputStream_2__pOS(p_stream, p_type) {
     AllBinaryMediaManager__clinit();
     var l_stream = p_stream;
     var l_type = p_type;
-    jthrow(MediaException__new_1(jr_str(jr_lit("jls_4b06de761085c947"))));
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
+        jthrow(MediaException__new_1(jr_str(jr_lit("jls_78_111_32_73_109_112_108"))));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
     0ll;
 }
 def AllBinaryMediaManager__s_playTone_3__pIII(p_frequency, p_time, p_volume) {
@@ -181,20 +196,22 @@ def AllBinaryMediaManager__s_playTone_3__pIII(p_frequency, p_time, p_volume) {
     var l_frequency = p_frequency;
     var l_time = p_time;
     var l_volume = p_volume;
-    jthrow(MediaException__new_1(jr_str(jr_lit("jls_4b06de761085c947"))));
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
+        if (true) {
+            jthrow(MediaException__new_1(jr_str(jr_lit("jls_78_111_32_73_109_112_108"))));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
     0ll;
 }
 def AllBinaryMediaManager__s_isInitialized_0() {
     AllBinaryMediaManager__clinit();
-    return 1ll;
+        return 1ll;
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
-jlsc["jls_5754207a68de9cb3"] = [65, 108, 108, 66, 105, 110, 97, 114, 121, 77, 101, 100, 105, 97, 77, 97, 110, 97, 103, 101, 114, 80, 67];
-jlsc["jls_ddeabf4d307a47a1"] = [99, 114, 101, 97, 116, 101, 80, 108, 97, 121, 101, 114];
-jlsc["jls_3621519a98122eba"] = [77, 101, 100, 105, 97, 32, 77, 97, 110, 97, 103, 101, 114];
-jlsc["jls_4b06de761085c947"] = [78, 111, 32, 73, 109, 112, 108];
+jlsc["jls_65_108_108_66_105_110_97_114_121_77_101_100_105_97_77_97_110_97_103_101_114_80_67"] = [65, 108, 108, 66, 105, 110, 97, 114, 121, 77, 101, 100, 105, 97, 77, 97, 110, 97, 103, 101, 114, 80, 67];
+jlsc["jls_99_114_101_97_116_101_80_108_97_121_101_114"] = [99, 114, 101, 97, 116, 101, 80, 108, 97, 121, 101, 114];
+jlsc["jls_77_101_100_105_97_32_77_97_110_97_103_101_114"] = [77, 101, 100, 105, 97, 32, 77, 97, 110, 97, 103, 101, 114];
+jlsc["jls_78_111_32_73_109_112_108"] = [78, 111, 32, 73, 109, 112, 108];
 

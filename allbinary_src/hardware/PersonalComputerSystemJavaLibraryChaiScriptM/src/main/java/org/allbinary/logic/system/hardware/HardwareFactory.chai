@@ -40,7 +40,7 @@ def HardwareFactory__initFields(this_v) {
 }
 def HardwareFactory__s_getInstance_0() {
     HardwareFactory__clinit();
-    return HardwareFactory__sget_instance();
+        return HardwareFactory__sget_instance();
     0ll;
 }
 def HardwareFactory__init_0(this_v) {
@@ -63,35 +63,43 @@ def HardwareFactory__new_0() {
 def HardwareFactory__s_getInstance_1__pO(p_os) {
     HardwareFactory__clinit();
     var l_os = p_os;
-    while (true) {
-        var l_operatingSystems = OperatingSystems__s_getInstance_0();
-        if ((jexc != 0ll)) {
+        while (true) {
+            var l_operatingSystems = OperatingSystems__s_getInstance_0();
+            if ((jexc != 0ll)) {
+                break;
+            }
+            if ((((jm_compareTo_1__hS__qString(jm_getName_0(l_os), jgetf_LINUX(l_operatingSystems)) == 0ll) ? 1ll : 0ll) != 0ll)) {
+                var jret_N68407 = LinuxHardware__new_0();
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                return jret_N68407;
+            } else if ((((jm_indexOf_1__hS__qString(jm_getName_0(l_os), jgetf_WINDOWS(l_operatingSystems)) >= 0ll) ? 1ll : 0ll) != 0ll)) {
+                var jret_N68371 = WindowsHardware__new_0();
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                return jret_N68371;
+            }
+            jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_78_111_32_72_97_114_100_119_97_114_101_32_73_109_112_32_102_111_114_58_32")), jm_getName_0(l_os))));
+            if ((jexc != 0ll)) {
+                break;
+            }
             break;
         }
-        if ((((jm_compareTo_1__hS(jm_getName_0(l_os), jgetf_LINUX(l_operatingSystems)) == 0ll) ? 1ll : 0ll) != 0ll)) {
-            return LinuxHardware__new_0();
-        } else if ((((jm_indexOf_1__hS(jm_getName_0(l_os), jgetf_WINDOWS(l_operatingSystems)) >= 0ll) ? 1ll : 0ll) != 0ll)) {
-            return WindowsHardware__new_0();
+        if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+            var l_e = jexc;
+            jexc = 0ll;
+            jthrow(l_e);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
         }
-        jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_fb05a5cd33138504")), jm_getName_0(l_os))));
-        if ((jexc != 0ll)) {
-            break;
-        }
-        break;
-    }
-    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
-        var l_e = jexc;
-        jexc = 0ll;
-        jthrow(l_e);
         if ((jexc != 0ll)) {
             return 0ll;
         }
-    }
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
-jlsc["jls_fb05a5cd33138504"] = [78, 111, 32, 72, 97, 114, 100, 119, 97, 114, 101, 32, 73, 109, 112, 32, 102, 111, 114, 58, 32];
+jlsc["jls_78_111_32_72_97_114_100_119_97_114_101_32_73_109_112_32_102_111_114_58_32"] = [78, 111, 32, 72, 97, 114, 100, 119, 97, 114, 101, 32, 73, 109, 112, 32, 102, 111, 114, 58, 32];
 

@@ -63,7 +63,7 @@ def FormInputProcessor__init_1(this_v, p_allBinaryGameCanvas) {
         return 0ll;
     }
     FormInputProcessor__initFields(this_v);
-    FormInputProcessor__uset_allBinaryGameCanvas(this_v, l_allBinaryGameCanvas);
+        FormInputProcessor__uset_allBinaryGameCanvas(this_v, l_allBinaryGameCanvas);
     0ll;
 }
 def FormInputProcessor__new_1(p_allBinaryGameCanvas) {
@@ -78,83 +78,83 @@ def FormInputProcessor__new_1(p_allBinaryGameCanvas) {
 def FormInputProcessor__m_keyPressedByDevice_2__pII(this_v, p_keyCode, p_deviceId) {
     var l_keyCode = p_keyCode;
     var l_deviceId = p_deviceId;
-    while (true) {
-        PreLogUtil__s_put_3__hSOU(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hU(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jgetf_KEY_CODE_LABEL(FormInputProcessor__uget_inputFactory(this_v))), l_keyCode), jgetf_SPACE(CommonSeps__s_getInstance_0())), jgetf_DEVICE_ID_LABEL(FormInputProcessor__uget_inputFactory(this_v))), l_deviceId)), this_v, jgetf_KEY_PRESSED(FormInputProcessor__uget_gameInputStrings(this_v)));
-        if ((jexc != 0ll)) {
+        while (true) {
+            PreLogUtil__s_put_3__hSOU(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jgetf_KEY_CODE_LABEL(FormInputProcessor__uget_inputFactory(this_v))), l_keyCode), jgetf_SPACE(CommonSeps__s_getInstance_0())), jgetf_DEVICE_ID_LABEL(FormInputProcessor__uget_inputFactory(this_v))), l_deviceId)), this_v, jgetf_KEY_PRESSED(FormInputProcessor__uget_gameInputStrings(this_v)));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_input = jm_getInstanceById_1__hI(FormInputProcessor__uget_inputFactory(this_v), l_keyCode);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_gameKeyEvent = jm_getInstanceForInput_2__hOO(FormInputProcessor__uget_gameKeyEventFactory(this_v), FormInputProcessor__uget_allBinaryGameCanvas(this_v), l_input);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_fireEventForGameKeyEvent_1__hO(FormInputProcessor__uget_downKeyEventHandler(this_v), l_gameKeyEvent);
+            if ((jexc != 0ll)) {
+                break;
+            }
             break;
         }
-        var l_input = jm_getInstanceById_1__hI(FormInputProcessor__uget_inputFactory(this_v), l_keyCode);
-        if ((jexc != 0ll)) {
-            break;
+        if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+            var l_e = jexc;
+            jexc = 0ll;
+            jm_put_4__hSOSU(FormInputProcessor__uget_logUtil(this_v), jgetf_EXCEPTION(FormInputProcessor__uget_commonStrings(this_v)), this_v, jgetf_ADD_KEY_EVENT(FormInputProcessor__uget_gameInputStrings(this_v)), l_e);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
         }
-        var l_gameKeyEvent = jm_getInstanceForInput_2__hOO(FormInputProcessor__uget_gameKeyEventFactory(this_v), FormInputProcessor__uget_allBinaryGameCanvas(this_v), l_input);
-        if ((jexc != 0ll)) {
-            break;
-        }
-        jm_fireEventForGameKeyEvent_1__hO(FormInputProcessor__uget_downKeyEventHandler(this_v), l_gameKeyEvent);
-        if ((jexc != 0ll)) {
-            break;
-        }
-        break;
-    }
-    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
-        var l_e = jexc;
-        jexc = 0ll;
-        jm_put_4__hSOSU(FormInputProcessor__uget_logUtil(this_v), jgetf_EXCEPTION(FormInputProcessor__uget_commonStrings(this_v)), this_v, jgetf_ADD_KEY_EVENT(FormInputProcessor__uget_gameInputStrings(this_v)), l_e);
         if ((jexc != 0ll)) {
             return 0ll;
         }
-    }
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
     0ll;
 }
 def FormInputProcessor__m_keyReleasedByDevice_3__pOII(this_v, p_canvas, p_keyCode, p_deviceId) {
     var l_canvas = p_canvas;
     var l_keyCode = p_keyCode;
     var l_deviceId = p_deviceId;
-    while (true) {
-        var l_input = jm_getInstanceById_1__hI(FormInputProcessor__uget_inputFactory(this_v), l_keyCode);
-        if ((jexc != 0ll)) {
+        while (true) {
+            var l_input = jm_getInstanceById_1__hI(FormInputProcessor__uget_inputFactory(this_v), l_keyCode);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            if ((jm_isEnter_1__hO(FormInputProcessor__uget_platformKeyFactory(this_v), l_input) != 0ll)) {
+                PreLogUtil__s_put_3__hSOU(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jgetf_KEY_CODE_LABEL(FormInputProcessor__uget_inputFactory(this_v))), l_keyCode), jgetf_SPACE(CommonSeps__s_getInstance_0())), jgetf_DEVICE_ID_LABEL(FormInputProcessor__uget_inputFactory(this_v))), l_deviceId)), this_v, jgetf_KEY_RELEASED(FormInputProcessor__uget_gameInputStrings(this_v)));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                var l_gameKey = jgetf_KEY_NUM0(GameKeyFactory__s_getInstance_0());
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                var l_gameKeyEventSourceInterface = l_canvas;
+                var l_gameKeyEvent = jm_getInstanceForInput_2__hOO(FormInputProcessor__uget_gameKeyEventFactory(this_v), l_gameKeyEventSourceInterface, l_gameKey);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_fireEvent_1__hO(FormInputProcessor__uget_upGameKeyEventHandler(this_v), l_gameKeyEvent);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_fireEvent_1__hO(jm_getInstanceForDevice_1__hI(FormInputProcessor__uget_upGameKeyEventHandler(this_v), l_deviceId), l_gameKeyEvent);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+            }
             break;
         }
-        if ((jm_isEnter_1__hO(FormInputProcessor__uget_platformKeyFactory(this_v), l_input) != 0ll)) {
-            PreLogUtil__s_put_3__hSOU(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hU(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jgetf_KEY_CODE_LABEL(FormInputProcessor__uget_inputFactory(this_v))), l_keyCode), jgetf_SPACE(CommonSeps__s_getInstance_0())), jgetf_DEVICE_ID_LABEL(FormInputProcessor__uget_inputFactory(this_v))), l_deviceId)), this_v, jgetf_KEY_RELEASED(FormInputProcessor__uget_gameInputStrings(this_v)));
+        if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+            var l_e = jexc;
+            jexc = 0ll;
+            jm_put_4__hSOSU(FormInputProcessor__uget_logUtil(this_v), jgetf_EXCEPTION(FormInputProcessor__uget_commonStrings(this_v)), this_v, jgetf_ADD_KEY_EVENT(FormInputProcessor__uget_gameInputStrings(this_v)), l_e);
             if ((jexc != 0ll)) {
-                break;
-            }
-            var l_gameKey = jgetf_KEY_NUM0(GameKeyFactory__s_getInstance_0());
-            if ((jexc != 0ll)) {
-                break;
-            }
-            var l_gameKeyEventSourceInterface = l_canvas;
-            var l_gameKeyEvent = jm_getInstanceForInput_2__hOO(FormInputProcessor__uget_gameKeyEventFactory(this_v), l_gameKeyEventSourceInterface, l_gameKey);
-            if ((jexc != 0ll)) {
-                break;
-            }
-            jm_fireEvent_1__hO(FormInputProcessor__uget_upGameKeyEventHandler(this_v), l_gameKeyEvent);
-            if ((jexc != 0ll)) {
-                break;
-            }
-            jm_fireEvent_1__hO(jm_getInstanceForDevice_1__hI(FormInputProcessor__uget_upGameKeyEventHandler(this_v), l_deviceId), l_gameKeyEvent);
-            if ((jexc != 0ll)) {
-                break;
+                return 0ll;
             }
         }
-        break;
-    }
-    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
-        var l_e = jexc;
-        jexc = 0ll;
-        jm_put_4__hSOSU(FormInputProcessor__uget_logUtil(this_v), jgetf_EXCEPTION(FormInputProcessor__uget_commonStrings(this_v)), this_v, jgetf_ADD_KEY_EVENT(FormInputProcessor__uget_gameInputStrings(this_v)), l_e);
         if ((jexc != 0ll)) {
             return 0ll;
         }
-    }
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
     0ll;
 }
 

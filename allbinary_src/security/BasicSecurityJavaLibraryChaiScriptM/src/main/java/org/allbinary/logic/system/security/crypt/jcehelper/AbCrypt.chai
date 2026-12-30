@@ -43,7 +43,7 @@ def AbCrypt__init_1(this_v, p_algorithm) {
         return 0ll;
     }
     AbCrypt__initFields(this_v);
-    AbCrypt__uset_algorithm(this_v, l_algorithm);
+        AbCrypt__uset_algorithm(this_v, l_algorithm);
     0ll;
 }
 def AbCrypt__new_1(p_algorithm) {
@@ -57,13 +57,50 @@ def AbCrypt__new_1(p_algorithm) {
 }
 def AbCrypt__m_init_1__pS(this_v, p_keyAsString) {
     var l_keyAsString = p_keyAsString;
-    var l_commonStrings = CommonStrings__s_getInstance_0();
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    while (true) {
+        var l_commonStrings = CommonStrings__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         while (true) {
-            Security__s_addProvider_1__hO(BouncyCastleProvider__new_0());
+            while (true) {
+                Security__s_addProvider_1__hO(BouncyCastleProvider__new_0());
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                break;
+            }
+            if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+                var l_e = jexc;
+                jexc = 0ll;
+                PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_INIT(l_commonStrings), l_e);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+            }
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_key = jm_getByteArray_1__hS(AbCrypt__uget_tsUtil(this_v), l_keyAsString);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_keySpec = jm_getInstance_2__hSA(KeySpecFactory__s_getInstance_0(), AbCrypt__uget_algorithm(this_v), l_key);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_keyFactory = SecretKeyFactory__s_getInstance_1__hS__qString(AbCrypt__uget_algorithm(this_v));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_secretKey = jm_generateSecret_1__hO(l_keyFactory, l_keySpec);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_cipher = Cipher__s_getInstance_1__hS__qString(AbCrypt__uget_algorithm(this_v));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            AbCrypt__uset_secretComposite(this_v, SecretComposite__new_3(l_secretKey, l_cipher, l_key));
             if ((jexc != 0ll)) {
                 break;
             }
@@ -72,97 +109,68 @@ def AbCrypt__m_init_1__pS(this_v, p_keyAsString) {
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_INIT(l_commonStrings), l_e);
+            PreLogUtil__s_putOE_4__hSOSU(jr_str(jr_lit("jls_105_110_105_116_32_70_97_105_108_101_100")), this_v, jgetf_INIT(l_commonStrings), l_e);
             if ((jexc != 0ll)) {
-                break;
+                return 0ll;
             }
         }
         if ((jexc != 0ll)) {
-            break;
-        }
-        var l_key = jm_getByteArray_1__hS(AbCrypt__uget_tsUtil(this_v), l_keyAsString);
-        if ((jexc != 0ll)) {
-            break;
-        }
-        var l_keySpec = jm_getInstance_2__hSA(KeySpecFactory__s_getInstance_0(), AbCrypt__uget_algorithm(this_v), l_key);
-        if ((jexc != 0ll)) {
-            break;
-        }
-        var l_keyFactory = SecretKeyFactory__s_getInstance_1__hS(AbCrypt__uget_algorithm(this_v));
-        if ((jexc != 0ll)) {
-            break;
-        }
-        var l_secretKey = jm_generateSecret_1__hO(l_keyFactory, l_keySpec);
-        if ((jexc != 0ll)) {
-            break;
-        }
-        var l_cipher = Cipher__s_getInstance_1__hS(AbCrypt__uget_algorithm(this_v));
-        if ((jexc != 0ll)) {
-            break;
-        }
-        AbCrypt__uset_secretComposite(this_v, SecretComposite__new_3(l_secretKey, l_cipher, l_key));
-        if ((jexc != 0ll)) {
-            break;
-        }
-        break;
-    }
-    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
-        var l_e = jexc;
-        jexc = 0ll;
-        PreLogUtil__s_putOE_4__hSOSU(jr_str(jr_lit("jls_37c08f585c17f5d1")), this_v, jgetf_INIT(l_commonStrings), l_e);
-        if ((jexc != 0ll)) {
             return 0ll;
         }
-    }
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
     0ll;
 }
 def AbCrypt__m_encrypt_1__pA(this_v, p_array) {
     var l_array = p_array;
-    while (true) {
-        return jm_encrypt_1__hA(AbCrypt__uget_secretComposite(this_v), l_array);
-        break;
-    }
-    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
-        var l_e = jexc;
-        jexc = 0ll;
-        PreLogUtil__s_putOE_4__hSOSU(jr_str(jr_lit("jls_dd73901c2fa68014")), this_v, jr_str(jr_lit("jls_a20a03fd57c26623")), l_e);
+        while (true) {
+            var jret_N68212 = jm_encrypt_1__hA(AbCrypt__uget_secretComposite(this_v), l_array);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            return jret_N68212;
+            break;
+        }
+        if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+            var l_e = jexc;
+            jexc = 0ll;
+            PreLogUtil__s_putOE_4__hSOSU(jr_str(jr_lit("jls_69_110_99_114_121_112_116_32_70_97_105_108_101_100")), this_v, jr_str(jr_lit("jls_101_110_99_114_121_112_116")), l_e);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            return jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0());
+        }
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        return jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0());
-    }
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
     0ll;
 }
 def AbCrypt__m_decrypt_1__pA(this_v, p_array) {
     var l_array = p_array;
-    while (true) {
-        return jm_decrypt_1__hA(AbCrypt__uget_secretComposite(this_v), l_array);
-        break;
-    }
-    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
-        var l_e = jexc;
-        jexc = 0ll;
-        PreLogUtil__s_putOE_4__hSOSU(jr_str(jr_lit("jls_22f660162dab4e66")), this_v, jr_str(jr_lit("jls_e7f5efc7fcc17f95")), l_e);
+        while (true) {
+            var jret_N68436 = jm_decrypt_1__hA(AbCrypt__uget_secretComposite(this_v), l_array);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            return jret_N68436;
+            break;
+        }
+        if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+            var l_e = jexc;
+            jexc = 0ll;
+            PreLogUtil__s_putOE_4__hSOSU(jr_str(jr_lit("jls_100_101_99_114_121_112_116_32_70_97_105_108_101_100")), this_v, jr_str(jr_lit("jls_100_101_99_114_121_112_116")), l_e);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            return jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0());
+        }
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        return jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0());
-    }
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
-jlsc["jls_37c08f585c17f5d1"] = [105, 110, 105, 116, 32, 70, 97, 105, 108, 101, 100];
-jlsc["jls_dd73901c2fa68014"] = [69, 110, 99, 114, 121, 112, 116, 32, 70, 97, 105, 108, 101, 100];
-jlsc["jls_a20a03fd57c26623"] = [101, 110, 99, 114, 121, 112, 116];
-jlsc["jls_22f660162dab4e66"] = [100, 101, 99, 114, 121, 112, 116, 32, 70, 97, 105, 108, 101, 100];
-jlsc["jls_e7f5efc7fcc17f95"] = [100, 101, 99, 114, 121, 112, 116];
+jlsc["jls_105_110_105_116_32_70_97_105_108_101_100"] = [105, 110, 105, 116, 32, 70, 97, 105, 108, 101, 100];
+jlsc["jls_69_110_99_114_121_112_116_32_70_97_105_108_101_100"] = [69, 110, 99, 114, 121, 112, 116, 32, 70, 97, 105, 108, 101, 100];
+jlsc["jls_101_110_99_114_121_112_116"] = [101, 110, 99, 114, 121, 112, 116];
+jlsc["jls_100_101_99_114_121_112_116_32_70_97_105_108_101_100"] = [100, 101, 99, 114, 121, 112, 116, 32, 70, 97, 105, 108, 101, 100];
+jlsc["jls_100_101_99_114_121_112_116"] = [100, 101, 99, 114, 121, 112, 116];
 

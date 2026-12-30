@@ -44,8 +44,8 @@ def StoreUriResolver__init_2(this_v, p_parentTransformInfoInterface, p_basicURIR
         return 0ll;
     }
     StoreUriResolver__initFields(this_v);
-    StoreUriResolver__uset_parentTransformInfoInterface(this_v, l_parentTransformInfoInterface);
-    StoreUriResolver__uset_basicURIResolver(this_v, l_basicURIResolver);
+        StoreUriResolver__uset_parentTransformInfoInterface(this_v, l_parentTransformInfoInterface);
+        StoreUriResolver__uset_basicURIResolver(this_v, l_basicURIResolver);
     0ll;
 }
 def StoreUriResolver__new_2(p_parentTransformInfoInterface, p_basicURIResolver) {
@@ -60,113 +60,121 @@ def StoreUriResolver__new_2(p_parentTransformInfoInterface, p_basicURIResolver) 
 def StoreUriResolver__m_resolve_2__pSS(this_v, p_href, p_base) {
     var l_href = p_href;
     var l_base = p_base;
-    while (true) {
-        var l_stringBuffer = StringMaker__new_0();
-        if ((jexc != 0ll)) {
+        while (true) {
+            var l_stringBuffer = StringMaker__new_0();
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_transformInfoHttpStoreInterface = StoreUriResolver__uget_parentTransformInfoInterface(this_v);
+            jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getMainPath_0()), jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0())), jm_getStoreName_0(l_transformInfoHttpStoreInterface)), jgetf_SEPARATOR(AbPathData__s_getInstance_0())), l_href);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_fileAbPath = AbFilePath__new_1(jm_toString_0(l_stringBuffer));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XMLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+                jm_delete_2__hII(l_stringBuffer, 0ll, jm_length_0(l_stringBuffer));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_append_1__hS(l_stringBuffer, jgetf_ATTEMPT(StoreUriResolver__uget_uriResolverStrings(this_v)));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_append_1__hS(l_stringBuffer, l_href);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_append_1__hS(l_stringBuffer, jgetf_BASE(StoreUriResolver__uget_uriResolverStrings(this_v)));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_append_1__hS(l_stringBuffer, l_base);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_append_1__hS(l_stringBuffer, jgetf_NEW_PATH(StoreUriResolver__uget_uriResolverStrings(this_v)));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_append_1__hS(l_stringBuffer, jm_toString_0(l_fileAbPath));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_append_1__hS(l_stringBuffer, jgetf_NOTE(StoreUriResolver__uget_uriResolverStrings(this_v)));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_append_1__hS(l_stringBuffer, jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_append_1__hS(l_stringBuffer, jgetf_URL_GLOBAL(StoreUriResolver__uget_uriResolverStrings(this_v)));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_append_1__hS(l_stringBuffer, jgetf_REQUIRED_EXTENSION(StoreUriResolver__uget_uriResolverStrings(this_v)));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_append_1__hS(l_stringBuffer, jm_getExtension_0(StoreUriResolver__uget_basicURIResolver(this_v)));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_putF_3__hSOS(StoreUriResolver__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_RESOLVE(StoreUriResolver__uget_uriResolverStrings(this_v)));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+            }
+            var jret_N71686 = StreamSource__new_1(jm_getInputStream_1__hO(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0()), jgetf_ENCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0())), l_fileAbPath));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            return jret_N71686;
             break;
         }
-        var l_transformInfoHttpStoreInterface = StoreUriResolver__uget_parentTransformInfoInterface(this_v);
-        jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getMainPath_0()), jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0())), jm_getStoreName_0(l_transformInfoHttpStoreInterface)), jgetf_SEPARATOR(AbPathData__s_getInstance_0())), l_href);
-        if ((jexc != 0ll)) {
-            break;
-        }
-        var l_fileAbPath = AbFilePath__new_1(jm_toString_0(l_stringBuffer));
-        if ((jexc != 0ll)) {
-            break;
-        }
-        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XMLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
-            jm_delete_2__hII(l_stringBuffer, 0ll, jm_length_0(l_stringBuffer));
+        if (((jexc != 0ll) && ((jr_catch(jcid_TransformerException)) != 0ll))) {
+            var l_e = jexc;
+            jexc = 0ll;
+            jthrow(l_e);
             if ((jexc != 0ll)) {
-                break;
+                return 0ll;
             }
-            jm_append_1__hS(l_stringBuffer, jgetf_ATTEMPT(StoreUriResolver__uget_uriResolverStrings(this_v)));
+        } else if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+            var l_e = jexc;
+            jexc = 0ll;
+            jthrow(TransformerException__new_1(l_e));
             if ((jexc != 0ll)) {
-                break;
-            }
-            jm_append_1__hS(l_stringBuffer, l_href);
-            if ((jexc != 0ll)) {
-                break;
-            }
-            jm_append_1__hS(l_stringBuffer, jgetf_BASE(StoreUriResolver__uget_uriResolverStrings(this_v)));
-            if ((jexc != 0ll)) {
-                break;
-            }
-            jm_append_1__hS(l_stringBuffer, l_base);
-            if ((jexc != 0ll)) {
-                break;
-            }
-            jm_append_1__hS(l_stringBuffer, jgetf_NEW_PATH(StoreUriResolver__uget_uriResolverStrings(this_v)));
-            if ((jexc != 0ll)) {
-                break;
-            }
-            jm_append_1__hS(l_stringBuffer, jm_toString_0(l_fileAbPath));
-            if ((jexc != 0ll)) {
-                break;
-            }
-            jm_append_1__hS(l_stringBuffer, jgetf_NOTE(StoreUriResolver__uget_uriResolverStrings(this_v)));
-            if ((jexc != 0ll)) {
-                break;
-            }
-            jm_append_1__hS(l_stringBuffer, jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()));
-            if ((jexc != 0ll)) {
-                break;
-            }
-            jm_append_1__hS(l_stringBuffer, jgetf_URL_GLOBAL(StoreUriResolver__uget_uriResolverStrings(this_v)));
-            if ((jexc != 0ll)) {
-                break;
-            }
-            jm_append_1__hS(l_stringBuffer, jgetf_REQUIRED_EXTENSION(StoreUriResolver__uget_uriResolverStrings(this_v)));
-            if ((jexc != 0ll)) {
-                break;
-            }
-            jm_append_1__hS(l_stringBuffer, jm_getExtension_0(StoreUriResolver__uget_basicURIResolver(this_v)));
-            if ((jexc != 0ll)) {
-                break;
-            }
-            jm_putF_3__hSOS(StoreUriResolver__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_RESOLVE(StoreUriResolver__uget_uriResolverStrings(this_v)));
-            if ((jexc != 0ll)) {
-                break;
+                return 0ll;
             }
         }
-        return StreamSource__new_1(jm_getInputStream_1__hO(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0()), jgetf_ENCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0())), l_fileAbPath));
-        break;
-    }
-    if (((jexc != 0ll) && ((jr_catch(jcid_TransformerException)) != 0ll))) {
-        var l_e = jexc;
-        jexc = 0ll;
-        jthrow(l_e);
         if ((jexc != 0ll)) {
             return 0ll;
         }
-    } else if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
-        var l_e = jexc;
-        jexc = 0ll;
-        jthrow(TransformerException__new_1(l_e));
-        if ((jexc != 0ll)) {
-            return 0ll;
-        }
-    }
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
     0ll;
 }
 def StoreUriResolver__m_toString_0(this_v) {
-    while (true) {
-        return jr_concat(jr_concat(URLGLOBALS__s_getMainPath_0(), jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0())), jr_str(jr_lit("jls_6ed4fb75008b47a1")));
-        break;
-    }
-    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
-        var l_e = jexc;
-        jexc = 0ll;
-        return jr_str(jr_lit("jls_cd5fabf8ee58681d"));
-    }
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
+        while (true) {
+            var jret_N71974 = jr_concat(jr_concat(URLGLOBALS__s_getMainPath_0(), jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0())), jr_str(jr_lit("jls_123_83_116_111_114_101_32_78_97_109_101_32_105_102_32_65_110_121_125_47_123_105_109_112_111_114_116_32_117_114_108_125")));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            return jret_N71974;
+            break;
+        }
+        if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+            var l_e = jexc;
+            jexc = 0ll;
+            return jr_str(jr_lit("jls_83_116_111_114_101_85_114_105_82_101_115_111_108_118_101_114_32_45_32_68_111_101_115_32_110_111_116_32_119_111_114_107_32_119_105_116_104_111_117_116_32_119_101_98_97_112_112_32_112_97_116_104_32_115_104_111_117_108_100_32_98_101_32_99_104_97_110_103_101_100"));
+        }
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
-jlsc["jls_6ed4fb75008b47a1"] = [123, 83, 116, 111, 114, 101, 32, 78, 97, 109, 101, 32, 105, 102, 32, 65, 110, 121, 125, 47, 123, 105, 109, 112, 111, 114, 116, 32, 117, 114, 108, 125];
-jlsc["jls_cd5fabf8ee58681d"] = [83, 116, 111, 114, 101, 85, 114, 105, 82, 101, 115, 111, 108, 118, 101, 114, 32, 45, 32, 68, 111, 101, 115, 32, 110, 111, 116, 32, 119, 111, 114, 107, 32, 119, 105, 116, 104, 111, 117, 116, 32, 119, 101, 98, 97, 112, 112, 32, 112, 97, 116, 104, 32, 115, 104, 111, 117, 108, 100, 32, 98, 101, 32, 99, 104, 97, 110, 103, 101, 100];
+jlsc["jls_123_83_116_111_114_101_32_78_97_109_101_32_105_102_32_65_110_121_125_47_123_105_109_112_111_114_116_32_117_114_108_125"] = [123, 83, 116, 111, 114, 101, 32, 78, 97, 109, 101, 32, 105, 102, 32, 65, 110, 121, 125, 47, 123, 105, 109, 112, 111, 114, 116, 32, 117, 114, 108, 125];
+jlsc["jls_83_116_111_114_101_85_114_105_82_101_115_111_108_118_101_114_32_45_32_68_111_101_115_32_110_111_116_32_119_111_114_107_32_119_105_116_104_111_117_116_32_119_101_98_97_112_112_32_112_97_116_104_32_115_104_111_117_108_100_32_98_101_32_99_104_97_110_103_101_100"] = [83, 116, 111, 114, 101, 85, 114, 105, 82, 101, 115, 111, 108, 118, 101, 114, 32, 45, 32, 68, 111, 101, 115, 32, 110, 111, 116, 32, 119, 111, 114, 107, 32, 119, 105, 116, 104, 111, 117, 116, 32, 119, 101, 98, 97, 112, 112, 32, 112, 97, 116, 104, 32, 115, 104, 111, 117, 108, 100, 32, 98, 101, 32, 99, 104, 97, 110, 103, 101, 100];
 

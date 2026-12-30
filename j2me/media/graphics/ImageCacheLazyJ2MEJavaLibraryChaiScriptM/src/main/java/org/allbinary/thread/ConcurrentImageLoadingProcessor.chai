@@ -39,10 +39,10 @@ def ConcurrentImageLoadingProcessor__init_1(this_v, p_imageCache) {
         return 0ll;
     }
     ConcurrentImageLoadingProcessor__initFields(this_v);
-    ConcurrentImageLoadingProcessor__uset_runnable(this_v, ImageCacheRunnable__new_2(this_v, l_imageCache));
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
+        ConcurrentImageLoadingProcessor__uset_runnable(this_v, ImageCacheRunnable__new_2(this_v, l_imageCache));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
     0ll;
 }
 def ConcurrentImageLoadingProcessor__new_1(p_imageCache) {
@@ -55,15 +55,15 @@ def ConcurrentImageLoadingProcessor__new_1(p_imageCache) {
     this_v;
 }
 def ConcurrentImageLoadingProcessor__m_runTask_0(this_v) {
-    if ((jnot(jm_isRunning_0(ConcurrentImageLoadingProcessor__uget_runnable(this_v))) != 0ll)) {
-        jm_runTask_1__hO(ImageThreadPool__s_getInstance_0(), ConcurrentImageLoadingProcessor__uget_runnable(this_v));
-        if ((jexc != 0ll)) {
-            return 0ll;
+        if ((jnot(jm_isRunning_0(ConcurrentImageLoadingProcessor__uget_runnable(this_v))) != 0ll)) {
+            jm_runTask_1__hO(ImageThreadPool__s_getInstance_0(), ConcurrentImageLoadingProcessor__uget_runnable(this_v));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
         }
-    }
     0ll;
 }
-// jclass ImageCacheRunnable extends BaseImageLoadingProcessor
+// jclass ImageCacheRunnable extends ABRunnable
 // jfield ImageCacheRunnable jouter imageCache
 // jouter ImageCacheRunnable ConcurrentImageLoadingProcessor
 global ImageCacheRunnable__sinit = 0ll;
@@ -72,88 +72,89 @@ def ImageCacheRunnable__clinit() {
         return 0ll;
     }
     ImageCacheRunnable__sinit = 1ll;
-    BaseImageLoadingProcessor__clinit();
+    ABRunnable__clinit();
     0ll;
 }
 def ImageCacheRunnable__initFields(this_v) {
     0ll;
 }
-def ConcurrentImageLoadingProcessor__init_1(this_v, p_imageCache) {
+def ImageCacheRunnable__init_2(this_v, p_jouter, p_imageCache) {
+    ImageCacheRunnable__uset_jouter(this_v, p_jouter);
     var l_imageCache = p_imageCache;
-    BaseImageLoadingProcessor__init_0(this_v);
+    ABRunnable__init_0(this_v);
     if ((jexc != 0ll)) {
         return 0ll;
     }
-    ConcurrentImageLoadingProcessor__initFields(this_v);
-    ConcurrentImageLoadingProcessor__uset_imageCache(this_v, l_imageCache);
+    ImageCacheRunnable__initFields(this_v);
+            ImageCacheRunnable__uset_imageCache(this_v, l_imageCache);
     0ll;
 }
-def ConcurrentImageLoadingProcessor__new_1(p_imageCache) {
-    ConcurrentImageLoadingProcessor__clinit();
-    var this_v = jnew(jcid_ConcurrentImageLoadingProcessor, jsize_ConcurrentImageLoadingProcessor);
-    ConcurrentImageLoadingProcessor__init_1(this_v, p_imageCache);
+def ImageCacheRunnable__new_2(p_jouter, p_imageCache) {
+    ImageCacheRunnable__clinit();
+    var this_v = jnew(jcid_ImageCacheRunnable, jsize_ImageCacheRunnable);
+    ImageCacheRunnable__init_2(this_v, p_jouter, p_imageCache);
     if ((jexc != 0ll)) {
         return 0ll;
     }
     this_v;
 }
-def ConcurrentImageLoadingProcessor__m_run_0(this_v) {
-    var l_logUtil = LogUtil__s_getInstance_0();
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    while (true) {
-        jm_setRunning_1__hZ(this_v, 1ll);
-        if ((jexc != 0ll)) {
-            break;
-        }
-        jm_waitForLoadNow_0(ConcurrentImageLoadingProcessor__uget_imageCache(this_v));
-        if ((jexc != 0ll)) {
-            break;
-        }
-        jm_loadImages_0(ConcurrentImageLoadingProcessor__uget_imageCache(this_v));
-        if ((jexc != 0ll)) {
-            break;
-        }
-        jm_loadRemainingAnimations_0(ConcurrentImageLoadingProcessor__uget_imageCache(this_v));
-        if ((jexc != 0ll)) {
-            break;
-        }
-        jm_setRunning_1__hZ(this_v, 0ll);
-        if ((jexc != 0ll)) {
-            break;
-        }
-        var l_progressCanvas = ProgressCanvasFactory__s_getInstance_0();
-        if ((jexc != 0ll)) {
-            break;
-        }
-        if ((jnot(jgetf_inProgress(l_progressCanvas)) != 0ll)) {
-            jm_endFromInitialLazyLoadingComplete_0(l_progressCanvas);
+def ImageCacheRunnable__m_run_0(this_v) {
+            var l_logUtil = LogUtil__s_getInstance_0();
             if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            while (true) {
+                jm_setRunning_1__hZ(this_v, 1ll);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_waitForLoadNow_0(ImageCacheRunnable__uget_imageCache(this_v));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_loadImages_0(ImageCacheRunnable__uget_imageCache(this_v));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_loadRemainingAnimations_0(ImageCacheRunnable__uget_imageCache(this_v));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_setRunning_1__hZ(this_v, 0ll);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                var l_progressCanvas = ProgressCanvasFactory__s_getInstance_0();
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                if ((jnot(jgetf_inProgress(l_progressCanvas)) != 0ll)) {
+                    jm_endFromInitialLazyLoadingComplete_0(l_progressCanvas);
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                }
                 break;
             }
-        }
-        break;
-    }
-    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
-        var l_e = jexc;
-        jexc = 0ll;
-        jm_setRunning_1__hZ(this_v, 0ll);
-        if ((jexc != 0ll)) {
-            return 0ll;
-        }
-        var l_commonStrings = CommonStrings__s_getInstance_0();
-        if ((jexc != 0ll)) {
-            return 0ll;
-        }
-        jm_put_4__hSOSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_RUN(l_commonStrings), l_e);
-        if ((jexc != 0ll)) {
-            return 0ll;
-        }
-    }
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
+            if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+                var l_e = jexc;
+                jexc = 0ll;
+                jm_setRunning_1__hZ(this_v, 0ll);
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
+                var l_commonStrings = CommonStrings__s_getInstance_0();
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
+                jm_put_4__hSOSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_RUN(l_commonStrings), l_e);
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
+            }
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
     0ll;
 }
 

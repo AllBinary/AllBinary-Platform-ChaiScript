@@ -40,11 +40,11 @@ def WorkWaypoint__initFields(this_v) {
 }
 def WorkWaypoint__init_1(this_v, p_ownerLayer) {
     var l_ownerLayer = p_ownerLayer;
-    Waypoint__init_2(this_v, l_ownerLayer, WorkSound__s_getInstance_0());
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    WorkWaypoint__initFields(this_v);
+        Waypoint__init_2(this_v, l_ownerLayer, WorkSound__s_getInstance_0());
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        WorkWaypoint__initFields(this_v);
     0ll;
 }
 def WorkWaypoint__new_1(p_ownerLayer) {
@@ -58,29 +58,29 @@ def WorkWaypoint__new_1(p_ownerLayer) {
 }
 def WorkWaypoint__m_visit_1__pO(this_v, p_unitLayer) {
     var l_unitLayer = p_unitLayer;
-    if ((((jr_aget(jm_getGroupInterface_0(l_unitLayer), 0ll) != jr_aget(jm_getGroupInterface_0(WorkWaypoint__uget_ownerLayer(this_v)), 0ll)) ? 1ll : 0ll) != 0ll)) {
-        return 0ll;
-    }
-    var l_size = jm_size_0(jm_getConnectedWaypointList_0(this_v));
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    if ((((l_size > 0ll) ? 1ll : 0ll) != 0ll)) {
-        var l_occupyList = jm_getOccupyingGeographicMapCellPositionList_0(jm_getGeographicMapCellPositionArea_0(WorkWaypoint__uget_ownerLayer(this_v)));
+        if ((((jr_aget(jm_getGroupInterface_0(l_unitLayer), 0ll) != jr_aget(jm_getGroupInterface_0(WorkWaypoint__uget_ownerLayer(this_v)), 0ll)) ? 1ll : 0ll) != 0ll)) {
+            return 0ll;
+        }
+        var l_size = jm_size_0(jm_getConnectedWaypointList_0(this_v));
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        var l_outOfResources = 1ll;
-        var l_geologicalGeographicMapCellPosition = 0ll;
-        var l_geologicalResource = 0ll;
-        if (true) {
-            var l_index = [jm_size_0(l_occupyList)];
-            var jfirst_N79331 = 1ll;
-            while (true) {
-                jfirst_N79331 = 0ll;
-                if ((!(((jr_predec(l_index) >= 0ll) ? 1ll : 0ll) != 0ll))) {
-                    break;
-                }
+        if ((((l_size > 0ll) ? 1ll : 0ll) != 0ll)) {
+            var l_occupyList = jm_getOccupyingGeographicMapCellPositionList_0(jm_getGeographicMapCellPositionArea_0(WorkWaypoint__uget_ownerLayer(this_v)));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            var l_outOfResources = 1ll;
+            var l_geologicalGeographicMapCellPosition = 0ll;
+            var l_geologicalResource = 0ll;
+            if (true) {
+                var l_index = [jm_size_0(l_occupyList)];
+                var jfirst_N79440 = 1ll;
+                while (true) {
+                    jfirst_N79440 = 0ll;
+                    if ((!(((jr_predec(l_index) >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                        break;
+                    }
                 l_geologicalGeographicMapCellPosition = jm_get_1__hI(l_occupyList, l_index[0]);
                 if ((jexc != 0ll)) {
                     break;
@@ -104,54 +104,54 @@ def WorkWaypoint__m_visit_1__pO(this_v, p_unitLayer) {
                         break;
                     }
                 }
+                }
             }
-        }
-        if ((jexc != 0ll)) {
-            return 0ll;
-        }
-        var l_waypointInfoHudPaintable = jm_getHudPaintable_0(WorkWaypoint__uget_ownerLayer(this_v));
-        if ((jexc != 0ll)) {
-            return 0ll;
-        }
-        if ((((WorkWaypoint__uget_ownerLayer(this_v) == jm_getRtsLayer_0(l_waypointInfoHudPaintable)) ? 1ll : 0ll) != 0ll)) {
-            jm_updateSelectionInfo_0(l_waypointInfoHudPaintable);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-        }
-        if ((jnot(l_outOfResources) != 0ll)) {
-            var l_unitWaypointBehavior = jm_getWaypointBehavior_0(l_unitLayer);
+            var l_waypointInfoHudPaintable = jm_getHudPaintable_0(WorkWaypoint__uget_ownerLayer(this_v));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-            var l_rtsLayer = 0ll;
-            while ((((jm_size_0(jm_getConnectedWaypointList_0(this_v)) > 0ll) ? 1ll : 0ll) != 0ll)) {
-                l_rtsLayer = jm_get_1__hI(jm_getConnectedWaypointList_0(this_v), 0ll);
+            if ((((WorkWaypoint__uget_ownerLayer(this_v) == jm_getRtsLayer_0(l_waypointInfoHudPaintable)) ? 1ll : 0ll) != 0ll)) {
+                jm_updateSelectionInfo_0(l_waypointInfoHudPaintable);
                 if ((jexc != 0ll)) {
-                    break;
-                }
-                if ((jm_isDestroyed_0(l_rtsLayer) != 0ll)) {
-                    jm_remove_1__hO(jm_getConnectedWaypointList_0(this_v), l_rtsLayer);
-                    if ((jexc != 0ll)) {
-                        break;
-                    }
-                } else {
-                    jm_insertWaypoint_2__hIO(l_unitWaypointBehavior, 0ll, l_rtsLayer);
-                    if ((jexc != 0ll)) {
-                        break;
-                    }
-                    break;
+                    return 0ll;
                 }
             }
-            if ((jexc != 0ll)) {
-                return 0ll;
+            if ((jnot(l_outOfResources) != 0ll)) {
+                var l_unitWaypointBehavior = jm_getWaypointBehavior_0(l_unitLayer);
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
+                var l_rtsLayer = 0ll;
+                while ((((jm_size_0(jm_getConnectedWaypointList_0(this_v)) > 0ll) ? 1ll : 0ll) != 0ll)) {
+                    l_rtsLayer = jm_get_1__hI__qI(jm_getConnectedWaypointList_0(this_v), 0ll);
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                    if ((jm_isDestroyed_0(l_rtsLayer) != 0ll)) {
+                        jm_remove_1__hO(jm_getConnectedWaypointList_0(this_v), l_rtsLayer);
+                        if ((jexc != 0ll)) {
+                            break;
+                        }
+                    } else {
+                        jm_insertWaypoint_2__hIO(l_unitWaypointBehavior, 0ll, l_rtsLayer);
+                        if ((jexc != 0ll)) {
+                            break;
+                        }
+                        break;
+                    }
+                }
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
             }
         }
-    }
     0ll;
 }
 def WorkWaypoint__m_getType_0(this_v) {
-    return 2ll;
+        return 2ll;
     0ll;
 }
 

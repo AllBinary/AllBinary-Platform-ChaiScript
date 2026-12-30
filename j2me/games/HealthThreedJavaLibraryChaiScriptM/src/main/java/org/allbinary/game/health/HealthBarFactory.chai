@@ -48,19 +48,19 @@ def HealthBarFactory__m_getInstance_4__pOOII(this_v, p_layerInterface, p_healthI
     var l_healthInterface = p_healthInterface;
     var l_location = p_location;
     var l_direction = p_direction;
-    if ((jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0()) != 0ll)) {
-        var l_featuredAnimationInterfaceFactoryInterfaceFactory = FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0();
-        if ((jexc != 0ll)) {
-            return 0ll;
+        if ((jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0()) != 0ll)) {
+            var l_featuredAnimationInterfaceFactoryInterfaceFactory = FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0();
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            var l_healthBarAnimationInterfaceFactory = jm_get_1__hS(l_featuredAnimationInterfaceFactoryInterfaceFactory, Health__sget_NAME());
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            return HealthBar__new_4(l_layerInterface, l_healthInterface, jm_getInstanceByLocation_2__hOI(l_healthBarAnimationInterfaceFactory, l_layerInterface, l_location), l_direction);
+        } else {
+            return HealthBar__new_4(l_layerInterface, l_healthInterface, HealthBarTwodAnimation__new_2(l_layerInterface, l_location), l_direction);
         }
-        var l_healthBarAnimationInterfaceFactory = jm_get_1__hS(l_featuredAnimationInterfaceFactoryInterfaceFactory, Health__sget_NAME());
-        if ((jexc != 0ll)) {
-            return 0ll;
-        }
-        return HealthBar__new_4(l_layerInterface, l_healthInterface, jm_getInstanceByLocation_2__hOI(l_healthBarAnimationInterfaceFactory, l_layerInterface, l_location), l_direction);
-    } else {
-        return HealthBar__new_4(l_layerInterface, l_healthInterface, HealthBarTwodAnimation__new_2(l_layerInterface, l_location), l_direction);
-    }
     0ll;
 }
 

@@ -16,6 +16,16 @@
 // jpackage org.allbinary.business.user.role
 // jclass UserRoleB extends UserRole
 global UserRoleB__sinit = 0ll;
+global UserRoleB__sv_CLASS_LOCK_OBJECT = 0ll;
+def UserRoleB__sget_CLASS_LOCK_OBJECT() {
+    UserRoleB__clinit();
+    UserRoleB__sv_CLASS_LOCK_OBJECT;
+}
+def UserRoleB__sset_CLASS_LOCK_OBJECT(v) {
+    UserRoleB__clinit();
+    UserRoleB__sv_CLASS_LOCK_OBJECT = v;
+    v;
+}
 global UserRoleB__sv_roleVector = 0ll;
 def UserRoleB__sget_roleVector() {
     UserRoleB__clinit();
@@ -32,6 +42,7 @@ def UserRoleB__clinit() {
     }
     UserRoleB__sinit = 1ll;
     UserRole__clinit();
+    UserRoleB__sv_CLASS_LOCK_OBJECT = SynchObject__new_0();
     UserRoleB__sv_roleVector = BasicArrayListD__new_0();
     0ll;
 }
@@ -41,15 +52,15 @@ def UserRoleB__initFields(this_v) {
 def UserRoleB__init_2(this_v, p_aBasicUserRole, p_aUserFactoryInterface) {
     var l_aBasicUserRole = p_aBasicUserRole;
     var l_aUserFactoryInterface = p_aUserFactoryInterface;
-    UserRole__init_2(this_v, l_aBasicUserRole, l_aUserFactoryInterface);
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    UserRoleB__initFields(this_v);
-    jm_add_1__hO(UserRoleB__sget_roleVector(), this_v);
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
+        UserRole__init_2(this_v, l_aBasicUserRole, l_aUserFactoryInterface);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        UserRoleB__initFields(this_v);
+        jm_add_1__hO__qUserRoleB(UserRoleB__sget_roleVector(), this_v);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
     0ll;
 }
 def UserRoleB__new_2(p_aBasicUserRole, p_aUserFactoryInterface) {
@@ -64,58 +75,60 @@ def UserRoleB__new_2(p_aBasicUserRole, p_aUserFactoryInterface) {
 def UserRoleB__s_getRole_1__pS(p_role) {
     UserRoleB__clinit();
     var l_role = p_role;
-    UserRoleFactory__s_getInstance_0();
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    if ((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_role)) != 0ll)) {
-        var l_roleVector = UserRoleB__s_getAll_0();
-        if ((jexc != 0ll)) {
-            return 0ll;
-        }
-        var l_size = jm_size_0(l_roleVector);
-        if ((jexc != 0ll)) {
-            return 0ll;
-        }
         if (true) {
-            var l_index = 0ll;
-            var jfirst_N68735 = 1ll;
-            while (true) {
-                if ((!(jfirst_N68735 != 0ll))) {
-                    l_index = ji((l_index + 1ll));
-                }
-                jfirst_N68735 = 0ll;
-                if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
-                    break;
-                }
-                var l_userRole = jm_get_1__hI(l_roleVector, l_index);
+            UserRoleFactory__s_getInstance_0();
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            if ((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_role)) != 0ll)) {
+                var l_roleVector = UserRoleB__s_getAll_0();
                 if ((jexc != 0ll)) {
-                    break;
+                    return 0ll;
                 }
-                if ((((jm_compareTo_1__hS(l_role, jm_toString_0(l_userRole)) == 0ll) ? 1ll : 0ll) != 0ll)) {
-                    return l_userRole;
+                var l_size = jm_size_0(l_roleVector);
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
+                if (true) {
+                    var l_index = 0ll;
+                    var jfirst_N68853 = 1ll;
+                    while (true) {
+                        if ((!(jfirst_N68853 != 0ll))) {
+                            l_index = ji((l_index + 1ll));
+                        }
+                        jfirst_N68853 = 0ll;
+                        if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
+                            break;
+                        }
+                    var l_userRole = jm_get_1__hI(l_roleVector, l_index);
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
+                    if ((((jm_compareTo_1__hS(l_role, jm_toString_0(l_userRole)) == 0ll) ? 1ll : 0ll) != 0ll)) {
+                        return l_userRole;
+                    }
+                    }
+                }
+                if ((jexc != 0ll)) {
+                    return 0ll;
                 }
             }
+            jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_85_110_97_98_108_101_32_116_111_32_103_101_116_32_114_111_108_101_32_45_32_85_110_107_110_111_119_110_32_82_111_108_101_32_61_32")), l_role)));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
         }
-        if ((jexc != 0ll)) {
-            return 0ll;
-        }
-    }
-    jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_754e8d1d719ef2b9")), l_role)));
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
     0ll;
 }
 def UserRoleB__s_getAll_0() {
     UserRoleB__clinit();
-    UserRoleFactory__s_getInstance_0();
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    return UserRoleB__sget_roleVector();
+        UserRoleFactory__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        return UserRoleB__sget_roleVector();
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
-jlsc["jls_754e8d1d719ef2b9"] = [85, 110, 97, 98, 108, 101, 32, 116, 111, 32, 103, 101, 116, 32, 114, 111, 108, 101, 32, 45, 32, 85, 110, 107, 110, 111, 119, 110, 32, 82, 111, 108, 101, 32, 61, 32];
+jlsc["jls_85_110_97_98_108_101_32_116_111_32_103_101_116_32_114_111_108_101_32_45_32_85_110_107_110_111_119_110_32_82_111_108_101_32_61_32"] = [85, 110, 97, 98, 108, 101, 32, 116, 111, 32, 103, 101, 116, 32, 114, 111, 108, 101, 32, 45, 32, 85, 110, 107, 110, 111, 119, 110, 32, 82, 111, 108, 101, 32, 61, 32];
 

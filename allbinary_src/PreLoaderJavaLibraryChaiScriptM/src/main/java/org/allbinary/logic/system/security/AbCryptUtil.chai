@@ -45,7 +45,7 @@ def AbCryptUtil__initFields(this_v) {
 }
 def AbCryptUtil__s_getInstance_0() {
     AbCryptUtil__clinit();
-    return AbCryptUtil__sget_instance();
+        return AbCryptUtil__sget_instance();
     0ll;
 }
 def AbCryptUtil__init_0(this_v) {
@@ -68,41 +68,54 @@ def AbCryptUtil__new_0() {
 def AbCryptUtil__m_decrypt_2__pOS(this_v, p_inputStream, p_key) {
     var l_inputStream = p_inputStream;
     var l_key = p_key;
-    var l_outputStream = 0ll;
-    while (true) {
-        l_outputStream = jm_get_3__hOOA(AbCryptUtil__uget_streamUtil(this_v), l_inputStream, ByteArrayOutputStream__new_0(), jr_newArray(16384ll));
-        if ((jexc != 0ll)) {
+        var l_outputStream = 0ll;
+        var jpr_N68543 = 0ll;
+        var jpv_N68543 = 0ll;
+        while (true) {
+            l_outputStream = jm_get_3__hOOA(AbCryptUtil__uget_streamUtil(this_v), l_inputStream, ByteArrayOutputStream__new_0(), jr_newArray(16384ll));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_abCrypt = AbCrypt__new_1(jgetf_DESEDE(KeySpecFactory__s_getInstance_0()));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_init_1__hS(l_abCrypt, l_key);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jpv_N68543 = jm_decrypt_1__hU(l_abCrypt, jm_toByteArray_0(l_outputStream));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jpr_N68543 = 1ll;
+            break;
             break;
         }
-        var l_abCrypt = AbCrypt__new_1(jgetf_DESEDE(KeySpecFactory__s_getInstance_0()));
-        if ((jexc != 0ll)) {
-            break;
+        if (true) {
+            var jsave_N68465 = jexc;
+            jexc = 0ll;
+            jm_close_1__hO(AbCryptUtil__uget_streamUtil(this_v), l_outputStream);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            jm_close_1__hO(AbCryptUtil__uget_streamUtil(this_v), l_inputStream);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            if ((jexc == 0ll)) {
+                jexc = jsave_N68465;
+            }
         }
-        jm_init_1__hS(l_abCrypt, l_key);
         if ((jexc != 0ll)) {
-            break;
+            jpr_N68543 = 0ll;
         }
-        return jm_decrypt_1__hU(l_abCrypt, jm_toByteArray_0(l_outputStream));
-        break;
-    }
-    if (true) {
-        var jsave_N68465 = jexc;
-        jexc = 0ll;
-        jm_close_1__hO(AbCryptUtil__uget_streamUtil(this_v), l_outputStream);
+        if ((jpr_N68543 != 0ll)) {
+            return jpv_N68543;
+        }
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        jm_close_1__hO(AbCryptUtil__uget_streamUtil(this_v), l_inputStream);
-        if ((jexc != 0ll)) {
-            return 0ll;
-        }
-        if ((jexc == 0ll)) {
-            jexc = jsave_N68465;
-        }
-    }
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
     0ll;
 }
 

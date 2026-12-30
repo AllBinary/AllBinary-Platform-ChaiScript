@@ -61,63 +61,63 @@ def AuthenticationHelperUtil__new_0() {
 }
 def AuthenticationHelperUtil__s_getInstance_0() {
     AuthenticationHelperUtil__clinit();
-    return AuthenticationHelperUtil__sget_instance();
+        return AuthenticationHelperUtil__sget_instance();
     0ll;
 }
 def AuthenticationHelperUtil__m_isAuthorized_2__pOS(this_v, p_authenticationHelper, p_filePath) {
     var l_authenticationHelper = p_authenticationHelper;
     var l_filePath = p_filePath;
-    if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
-        jm_putF_3__hSOS(AuthenticationHelperUtil__uget_logUtil(this_v), jr_concat(jgetf_START(CommonLabels__s_getInstance_0()), l_filePath), this_v, jr_str(jr_lit("jls_5070f452bda2eb3c")));
+        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            jm_putF_3__hSOS(AuthenticationHelperUtil__uget_logUtil(this_v), jr_concat(jgetf_START(CommonLabels__s_getInstance_0()), l_filePath), this_v, jr_str(jr_lit("jls_105_115_65_117_116_104_111_114_105_122_101_100_40_41")));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
+        var l_endIndex = jm_getLastSeparatorIndex_1__hS(HttpRequestUtil__s_getInstance_0(), l_filePath);
         if ((jexc != 0ll)) {
             return 0ll;
         }
-    }
-    var l_endIndex = jm_getLastSeparatorIndex_1__hS(HttpRequestUtil__s_getInstance_0(), l_filePath);
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    var l_fullPath = AbPath__new_2(jr_concat(URLGLOBALS__s_getWebappPath_0(), jm_substring_2__hII(l_filePath, 0ll, l_endIndex)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    var l_downloadFilePermissions = HttpFilePermissions__new_1(l_fullPath);
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    var l_userRoles = jm_getUserRoles_0(l_downloadFilePermissions);
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    var l_userRole = jm_getRole_0(l_authenticationHelper);
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    var l_basicUserRole = jm_getBasicUserRole_0(l_userRole);
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    if ((jm_contains_1__hO(l_userRoles, l_basicUserRole) != 0ll)) {
-        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
-            jm_putF_3__hSOS(AuthenticationHelperUtil__uget_logUtil(this_v), jr_str(jr_lit("jls_48d5fde43c1cc3b2")), this_v, jr_str(jr_lit("jls_5070f452bda2eb3c")));
-            if ((jexc != 0ll)) {
-                return 0ll;
-            }
+        var l_fullPath = AbPath__new_2(jr_concat(URLGLOBALS__s_getWebappPath_0(), jm_substring_2__hII(l_filePath, 0ll, l_endIndex)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+        if ((jexc != 0ll)) {
+            return 0ll;
         }
-        return 1ll;
-    } else {
-        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
-            jm_putF_3__hSOS(AuthenticationHelperUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_4fdccc68a35a32d5")), jm_toString_0(l_basicUserRole)), this_v, jr_str(jr_lit("jls_5070f452bda2eb3c")));
-            if ((jexc != 0ll)) {
-                return 0ll;
-            }
+        var l_downloadFilePermissions = HttpFilePermissions__new_1(l_fullPath);
+        if ((jexc != 0ll)) {
+            return 0ll;
         }
-        return 0ll;
-    }
+        var l_userRoles = jm_getUserRoles_0(l_downloadFilePermissions);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        var l_userRole = jm_getRole_0(l_authenticationHelper);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        var l_basicUserRole = jm_getBasicUserRole_0(l_userRole);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        if ((jm_contains_1__hO(l_userRoles, l_basicUserRole) != 0ll)) {
+            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+                jm_putF_3__hSOS(AuthenticationHelperUtil__uget_logUtil(this_v), jr_str(jr_lit("jls_65_117_116_104_111_114_105_122_101_100")), this_v, jr_str(jr_lit("jls_105_115_65_117_116_104_111_114_105_122_101_100_40_41")));
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
+            }
+            return 1ll;
+        } else {
+            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+                jm_putF_3__hSOS(AuthenticationHelperUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_78_111_116_32_65_117_116_104_111_114_105_122_101_100_58_32")), jm_toString_0(l_basicUserRole)), this_v, jr_str(jr_lit("jls_105_115_65_117_116_104_111_114_105_122_101_100_40_41")));
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
+            }
+            return 0ll;
+        }
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
-jlsc["jls_5070f452bda2eb3c"] = [105, 115, 65, 117, 116, 104, 111, 114, 105, 122, 101, 100, 40, 41];
-jlsc["jls_48d5fde43c1cc3b2"] = [65, 117, 116, 104, 111, 114, 105, 122, 101, 100];
-jlsc["jls_4fdccc68a35a32d5"] = [78, 111, 116, 32, 65, 117, 116, 104, 111, 114, 105, 122, 101, 100, 58, 32];
+jlsc["jls_105_115_65_117_116_104_111_114_105_122_101_100_40_41"] = [105, 115, 65, 117, 116, 104, 111, 114, 105, 122, 101, 100, 40, 41];
+jlsc["jls_65_117_116_104_111_114_105_122_101_100"] = [65, 117, 116, 104, 111, 114, 105, 122, 101, 100];
+jlsc["jls_78_111_116_32_65_117_116_104_111_114_105_122_101_100_58_32"] = [78, 111, 116, 32, 65, 117, 116, 104, 111, 114, 105, 122, 101, 100, 58, 32];
 

@@ -53,7 +53,7 @@ def TrackballGameInputMotionEventProcessor__initFields(this_v) {
 }
 def TrackballGameInputMotionEventProcessor__s_getInstance_0() {
     TrackballGameInputMotionEventProcessor__clinit();
-    return TrackballGameInputMotionEventProcessor__sget_PROCESSOR();
+        return TrackballGameInputMotionEventProcessor__sget_PROCESSOR();
     0ll;
 }
 def TrackballGameInputMotionEventProcessor__init_0(this_v) {
@@ -75,50 +75,50 @@ def TrackballGameInputMotionEventProcessor__new_0() {
 }
 def TrackballGameInputMotionEventProcessor__m_process_1__pO(this_v, p_motionEvent) {
     var l_motionEvent = p_motionEvent;
-    while (true) {
-        var l_x = jm_getX_0(l_motionEvent);
-        if ((jexc != 0ll)) {
+        while (true) {
+            var l_x = jm_getX_0(l_motionEvent);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_y = jm_getY_0(l_motionEvent);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            if ((((jx_real(l_x) < jx_real(0.0)) ? 1ll : 0ll) != 0ll)) {
+                jm_onCompleteMotionGestureInputEvent_1__hU(TrackballGameInputMotionEventProcessor__uget_listener(this_v), LeftTrackballInputToGameKeyEventAction__s_getInstance_0());
+                if ((jexc != 0ll)) {
+                    break;
+                }
+            } else if ((((jx_real(l_x) > jx_real(0.0)) ? 1ll : 0ll) != 0ll)) {
+                jm_onCompleteMotionGestureInputEvent_1__hU(TrackballGameInputMotionEventProcessor__uget_listener(this_v), RightTrackballInputToGameKeyEventAction__s_getInstance_0());
+                if ((jexc != 0ll)) {
+                    break;
+                }
+            }
+            if ((((jx_real(l_y) < jx_real(0.0)) ? 1ll : 0ll) != 0ll)) {
+                jm_onCompleteMotionGestureInputEvent_1__hU(TrackballGameInputMotionEventProcessor__uget_listener(this_v), UpTrackballInputToGameKeyEventAction__s_getInstance_0());
+                if ((jexc != 0ll)) {
+                    break;
+                }
+            } else if ((((jx_real(l_y) > jx_real(0.0)) ? 1ll : 0ll) != 0ll)) {
+                jm_onCompleteMotionGestureInputEvent_1__hU(TrackballGameInputMotionEventProcessor__uget_listener(this_v), DownTrackballInputToGameKeyEventAction__s_getInstance_0());
+                if ((jexc != 0ll)) {
+                    break;
+                }
+            }
             break;
         }
-        var l_y = jm_getY_0(l_motionEvent);
-        if ((jexc != 0ll)) {
-            break;
-        }
-        if ((((jx_real(l_x) < jx_real(0.0)) ? 1ll : 0ll) != 0ll)) {
-            jm_onCompleteMotionGestureInputEvent_1__hU(TrackballGameInputMotionEventProcessor__uget_listener(this_v), LeftTrackballInputToGameKeyEventAction__s_getInstance_0());
+        if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+            var l_e = jexc;
+            jexc = 0ll;
+            jm_put_4__hSOSU(TrackballGameInputMotionEventProcessor__uget_logUtil(this_v), jgetf_EXCEPTION(TrackballGameInputMotionEventProcessor__uget_commonStrings(this_v)), this_v, jgetf_PROCESS(TrackballGameInputMotionEventProcessor__uget_commonStrings(this_v)), l_e);
             if ((jexc != 0ll)) {
-                break;
-            }
-        } else if ((((jx_real(l_x) > jx_real(0.0)) ? 1ll : 0ll) != 0ll)) {
-            jm_onCompleteMotionGestureInputEvent_1__hU(TrackballGameInputMotionEventProcessor__uget_listener(this_v), RightTrackballInputToGameKeyEventAction__s_getInstance_0());
-            if ((jexc != 0ll)) {
-                break;
+                return 0ll;
             }
         }
-        if ((((jx_real(l_y) < jx_real(0.0)) ? 1ll : 0ll) != 0ll)) {
-            jm_onCompleteMotionGestureInputEvent_1__hU(TrackballGameInputMotionEventProcessor__uget_listener(this_v), UpTrackballInputToGameKeyEventAction__s_getInstance_0());
-            if ((jexc != 0ll)) {
-                break;
-            }
-        } else if ((((jx_real(l_y) > jx_real(0.0)) ? 1ll : 0ll) != 0ll)) {
-            jm_onCompleteMotionGestureInputEvent_1__hU(TrackballGameInputMotionEventProcessor__uget_listener(this_v), DownTrackballInputToGameKeyEventAction__s_getInstance_0());
-            if ((jexc != 0ll)) {
-                break;
-            }
-        }
-        break;
-    }
-    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
-        var l_e = jexc;
-        jexc = 0ll;
-        jm_put_4__hSOSU(TrackballGameInputMotionEventProcessor__uget_logUtil(this_v), jgetf_EXCEPTION(TrackballGameInputMotionEventProcessor__uget_commonStrings(this_v)), this_v, jgetf_PROCESS(TrackballGameInputMotionEventProcessor__uget_commonStrings(this_v)), l_e);
         if ((jexc != 0ll)) {
             return 0ll;
         }
-    }
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
     0ll;
 }
 

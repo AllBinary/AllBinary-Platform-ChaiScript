@@ -36,19 +36,19 @@ def PacePatrolAI__init_3(this_v, p_hashtable, p_ownerLayerInterface, p_gameInput
     var l_hashtable = p_hashtable;
     var l_ownerLayerInterface = p_ownerLayerInterface;
     var l_gameInput = p_gameInput;
-    BasePatrolAI__init_3(this_v, l_hashtable, l_ownerLayerInterface, l_gameInput);
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    PacePatrolAI__initFields(this_v);
-    jm_addListenerInterface_1__hO(TrackingEventHandler__s_getInstance_0(), this_v);
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    PacePatrolAI__uset_trackingList(this_v, BasicArrayListD__new_0());
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
+        BasePatrolAI__init_3(this_v, l_hashtable, l_ownerLayerInterface, l_gameInput);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        PacePatrolAI__initFields(this_v);
+        jm_addListenerInterface_1__hO(TrackingEventHandler__s_getInstance_0(), this_v);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        PacePatrolAI__uset_trackingList(this_v, BasicArrayListD__new_0());
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
     0ll;
 }
 def PacePatrolAI__new_3(p_hashtable, p_ownerLayerInterface, p_gameInput) {
@@ -62,82 +62,82 @@ def PacePatrolAI__new_3(p_hashtable, p_ownerLayerInterface, p_gameInput) {
 }
 def PacePatrolAI__m_processAI_1__pO(this_v, p_allBinaryLayerManager) {
     var l_allBinaryLayerManager = p_allBinaryLayerManager;
-    jm_update_0(this_v);
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    var l_direction = jm_setFiringDirectionForTargetIfInRange_0(this_v);
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    var l_directionFactory = DirectionFactory__s_getInstance_0();
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    if ((((l_direction == jgetf_LEFT(l_directionFactory)) ? 1ll : 0ll) != 0ll)) {
-        if (((((((PacePatrolAI__uget_lastKeyDirection(this_v) != PacePatrolAI__uget_keyDirection(this_v)) ? 1ll : 0ll) != 0ll) || (jnot(PacePatrolAI__uget_isFollowLimitedByTerrain(this_v)) != 0ll)) ? 1ll : 0ll) != 0ll)) {
-            BasePatrolAI__m_processKeyAI_1__hU(this_v, Canvas__sget_LEFT());
+        jm_update_0(this_v);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        var l_direction = jm_setFiringDirectionForTargetIfInRange_0(this_v);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        var l_directionFactory = DirectionFactory__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        if ((((l_direction == jgetf_LEFT(l_directionFactory)) ? 1ll : 0ll) != 0ll)) {
+            if (((((((PacePatrolAI__uget_lastKeyDirection(this_v) != PacePatrolAI__uget_keyDirection(this_v)) ? 1ll : 0ll) != 0ll) || (jnot(PacePatrolAI__uget_isFollowLimitedByTerrain(this_v)) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+                BasePatrolAI__m_processKeyAI_1__hU(this_v, Canvas__sget_LEFT());
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
+            }
+            PacePatrolAI__uset_keyDirection(this_v, Canvas__sget_LEFT());
+            PacePatrolAI__uset_lastKeyDirection(this_v, PacePatrolAI__uget_keyDirection(this_v));
+            PacePatrolAI__uset_xTotalDistance(this_v, 0ll);
+            BasePatrolAI__m_processKeyAI_1__hI(this_v, Canvas__sget_KEY_NUM1());
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((((l_direction == jgetf_RIGHT(l_directionFactory)) ? 1ll : 0ll) != 0ll)) {
+            if (((((((PacePatrolAI__uget_lastKeyDirection(this_v) != PacePatrolAI__uget_keyDirection(this_v)) ? 1ll : 0ll) != 0ll) || (jnot(PacePatrolAI__uget_isFollowLimitedByTerrain(this_v)) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+                BasePatrolAI__m_processKeyAI_1__hU(this_v, Canvas__sget_RIGHT());
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
+            }
+            PacePatrolAI__uset_keyDirection(this_v, Canvas__sget_RIGHT());
+            PacePatrolAI__uset_lastKeyDirection(this_v, PacePatrolAI__uget_keyDirection(this_v));
+            PacePatrolAI__uset_xTotalDistance(this_v, 0ll);
+            BasePatrolAI__m_processKeyAI_1__hI(this_v, Canvas__sget_KEY_NUM1());
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else {
+            BasePatrolAI__m_processKeyAI_1__hU(this_v, PacePatrolAI__uget_keyDirection(this_v));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
         }
-        PacePatrolAI__uset_keyDirection(this_v, Canvas__sget_LEFT());
-        PacePatrolAI__uset_lastKeyDirection(this_v, PacePatrolAI__uget_keyDirection(this_v));
-        PacePatrolAI__uset_xTotalDistance(this_v, 0ll);
-        BasePatrolAI__m_processKeyAI_1__hI(this_v, Canvas__sget_KEY_NUM1());
-        if ((jexc != 0ll)) {
-            return 0ll;
-        }
-    } else if ((((l_direction == jgetf_RIGHT(l_directionFactory)) ? 1ll : 0ll) != 0ll)) {
-        if (((((((PacePatrolAI__uget_lastKeyDirection(this_v) != PacePatrolAI__uget_keyDirection(this_v)) ? 1ll : 0ll) != 0ll) || (jnot(PacePatrolAI__uget_isFollowLimitedByTerrain(this_v)) != 0ll)) ? 1ll : 0ll) != 0ll)) {
-            BasePatrolAI__m_processKeyAI_1__hU(this_v, Canvas__sget_RIGHT());
-            if ((jexc != 0ll)) {
-                return 0ll;
-            }
-        }
-        PacePatrolAI__uset_keyDirection(this_v, Canvas__sget_RIGHT());
-        PacePatrolAI__uset_lastKeyDirection(this_v, PacePatrolAI__uget_keyDirection(this_v));
-        PacePatrolAI__uset_xTotalDistance(this_v, 0ll);
-        BasePatrolAI__m_processKeyAI_1__hI(this_v, Canvas__sget_KEY_NUM1());
-        if ((jexc != 0ll)) {
-            return 0ll;
-        }
-    } else {
-        BasePatrolAI__m_processKeyAI_1__hU(this_v, PacePatrolAI__uget_keyDirection(this_v));
-        if ((jexc != 0ll)) {
-            return 0ll;
-        }
-    }
     0ll;
 }
 def PacePatrolAI__m_setFiringDirectionForTargetIfInRange_0(this_v) {
-    var l_directionFactory = DirectionFactory__s_getInstance_0();
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    var l_ownerLayerInterface = jm_getOwnerLayerInterface_0(this_v);
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    var l_direction = jgetf_NOT_BORDERED_WITH(l_directionFactory);
-    var l_lastTrackingEvent = 0ll;
-    var l_lastTrackingLayerInterface = 0ll;
-    var l_directionCompositeInterface = 0ll;
-    var l_size = jm_size_0(PacePatrolAI__uget_trackingList(this_v));
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    if (true) {
-        var l_index = 0ll;
-        var jfirst_N79276 = 1ll;
-        while (true) {
-            if ((!(jfirst_N79276 != 0ll))) {
-                l_index = ji((l_index + 1ll));
-            }
-            jfirst_N79276 = 0ll;
-            if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
-                break;
-            }
+        var l_directionFactory = DirectionFactory__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        var l_ownerLayerInterface = jm_getOwnerLayerInterface_0(this_v);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        var l_direction = jgetf_NOT_BORDERED_WITH(l_directionFactory);
+        var l_lastTrackingEvent = 0ll;
+        var l_lastTrackingLayerInterface = 0ll;
+        var l_directionCompositeInterface = 0ll;
+        var l_size = jm_size_0(PacePatrolAI__uget_trackingList(this_v));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        if (true) {
+            var l_index = 0ll;
+            var jfirst_N79438 = 1ll;
+            while (true) {
+                if ((!(jfirst_N79438 != 0ll))) {
+                    l_index = ji((l_index + 1ll));
+                }
+                jfirst_N79438 = 0ll;
+                if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
+                    break;
+                }
             l_lastTrackingEvent = jm_get_1__hI(PacePatrolAI__uget_trackingList(this_v), 0ll);
             if ((jexc != 0ll)) {
                 break;
@@ -183,12 +183,12 @@ def PacePatrolAI__m_setFiringDirectionForTargetIfInRange_0(this_v) {
                     }
                 }
             }
+            }
         }
-    }
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    return l_direction;
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        return l_direction;
     0ll;
 }
 def PacePatrolAI__m_disable_0(this_v) {
@@ -196,31 +196,31 @@ def PacePatrolAI__m_disable_0(this_v) {
 }
 def PacePatrolAI__m_onEvent_1__pO(this_v, p_eventObject) {
     var l_eventObject = p_eventObject;
-    ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this_v);
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
+        ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this_v);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
     0ll;
 }
 def PacePatrolAI__m_onMovement_1__pO(this_v, p_trackingEvent) {
     var l_trackingEvent = p_trackingEvent;
-    jm_clear_0(PacePatrolAI__uget_trackingList(this_v));
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    jm_add_1__hO(PacePatrolAI__uget_trackingList(this_v), l_trackingEvent);
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
+        jm_clear_0(PacePatrolAI__uget_trackingList(this_v));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_add_1__hO(PacePatrolAI__uget_trackingList(this_v), l_trackingEvent);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
     0ll;
 }
 def PacePatrolAI__m_getFiringDistance_0(this_v) {
-    return PacePatrolAI__uget_firingDistance(this_v);
+        return PacePatrolAI__uget_firingDistance(this_v);
     0ll;
 }
 def PacePatrolAI__m_setFiringDistance_1__pI(this_v, p_firingDistance) {
     var l_firingDistance = p_firingDistance;
-    PacePatrolAI__uset_firingDistance(this_v, l_firingDistance);
+        PacePatrolAI__uset_firingDistance(this_v, l_firingDistance);
     0ll;
 }
 

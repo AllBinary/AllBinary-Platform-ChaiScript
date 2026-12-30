@@ -17,6 +17,16 @@
 // jclass DestroyedEventHandler extends BasicEventHandler
 // jfield DestroyedEventHandler list
 global DestroyedEventHandler__sinit = 0ll;
+global DestroyedEventHandler__sv_CLASS_LOCK_OBJECT = 0ll;
+def DestroyedEventHandler__sget_CLASS_LOCK_OBJECT() {
+    DestroyedEventHandler__clinit();
+    DestroyedEventHandler__sv_CLASS_LOCK_OBJECT;
+}
+def DestroyedEventHandler__sset_CLASS_LOCK_OBJECT(v) {
+    DestroyedEventHandler__clinit();
+    DestroyedEventHandler__sv_CLASS_LOCK_OBJECT = v;
+    v;
+}
 global DestroyedEventHandler__sv_instance = 0ll;
 def DestroyedEventHandler__sget_instance() {
     DestroyedEventHandler__clinit();
@@ -33,6 +43,7 @@ def DestroyedEventHandler__clinit() {
     }
     DestroyedEventHandler__sinit = 1ll;
     BasicEventHandler__clinit();
+    DestroyedEventHandler__sv_CLASS_LOCK_OBJECT = SynchObject__new_0();
     DestroyedEventHandler__sv_instance = DestroyedEventHandler__new_0();
     0ll;
 }
@@ -45,7 +56,9 @@ def DestroyedEventHandler__initFields(this_v) {
 }
 def DestroyedEventHandler__s_getInstance_0() {
     DestroyedEventHandler__clinit();
-    return DestroyedEventHandler__sget_instance();
+        if (true) {
+            return DestroyedEventHandler__sget_instance();
+        }
     0ll;
 }
 def DestroyedEventHandler__init_0(this_v) {
@@ -67,47 +80,51 @@ def DestroyedEventHandler__new_0() {
 }
 def DestroyedEventHandler__m_addListener_1__pO(this_v, p_collidableDestroyableDamageableLayer) {
     var l_collidableDestroyableDamageableLayer = p_collidableDestroyableDamageableLayer;
-    if ((jnot(jm_contains_1__hO(DestroyedEventHandler__uget_list(this_v), l_collidableDestroyableDamageableLayer)) != 0ll)) {
-        jm_add_1__hO(DestroyedEventHandler__uget_list(this_v), l_collidableDestroyableDamageableLayer);
-        if ((jexc != 0ll)) {
-            return 0ll;
+        if ((jnot(jm_contains_1__hO(DestroyedEventHandler__uget_list(this_v), l_collidableDestroyableDamageableLayer)) != 0ll)) {
+            jm_add_1__hO(DestroyedEventHandler__uget_list(this_v), l_collidableDestroyableDamageableLayer);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
         }
-    }
     0ll;
 }
 def DestroyedEventHandler__m_removeAllListeners_0(this_v) {
-    jm_clear_0(DestroyedEventHandler__uget_list(this_v));
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    BasicEventHandler__m_removeAllListeners_0(this_v);
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
+        if (true) {
+            jm_clear_0(DestroyedEventHandler__uget_list(this_v));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            BasicEventHandler__m_removeAllListeners_0(this_v);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
     0ll;
 }
 def DestroyedEventHandler__m_removeListener_1__pO(this_v, p_eventListenerInterface) {
     var l_eventListenerInterface = p_eventListenerInterface;
-    jm_remove_1__hO(DestroyedEventHandler__uget_list(this_v), l_eventListenerInterface);
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    BasicEventHandler__m_removeListener_1__hO(this_v, l_eventListenerInterface);
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
+        if (true) {
+            jm_remove_1__hO(DestroyedEventHandler__uget_list(this_v), l_eventListenerInterface);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            BasicEventHandler__m_removeListener_1__hO(this_v, l_eventListenerInterface);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
     0ll;
 }
 def DestroyedEventHandler__m_fireEvent_1__pO(this_v, p_eventObject) {
     var l_eventObject = p_eventObject;
-    if (true) {
-        var l_index = [jm_size_0(DestroyedEventHandler__uget_list(this_v))];
-        var jfirst_N74330 = 1ll;
-        while (true) {
-            jfirst_N74330 = 0ll;
-            if ((!(((jr_predec(l_index) >= 0ll) ? 1ll : 0ll) != 0ll))) {
-                break;
-            }
+        if (true) {
+            var l_index = [jm_size_0(DestroyedEventHandler__uget_list(this_v))];
+            var jfirst_N74513 = 1ll;
+            while (true) {
+                jfirst_N74513 = 0ll;
+                if ((!(((jr_predec(l_index) >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                    break;
+                }
             while (true) {
                 var l_collidableDestroyableDamageableLayer = jr_aget(jgetf_objectArray(DestroyedEventHandler__uget_list(this_v)), l_index[0]);
                 if ((jexc != 0ll)) {
@@ -130,25 +147,25 @@ def DestroyedEventHandler__m_fireEvent_1__pO(this_v, p_eventObject) {
             if ((jexc != 0ll)) {
                 break;
             }
+            }
         }
-    }
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    BasicEventHandler__m_fireEvent_1__hO(this_v, l_eventObject);
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        BasicEventHandler__m_fireEvent_1__hO(this_v, l_eventObject);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
     0ll;
 }
 def DestroyedEventHandler__m_process_2__pOO(this_v, p_eventObject, p_eventListenerInterface) {
     var l_eventObject = p_eventObject;
     var l_eventListenerInterface = p_eventListenerInterface;
-    var l_destroyedEventListenerInterface = l_eventListenerInterface;
-    jm_onDestroyed_1__hO(l_destroyedEventListenerInterface, l_eventObject);
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
+        var l_destroyedEventListenerInterface = l_eventListenerInterface;
+        jm_onDestroyed_1__hO(l_destroyedEventListenerInterface, l_eventObject);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
     0ll;
 }
 

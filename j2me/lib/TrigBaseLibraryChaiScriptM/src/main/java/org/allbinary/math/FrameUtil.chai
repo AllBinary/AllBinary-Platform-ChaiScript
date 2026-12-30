@@ -40,7 +40,7 @@ def FrameUtil__initFields(this_v) {
 }
 def FrameUtil__s_getInstance_0() {
     FrameUtil__clinit();
-    return FrameUtil__sget_instance();
+        return FrameUtil__sget_instance();
     0ll;
 }
 def FrameUtil__init_0(this_v) {
@@ -63,35 +63,35 @@ def FrameUtil__new_0() {
 def FrameUtil__m_getFrameForAngle_2__pII(this_v, p_angle, p_angleIncrement) {
     var l_angle = p_angle;
     var l_angleIncrement = p_angleIncrement;
-    return jidiv(jm_adjustAngleToFrameAngle_1__hI(this_v, l_angle), l_angleIncrement);
+        return jidiv(jm_adjustAngleToFrameAngle_1__hI(this_v, l_angle), l_angleIncrement);
     0ll;
 }
 def FrameUtil__m_getFrameAngle_2__pII(this_v, p_frame, p_angleIncrement) {
     var l_frame = p_frame;
     var l_angleIncrement = p_angleIncrement;
-    var l_frameAngle = ji((ji((l_angleIncrement * l_frame)) - 90ll));
-    return jm_adjustAngleToFrameAngle_1__hI(this_v, l_frameAngle);
+        var l_frameAngle = ji((ji((l_angleIncrement * l_frame)) - 90ll));
+        return jm_adjustAngleToFrameAngle_1__hI(this_v, l_frameAngle);
     0ll;
 }
 def FrameUtil__m_adjustAngleToFrameAngle_1__pI(this_v, p_currentAngle) {
     var l_currentAngle = p_currentAngle;
-    var l_angleFactory = AngleFactory__s_getInstance_0();
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    if ((((l_currentAngle > 359ll) ? 1ll : 0ll) != 0ll)) {
-        l_currentAngle = (ji((l_currentAngle - jgetf_TOTAL_ANGLE(l_angleFactory))));
-        while ((((l_currentAngle > 359ll) ? 1ll : 0ll) != 0ll)) {
+        var l_angleFactory = AngleFactory__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        if ((((l_currentAngle > 359ll) ? 1ll : 0ll) != 0ll)) {
             l_currentAngle = (ji((l_currentAngle - jgetf_TOTAL_ANGLE(l_angleFactory))));
+            while ((((l_currentAngle > 359ll) ? 1ll : 0ll) != 0ll)) {
+                l_currentAngle = (ji((l_currentAngle - jgetf_TOTAL_ANGLE(l_angleFactory))));
+            }
         }
-    }
-    if ((((l_currentAngle < 0ll) ? 1ll : 0ll) != 0ll)) {
-        l_currentAngle = (ji((l_currentAngle + jgetf_TOTAL_ANGLE(l_angleFactory))));
-        while ((((l_currentAngle < 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((l_currentAngle < 0ll) ? 1ll : 0ll) != 0ll)) {
             l_currentAngle = (ji((l_currentAngle + jgetf_TOTAL_ANGLE(l_angleFactory))));
+            while ((((l_currentAngle < 0ll) ? 1ll : 0ll) != 0ll)) {
+                l_currentAngle = (ji((l_currentAngle + jgetf_TOTAL_ANGLE(l_angleFactory))));
+            }
         }
-    }
-    return l_currentAngle;
+        return l_currentAngle;
     0ll;
 }
 

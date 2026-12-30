@@ -36,33 +36,33 @@ def AbBasicCrypt__init_2(this_v, p_algorithm, p_key) {
         return 0ll;
     }
     AbBasicCrypt__initFields(this_v);
-    while (true) {
-        AbBasicCrypt__uset_algorithm(this_v, l_algorithm);
-        AbBasicCrypt__uset_key(this_v, jm_getBytes_0(l_key));
-        if ((jexc != 0ll)) {
+        while (true) {
+            AbBasicCrypt__uset_algorithm(this_v, l_algorithm);
+            AbBasicCrypt__uset_key(this_v, jm_getBytes_0(l_key));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_init_0(this_v);
+            if ((jexc != 0ll)) {
+                break;
+            }
             break;
         }
-        jm_init_0(this_v);
-        if ((jexc != 0ll)) {
-            break;
+        if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+            var l_e = jexc;
+            jexc = 0ll;
+            var l_commonStrings = CommonStrings__s_getInstance_0();
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(l_commonStrings), this_v, jr_str(jr_lit("jls_65_98_67_114_121_112_116_40_97_108_103_44_107_101_121_41")), l_e);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
         }
-        break;
-    }
-    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
-        var l_e = jexc;
-        jexc = 0ll;
-        var l_commonStrings = CommonStrings__s_getInstance_0();
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(l_commonStrings), this_v, jr_str(jr_lit("jls_9af46513ee5478bc")), l_e);
-        if ((jexc != 0ll)) {
-            return 0ll;
-        }
-    }
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
     0ll;
 }
 def AbBasicCrypt__new_2(p_algorithm, p_key) {
@@ -75,216 +75,216 @@ def AbBasicCrypt__new_2(p_algorithm, p_key) {
     this_v;
 }
 def AbBasicCrypt__m_init_0(this_v) {
-    while (true) {
-        var l_sunJce = SunJCE__new_0();
-        if ((jexc != 0ll)) {
+        while (true) {
+            var l_sunJce = SunJCE__new_0();
+            if ((jexc != 0ll)) {
+                break;
+            }
+            Security__s_addProvider_1__hO(l_sunJce);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_keySpec = jm_getInstance_2__hSA(KeySpecFactory__s_getInstance_0(), AbBasicCrypt__uget_algorithm(this_v), AbBasicCrypt__uget_key(this_v));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_keyFactory = SecretKeyFactory__s_getInstance_1__hS__qString(AbBasicCrypt__uget_algorithm(this_v));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            AbBasicCrypt__uset_secretKey(this_v, jm_generateSecret_1__hO(l_keyFactory, l_keySpec));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            AbBasicCrypt__uset_cipher(this_v, Cipher__s_getInstance_1__hS__qString(AbBasicCrypt__uget_algorithm(this_v)));
+            if ((jexc != 0ll)) {
+                break;
+            }
             break;
         }
-        Security__s_addProvider_1__hO(l_sunJce);
-        if ((jexc != 0ll)) {
-            break;
+        if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+            var l_e = jexc;
+            jexc = 0ll;
+            var l_commonStrings = CommonStrings__s_getInstance_0();
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            PreLogUtil__s_putOE_4__hSOSU(jr_str(jr_lit("jls_105_110_105_116_32_70_97_105_108_101_100")), this_v, jgetf_INIT(l_commonStrings), l_e);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
         }
-        var l_keySpec = jm_getInstance_2__hSA(KeySpecFactory__s_getInstance_0(), AbBasicCrypt__uget_algorithm(this_v), AbBasicCrypt__uget_key(this_v));
-        if ((jexc != 0ll)) {
-            break;
-        }
-        var l_keyFactory = SecretKeyFactory__s_getInstance_1__hS(AbBasicCrypt__uget_algorithm(this_v));
-        if ((jexc != 0ll)) {
-            break;
-        }
-        AbBasicCrypt__uset_secretKey(this_v, jm_generateSecret_1__hO(l_keyFactory, l_keySpec));
-        if ((jexc != 0ll)) {
-            break;
-        }
-        AbBasicCrypt__uset_cipher(this_v, Cipher__s_getInstance_1__hS(AbBasicCrypt__uget_algorithm(this_v)));
-        if ((jexc != 0ll)) {
-            break;
-        }
-        break;
-    }
-    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
-        var l_e = jexc;
-        jexc = 0ll;
-        var l_commonStrings = CommonStrings__s_getInstance_0();
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        PreLogUtil__s_putOE_4__hSOSU(jr_str(jr_lit("jls_37c08f585c17f5d1")), this_v, jgetf_INIT(l_commonStrings), l_e);
-        if ((jexc != 0ll)) {
-            return 0ll;
-        }
-    }
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
     0ll;
 }
 def AbBasicCrypt__m_encrypt_1__pA(this_v, p_array) {
     var l_array = p_array;
-    while (true) {
-        jm_init_2__hUO(AbBasicCrypt__uget_cipher(this_v), Cipher__sget_ENCRYPT_MODE(), AbBasicCrypt__uget_secretKey(this_v));
-        if ((jexc != 0ll)) {
-            break;
-        }
-        var l_ivArray = jm_getEncoded_0(AbBasicCrypt__uget_secretKey(this_v));
-        if ((jexc != 0ll)) {
-            break;
-        }
-        var l_encrypted = jm_doFinal_1__hA(AbBasicCrypt__uget_cipher(this_v), l_array);
-        if ((jexc != 0ll)) {
-            break;
-        }
-        var l_result = jr_newArray(ji((jr_alen(l_ivArray) + jr_alen(l_encrypted))));
-        if ((jexc != 0ll)) {
-            break;
-        }
-        PreLogUtil__s_put_3__hSOS(jr_concat(jr_str(jr_lit("jls_974aeea9f2f07c5d")), jr_strOfLong(jr_alen(l_ivArray))), this_v, jr_str(jr_lit("jls_a20a03fd57c26623")));
-        if ((jexc != 0ll)) {
-            break;
-        }
-        if (true) {
-            var l_index = 0ll;
-            var jfirst_N67833 = 1ll;
-            while (true) {
-                if ((!(jfirst_N67833 != 0ll))) {
-                    l_index = ji((l_index + 1ll));
-                }
-                jfirst_N67833 = 0ll;
-                if ((!(((l_index < jr_alen(l_ivArray)) ? 1ll : 0ll) != 0ll))) {
-                    break;
-                }
+        while (true) {
+            jm_init_2__hUO(AbBasicCrypt__uget_cipher(this_v), Cipher__sget_ENCRYPT_MODE(), AbBasicCrypt__uget_secretKey(this_v));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_ivArray = jm_getEncoded_0(AbBasicCrypt__uget_secretKey(this_v));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_encrypted = jm_doFinal_1__hA(AbBasicCrypt__uget_cipher(this_v), l_array);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_result = jr_newArray(ji((jr_alen(l_ivArray) + jr_alen(l_encrypted))));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            PreLogUtil__s_put_3__hSOS(jr_concat(jr_str(jr_lit("jls_105_118_65_114_114_97_121_32_76_101_110_103_116_104_58_32")), jr_strOfLong(jr_alen(l_ivArray))), this_v, jr_str(jr_lit("jls_101_110_99_114_121_112_116")));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            if (true) {
+                var l_index = 0ll;
+                var jfirst_N67833 = 1ll;
+                while (true) {
+                    if ((!(jfirst_N67833 != 0ll))) {
+                        l_index = ji((l_index + 1ll));
+                    }
+                    jfirst_N67833 = 0ll;
+                    if ((!(((l_index < jr_alen(l_ivArray)) ? 1ll : 0ll) != 0ll))) {
+                        break;
+                    }
                 jr_aset(l_result, l_index, jr_aget(l_ivArray, l_index));
                 if ((jexc != 0ll)) {
                     break;
                 }
+                }
             }
-        }
-        if ((jexc != 0ll)) {
-            break;
-        }
-        if (true) {
-            var l_index = 0ll;
-            var jfirst_N67968 = 1ll;
-            while (true) {
-                if ((!(jfirst_N67968 != 0ll))) {
-                    l_index = ji((l_index + 1ll));
-                }
-                jfirst_N67968 = 0ll;
-                if ((!(((l_index < jr_alen(l_encrypted)) ? 1ll : 0ll) != 0ll))) {
-                    break;
-                }
+            if ((jexc != 0ll)) {
+                break;
+            }
+            if (true) {
+                var l_index = 0ll;
+                var jfirst_N67968 = 1ll;
+                while (true) {
+                    if ((!(jfirst_N67968 != 0ll))) {
+                        l_index = ji((l_index + 1ll));
+                    }
+                    jfirst_N67968 = 0ll;
+                    if ((!(((l_index < jr_alen(l_encrypted)) ? 1ll : 0ll) != 0ll))) {
+                        break;
+                    }
                 jr_aset(l_result, ji((l_index + jr_alen(l_ivArray))), jr_aget(l_encrypted, l_index));
                 if ((jexc != 0ll)) {
                     break;
                 }
+                }
             }
-        }
-        if ((jexc != 0ll)) {
+            if ((jexc != 0ll)) {
+                break;
+            }
+            return l_result;
             break;
         }
-        return l_result;
-        break;
-    }
-    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
-        var l_e = jexc;
-        jexc = 0ll;
-        PreLogUtil__s_putOE_4__hSOSU(jr_str(jr_lit("jls_dd73901c2fa68014")), this_v, jr_str(jr_lit("jls_a20a03fd57c26623")), l_e);
+        if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+            var l_e = jexc;
+            jexc = 0ll;
+            PreLogUtil__s_putOE_4__hSOSU(jr_str(jr_lit("jls_69_110_99_114_121_112_116_32_70_97_105_108_101_100")), this_v, jr_str(jr_lit("jls_101_110_99_114_121_112_116")), l_e);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            return 0ll;
+        }
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        return 0ll;
-    }
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
     0ll;
 }
 def AbBasicCrypt__m_decrypt_1__pA(this_v, p_array) {
     var l_array = p_array;
-    while (true) {
-        jm_init_2__hUO(AbBasicCrypt__uget_cipher(this_v), Cipher__sget_DECRYPT_MODE(), AbBasicCrypt__uget_secretKey(this_v));
-        if ((jexc != 0ll)) {
-            break;
-        }
-        var l_ivArray = jr_newArray(8ll);
-        if ((jexc != 0ll)) {
-            break;
-        }
-        if (true) {
-            var l_index = 0ll;
-            var jfirst_N68380 = 1ll;
-            while (true) {
-                if ((!(jfirst_N68380 != 0ll))) {
-                    l_index = ji((l_index + 1ll));
-                }
-                jfirst_N68380 = 0ll;
-                if ((!(((l_index < 8ll) ? 1ll : 0ll) != 0ll))) {
-                    break;
-                }
+        while (true) {
+            jm_init_2__hUO(AbBasicCrypt__uget_cipher(this_v), Cipher__sget_DECRYPT_MODE(), AbBasicCrypt__uget_secretKey(this_v));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_ivArray = jr_newArray(8ll);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            if (true) {
+                var l_index = 0ll;
+                var jfirst_N68380 = 1ll;
+                while (true) {
+                    if ((!(jfirst_N68380 != 0ll))) {
+                        l_index = ji((l_index + 1ll));
+                    }
+                    jfirst_N68380 = 0ll;
+                    if ((!(((l_index < 8ll) ? 1ll : 0ll) != 0ll))) {
+                        break;
+                    }
                 jr_aset(l_ivArray, l_index, jr_aget(l_array, l_index));
                 if ((jexc != 0ll)) {
                     break;
                 }
+                }
             }
-        }
-        if ((jexc != 0ll)) {
-            break;
-        }
-        PreLogUtil__s_put_3__hSOS(jr_concat(jr_str(jr_lit("jls_974aeea9f2f07c5d")), jr_strOfLong(jr_alen(l_ivArray))), this_v, jr_str(jr_lit("jls_a20a03fd57c26623")));
-        if ((jexc != 0ll)) {
-            break;
-        }
-        var l_result = jr_newArray(ji((jr_alen(l_array) - jr_alen(l_ivArray))));
-        if ((jexc != 0ll)) {
-            break;
-        }
-        if (true) {
-            var l_index = jr_alen(l_ivArray);
-            var jfirst_N68642 = 1ll;
-            while (true) {
-                if ((!(jfirst_N68642 != 0ll))) {
-                    l_index = ji((l_index + 1ll));
-                }
-                jfirst_N68642 = 0ll;
-                if ((!(((l_index < jr_alen(l_array)) ? 1ll : 0ll) != 0ll))) {
-                    break;
-                }
+            if ((jexc != 0ll)) {
+                break;
+            }
+            PreLogUtil__s_put_3__hSOS(jr_concat(jr_str(jr_lit("jls_105_118_65_114_114_97_121_32_76_101_110_103_116_104_58_32")), jr_strOfLong(jr_alen(l_ivArray))), this_v, jr_str(jr_lit("jls_101_110_99_114_121_112_116")));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_result = jr_newArray(ji((jr_alen(l_array) - jr_alen(l_ivArray))));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            if (true) {
+                var l_index = jr_alen(l_ivArray);
+                var jfirst_N68642 = 1ll;
+                while (true) {
+                    if ((!(jfirst_N68642 != 0ll))) {
+                        l_index = ji((l_index + 1ll));
+                    }
+                    jfirst_N68642 = 0ll;
+                    if ((!(((l_index < jr_alen(l_array)) ? 1ll : 0ll) != 0ll))) {
+                        break;
+                    }
                 jr_aset(l_result, ji((l_index - jr_alen(l_ivArray))), jr_aget(l_array, l_index));
                 if ((jexc != 0ll)) {
                     break;
                 }
+                }
             }
-        }
-        if ((jexc != 0ll)) {
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_decrypted = jm_doFinal_1__hA(AbBasicCrypt__uget_cipher(this_v), l_result);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            return l_result;
             break;
         }
-        var l_decrypted = jm_doFinal_1__hA(AbBasicCrypt__uget_cipher(this_v), l_result);
-        if ((jexc != 0ll)) {
-            break;
+        if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+            var l_e = jexc;
+            jexc = 0ll;
+            PreLogUtil__s_putOE_4__hSOSU(jr_str(jr_lit("jls_100_101_99_114_121_112_116_32_70_97_105_108_101_100")), this_v, jr_str(jr_lit("jls_100_101_99_114_121_112_116")), l_e);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            return 0ll;
         }
-        return l_result;
-        break;
-    }
-    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
-        var l_e = jexc;
-        jexc = 0ll;
-        PreLogUtil__s_putOE_4__hSOSU(jr_str(jr_lit("jls_22f660162dab4e66")), this_v, jr_str(jr_lit("jls_e7f5efc7fcc17f95")), l_e);
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        return 0ll;
-    }
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
-jlsc["jls_9af46513ee5478bc"] = [65, 98, 67, 114, 121, 112, 116, 40, 97, 108, 103, 44, 107, 101, 121, 41];
-jlsc["jls_37c08f585c17f5d1"] = [105, 110, 105, 116, 32, 70, 97, 105, 108, 101, 100];
-jlsc["jls_974aeea9f2f07c5d"] = [105, 118, 65, 114, 114, 97, 121, 32, 76, 101, 110, 103, 116, 104, 58, 32];
-jlsc["jls_a20a03fd57c26623"] = [101, 110, 99, 114, 121, 112, 116];
-jlsc["jls_dd73901c2fa68014"] = [69, 110, 99, 114, 121, 112, 116, 32, 70, 97, 105, 108, 101, 100];
-jlsc["jls_22f660162dab4e66"] = [100, 101, 99, 114, 121, 112, 116, 32, 70, 97, 105, 108, 101, 100];
-jlsc["jls_e7f5efc7fcc17f95"] = [100, 101, 99, 114, 121, 112, 116];
+jlsc["jls_65_98_67_114_121_112_116_40_97_108_103_44_107_101_121_41"] = [65, 98, 67, 114, 121, 112, 116, 40, 97, 108, 103, 44, 107, 101, 121, 41];
+jlsc["jls_105_110_105_116_32_70_97_105_108_101_100"] = [105, 110, 105, 116, 32, 70, 97, 105, 108, 101, 100];
+jlsc["jls_105_118_65_114_114_97_121_32_76_101_110_103_116_104_58_32"] = [105, 118, 65, 114, 114, 97, 121, 32, 76, 101, 110, 103, 116, 104, 58, 32];
+jlsc["jls_101_110_99_114_121_112_116"] = [101, 110, 99, 114, 121, 112, 116];
+jlsc["jls_69_110_99_114_121_112_116_32_70_97_105_108_101_100"] = [69, 110, 99, 114, 121, 112, 116, 32, 70, 97, 105, 108, 101, 100];
+jlsc["jls_100_101_99_114_121_112_116_32_70_97_105_108_101_100"] = [100, 101, 99, 114, 121, 112, 116, 32, 70, 97, 105, 108, 101, 100];
+jlsc["jls_100_101_99_114_121_112_116"] = [100, 101, 99, 114, 121, 112, 116];
 

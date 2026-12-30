@@ -16,6 +16,16 @@
 // jpackage org.allbinary.media.audio
 // jclass AllBinaryMediaManager extends Object
 global AllBinaryMediaManager__sinit = 0ll;
+global AllBinaryMediaManager__sv_CLASS_LOCK_OBJECT = 0ll;
+def AllBinaryMediaManager__sget_CLASS_LOCK_OBJECT() {
+    AllBinaryMediaManager__clinit();
+    AllBinaryMediaManager__sv_CLASS_LOCK_OBJECT;
+}
+def AllBinaryMediaManager__sset_CLASS_LOCK_OBJECT(v) {
+    AllBinaryMediaManager__clinit();
+    AllBinaryMediaManager__sv_CLASS_LOCK_OBJECT = v;
+    v;
+}
 global AllBinaryMediaManager__sv_THIS = 0ll;
 def AllBinaryMediaManager__sget_THIS() {
     AllBinaryMediaManager__clinit();
@@ -42,7 +52,8 @@ def AllBinaryMediaManager__clinit() {
     }
     AllBinaryMediaManager__sinit = 1ll;
     Object__clinit();
-    AllBinaryMediaManager__sv_THIS = jr_str(jr_lit("jls_a7724c5eab0b9fa3"));
+    AllBinaryMediaManager__sv_CLASS_LOCK_OBJECT = SynchObject__new_0();
+    AllBinaryMediaManager__sv_THIS = jr_str(jr_lit("jls_65_108_108_66_105_110_97_114_121_77_101_100_105_97_77_97_110_97_103_101_114_65_110_100_114_111_105_100"));
     AllBinaryMediaManager__sv_mostUsedTotal = 0ll;
     0ll;
 }
@@ -68,7 +79,7 @@ def AllBinaryMediaManager__new_0() {
 }
 def AllBinaryMediaManager__s_isMuted_0() {
     AllBinaryMediaManager__clinit();
-    return 0ll;
+        return 0ll;
     0ll;
 }
 def AllBinaryMediaManager__s_setMuted_1__pZ(p_aMuted) {
@@ -78,84 +89,84 @@ def AllBinaryMediaManager__s_setMuted_1__pZ(p_aMuted) {
 }
 def AllBinaryMediaManager__s_update_0() {
     AllBinaryMediaManager__clinit();
-    return 1ll;
+        return 1ll;
     0ll;
 }
 def AllBinaryMediaManager__s_init_1__pO(p_soundsFactoryInterface) {
     AllBinaryMediaManager__clinit();
     var l_soundsFactoryInterface = p_soundsFactoryInterface;
-    var l_logUtil = LogUtil__s_getInstance_0();
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    var l_commonString = CommonStrings__s_getInstance_0();
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    jm_putF_3__hSSS(l_logUtil, jgetf_START(l_commonString), AllBinaryMediaManager__sget_THIS(), jgetf_INIT(l_commonString));
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    AllBinaryMediaManager__s_shutdown_1__hO(l_soundsFactoryInterface);
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    jm_addNormalPortion_2__hIS(ProgressCanvasFactory__s_getInstance_0(), 50ll, jr_str(jr_lit("jls_3621519a98122eba")));
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    jm_gc_0(TsUtil__s_getInstance_0());
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    jm_init_0(Sounds__new_1(l_soundsFactoryInterface));
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    jm_putF_3__hSSS(l_logUtil, jgetf_END(l_commonString), AllBinaryMediaManager__sget_THIS(), jgetf_INIT(l_commonString));
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
+        var l_logUtil = LogUtil__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        var l_commonString = CommonStrings__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_putF_3__hSSS(l_logUtil, jgetf_START(l_commonString), AllBinaryMediaManager__sget_THIS(), jgetf_INIT(l_commonString));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        AllBinaryMediaManager__s_shutdown_1__hO(l_soundsFactoryInterface);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_addNormalPortion_2__hIS(ProgressCanvasFactory__s_getInstance_0(), 50ll, jr_str(jr_lit("jls_77_101_100_105_97_32_77_97_110_97_103_101_114")));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_gc_0(TsUtil__s_getInstance_0());
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_init_0(Sounds__new_1(l_soundsFactoryInterface));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_putF_3__hSSS(l_logUtil, jgetf_END(l_commonString), AllBinaryMediaManager__sget_THIS(), jgetf_INIT(l_commonString));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
     0ll;
 }
 def AllBinaryMediaManager__s_shutdown_1__pO(p_soundsFactoryInterface) {
     AllBinaryMediaManager__clinit();
     var l_soundsFactoryInterface = p_soundsFactoryInterface;
-    var l_logUtil = LogUtil__s_getInstance_0();
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    var l_commonString = CommonStrings__s_getInstance_0();
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    jm_putF_3__hSSS(l_logUtil, jgetf_START(l_commonString), AllBinaryMediaManager__sget_THIS(), jr_str(jr_lit("jls_aa08f4c243a0cad2")));
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    if ((jm_isInitialized_0(l_soundsFactoryInterface) != 0ll)) {
-        jm_stopAll_0(Sounds__new_1(l_soundsFactoryInterface));
+        var l_logUtil = LogUtil__s_getInstance_0();
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        var l_soundInterfaceArray = jm_getSoundInterfaceArray_0(l_soundsFactoryInterface);
+        var l_commonString = CommonStrings__s_getInstance_0();
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        var l_player = 0ll;
-        var l_player2 = 0ll;
-        var l_androidMediaPlayerWrapper = 0ll;
-        if (true) {
-            var l_i = 0ll;
-            var jfirst_N76307 = 1ll;
-            while (true) {
-                if ((!(jfirst_N76307 != 0ll))) {
-                    l_i = ji((l_i + 1ll));
-                }
-                jfirst_N76307 = 0ll;
-                if ((!(((l_i < jr_alen(l_soundInterfaceArray)) ? 1ll : 0ll) != 0ll))) {
-                    break;
-                }
+        jm_putF_3__hSSS(l_logUtil, jgetf_START(l_commonString), AllBinaryMediaManager__sget_THIS(), jr_str(jr_lit("jls_115_104_117_116_100_111_119_110")));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        if ((jm_isInitialized_0(l_soundsFactoryInterface) != 0ll)) {
+            jm_stopAll_0(Sounds__new_1(l_soundsFactoryInterface));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            var l_soundInterfaceArray = jm_getSoundInterfaceArray_0(l_soundsFactoryInterface);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            var l_player = 0ll;
+            var l_player2 = 0ll;
+            var l_androidMediaPlayerWrapper = 0ll;
+            if (true) {
+                var l_i = 0ll;
+                var jfirst_N76421 = 1ll;
+                while (true) {
+                    if ((!(jfirst_N76421 != 0ll))) {
+                        l_i = ji((l_i + 1ll));
+                    }
+                    jfirst_N76421 = 0ll;
+                    if ((!(((l_i < jr_alen(l_soundInterfaceArray)) ? 1ll : 0ll) != 0ll))) {
+                        break;
+                    }
                 if ((((jr_aget(l_soundInterfaceArray, l_i) != 0ll) ? 1ll : 0ll) != 0ll)) {
                     l_player = jm_getPlayerP_0(jr_aget(l_soundInterfaceArray, l_i));
                     if ((jexc != 0ll)) {
@@ -173,76 +184,80 @@ def AllBinaryMediaManager__s_shutdown_1__pO(p_soundsFactoryInterface) {
                                 break;
                             }
                         } else {
-                            jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_4edfda5d880b2eb6")), jr_classNameOf(l_player))));
+                            jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_85_110_107_110_111_119_110_32_80_114_111_112_101_114_116_121_32_80_108_97_121_101_114_58_32")), jr_classNameOf(l_player))));
                             if ((jexc != 0ll)) {
                                 break;
                             }
                         }
                     }
                 }
+                }
             }
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            jm_closeAll_0(Sounds__new_1(l_soundsFactoryInterface));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            jm_gc_0(TsUtil__s_getInstance_0());
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            jm_setInitialized_1__hZ(l_soundsFactoryInterface, 0ll);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            AllBinaryMediaManager__sset_mostUsedTotal(0ll);
         }
+        jm_putF_3__hSSS(l_logUtil, jgetf_START(l_commonString), AllBinaryMediaManager__sget_THIS(), jr_str(jr_lit("jls_115_104_117_116_100_111_119_110")));
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        jm_closeAll_0(Sounds__new_1(l_soundsFactoryInterface));
-        if ((jexc != 0ll)) {
-            return 0ll;
-        }
-        jm_gc_0(TsUtil__s_getInstance_0());
-        if ((jexc != 0ll)) {
-            return 0ll;
-        }
-        jm_setInitialized_1__hZ(l_soundsFactoryInterface, 0ll);
-        if ((jexc != 0ll)) {
-            return 0ll;
-        }
-        AllBinaryMediaManager__sset_mostUsedTotal(0ll);
-    }
-    jm_putF_3__hSSS(l_logUtil, jgetf_START(l_commonString), AllBinaryMediaManager__sget_THIS(), jr_str(jr_lit("jls_aa08f4c243a0cad2")));
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
     0ll;
 }
 def AllBinaryMediaManager__s_createPlayer_1__pS(p_resource) {
     AllBinaryMediaManager__clinit();
     var l_resource = p_resource;
-    AllBinaryMediaManager__sset_mostUsedTotal(ji((AllBinaryMediaManager__sget_mostUsedTotal() + 1ll)));
-    var l_logUtil = LogUtil__s_getInstance_0();
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    if ((jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_SOUND(GameFeatureFactory__s_getInstance_0())) != 0ll)) {
-        while (true) {
-            return AndroidMediaPlayerWrapper__new_1(l_resource);
-            break;
-        }
-        if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
-            var l_e = jexc;
-            jexc = 0ll;
-            jm_put_4__hSSSU(l_logUtil, jr_concat(jr_concat(jr_str(jr_lit("jls_2159f6500719696a")), jgetf_TOTAL_LABEL(CommonLabels__s_getInstance_0())), jr_strOfLong(AllBinaryMediaManager__sget_mostUsedTotal())), AllBinaryMediaManager__sget_THIS(), jr_str(jr_lit("jls_ddeabf4d307a47a1")), l_e);
-            if ((jexc != 0ll)) {
-                return 0ll;
-            }
-            return NoPlayer__sget_NO_PLAYER();
-        }
+        AllBinaryMediaManager__sset_mostUsedTotal(ji((AllBinaryMediaManager__sget_mostUsedTotal() + 1ll)));
+        var l_logUtil = LogUtil__s_getInstance_0();
         if ((jexc != 0ll)) {
             return 0ll;
         }
-    } else {
-        return NoPlayer__sget_NO_PLAYER();
-    }
+        if ((jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_SOUND(GameFeatureFactory__s_getInstance_0())) != 0ll)) {
+            while (true) {
+                var jret_N77254 = AndroidMediaPlayerWrapper__new_1(l_resource);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                return jret_N77254;
+                break;
+            }
+            if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+                var l_e = jexc;
+                jexc = 0ll;
+                jm_put_4__hSSSU(l_logUtil, jr_concat(jr_concat(jr_str(jr_lit("jls_67_111_117_108_100_32_110_111_116_32_99_114_101_97_116_101_32_65_110_100_114_111_105_100_77_101_100_105_97_80_108_97_121_101_114_87_114_97_112_112_101_114_32_117_115_105_110_103_32_78_111_80_108_97_121_101_114_32_97_116_32")), jgetf_TOTAL_LABEL(CommonLabels__s_getInstance_0())), jr_strOfLong(AllBinaryMediaManager__sget_mostUsedTotal())), AllBinaryMediaManager__sget_THIS(), jr_str(jr_lit("jls_99_114_101_97_116_101_80_108_97_121_101_114")), l_e);
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
+                return NoPlayer__sget_NO_PLAYER();
+            }
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else {
+            return NoPlayer__sget_NO_PLAYER();
+        }
     0ll;
 }
 def AllBinaryMediaManager__s_createPlayerFromInputStream_2__pOS(p_stream, p_type) {
     AllBinaryMediaManager__clinit();
     var l_stream = p_stream;
     var l_type = p_type;
-    jthrow(MediaException__new_1(jr_str(jr_lit("jls_b7671c417618eb3e"))));
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
+        jthrow(MediaException__new_1(jr_str(jr_lit("jls_78_111_32_73_110_112_117_116_32_83_116_114_101_97_109_32_80_108_97_121_101_114"))));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
     0ll;
 }
 def AllBinaryMediaManager__s_playTone_3__pIII(p_frequency, p_time, p_volume) {
@@ -250,24 +265,26 @@ def AllBinaryMediaManager__s_playTone_3__pIII(p_frequency, p_time, p_volume) {
     var l_frequency = p_frequency;
     var l_time = p_time;
     var l_volume = p_volume;
-    jthrow(MediaException__new_1(jr_str(jr_lit("jls_e8b37fd08344c067"))));
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
+        if (true) {
+            jthrow(MediaException__new_1(jr_str(jr_lit("jls_78_111_32_84_111_110_101_32_80_108_97_121_101_114"))));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
     0ll;
 }
 def AllBinaryMediaManager__s_isInitialized_0() {
     AllBinaryMediaManager__clinit();
-    return 1ll;
+        return 1ll;
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
-jlsc["jls_a7724c5eab0b9fa3"] = [65, 108, 108, 66, 105, 110, 97, 114, 121, 77, 101, 100, 105, 97, 77, 97, 110, 97, 103, 101, 114, 65, 110, 100, 114, 111, 105, 100];
-jlsc["jls_3621519a98122eba"] = [77, 101, 100, 105, 97, 32, 77, 97, 110, 97, 103, 101, 114];
-jlsc["jls_aa08f4c243a0cad2"] = [115, 104, 117, 116, 100, 111, 119, 110];
-jlsc["jls_4edfda5d880b2eb6"] = [85, 110, 107, 110, 111, 119, 110, 32, 80, 114, 111, 112, 101, 114, 116, 121, 32, 80, 108, 97, 121, 101, 114, 58, 32];
-jlsc["jls_2159f6500719696a"] = [67, 111, 117, 108, 100, 32, 110, 111, 116, 32, 99, 114, 101, 97, 116, 101, 32, 65, 110, 100, 114, 111, 105, 100, 77, 101, 100, 105, 97, 80, 108, 97, 121, 101, 114, 87, 114, 97, 112, 112, 101, 114, 32, 117, 115, 105, 110, 103, 32, 78, 111, 80, 108, 97, 121, 101, 114, 32, 97, 116, 32];
-jlsc["jls_ddeabf4d307a47a1"] = [99, 114, 101, 97, 116, 101, 80, 108, 97, 121, 101, 114];
-jlsc["jls_b7671c417618eb3e"] = [78, 111, 32, 73, 110, 112, 117, 116, 32, 83, 116, 114, 101, 97, 109, 32, 80, 108, 97, 121, 101, 114];
-jlsc["jls_e8b37fd08344c067"] = [78, 111, 32, 84, 111, 110, 101, 32, 80, 108, 97, 121, 101, 114];
+jlsc["jls_65_108_108_66_105_110_97_114_121_77_101_100_105_97_77_97_110_97_103_101_114_65_110_100_114_111_105_100"] = [65, 108, 108, 66, 105, 110, 97, 114, 121, 77, 101, 100, 105, 97, 77, 97, 110, 97, 103, 101, 114, 65, 110, 100, 114, 111, 105, 100];
+jlsc["jls_77_101_100_105_97_32_77_97_110_97_103_101_114"] = [77, 101, 100, 105, 97, 32, 77, 97, 110, 97, 103, 101, 114];
+jlsc["jls_115_104_117_116_100_111_119_110"] = [115, 104, 117, 116, 100, 111, 119, 110];
+jlsc["jls_85_110_107_110_111_119_110_32_80_114_111_112_101_114_116_121_32_80_108_97_121_101_114_58_32"] = [85, 110, 107, 110, 111, 119, 110, 32, 80, 114, 111, 112, 101, 114, 116, 121, 32, 80, 108, 97, 121, 101, 114, 58, 32];
+jlsc["jls_67_111_117_108_100_32_110_111_116_32_99_114_101_97_116_101_32_65_110_100_114_111_105_100_77_101_100_105_97_80_108_97_121_101_114_87_114_97_112_112_101_114_32_117_115_105_110_103_32_78_111_80_108_97_121_101_114_32_97_116_32"] = [67, 111, 117, 108, 100, 32, 110, 111, 116, 32, 99, 114, 101, 97, 116, 101, 32, 65, 110, 100, 114, 111, 105, 100, 77, 101, 100, 105, 97, 80, 108, 97, 121, 101, 114, 87, 114, 97, 112, 112, 101, 114, 32, 117, 115, 105, 110, 103, 32, 78, 111, 80, 108, 97, 121, 101, 114, 32, 97, 116, 32];
+jlsc["jls_99_114_101_97_116_101_80_108_97_121_101_114"] = [99, 114, 101, 97, 116, 101, 80, 108, 97, 121, 101, 114];
+jlsc["jls_78_111_32_73_110_112_117_116_32_83_116_114_101_97_109_32_80_108_97_121_101_114"] = [78, 111, 32, 73, 110, 112, 117, 116, 32, 83, 116, 114, 101, 97, 109, 32, 80, 108, 97, 121, 101, 114];
+jlsc["jls_78_111_32_84_111_110_101_32_80_108_97_121_101_114"] = [78, 111, 32, 84, 111, 110, 101, 32, 80, 108, 97, 121, 101, 114];
 

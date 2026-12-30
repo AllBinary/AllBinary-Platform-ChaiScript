@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // jpackage org.allbinary.logic.system.os
 // jclass OperatingSystemFactory extends Object
-// jfield OperatingSystemFactory logUtil genericOperatingSystem
+// jfield OperatingSystemFactory lockObject logUtil genericOperatingSystem
 global OperatingSystemFactory__sinit = 0ll;
 global OperatingSystemFactory__sv_instance = 0ll;
 def OperatingSystemFactory__sget_instance() {
@@ -37,6 +37,10 @@ def OperatingSystemFactory__clinit() {
     0ll;
 }
 def OperatingSystemFactory__initFields(this_v) {
+    OperatingSystemFactory__uset_lockObject(this_v, Object__new_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OperatingSystemFactory__uset_logUtil(this_v, LogUtil__s_getInstance_0());
     if ((jexc != 0ll)) {
         return 0ll;
@@ -49,7 +53,7 @@ def OperatingSystemFactory__initFields(this_v) {
 }
 def OperatingSystemFactory__s_getInstance_0() {
     OperatingSystemFactory__clinit();
-    return OperatingSystemFactory__sget_instance();
+        return OperatingSystemFactory__sget_instance();
     0ll;
 }
 def OperatingSystemFactory__init_0(this_v) {
@@ -70,39 +74,41 @@ def OperatingSystemFactory__new_0() {
     this_v;
 }
 def OperatingSystemFactory__m_getOperatingSystemInstance_0(this_v) {
-    var l_commonStrings = CommonStrings__s_getInstance_0();
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    while (true) {
-        var l_osString = jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_3ac060ec3054042c"))), jm_toString_0(OperatingSystemFactory__uget_genericOperatingSystem(this_v))));
-        if ((jexc != 0ll)) {
-            break;
+        if (true) {
+            var l_commonStrings = CommonStrings__s_getInstance_0();
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            while (true) {
+                var l_osString = jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_79_112_101_114_97_116_105_110_103_83_121_115_116_101_109_32_73_110_102_111_58_32"))), jm_toString_0(OperatingSystemFactory__uget_genericOperatingSystem(this_v))));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jr_println(l_osString);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_putF_3__hSOS(OperatingSystemFactory__uget_logUtil(this_v), l_osString, this_v, jgetf_GET_INSTANCE(l_commonStrings));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                break;
+            }
+            if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+                var l_e = jexc;
+                jexc = 0ll;
+                jm_put_4__hSOSU(OperatingSystemFactory__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_GET_INSTANCE(l_commonStrings), l_e);
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
+            }
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            return OperatingSystemFactory__uget_genericOperatingSystem(this_v);
         }
-        jr_println(l_osString);
-        if ((jexc != 0ll)) {
-            break;
-        }
-        jm_putF_3__hSOS(OperatingSystemFactory__uget_logUtil(this_v), l_osString, this_v, jgetf_GET_INSTANCE(l_commonStrings));
-        if ((jexc != 0ll)) {
-            break;
-        }
-        break;
-    }
-    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
-        var l_e = jexc;
-        jexc = 0ll;
-        jm_put_4__hSOSU(OperatingSystemFactory__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_GET_INSTANCE(l_commonStrings), l_e);
-        if ((jexc != 0ll)) {
-            return 0ll;
-        }
-    }
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    return OperatingSystemFactory__uget_genericOperatingSystem(this_v);
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
-jlsc["jls_3ac060ec3054042c"] = [79, 112, 101, 114, 97, 116, 105, 110, 103, 83, 121, 115, 116, 101, 109, 32, 73, 110, 102, 111, 58, 32];
+jlsc["jls_79_112_101_114_97_116_105_110_103_83_121_115_116_101_109_32_73_110_102_111_58_32"] = [79, 112, 101, 114, 97, 116, 105, 110, 103, 83, 121, 115, 116, 101, 109, 32, 73, 110, 102, 111, 58, 32];
 

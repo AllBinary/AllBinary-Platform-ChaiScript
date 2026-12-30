@@ -47,39 +47,39 @@ def LineReader__init_1(this_v, p_fileName) {
         return 0ll;
     }
     LineReader__initFields(this_v);
-    while (true) {
-        var l_bytes = jr_newArray(100000ll);
-        if ((jexc != 0ll)) {
+        while (true) {
+            var l_bytes = jr_newArray(100000ll);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            LineReader__uset_fileName(this_v, l_fileName);
+            LineReader__uset_idFile(this_v, AbFileInputStream__new_b_1(l_fileName));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_read_1__hA(LineReader__uget_idFile(this_v), l_bytes);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            LineReader__uset_string(this_v, jr_newString1(l_bytes));
+            if ((jexc != 0ll)) {
+                break;
+            }
             break;
         }
-        LineReader__uset_fileName(this_v, l_fileName);
-        LineReader__uset_idFile(this_v, AbFileInputStream__new_1(l_fileName));
-        if ((jexc != 0ll)) {
-            break;
+        if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+            var l_e = jexc;
+            jexc = 0ll;
+            jm_put_4__hSOSU(LineReader__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_70_105_108_101_58_32")), l_fileName), this_v, jr_str(jr_lit("jls_76_105_110_101_82_101_97_100_101_114")), l_e);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            if (true) {
+            }
         }
-        jm_read_1__hA(LineReader__uget_idFile(this_v), l_bytes);
-        if ((jexc != 0ll)) {
-            break;
-        }
-        LineReader__uset_string(this_v, jr_newString1(l_bytes));
-        if ((jexc != 0ll)) {
-            break;
-        }
-        break;
-    }
-    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
-        var l_e = jexc;
-        jexc = 0ll;
-        jm_put_4__hSOSU(LineReader__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_f7140518dbd0003e")), l_fileName), this_v, jr_str(jr_lit("jls_ae570da925ea3c4e")), l_e);
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if (true) {
-        }
-    }
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
     0ll;
 }
 def LineReader__new_1(p_fileName) {
@@ -92,76 +92,76 @@ def LineReader__new_1(p_fileName) {
     this_v;
 }
 def LineReader__m_hasNext_0(this_v) {
-    while (true) {
-        var l_nextIndex = jm_indexOf_2__hSI(LineReader__uget_string(this_v), jgetf_NEW_LINE(CommonSeps__s_getInstance_0()), LineReader__uget_index(this_v));
-        if ((jexc != 0ll)) {
-            break;
-        }
-        if ((((l_nextIndex == ((0ll - 1ll))) ? 1ll : 0ll) != 0ll)) {
-            return 0ll;
-        }
-        return 1ll;
-        break;
-    }
-    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
-        var l_e = jexc;
-        jexc = 0ll;
-        jm_put_4__hSOSU(LineReader__uget_logUtil(this_v), jgetf_EXCEPTION(LineReader__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_b877575267489d35")), l_e);
-        if ((jexc != 0ll)) {
-            return 0ll;
-        }
-        if (true) {
-        }
-        return 0ll;
-    }
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    0ll;
-}
-def LineReader__m_next_0(this_v) {
-    while (true) {
-        var l_nextIndex = jm_indexOf_2__hSI(LineReader__uget_string(this_v), jgetf_NEW_LINE(CommonSeps__s_getInstance_0()), LineReader__uget_index(this_v));
-        if ((jexc != 0ll)) {
-            break;
-        }
-        if ((((l_nextIndex == ((0ll - 1ll))) ? 1ll : 0ll) != 0ll)) {
-            jthrow(Exception__new_1(jr_str(jr_lit("jls_25dcad5c8df08f82"))));
+        while (true) {
+            var l_nextIndex = jm_indexOf_2__hSI(LineReader__uget_string(this_v), jgetf_NEW_LINE(CommonSeps__s_getInstance_0()), LineReader__uget_index(this_v));
             if ((jexc != 0ll)) {
                 break;
             }
-        }
-        var l_temp = jm_substring_2__hII(LineReader__uget_string(this_v), LineReader__uget_index(this_v), l_nextIndex);
-        if ((jexc != 0ll)) {
+            if ((((l_nextIndex == ((0ll - 1ll))) ? 1ll : 0ll) != 0ll)) {
+                return 0ll;
+            }
+            return 1ll;
             break;
         }
-        LineReader__uset_index(this_v, ji((l_nextIndex + 1ll)));
-        return l_temp;
-        break;
-    }
-    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
-        var l_e = jexc;
-        jexc = 0ll;
-        jm_put_4__hSOSU(LineReader__uget_logUtil(this_v), jgetf_EXCEPTION(LineReader__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_fd7bc6b7c1856a14")), l_e);
+        if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+            var l_e = jexc;
+            jexc = 0ll;
+            jm_put_4__hSOSU(LineReader__uget_logUtil(this_v), jgetf_EXCEPTION(LineReader__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_104_97_115_78_101_120_116")), l_e);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            if (true) {
+            }
+            return 0ll;
+        }
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if (true) {
+    0ll;
+}
+def LineReader__m_next_0(this_v) {
+        while (true) {
+            var l_nextIndex = jm_indexOf_2__hSI(LineReader__uget_string(this_v), jgetf_NEW_LINE(CommonSeps__s_getInstance_0()), LineReader__uget_index(this_v));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            if ((((l_nextIndex == ((0ll - 1ll))) ? 1ll : 0ll) != 0ll)) {
+                jthrow(Exception__new_1(jr_str(jr_lit("jls_110_101_120_116_40_41_32_115_104_111_117_108_100_32_104_97_118_101_32_98_101_101_110_32_99_97_108_108_101_100_32_102_105_114_115_116"))));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+            }
+            var l_temp = jm_substring_2__hII(LineReader__uget_string(this_v), LineReader__uget_index(this_v), l_nextIndex);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            LineReader__uset_index(this_v, ji((l_nextIndex + 1ll)));
+            return l_temp;
+            break;
         }
-        jthrow(l_e);
+        if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+            var l_e = jexc;
+            jexc = 0ll;
+            jm_put_4__hSOSU(LineReader__uget_logUtil(this_v), jgetf_EXCEPTION(LineReader__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_110_101_120_116")), l_e);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            if (true) {
+            }
+            jthrow(l_e);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
         if ((jexc != 0ll)) {
             return 0ll;
         }
-    }
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
-jlsc["jls_f7140518dbd0003e"] = [70, 105, 108, 101, 58, 32];
-jlsc["jls_ae570da925ea3c4e"] = [76, 105, 110, 101, 82, 101, 97, 100, 101, 114];
-jlsc["jls_b877575267489d35"] = [104, 97, 115, 78, 101, 120, 116];
-jlsc["jls_25dcad5c8df08f82"] = [110, 101, 120, 116, 40, 41, 32, 115, 104, 111, 117, 108, 100, 32, 104, 97, 118, 101, 32, 98, 101, 101, 110, 32, 99, 97, 108, 108, 101, 100, 32, 102, 105, 114, 115, 116];
-jlsc["jls_fd7bc6b7c1856a14"] = [110, 101, 120, 116];
+jlsc["jls_70_105_108_101_58_32"] = [70, 105, 108, 101, 58, 32];
+jlsc["jls_76_105_110_101_82_101_97_100_101_114"] = [76, 105, 110, 101, 82, 101, 97, 100, 101, 114];
+jlsc["jls_104_97_115_78_101_120_116"] = [104, 97, 115, 78, 101, 120, 116];
+jlsc["jls_110_101_120_116_40_41_32_115_104_111_117_108_100_32_104_97_118_101_32_98_101_101_110_32_99_97_108_108_101_100_32_102_105_114_115_116"] = [110, 101, 120, 116, 40, 41, 32, 115, 104, 111, 117, 108, 100, 32, 104, 97, 118, 101, 32, 98, 101, 101, 110, 32, 99, 97, 108, 108, 101, 100, 32, 102, 105, 114, 115, 116];
+jlsc["jls_110_101_120_116"] = [110, 101, 120, 116];
 

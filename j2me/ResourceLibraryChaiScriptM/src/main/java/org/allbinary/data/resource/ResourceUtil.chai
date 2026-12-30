@@ -56,7 +56,7 @@ def ResourceUtil__initFields(this_v) {
 }
 def ResourceUtil__s_getInstance_0() {
     ResourceUtil__clinit();
-    return ResourceUtil__sget_instance();
+        return ResourceUtil__sget_instance();
     0ll;
 }
 def ResourceUtil__init_0(this_v) {
@@ -79,80 +79,80 @@ def ResourceUtil__new_0() {
 def ResourceUtil__m_setLoadingPaths_2__pSS(this_v, p_path, p_ext) {
     var l_path = p_path;
     var l_ext = p_ext;
-    jm_putF_3__hSOS(ResourceUtil__uget_logUtil(this_v), jgetf_NOT_IMPLEMENTED(CommonStrings__s_getInstance_0()), this_v, jr_str(jr_lit("jls_482edfa5d397afc1")));
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
+        jm_putF_3__hSOS(ResourceUtil__uget_logUtil(this_v), jgetf_NOT_IMPLEMENTED(CommonStrings__s_getInstance_0()), this_v, jr_str(jr_lit("jls_115_101_116_76_111_97_100_105_110_103_80_97_116_104_115")));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
     0ll;
 }
 def ResourceUtil__m_setClassLoader_1__pO(this_v, p_classLoader) {
     var l_classLoader = p_classLoader;
-    jm_putF_3__hSOS(ResourceUtil__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_02a9d31d4de8db95"))), jr_classNameOf(l_classLoader))), this_v, jr_str(jr_lit("jls_205946cd36297f78")));
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    ResourceUtil__sset_classLoader(l_classLoader);
+        jm_putF_3__hSOS(ResourceUtil__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_82_101_115_111_117_114_99_101_32_76_111_97_100_101_114_58_32"))), jr_classNameOf(l_classLoader))), this_v, jr_str(jr_lit("jls_115_101_116_67_108_97_115_115_76_111_97_100_101_114")));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        ResourceUtil__sset_classLoader(l_classLoader);
     0ll;
 }
 def ResourceUtil__m_getResourceAsStream_1__pS(this_v, p_resource) {
     var l_resource = p_resource;
-    var l_inputStream = jm_getResourceAsStreamAtStart_2__hSI(this_v, l_resource, 2ll);
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    if ((((l_inputStream == 0ll) ? 1ll : 0ll) != 0ll)) {
-        l_inputStream = jm_getResourceAsStreamAtStart_2__hSI(this_v, l_resource, 1ll);
+        var l_inputStream = jm_getResourceAsStreamAtStart_2__hSI(this_v, l_resource, 2ll);
         if ((jexc != 0ll)) {
             return 0ll;
         }
         if ((((l_inputStream == 0ll) ? 1ll : 0ll) != 0ll)) {
-            jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_b667dc9f8bec306d"))), l_resource))));
+            l_inputStream = jm_getResourceAsStreamAtStart_2__hSI(this_v, l_resource, 1ll);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+            if ((((l_inputStream == 0ll) ? 1ll : 0ll) != 0ll)) {
+                jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_85_110_97_98_108_101_32_116_111_32_111_98_116_97_105_110_58_32"))), l_resource))));
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
+            }
         }
-    }
-    return l_inputStream;
+        return l_inputStream;
     0ll;
 }
 def ResourceUtil__m_getResourceAsStreamAtStart_2__pSI(this_v, p_resource, p_startIndex) {
     var l_resource = p_resource;
     var l_startIndex = p_startIndex;
-    var l_commonSeps = CommonSeps__s_getInstance_0();
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    var l_index = jm_indexOf_1__hS(l_resource, jgetf_COLON(l_commonSeps));
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    var l_resourcePath = jm_substring_1__hI(l_resource, ji((l_index + l_startIndex)));
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    var l_inputStream = jm_getResourceAsStream_1__hS(jr_classNameOf(l_resource), l_resourcePath);
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    if ((((l_inputStream != 0ll) ? 1ll : 0ll) != 0ll)) {
+        var l_commonSeps = CommonSeps__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        var l_index = jm_indexOf_1__hS(l_resource, jgetf_COLON(l_commonSeps));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        var l_resourcePath = jm_substring_1__hI(l_resource, ji((l_index + l_startIndex)));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        var l_inputStream = jm_getResourceAsStream_1__hS(jr_classNameOf(l_resource), l_resourcePath);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        if ((((l_inputStream != 0ll) ? 1ll : 0ll) != 0ll)) {
+            return l_inputStream;
+        }
+        var l_classLoader = ResourceUtil__sget_classLoader();
+        l_inputStream = jm_getResourceAsStream_1__hS(l_classLoader, l_resourcePath);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        if ((((l_inputStream != 0ll) ? 1ll : 0ll) != 0ll)) {
+            return l_inputStream;
+        }
+        l_inputStream = jm_getResourceAsStream_1__hS(jm_getContextClassLoader_0(Thread__s_currentThread_0()), l_resourcePath);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        if ((((l_inputStream != 0ll) ? 1ll : 0ll) != 0ll)) {
+            return l_inputStream;
+        }
         return l_inputStream;
-    }
-    var l_classLoader = ResourceUtil__sget_classLoader();
-    l_inputStream = jm_getResourceAsStream_1__hS(l_classLoader, l_resourcePath);
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    if ((((l_inputStream != 0ll) ? 1ll : 0ll) != 0ll)) {
-        return l_inputStream;
-    }
-    l_inputStream = jm_getResourceAsStream_1__hS(jm_getContextClassLoader_0(Thread__s_currentThread_0()), l_resourcePath);
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    if ((((l_inputStream != 0ll) ? 1ll : 0ll) != 0ll)) {
-        return l_inputStream;
-    }
-    return l_inputStream;
     0ll;
 }
 def ResourceUtil__m_addResource_2__pSO(this_v, p_resource, p_value) {
@@ -161,8 +161,8 @@ def ResourceUtil__m_addResource_2__pSO(this_v, p_resource, p_value) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
-jlsc["jls_482edfa5d397afc1"] = [115, 101, 116, 76, 111, 97, 100, 105, 110, 103, 80, 97, 116, 104, 115];
-jlsc["jls_02a9d31d4de8db95"] = [82, 101, 115, 111, 117, 114, 99, 101, 32, 76, 111, 97, 100, 101, 114, 58, 32];
-jlsc["jls_205946cd36297f78"] = [115, 101, 116, 67, 108, 97, 115, 115, 76, 111, 97, 100, 101, 114];
-jlsc["jls_b667dc9f8bec306d"] = [85, 110, 97, 98, 108, 101, 32, 116, 111, 32, 111, 98, 116, 97, 105, 110, 58, 32];
+jlsc["jls_115_101_116_76_111_97_100_105_110_103_80_97_116_104_115"] = [115, 101, 116, 76, 111, 97, 100, 105, 110, 103, 80, 97, 116, 104, 115];
+jlsc["jls_82_101_115_111_117_114_99_101_32_76_111_97_100_101_114_58_32"] = [82, 101, 115, 111, 117, 114, 99, 101, 32, 76, 111, 97, 100, 101, 114, 58, 32];
+jlsc["jls_115_101_116_67_108_97_115_115_76_111_97_100_101_114"] = [115, 101, 116, 67, 108, 97, 115, 115, 76, 111, 97, 100, 101, 114];
+jlsc["jls_85_110_97_98_108_101_32_116_111_32_111_98_116_97_105_110_58_32"] = [85, 110, 97, 98, 108, 101, 32, 116, 111, 32, 111, 98, 116, 97, 105, 110, 58, 32];
 

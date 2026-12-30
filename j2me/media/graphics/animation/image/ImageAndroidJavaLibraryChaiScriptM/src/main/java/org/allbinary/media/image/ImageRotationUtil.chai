@@ -49,7 +49,7 @@ def ImageRotationUtil__initFields(this_v) {
 }
 def ImageRotationUtil__s_getInstance_0() {
     ImageRotationUtil__clinit();
-    return ImageRotationUtil__sget_instance();
+        return ImageRotationUtil__sget_instance();
     0ll;
 }
 def ImageRotationUtil__init_0(this_v) {
@@ -72,48 +72,48 @@ def ImageRotationUtil__new_0() {
 def ImageRotationUtil__m_createRotatedImage_2__pOI(this_v, p_originalImage, p_rotationInDegrees) {
     var l_originalImage = p_originalImage;
     var l_rotationInDegrees = p_rotationInDegrees;
-    var l_image = jm_createImageWH_2__hII(ImageCreationUtil__s_getInstance_0(), jm_getWidth_0(l_originalImage), jm_getHeight_0(l_originalImage));
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    if ((jm_isMutable_0(l_image) != 0ll)) {
-        var l_bitmap = jm_getBitmap_0((l_image));
+        var l_image = jm_createImageWH_2__hII(ImageCreationUtil__s_getInstance_0(), jm_getWidth_0(l_originalImage), jm_getHeight_0(l_originalImage));
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        var l_width = jm_getWidth_0(l_bitmap);
-        if ((jexc != 0ll)) {
-            return 0ll;
+        if ((jm_isMutable_0(l_image) != 0ll)) {
+            var l_bitmap = jm_getBitmap_0((l_image));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            var l_width = jm_getWidth_0(l_bitmap);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            var l_height = jm_getHeight_0(l_bitmap);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            jm_setRotate_3__hDDD(ImageRotationUtil__uget_matrix(this_v), jr_f32(l_rotationInDegrees), jr_f32((jishr(l_width, 1ll))), jr_f32((jishr(l_height, 1ll))));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            var l_canvas = jm_getCanvas_0((l_image));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            jm_concat_1__hO(l_canvas, ImageRotationUtil__uget_matrix(this_v));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            jm_drawImage_4__hOIII(jm_getGraphics_0(l_image), l_originalImage, 0ll, 0ll, ImageRotationUtil__uget_anchor(this_v));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            return l_image;
+        } else {
+            jthrow(Exception__new_1(jr_str(jr_lit("jls_78_111_116_32_77_117_116_97_98_108_101"))));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
         }
-        var l_height = jm_getHeight_0(l_bitmap);
-        if ((jexc != 0ll)) {
-            return 0ll;
-        }
-        jm_setRotate_3__hDDD(ImageRotationUtil__uget_matrix(this_v), jr_f32(l_rotationInDegrees), jr_f32((jishr(l_width, 1ll))), jr_f32((jishr(l_height, 1ll))));
-        if ((jexc != 0ll)) {
-            return 0ll;
-        }
-        var l_canvas = jm_getCanvas_0((l_image));
-        if ((jexc != 0ll)) {
-            return 0ll;
-        }
-        jm_concat_1__hO(l_canvas, ImageRotationUtil__uget_matrix(this_v));
-        if ((jexc != 0ll)) {
-            return 0ll;
-        }
-        jm_drawImage_4__hOIII(jm_getGraphics_0(l_image), l_originalImage, 0ll, 0ll, ImageRotationUtil__uget_anchor(this_v));
-        if ((jexc != 0ll)) {
-            return 0ll;
-        }
-        return l_image;
-    } else {
-        jthrow(Exception__new_1(jr_str(jr_lit("jls_dea9fd9f3fc99b3a"))));
-        if ((jexc != 0ll)) {
-            return 0ll;
-        }
-    }
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
-jlsc["jls_dea9fd9f3fc99b3a"] = [78, 111, 116, 32, 77, 117, 116, 97, 98, 108, 101];
+jlsc["jls_78_111_116_32_77_117_116_97_98_108_101"] = [78, 111, 116, 32, 77, 117, 116, 97, 98, 108, 101];
 

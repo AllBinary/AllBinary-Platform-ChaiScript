@@ -45,7 +45,7 @@ def FileLockUtil__initFields(this_v) {
 }
 def FileLockUtil__s_getInstance_0() {
     FileLockUtil__clinit();
-    return FileLockUtil__sget_instance();
+        return FileLockUtil__sget_instance();
     0ll;
 }
 def FileLockUtil__init_0(this_v) {
@@ -68,35 +68,35 @@ def FileLockUtil__new_0() {
 def FileLockUtil__m_getAll_2__pOZ(this_v, p_vector, p_isReturnOnFailure) {
     var l_vector = p_vector;
     var l_isReturnOnFailure = p_isReturnOnFailure;
-    var l_fileLockVector = BasicArrayListD__new_0();
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    var l_size = jm_size_0(l_vector);
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    if (true) {
-        var l_index = 0ll;
-        var jfirst_N69532 = 1ll;
-        while (true) {
-            if ((!(jfirst_N69532 != 0ll))) {
-                l_index = ji((l_index + 1ll));
-            }
-            jfirst_N69532 = 0ll;
-            if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
-                break;
-            }
+        var l_fileLockVector = BasicArrayListD__new_0();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        var l_size = jm_size_0(l_vector);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        if (true) {
+            var l_index = 0ll;
+            var jfirst_N69554 = 1ll;
+            while (true) {
+                if ((!(jfirst_N69554 != 0ll))) {
+                    l_index = ji((l_index + 1ll));
+                }
+                jfirst_N69554 = 0ll;
+                if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
+                    break;
+                }
             var l_file = jm_get_1__hI(l_vector, l_index);
             if ((jexc != 0ll)) {
                 break;
             }
-            var l_fileLock = jm_getLock_1__hO(this_v, l_file);
+            var l_fileLock = jm_getLock_1__hO__qAbFile(this_v, l_file);
             if ((jexc != 0ll)) {
                 break;
             }
             if ((((l_fileLock != 0ll) ? 1ll : 0ll) != 0ll)) {
-                jm_putF_3__hSOS(FileLockUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_1575bf90e16c9d85")), jm_getAbsolutePath_0(l_file)), this_v, jr_str(jr_lit("jls_340440ad8a9d47a0")));
+                jm_putF_3__hSOS(FileLockUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_70_105_108_101_32_76_111_99_107_32_79_98_116_97_105_110_101_100_58_32")), jm_getAbsolutePath_0(l_file)), this_v, jr_str(jr_lit("jls_103_101_116_65_108_108")));
                 if ((jexc != 0ll)) {
                     break;
                 }
@@ -105,153 +105,240 @@ def FileLockUtil__m_getAll_2__pOZ(this_v, p_vector, p_isReturnOnFailure) {
                     break;
                 }
             } else if ((l_isReturnOnFailure != 0ll)) {
-                jm_putF_3__hSOS(FileLockUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_e053e7d2a0c93c0a")), jr_strOfLong(jm_size_0(l_fileLockVector))), this_v, jr_str(jr_lit("jls_340440ad8a9d47a0")));
+                jm_putF_3__hSOS(FileLockUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_84_111_116_97_108_32_76_111_99_107_115_32_79_98_116_97_105_110_101_100_58_32")), jr_strOfLong(jm_size_0(l_fileLockVector))), this_v, jr_str(jr_lit("jls_103_101_116_65_108_108")));
                 if ((jexc != 0ll)) {
                     break;
                 }
                 return l_fileLockVector;
             }
+            }
         }
-    }
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    jm_putF_3__hSOS(FileLockUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_e053e7d2a0c93c0a")), jr_strOfLong(jm_size_0(l_fileLockVector))), this_v, jr_str(jr_lit("jls_340440ad8a9d47a0")));
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    return l_fileLockVector;
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_putF_3__hSOS(FileLockUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_84_111_116_97_108_32_76_111_99_107_115_32_79_98_116_97_105_110_101_100_58_32")), jr_strOfLong(jm_size_0(l_fileLockVector))), this_v, jr_str(jr_lit("jls_103_101_116_65_108_108")));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        return l_fileLockVector;
     0ll;
 }
 def FileLockUtil__m_getAllPossible_1__pO(this_v, p_vector) {
     var l_vector = p_vector;
-    return jm_getAll_2__hOZ(this_v, l_vector, 0ll);
+        return jm_getAll_2__hOZ(this_v, l_vector, 0ll);
     0ll;
 }
 def FileLockUtil__m_getAllOrNone_1__pO(this_v, p_vector) {
     var l_vector = p_vector;
-    var l_fileLockVector = jm_getAll_2__hOZ(this_v, l_vector, 1ll);
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    if ((((jm_size_0(l_vector) != jm_size_0(l_fileLockVector)) ? 1ll : 0ll) != 0ll)) {
-        return BasicArrayListD__new_0();
-    } else {
-        return l_fileLockVector;
-    }
+        var l_fileLockVector = jm_getAll_2__hOZ(this_v, l_vector, 1ll);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        if ((((jm_size_0(l_vector) != jm_size_0(l_fileLockVector)) ? 1ll : 0ll) != 0ll)) {
+            return BasicArrayListD__new_0();
+        } else {
+            return l_fileLockVector;
+        }
     0ll;
 }
-def FileLockUtil__m_getLock_1__pO(this_v, p_file) {
+def FileLockUtil__m_getLock_1__pO__qAbFile(this_v, p_file) {
     var l_file = p_file;
-    while (true) {
-        return jm_getLock_1__hU(this_v, AbFileOutputStream__s_createFromAbFileAppend_2__hOZ(l_file, 1ll));
-        break;
-    }
-    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
-        var l_e = jexc;
-        jexc = 0ll;
-        jm_put_4__hSOSU(FileLockUtil__uget_logUtil(this_v), jr_str(jr_lit("jls_0093cc5a04a5236f")), this_v, jr_str(jr_lit("jls_e2ca4c063116f309")), l_e);
+        var jpr_N70386 = 0ll;
+        var jpv_N70386 = 0ll;
+        var jpr_N70442 = 0ll;
+        var jpv_N70442 = 0ll;
+        while (true) {
+            jpv_N70386 = jm_getLock_1__hU__qU(this_v, AbFileOutputStream__s_createFromAbFileAppend_2__hOZ(l_file, 1ll));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jpr_N70386 = 1ll;
+            break;
+            break;
+        }
+        while (true) {
+        if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+            var l_e = jexc;
+            jexc = 0ll;
+            jm_put_4__hSOSU(FileLockUtil__uget_logUtil(this_v), jr_str(jr_lit("jls_69_120_99_101_112_116_105_111_110_32_114_101_116_117_114_110_115_32_110_117_108_108")), this_v, jr_str(jr_lit("jls_103_101_116_76_111_99_107")), l_e);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jpv_N70442 = 0ll;
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jpr_N70442 = 1ll;
+            break;
+        }
+            break;
+        }
+        if (true) {
+            var jsave_N70380 = jexc;
+            jexc = 0ll;
+            if ((jexc == 0ll)) {
+                jexc = jsave_N70380;
+            }
+        }
+        if ((jexc != 0ll)) {
+            jpr_N70386 = 0ll;
+        }
+        if ((jpr_N70386 != 0ll)) {
+            return jpv_N70386;
+        }
+        if ((jexc != 0ll)) {
+            jpr_N70442 = 0ll;
+        }
+        if ((jpr_N70442 != 0ll)) {
+            return jpv_N70442;
+        }
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        return 0ll;
-    }
-    if (true) {
-        var jsave_N70358 = jexc;
-        jexc = 0ll;
-        if ((jexc == 0ll)) {
-            jexc = jsave_N70358;
-        }
-    }
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
     0ll;
 }
-def FileLockUtil__m_getLock_1__pO(this_v, p_fileOutputStream) {
+def FileLockUtil__m_getLock_1__pO__qAbFileOutputStream(this_v, p_fileOutputStream) {
     var l_fileOutputStream = p_fileOutputStream;
-    while (true) {
-        var l_fileLock = jm_getLock_1__hU(this_v, jm_getChannel_0(l_fileOutputStream));
-        if ((jexc != 0ll)) {
+        var jpr_N70673 = 0ll;
+        var jpv_N70673 = 0ll;
+        var jpr_N70749 = 0ll;
+        var jpv_N70749 = 0ll;
+        while (true) {
+            var l_fileLock = jm_getLock_1__hU__qU(this_v, jm_getChannel_0(l_fileOutputStream));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jpv_N70673 = l_fileLock;
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jpr_N70673 = 1ll;
+            break;
             break;
         }
-        return l_fileLock;
-        break;
-    }
-    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
-        var l_e = jexc;
-        jexc = 0ll;
-        jm_put_4__hSOSU(FileLockUtil__uget_logUtil(this_v), jr_str(jr_lit("jls_0093cc5a04a5236f")), this_v, jr_str(jr_lit("jls_e2ca4c063116f309")), l_e);
+        while (true) {
+        if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+            var l_e = jexc;
+            jexc = 0ll;
+            jm_put_4__hSOSU(FileLockUtil__uget_logUtil(this_v), jr_str(jr_lit("jls_69_120_99_101_112_116_105_111_110_32_114_101_116_117_114_110_115_32_110_117_108_108")), this_v, jr_str(jr_lit("jls_103_101_116_76_111_99_107")), l_e);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jpv_N70749 = 0ll;
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jpr_N70749 = 1ll;
+            break;
+        }
+            break;
+        }
+        if (true) {
+            var jsave_N70587 = jexc;
+            jexc = 0ll;
+            jm_putF_3__hSOS(FileLockUtil__uget_logUtil(this_v), jr_str(jr_lit("jls_70_105_110_97_108_108_121_32_45_32_67_108_111_115_105_110_103_32_70_105_108_101_79_117_116_112_117_116_83_116_114_101_97_109")), this_v, jr_str(jr_lit("jls_103_101_116_76_111_99_107")));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            jm_close_1__hO(StreamUtil__s_getInstance_0(), l_fileOutputStream);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            if ((jexc == 0ll)) {
+                jexc = jsave_N70587;
+            }
+        }
+        if ((jexc != 0ll)) {
+            jpr_N70673 = 0ll;
+        }
+        if ((jpr_N70673 != 0ll)) {
+            return jpv_N70673;
+        }
+        if ((jexc != 0ll)) {
+            jpr_N70749 = 0ll;
+        }
+        if ((jpr_N70749 != 0ll)) {
+            return jpv_N70749;
+        }
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        return 0ll;
-    }
-    if (true) {
-        var jsave_N70565 = jexc;
-        jexc = 0ll;
-        jm_putF_3__hSOS(FileLockUtil__uget_logUtil(this_v), jr_str(jr_lit("jls_5bd0ea358282ad6f")), this_v, jr_str(jr_lit("jls_e2ca4c063116f309")));
-        if ((jexc != 0ll)) {
-            return 0ll;
-        }
-        jm_close_1__hO(StreamUtil__s_getInstance_0(), l_fileOutputStream);
-        if ((jexc != 0ll)) {
-            return 0ll;
-        }
-        if ((jexc == 0ll)) {
-            jexc = jsave_N70565;
-        }
-    }
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
     0ll;
 }
-def FileLockUtil__m_getLock_1__pO(this_v, p_fileChannel) {
+def FileLockUtil__m_getLock_1__pO__qFileChannel(this_v, p_fileChannel) {
     var l_fileChannel = p_fileChannel;
-    while (true) {
-        var l_fileLock = jm_tryLock_0(l_fileChannel);
-        if ((jexc != 0ll)) {
+        var jpr_N70961 = 0ll;
+        var jpv_N70961 = 0ll;
+        var jpr_N71027 = 0ll;
+        var jpv_N71027 = 0ll;
+        while (true) {
+            var l_fileLock = jm_tryLock_0(l_fileChannel);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jpv_N70961 = l_fileLock;
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jpr_N70961 = 1ll;
+            break;
             break;
         }
-        return l_fileLock;
-        break;
-    }
-    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
-        var l_e = jexc;
-        jexc = 0ll;
-        jm_put_4__hSOSU(FileLockUtil__uget_logUtil(this_v), jr_str(jr_lit("jls_0093cc5a04a5236f")), this_v, jr_str(jr_lit("jls_e2ca4c063116f309")), l_e);
+        while (true) {
+        if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+            var l_e = jexc;
+            jexc = 0ll;
+            jm_put_4__hSOSU(FileLockUtil__uget_logUtil(this_v), jr_str(jr_lit("jls_69_120_99_101_112_116_105_111_110_32_114_101_116_117_114_110_115_32_110_117_108_108")), this_v, jr_str(jr_lit("jls_103_101_116_76_111_99_107")), l_e);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jpv_N71027 = 0ll;
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jpr_N71027 = 1ll;
+            break;
+        }
+            break;
+        }
+        if (true) {
+            var jsave_N70894 = jexc;
+            jexc = 0ll;
+            jm_putF_3__hSOS(FileLockUtil__uget_logUtil(this_v), jr_str(jr_lit("jls_70_105_110_97_108_108_121_32_45_32_67_108_111_115_105_110_103_32_70_105_108_101_67_104_97_110_110_101_108")), this_v, jr_str(jr_lit("jls_103_101_116_76_111_99_107")));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            jm_close_0(l_fileChannel);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            if ((jexc == 0ll)) {
+                jexc = jsave_N70894;
+            }
+        }
+        if ((jexc != 0ll)) {
+            jpr_N70961 = 0ll;
+        }
+        if ((jpr_N70961 != 0ll)) {
+            return jpv_N70961;
+        }
+        if ((jexc != 0ll)) {
+            jpr_N71027 = 0ll;
+        }
+        if ((jpr_N71027 != 0ll)) {
+            return jpv_N71027;
+        }
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        return 0ll;
-    }
-    if (true) {
-        var jsave_N70872 = jexc;
-        jexc = 0ll;
-        jm_putF_3__hSOS(FileLockUtil__uget_logUtil(this_v), jr_str(jr_lit("jls_04986511bcaf0a48")), this_v, jr_str(jr_lit("jls_e2ca4c063116f309")));
-        if ((jexc != 0ll)) {
-            return 0ll;
-        }
-        jm_close_0(l_fileChannel);
-        if ((jexc != 0ll)) {
-            return 0ll;
-        }
-        if ((jexc == 0ll)) {
-            jexc = jsave_N70872;
-        }
-    }
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
-jlsc["jls_1575bf90e16c9d85"] = [70, 105, 108, 101, 32, 76, 111, 99, 107, 32, 79, 98, 116, 97, 105, 110, 101, 100, 58, 32];
-jlsc["jls_340440ad8a9d47a0"] = [103, 101, 116, 65, 108, 108];
-jlsc["jls_e053e7d2a0c93c0a"] = [84, 111, 116, 97, 108, 32, 76, 111, 99, 107, 115, 32, 79, 98, 116, 97, 105, 110, 101, 100, 58, 32];
-jlsc["jls_0093cc5a04a5236f"] = [69, 120, 99, 101, 112, 116, 105, 111, 110, 32, 114, 101, 116, 117, 114, 110, 115, 32, 110, 117, 108, 108];
-jlsc["jls_e2ca4c063116f309"] = [103, 101, 116, 76, 111, 99, 107];
-jlsc["jls_5bd0ea358282ad6f"] = [70, 105, 110, 97, 108, 108, 121, 32, 45, 32, 67, 108, 111, 115, 105, 110, 103, 32, 70, 105, 108, 101, 79, 117, 116, 112, 117, 116, 83, 116, 114, 101, 97, 109];
-jlsc["jls_04986511bcaf0a48"] = [70, 105, 110, 97, 108, 108, 121, 32, 45, 32, 67, 108, 111, 115, 105, 110, 103, 32, 70, 105, 108, 101, 67, 104, 97, 110, 110, 101, 108];
+jlsc["jls_70_105_108_101_32_76_111_99_107_32_79_98_116_97_105_110_101_100_58_32"] = [70, 105, 108, 101, 32, 76, 111, 99, 107, 32, 79, 98, 116, 97, 105, 110, 101, 100, 58, 32];
+jlsc["jls_103_101_116_65_108_108"] = [103, 101, 116, 65, 108, 108];
+jlsc["jls_84_111_116_97_108_32_76_111_99_107_115_32_79_98_116_97_105_110_101_100_58_32"] = [84, 111, 116, 97, 108, 32, 76, 111, 99, 107, 115, 32, 79, 98, 116, 97, 105, 110, 101, 100, 58, 32];
+jlsc["jls_69_120_99_101_112_116_105_111_110_32_114_101_116_117_114_110_115_32_110_117_108_108"] = [69, 120, 99, 101, 112, 116, 105, 111, 110, 32, 114, 101, 116, 117, 114, 110, 115, 32, 110, 117, 108, 108];
+jlsc["jls_103_101_116_76_111_99_107"] = [103, 101, 116, 76, 111, 99, 107];
+jlsc["jls_70_105_110_97_108_108_121_32_45_32_67_108_111_115_105_110_103_32_70_105_108_101_79_117_116_112_117_116_83_116_114_101_97_109"] = [70, 105, 110, 97, 108, 108, 121, 32, 45, 32, 67, 108, 111, 115, 105, 110, 103, 32, 70, 105, 108, 101, 79, 117, 116, 112, 117, 116, 83, 116, 114, 101, 97, 109];
+jlsc["jls_70_105_110_97_108_108_121_32_45_32_67_108_111_115_105_110_103_32_70_105_108_101_67_104_97_110_110_101_108"] = [70, 105, 110, 97, 108, 108, 121, 32, 45, 32, 67, 108, 111, 115, 105, 110, 103, 32, 70, 105, 108, 101, 67, 104, 97, 110, 110, 101, 108];
 

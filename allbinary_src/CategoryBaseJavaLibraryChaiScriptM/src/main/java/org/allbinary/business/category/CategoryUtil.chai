@@ -16,12 +16,23 @@
 // jpackage org.allbinary.business.category
 // jclass CategoryUtil extends Object
 global CategoryUtil__sinit = 0ll;
+global CategoryUtil__sv_CLASS_LOCK_OBJECT = 0ll;
+def CategoryUtil__sget_CLASS_LOCK_OBJECT() {
+    CategoryUtil__clinit();
+    CategoryUtil__sv_CLASS_LOCK_OBJECT;
+}
+def CategoryUtil__sset_CLASS_LOCK_OBJECT(v) {
+    CategoryUtil__clinit();
+    CategoryUtil__sv_CLASS_LOCK_OBJECT = v;
+    v;
+}
 def CategoryUtil__clinit() {
     if ((CategoryUtil__sinit != 0ll)) {
         return 0ll;
     }
     CategoryUtil__sinit = 1ll;
     Object__clinit();
+    CategoryUtil__sv_CLASS_LOCK_OBJECT = SynchObject__new_0();
     0ll;
 }
 def CategoryUtil__initFields(this_v) {
@@ -47,36 +58,40 @@ def CategoryUtil__new_0() {
 def CategoryUtil__s_getPathLevel_1__pO(p_categoryPath) {
     CategoryUtil__clinit();
     var l_categoryPath = p_categoryPath;
-    var l_count = StringUtils__s_countMatches_2__hSS(jm_toString_0(l_categoryPath), jgetf_SEPARATOR(AbPathData__s_getInstance_0()));
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    return l_count;
+        if (true) {
+            var l_count = StringUtils__s_countMatches_2__hSS(jm_toString_0(l_categoryPath), jgetf_SEPARATOR(AbPathData__s_getInstance_0()));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            return l_count;
+        }
     0ll;
 }
 def CategoryUtil__s_getNameFromNode_1__pO(p_node) {
     CategoryUtil__clinit();
     var l_node = p_node;
-    var l_attributes = jm_getAttributes_0(l_node);
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    var l_attrNode = jm_getNamedItem_1__hS(l_attributes, jgetf_LABEL(CategoryData__s_getInstance_0()));
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    if ((((l_attrNode != 0ll) ? 1ll : 0ll) != 0ll)) {
-        return jm_getValue_0(l_attrNode);
-    } else {
-        var l_labelNode = DomSearchHelper__s_getNodeNoThrow_2__hSU(jgetf_LABEL(CategoryData__s_getInstance_0()), jm_getChildNodes_0(l_node));
-        if ((jexc != 0ll)) {
-            return 0ll;
+        if (true) {
+            var l_attributes = jm_getAttributes_0(l_node);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            var l_attrNode = jm_getNamedItem_1__hS(l_attributes, jgetf_LABEL(CategoryData__s_getInstance_0()));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            if ((((l_attrNode != 0ll) ? 1ll : 0ll) != 0ll)) {
+                return jm_getValue_0(l_attrNode);
+            } else {
+                var l_labelNode = DomSearchHelper__s_getNodeNoThrow_2__hSU(jgetf_LABEL(CategoryData__s_getInstance_0()), jm_getChildNodes_0(l_node));
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
+                if ((((l_labelNode != 0ll) ? 1ll : 0ll) != 0ll)) {
+                    return DomNodeHelper__s_getTextNodeValue_1__hO(l_labelNode);
+                }
+            }
+            return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
         }
-        if ((((l_labelNode != 0ll) ? 1ll : 0ll) != 0ll)) {
-            return DomNodeHelper__s_getTextNodeValue_1__hO(l_labelNode);
-        }
-    }
-    return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
     0ll;
 }
 

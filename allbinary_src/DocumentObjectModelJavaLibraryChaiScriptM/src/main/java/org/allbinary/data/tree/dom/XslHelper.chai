@@ -15,6 +15,7 @@
 // Generated Code Do Not Modify
 // jpackage org.allbinary.data.tree.dom
 // jclass XslHelper extends Object
+// jfield XslHelper processor
 global XslHelper__sinit = 0ll;
 global XslHelper__sv_instance = 0ll;
 def XslHelper__sget_instance() {
@@ -36,11 +37,31 @@ def XslHelper__clinit() {
     0ll;
 }
 def XslHelper__initFields(this_v) {
+    XslHelper__uset_processor(this_v, XslHelper_Processor__sget_JAXP());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    0ll;
+}
+def XslHelper__m_getProcessor_0(this_v) {
+        return XslHelper__uget_processor(this_v);
+    0ll;
+}
+def XslHelper__m_setProcessor_1__pO(this_v, p_processor) {
+    var l_processor = p_processor;
+        XslHelper__uset_processor(this_v, Objects__s_requireNonNull_1__hO(l_processor));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+    0ll;
+}
+def XslHelper__m_newTransformerFactory_0(this_v) {
+        return jm_newTransformerFactory_0(XslHelper__uget_processor(this_v));
     0ll;
 }
 def XslHelper__s_getInstance_0() {
     XslHelper__clinit();
-    return XslHelper__sget_instance();
+        return XslHelper__sget_instance();
     0ll;
 }
 def XslHelper__init_0(this_v) {
@@ -60,37 +81,41 @@ def XslHelper__new_0() {
     }
     this_v;
 }
-def XslHelper__m_translate_3__pOOO(this_v, p_xsltStreamSource, p_xmlStreamSource, p_streamResult) {
+def XslHelper__m_translate_3__pOOO__qStreamSource_StreamSource_StreamResult(this_v, p_xsltStreamSource, p_xmlStreamSource, p_streamResult) {
     var l_xsltStreamSource = p_xsltStreamSource;
     var l_xmlStreamSource = p_xmlStreamSource;
     var l_streamResult = p_streamResult;
-    while (true) {
-        var l_transformerFactory = TransformerFactory__s_newInstance_0();
-        if ((jexc != 0ll)) {
+        while (true) {
+            var l_transformerFactory = jm_newTransformerFactory_0(this_v);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_transformer = jm_newTransformer_1__hO(l_transformerFactory, l_xsltStreamSource);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_transform_2__hOO(l_transformer, l_xmlStreamSource, l_streamResult);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var jret_N72580 = jm_getOutputStream_0(l_streamResult);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            return jret_N72580;
             break;
         }
-        var l_transformer = jm_newTransformer_1__hO(l_transformerFactory, l_xsltStreamSource);
-        if ((jexc != 0ll)) {
-            break;
+        if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+            var l_e = jexc;
+            jexc = 0ll;
+            jthrow(l_e);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
         }
-        jm_transform_2__hOO(l_transformer, l_xmlStreamSource, l_streamResult);
-        if ((jexc != 0ll)) {
-            break;
-        }
-        return jm_getOutputStream_0(l_streamResult);
-        break;
-    }
-    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
-        var l_e = jexc;
-        jexc = 0ll;
-        jthrow(l_e);
         if ((jexc != 0ll)) {
             return 0ll;
         }
-    }
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
     0ll;
 }
 def XslHelper__m_translate_4__pOOOO(this_v, p_resolver, p_xsltStreamSource, p_xmlStreamSource, p_streamResult) {
@@ -98,170 +123,418 @@ def XslHelper__m_translate_4__pOOOO(this_v, p_resolver, p_xsltStreamSource, p_xm
     var l_xsltStreamSource = p_xsltStreamSource;
     var l_xmlStreamSource = p_xmlStreamSource;
     var l_streamResult = p_streamResult;
-    while (true) {
-        var l_tFactory = TransformerFactory__s_newInstance_0();
-        if ((jexc != 0ll)) {
+        while (true) {
+            var l_tFactory = jm_newTransformerFactory_0(this_v);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_setURIResolver_1__hO(l_tFactory, l_resolver);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_transformer = jm_newTransformer_1__hO(l_tFactory, l_xsltStreamSource);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_transform_2__hOO(l_transformer, l_xmlStreamSource, l_streamResult);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var jret_N72954 = jm_getOutputStream_0(l_streamResult);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            return jret_N72954;
             break;
         }
-        jm_setURIResolver_1__hO(l_tFactory, l_resolver);
-        if ((jexc != 0ll)) {
-            break;
+        if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+            var l_e = jexc;
+            jexc = 0ll;
+            jthrow(l_e);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
         }
-        var l_transformer = jm_newTransformer_1__hO(l_tFactory, l_xsltStreamSource);
-        if ((jexc != 0ll)) {
-            break;
-        }
-        jm_transform_2__hOO(l_transformer, l_xmlStreamSource, l_streamResult);
-        if ((jexc != 0ll)) {
-            break;
-        }
-        return jm_getOutputStream_0(l_streamResult);
-        break;
-    }
-    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
-        var l_e = jexc;
-        jexc = 0ll;
-        jthrow(l_e);
         if ((jexc != 0ll)) {
             return 0ll;
         }
-    }
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
     0ll;
 }
 def XslHelper__m_translateTemplate_2__pOO(this_v, p_templates, p_xmlStreamSource) {
     var l_templates = p_templates;
     var l_xmlStreamSource = p_xmlStreamSource;
-    while (true) {
-        var l_outputStream = ByteArrayOutputStream__new_0();
-        if ((jexc != 0ll)) {
+        while (true) {
+            var l_outputStream = ByteArrayOutputStream__new_0();
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var l_streamResult = StreamResult__new_1(l_outputStream);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_transform_2__hOO(jm_newTransformer_0(l_templates), l_xmlStreamSource, l_streamResult);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var jret_N73318 = jm_toString_0(jm_getOutputStream_0(l_streamResult));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            return jret_N73318;
             break;
         }
-        var l_streamResult = StreamResult__new_1(l_outputStream);
-        if ((jexc != 0ll)) {
-            break;
+        if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+            var l_e = jexc;
+            jexc = 0ll;
+            jthrow(l_e);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
         }
-        jm_transform_2__hOO(jm_newTransformer_0(l_templates), l_xmlStreamSource, l_streamResult);
-        if ((jexc != 0ll)) {
-            break;
-        }
-        return jm_toString_0(jm_getOutputStream_0(l_streamResult));
-        break;
-    }
-    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
-        var l_e = jexc;
-        jexc = 0ll;
-        jthrow(l_e);
         if ((jexc != 0ll)) {
             return 0ll;
         }
-    }
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
     0ll;
 }
-def XslHelper__m_translate_2__pOO(this_v, p_xsltStreamSource, p_xmlDocument) {
+def XslHelper__m_translate_2__pOO__qStreamSource_Document(this_v, p_xsltStreamSource, p_xmlDocument) {
     var l_xsltStreamSource = p_xsltStreamSource;
     var l_xmlDocument = p_xmlDocument;
-    while (true) {
-        var l_outputStream = ByteArrayOutputStream__new_0();
-        if ((jexc != 0ll)) {
+        while (true) {
+            var l_outputStream = ByteArrayOutputStream__new_0();
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var jret_N73538 = jm_toString_0(jm_translate_3__hOOO__qStreamSource_StreamSource_StreamResult(this_v, l_xsltStreamSource, StreamSource__new_1(StringBufferInputStream__new_1(XmlDocumentHelper__s_toString_1__hO__qDocument(l_xmlDocument))), StreamResult__new_1(l_outputStream)));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            return jret_N73538;
             break;
         }
-        return jm_toString_0(jm_translate_3__hOOO(this_v, l_xsltStreamSource, StreamSource__new_1(StringBufferInputStream__new_1(XmlDocumentHelper__s_toString_1__hO(l_xmlDocument))), StreamResult__new_1(l_outputStream)));
-        break;
-    }
-    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
-        var l_e = jexc;
-        jexc = 0ll;
-        jthrow(l_e);
+        if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+            var l_e = jexc;
+            jexc = 0ll;
+            jthrow(l_e);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
         if ((jexc != 0ll)) {
             return 0ll;
         }
-    }
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
     0ll;
 }
-def XslHelper__m_translate_2__pOO(this_v, p_xsltStreamSource, p_xmlStreamSource) {
+def XslHelper__m_translate_2__pOO__qStreamSource_StreamSource(this_v, p_xsltStreamSource, p_xmlStreamSource) {
     var l_xsltStreamSource = p_xsltStreamSource;
     var l_xmlStreamSource = p_xmlStreamSource;
-    while (true) {
-        var l_outputStream = ByteArrayOutputStream__new_0();
-        if ((jexc != 0ll)) {
+        while (true) {
+            var l_outputStream = ByteArrayOutputStream__new_0();
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var jret_N73844 = jm_toString_0(jm_translate_3__hOOO__qStreamSource_StreamSource_StreamResult(this_v, l_xsltStreamSource, l_xmlStreamSource, StreamResult__new_1(l_outputStream)));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            return jret_N73844;
             break;
         }
-        return jm_toString_0(jm_translate_3__hOOO(this_v, l_xsltStreamSource, l_xmlStreamSource, StreamResult__new_1(l_outputStream)));
-        break;
-    }
-    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
-        var l_e = jexc;
-        jexc = 0ll;
-        jthrow(l_e);
+        if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+            var l_e = jexc;
+            jexc = 0ll;
+            jthrow(l_e);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
         if ((jexc != 0ll)) {
             return 0ll;
         }
-    }
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
     0ll;
 }
-def XslHelper__m_translate_3__pOOO(this_v, p_resolver, p_xsltStreamSource, p_xmlStreamSource) {
+def XslHelper__m_translate_3__pOOO__qURIResolver_StreamSource_StreamSource(this_v, p_resolver, p_xsltStreamSource, p_xmlStreamSource) {
     var l_resolver = p_resolver;
     var l_xsltStreamSource = p_xsltStreamSource;
     var l_xmlStreamSource = p_xmlStreamSource;
-    while (true) {
-        var l_outputStream = ByteArrayOutputStream__new_0();
-        if ((jexc != 0ll)) {
+        while (true) {
+            var l_outputStream = ByteArrayOutputStream__new_0();
+            if ((jexc != 0ll)) {
+                break;
+            }
+            var jret_N74101 = jm_toString_0(jm_translate_4__hOOOO(this_v, l_resolver, l_xsltStreamSource, l_xmlStreamSource, StreamResult__new_1(l_outputStream)));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            return jret_N74101;
             break;
         }
-        return jm_toString_0(jm_translate_4__hOOOO(this_v, l_resolver, l_xsltStreamSource, l_xmlStreamSource, StreamResult__new_1(l_outputStream)));
-        break;
-    }
-    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
-        var l_e = jexc;
-        jexc = 0ll;
-        jthrow(l_e);
+        if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+            var l_e = jexc;
+            jexc = 0ll;
+            jthrow(l_e);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
         if ((jexc != 0ll)) {
             return 0ll;
         }
-    }
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
     0ll;
 }
 def XslHelper__m_export_3__pOSO(this_v, p_outputFile, p_xsltFilePath, p_xmlDocument) {
     var l_outputFile = p_outputFile;
     var l_xsltFilePath = p_xsltFilePath;
     var l_xmlDocument = p_xmlDocument;
-    while (true) {
-        jm_createNewFile_0(l_outputFile);
-        if ((jexc != 0ll)) {
+        while (true) {
+            jm_createNewFile_0(l_outputFile);
+            if ((jexc != 0ll)) {
+                break;
+            }
+            jm_translate_3__hOOO__qStreamSource_StreamSource_StreamResult(this_v, StreamSource__new_1(l_xsltFilePath), StreamSource__new_1(StringBufferInputStream__new_1(XmlDocumentHelper__s_toString_1__hO__qDocument(l_xmlDocument))), StreamResult__new_1(l_outputFile));
+            if ((jexc != 0ll)) {
+                break;
+            }
             break;
         }
-        jm_translate_3__hOOO(this_v, StreamSource__new_1(l_xsltFilePath), StreamSource__new_1(StringBufferInputStream__new_1(XmlDocumentHelper__s_toString_1__hO(l_xmlDocument))), StreamResult__new_1(l_outputFile));
-        if ((jexc != 0ll)) {
-            break;
+        if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
+            var l_e = jexc;
+            jexc = 0ll;
+            jthrow(l_e);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
         }
-        break;
-    }
-    if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
-        var l_e = jexc;
-        jexc = 0ll;
-        jthrow(l_e);
         if ((jexc != 0ll)) {
             return 0ll;
         }
+    0ll;
+}
+// jclass XslHelper_Processor extends Object
+// jfield XslHelper_Processor name factory
+// jouter XslHelper_Processor XslHelper
+global XslHelper_Processor__sinit = 0ll;
+global XslHelper_Processor__sv_QUIXSLT_FACTORY_PROPERTY = 0ll;
+def XslHelper_Processor__sget_QUIXSLT_FACTORY_PROPERTY() {
+    XslHelper_Processor__clinit();
+    XslHelper_Processor__sv_QUIXSLT_FACTORY_PROPERTY;
+}
+def XslHelper_Processor__sset_QUIXSLT_FACTORY_PROPERTY(v) {
+    XslHelper_Processor__clinit();
+    XslHelper_Processor__sv_QUIXSLT_FACTORY_PROPERTY = v;
+    v;
+}
+global XslHelper_Processor__sv_GAE = 0ll;
+def XslHelper_Processor__sget_GAE() {
+    XslHelper_Processor__clinit();
+    XslHelper_Processor__sv_GAE;
+}
+def XslHelper_Processor__sset_GAE(v) {
+    XslHelper_Processor__clinit();
+    XslHelper_Processor__sv_GAE = v;
+    v;
+}
+global XslHelper_Processor__sv_JAXP = 0ll;
+def XslHelper_Processor__sget_JAXP() {
+    XslHelper_Processor__clinit();
+    XslHelper_Processor__sv_JAXP;
+}
+def XslHelper_Processor__sset_JAXP(v) {
+    XslHelper_Processor__clinit();
+    XslHelper_Processor__sv_JAXP = v;
+    v;
+}
+global XslHelper_Processor__sv_JDK_XSLTC = 0ll;
+def XslHelper_Processor__sget_JDK_XSLTC() {
+    XslHelper_Processor__clinit();
+    XslHelper_Processor__sv_JDK_XSLTC;
+}
+def XslHelper_Processor__sset_JDK_XSLTC(v) {
+    XslHelper_Processor__clinit();
+    XslHelper_Processor__sv_JDK_XSLTC = v;
+    v;
+}
+global XslHelper_Processor__sv_SAXON = 0ll;
+def XslHelper_Processor__sget_SAXON() {
+    XslHelper_Processor__clinit();
+    XslHelper_Processor__sv_SAXON;
+}
+def XslHelper_Processor__sset_SAXON(v) {
+    XslHelper_Processor__clinit();
+    XslHelper_Processor__sv_SAXON = v;
+    v;
+}
+global XslHelper_Processor__sv_XALAN = 0ll;
+def XslHelper_Processor__sget_XALAN() {
+    XslHelper_Processor__clinit();
+    XslHelper_Processor__sv_XALAN;
+}
+def XslHelper_Processor__sset_XALAN(v) {
+    XslHelper_Processor__clinit();
+    XslHelper_Processor__sv_XALAN = v;
+    v;
+}
+global XslHelper_Processor__sv_QUIXSLT = 0ll;
+def XslHelper_Processor__sget_QUIXSLT() {
+    XslHelper_Processor__clinit();
+    XslHelper_Processor__sv_QUIXSLT;
+}
+def XslHelper_Processor__sset_QUIXSLT(v) {
+    XslHelper_Processor__clinit();
+    XslHelper_Processor__sv_QUIXSLT = v;
+    v;
+}
+def XslHelper_Processor__clinit() {
+    if ((XslHelper_Processor__sinit != 0ll)) {
+        return 0ll;
     }
+    XslHelper_Processor__sinit = 1ll;
+    Object__clinit();
+    XslHelper_Processor__sv_QUIXSLT_FACTORY_PROPERTY = jr_str(jr_lit("jls_97_108_108_98_105_110_97_114_121_46_120_115_108_116_46_113_117_105_120_115_108_116_46_102_97_99_116_111_114_121"));
+    XslHelper_Processor__sv_GAE = XslHelper_Processor__s_named_2__hSS(jr_str(jr_lit("jls_71_65_69")), jr_str(jr_lit("jls_111_114_103_46_97_112_97_99_104_101_46_120_97_108_97_110_46_112_114_111_99_101_115_115_111_114_46_84_114_97_110_115_102_111_114_109_101_114_70_97_99_116_111_114_121_73_109_112_108")));
+    XslHelper_Processor__sv_JAXP = XslHelper_Processor__new_2(jr_str(jr_lit("jls_74_65_88_80")), jr_unsupported_otherwise());
+    XslHelper_Processor__sv_JDK_XSLTC = XslHelper_Processor__s_named_2__hSS(jr_str(jr_lit("jls_74_68_75_95_88_83_76_84_67")), jr_str(jr_lit("jls_99_111_109_46_115_117_110_46_111_114_103_46_97_112_97_99_104_101_46_120_97_108_97_110_46_105_110_116_101_114_110_97_108_46_120_115_108_116_99_46_116_114_97_120_46_84_114_97_110_115_102_111_114_109_101_114_70_97_99_116_111_114_121_73_109_112_108")));
+    XslHelper_Processor__sv_SAXON = XslHelper_Processor__s_named_2__hSS(jr_str(jr_lit("jls_83_65_88_79_78")), jr_str(jr_lit("jls_110_101_116_46_115_102_46_115_97_120_111_110_46_84_114_97_110_115_102_111_114_109_101_114_70_97_99_116_111_114_121_73_109_112_108")));
+    XslHelper_Processor__sv_XALAN = XslHelper_Processor__s_named_2__hSS(jr_str(jr_lit("jls_88_65_76_65_78")), jr_str(jr_lit("jls_111_114_103_46_97_112_97_99_104_101_46_120_97_108_97_110_46_120_115_108_116_99_46_116_114_97_120_46_84_114_97_110_115_102_111_114_109_101_114_70_97_99_116_111_114_121_73_109_112_108")));
+    XslHelper_Processor__sv_QUIXSLT = XslHelper_Processor__new_2(jr_str(jr_lit("jls_81_85_73_88_83_76_84")), jr_unsupported_otherwise());
+    0ll;
+}
+def XslHelper_Processor__initFields(this_v) {
+    0ll;
+}
+def XslHelper_Processor__init_2(this_v, p_name, p_factory) {
+    var l_name = p_name;
+    var l_factory = p_factory;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    XslHelper_Processor__initFields(this_v);
+            XslHelper_Processor__uset_name(this_v, l_name);
+            XslHelper_Processor__uset_factory(this_v, l_factory);
+    0ll;
+}
+def XslHelper_Processor__new_2(p_name, p_factory) {
+    XslHelper_Processor__clinit();
+    var this_v = jnew(jcid_XslHelper_Processor, jsize_XslHelper_Processor);
+    XslHelper_Processor__init_2(this_v, p_name, p_factory);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def XslHelper_Processor__s_named_2__pSS(p_name, p_factoryClass) {
+    XslHelper_Processor__clinit();
+    var l_name = p_name;
+    var l_factoryClass = p_factoryClass;
+            return XslHelper_Processor__new_2(l_name, jr_unsupported_otherwise());
+    0ll;
+}
+def XslHelper_Processor__s_loadFactory_1__pS(p_factoryClass) {
+    XslHelper_Processor__clinit();
+    var l_factoryClass = p_factoryClass;
+            return TransformerFactory__s_newInstance_2__hSU(l_factoryClass, jm_getContextClassLoader_0(Thread__s_currentThread_0()));
+    0ll;
+}
+def XslHelper_Processor__s_newQuiXsltFactory_0() {
+    XslHelper_Processor__clinit();
+            var l_factoryClass = jm_trim_0(System__s_getProperty_2__hSS(XslHelper_Processor__uget_QUIXSLT_FACTORY_PROPERTY(0ll), jr_str(jr_lit("jls_"))));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            if ((jm_isEmpty_0(l_factoryClass) != 0ll)) {
+                jthrow(TransformerFactoryConfigurationError__new_1(jr_concat(jr_concat(jr_str(jr_lit("jls_81_117_105_88_83_76_84_32_114_101_113_117_105_114_101_115_32_97_32_74_65_88_80_32_97_100_97_112_116_101_114_32_111_110_32_116_104_101_32_99_108_97_115_115_112_97_116_104_46_32_83_101_116_32")), XslHelper_Processor__uget_QUIXSLT_FACTORY_PROPERTY(0ll)), jr_str(jr_lit("jls_32_116_111_32_105_116_115_32_84_114_97_110_115_102_111_114_109_101_114_70_97_99_116_111_114_121_32_99_108_97_115_115_32_110_97_109_101_46")))));
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
+            }
+            return XslHelper_Processor__s_loadFactory_1__hS(l_factoryClass);
+    0ll;
+}
+def XslHelper_Processor__m_newTransformerFactory_0(this_v) {
+            return jm_get_0(XslHelper_Processor__uget_factory(this_v));
+    0ll;
+}
+def XslHelper_Processor__m_toString_0(this_v) {
+            return XslHelper_Processor__uget_name(this_v);
+    0ll;
+}
+// jclass TemplatesCache extends Object
+// jfield TemplatesCache lockObject resolver processor templates
+// jouter TemplatesCache XslHelper
+global TemplatesCache__sinit = 0ll;
+def TemplatesCache__clinit() {
+    if ((TemplatesCache__sinit != 0ll)) {
+        return 0ll;
+    }
+    TemplatesCache__sinit = 1ll;
+    Object__clinit();
+    0ll;
+}
+def TemplatesCache__initFields(this_v) {
+    TemplatesCache__uset_lockObject(this_v, Object__new_0());
     if ((jexc != 0ll)) {
         return 0ll;
     }
     0ll;
 }
+def TemplatesCache__init_1(this_v, p_resolver) {
+    var l_resolver = p_resolver;
+    Object__init_0(this_v);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    TemplatesCache__initFields(this_v);
+            TemplatesCache__uset_resolver(this_v, l_resolver);
+    0ll;
+}
+def TemplatesCache__new_1(p_resolver) {
+    TemplatesCache__clinit();
+    var this_v = jnew(jcid_TemplatesCache, jsize_TemplatesCache);
+    TemplatesCache__init_1(this_v, p_resolver);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
+    this_v;
+}
+def TemplatesCache__m_get_1__pO(this_v, p_stylesheet) {
+    var l_stylesheet = p_stylesheet;
+            if (true) {
+                var l_selected = jm_getProcessor_0(XslHelper__s_getInstance_0());
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
+                if (((((((TemplatesCache__uget_templates(this_v) == 0ll) ? 1ll : 0ll) != 0ll) || (((TemplatesCache__uget_processor(this_v) != l_selected) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+                    var l_factory = jm_newTransformerFactory_0(l_selected);
+                    if ((jexc != 0ll)) {
+                        return 0ll;
+                    }
+                    jm_setURIResolver_1__hO(l_factory, TemplatesCache__uget_resolver(this_v));
+                    if ((jexc != 0ll)) {
+                        return 0ll;
+                    }
+                    TemplatesCache__uset_templates(this_v, jm_newTemplates_1__hU(l_factory, jm_call_0(l_stylesheet)));
+                    if ((jexc != 0ll)) {
+                        return 0ll;
+                    }
+                    TemplatesCache__uset_processor(this_v, l_selected);
+                }
+                return TemplatesCache__uget_templates(this_v);
+            }
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_97_108_108_98_105_110_97_114_121_46_120_115_108_116_46_113_117_105_120_115_108_116_46_102_97_99_116_111_114_121"] = [97, 108, 108, 98, 105, 110, 97, 114, 121, 46, 120, 115, 108, 116, 46, 113, 117, 105, 120, 115, 108, 116, 46, 102, 97, 99, 116, 111, 114, 121];
+jlsc["jls_71_65_69"] = [71, 65, 69];
+jlsc["jls_111_114_103_46_97_112_97_99_104_101_46_120_97_108_97_110_46_112_114_111_99_101_115_115_111_114_46_84_114_97_110_115_102_111_114_109_101_114_70_97_99_116_111_114_121_73_109_112_108"] = [111, 114, 103, 46, 97, 112, 97, 99, 104, 101, 46, 120, 97, 108, 97, 110, 46, 112, 114, 111, 99, 101, 115, 115, 111, 114, 46, 84, 114, 97, 110, 115, 102, 111, 114, 109, 101, 114, 70, 97, 99, 116, 111, 114, 121, 73, 109, 112, 108];
+jlsc["jls_74_65_88_80"] = [74, 65, 88, 80];
+jlsc["jls_74_68_75_95_88_83_76_84_67"] = [74, 68, 75, 95, 88, 83, 76, 84, 67];
+jlsc["jls_99_111_109_46_115_117_110_46_111_114_103_46_97_112_97_99_104_101_46_120_97_108_97_110_46_105_110_116_101_114_110_97_108_46_120_115_108_116_99_46_116_114_97_120_46_84_114_97_110_115_102_111_114_109_101_114_70_97_99_116_111_114_121_73_109_112_108"] = [99, 111, 109, 46, 115, 117, 110, 46, 111, 114, 103, 46, 97, 112, 97, 99, 104, 101, 46, 120, 97, 108, 97, 110, 46, 105, 110, 116, 101, 114, 110, 97, 108, 46, 120, 115, 108, 116, 99, 46, 116, 114, 97, 120, 46, 84, 114, 97, 110, 115, 102, 111, 114, 109, 101, 114, 70, 97, 99, 116, 111, 114, 121, 73, 109, 112, 108];
+jlsc["jls_83_65_88_79_78"] = [83, 65, 88, 79, 78];
+jlsc["jls_110_101_116_46_115_102_46_115_97_120_111_110_46_84_114_97_110_115_102_111_114_109_101_114_70_97_99_116_111_114_121_73_109_112_108"] = [110, 101, 116, 46, 115, 102, 46, 115, 97, 120, 111, 110, 46, 84, 114, 97, 110, 115, 102, 111, 114, 109, 101, 114, 70, 97, 99, 116, 111, 114, 121, 73, 109, 112, 108];
+jlsc["jls_88_65_76_65_78"] = [88, 65, 76, 65, 78];
+jlsc["jls_111_114_103_46_97_112_97_99_104_101_46_120_97_108_97_110_46_120_115_108_116_99_46_116_114_97_120_46_84_114_97_110_115_102_111_114_109_101_114_70_97_99_116_111_114_121_73_109_112_108"] = [111, 114, 103, 46, 97, 112, 97, 99, 104, 101, 46, 120, 97, 108, 97, 110, 46, 120, 115, 108, 116, 99, 46, 116, 114, 97, 120, 46, 84, 114, 97, 110, 115, 102, 111, 114, 109, 101, 114, 70, 97, 99, 116, 111, 114, 121, 73, 109, 112, 108];
+jlsc["jls_81_85_73_88_83_76_84"] = [81, 85, 73, 88, 83, 76, 84];
+jlsc["jls_"] = [];
+jlsc["jls_81_117_105_88_83_76_84_32_114_101_113_117_105_114_101_115_32_97_32_74_65_88_80_32_97_100_97_112_116_101_114_32_111_110_32_116_104_101_32_99_108_97_115_115_112_97_116_104_46_32_83_101_116_32"] = [81, 117, 105, 88, 83, 76, 84, 32, 114, 101, 113, 117, 105, 114, 101, 115, 32, 97, 32, 74, 65, 88, 80, 32, 97, 100, 97, 112, 116, 101, 114, 32, 111, 110, 32, 116, 104, 101, 32, 99, 108, 97, 115, 115, 112, 97, 116, 104, 46, 32, 83, 101, 116, 32];
+jlsc["jls_32_116_111_32_105_116_115_32_84_114_97_110_115_102_111_114_109_101_114_70_97_99_116_111_114_121_32_99_108_97_115_115_32_110_97_109_101_46"] = [32, 116, 111, 32, 105, 116, 115, 32, 84, 114, 97, 110, 115, 102, 111, 114, 109, 101, 114, 70, 97, 99, 116, 111, 114, 121, 32, 99, 108, 97, 115, 115, 32, 110, 97, 109, 101, 46];
 

@@ -41,17 +41,17 @@ def AbEmail__init_7(this_v, p_server, p_from, p_to, p_subject, p_textBody, p_htm
         return 0ll;
     }
     AbEmail__initFields(this_v);
-    if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
-        AbEmail__uset_email(this_v, Email__new_8(l_from, l_to, l_subject, l_server, l_textBody, l_htmlAttachment, l_contentBase, 1ll));
-        if ((jexc != 0ll)) {
-            return 0ll;
+        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            AbEmail__uset_email(this_v, Email__new_8(l_from, l_to, l_subject, l_server, l_textBody, l_htmlAttachment, l_contentBase, 1ll));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else {
+            AbEmail__uset_email(this_v, Email__new_7(l_from, l_to, l_subject, l_server, l_textBody, l_htmlAttachment, l_contentBase));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
         }
-    } else {
-        AbEmail__uset_email(this_v, Email__new_7(l_from, l_to, l_subject, l_server, l_textBody, l_htmlAttachment, l_contentBase));
-        if ((jexc != 0ll)) {
-            return 0ll;
-        }
-    }
     0ll;
 }
 def AbEmail__new_7(p_server, p_from, p_to, p_subject, p_textBody, p_htmlAttachment, p_contentBase) {
@@ -64,32 +64,32 @@ def AbEmail__new_7(p_server, p_from, p_to, p_subject, p_textBody, p_htmlAttachme
     this_v;
 }
 def AbEmail__m_getMimeMessage_0(this_v) {
-    return jm_getMimeMessage_0(AbEmail__uget_email(this_v));
+        return jm_getMimeMessage_0(AbEmail__uget_email(this_v));
     0ll;
 }
 def AbEmail__m_getDebugInfo_0(this_v) {
-    return jm_getDebugInfo_0(AbEmail__uget_email(this_v));
+        return jm_getDebugInfo_0(AbEmail__uget_email(this_v));
     0ll;
 }
 def AbEmail__m_log_0(this_v) {
-    return jm_log_0(AbEmail__uget_email(this_v));
+        return jm_log_0(AbEmail__uget_email(this_v));
     0ll;
 }
 def AbEmail__m_toHashMap_0(this_v) {
-    return jm_toHashMap_0(AbEmail__uget_email(this_v));
+        return jm_toHashMap_0(AbEmail__uget_email(this_v));
     0ll;
 }
 def AbEmail__m_toXmlNode_1__pO(this_v, p_document) {
     var l_document = p_document;
-    return jm_toXmlNode_1__hO(AbEmail__uget_email(this_v), l_document);
+        return jm_toXmlNode_1__hO(AbEmail__uget_email(this_v), l_document);
     0ll;
 }
 def AbEmail__m_getEmail_0(this_v) {
-    return AbEmail__uget_email(this_v);
+        return AbEmail__uget_email(this_v);
     0ll;
 }
 def AbEmail__m_toXmlDoc_0(this_v) {
-    return jm_toXmlDoc_0(AbEmail__uget_email(this_v));
+        return jm_toXmlDoc_0(AbEmail__uget_email(this_v));
     0ll;
 }
 

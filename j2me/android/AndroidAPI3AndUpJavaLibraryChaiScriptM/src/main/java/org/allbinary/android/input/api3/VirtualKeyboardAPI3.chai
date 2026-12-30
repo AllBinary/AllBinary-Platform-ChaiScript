@@ -52,32 +52,32 @@ def VirtualKeyboardAPI3__initFields(this_v) {
 }
 def VirtualKeyboardAPI3__init_1(this_v, p_activity) {
     var l_activity = p_activity;
-    VirtualKeyboard__init_0(this_v);
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    VirtualKeyboardAPI3__initFields(this_v);
-    VirtualKeyboardAPI3__uset_activity(this_v, l_activity);
-    VirtualKeyboardAPI3__uset_showVirtualKeyboardRunnable(this_v, ShowVirtualKeyboardRunnable__new_1(VirtualKeyboardAPI3__uget_activity(this_v)));
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    VirtualKeyboardAPI3__uset_hideVirtualKeyboardRunnable(this_v, HideVirtualKeyboardRunnable__new_1(VirtualKeyboardAPI3__uget_activity(this_v)));
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    var l_virtualKeyboardEventHandler = VirtualKeyboardEventHandler__s_getInstance_0();
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    jm_removeAllListeners_0(l_virtualKeyboardEventHandler);
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    jm_addListenerInterface_1__hO(l_virtualKeyboardEventHandler, this_v);
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
+        VirtualKeyboard__init_0(this_v);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        VirtualKeyboardAPI3__initFields(this_v);
+        VirtualKeyboardAPI3__uset_activity(this_v, l_activity);
+        VirtualKeyboardAPI3__uset_showVirtualKeyboardRunnable(this_v, ShowVirtualKeyboardRunnable__new_1(VirtualKeyboardAPI3__uget_activity(this_v)));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        VirtualKeyboardAPI3__uset_hideVirtualKeyboardRunnable(this_v, HideVirtualKeyboardRunnable__new_1(VirtualKeyboardAPI3__uget_activity(this_v)));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        var l_virtualKeyboardEventHandler = VirtualKeyboardEventHandler__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_removeAllListeners_0(l_virtualKeyboardEventHandler);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        jm_addListenerInterface_1__hO(l_virtualKeyboardEventHandler, this_v);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
     0ll;
 }
 def VirtualKeyboardAPI3__new_1(p_activity) {
@@ -91,61 +91,61 @@ def VirtualKeyboardAPI3__new_1(p_activity) {
 }
 def VirtualKeyboardAPI3__m_onEvent_1__pO(this_v, p_eventObject) {
     var l_eventObject = p_eventObject;
-    ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this_v);
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
+        ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this_v);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
     0ll;
 }
 def VirtualKeyboardAPI3__m_onVirtualKeyboardEvent_1__pO(this_v, p_virtualKeyboardEvent) {
     var l_virtualKeyboardEvent = p_virtualKeyboardEvent;
-    var l_isShow = jm_getSource_0(l_virtualKeyboardEvent);
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    if ((jm_booleanValue_0(l_isShow) != 0ll)) {
-        jm_showVirtualKeyboard_0(this_v);
+        var l_isShow = jm_getSource_0(l_virtualKeyboardEvent);
         if ((jexc != 0ll)) {
             return 0ll;
         }
-    } else {
+        if ((jm_booleanValue_0(l_isShow) != 0ll)) {
+            jm_showVirtualKeyboard_0(this_v);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else {
+            jm_hideVirtualKeyboard_0(this_v);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
+    0ll;
+}
+def VirtualKeyboardAPI3__m_forceHide_0(this_v) {
         jm_hideVirtualKeyboard_0(this_v);
         if ((jexc != 0ll)) {
             return 0ll;
         }
-    }
-    0ll;
-}
-def VirtualKeyboardAPI3__m_forceHide_0(this_v) {
-    jm_hideVirtualKeyboard_0(this_v);
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
     0ll;
 }
 def VirtualKeyboardAPI3__m_hide_0(this_v) {
-    if ((VirtualKeyboardAPI3__uget_virtualKeyboard(this_v) != 0ll)) {
-        jm_forceHide_0(this_v);
-        if ((jexc != 0ll)) {
-            return 0ll;
+        if ((VirtualKeyboardAPI3__uget_virtualKeyboard(this_v) != 0ll)) {
+            jm_forceHide_0(this_v);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
         }
-    }
     0ll;
 }
 def VirtualKeyboardAPI3__m_showVirtualKeyboard_0(this_v) {
-    jm_runOnUiThread_1__hO(VirtualKeyboardAPI3__uget_activity(this_v), VirtualKeyboardAPI3__uget_showVirtualKeyboardRunnable(this_v));
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    VirtualKeyboardAPI3__uset_virtualKeyboard(this_v, 1ll);
+        jm_runOnUiThread_1__hO(VirtualKeyboardAPI3__uget_activity(this_v), VirtualKeyboardAPI3__uget_showVirtualKeyboardRunnable(this_v));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        VirtualKeyboardAPI3__uset_virtualKeyboard(this_v, 1ll);
     0ll;
 }
 def VirtualKeyboardAPI3__m_hideVirtualKeyboard_0(this_v) {
-    jm_runOnUiThread_1__hO(VirtualKeyboardAPI3__uget_activity(this_v), VirtualKeyboardAPI3__uget_hideVirtualKeyboardRunnable(this_v));
-    if ((jexc != 0ll)) {
-        return 0ll;
-    }
-    VirtualKeyboardAPI3__uset_virtualKeyboard(this_v, 0ll);
+        jm_runOnUiThread_1__hO(VirtualKeyboardAPI3__uget_activity(this_v), VirtualKeyboardAPI3__uget_hideVirtualKeyboardRunnable(this_v));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        VirtualKeyboardAPI3__uset_virtualKeyboard(this_v, 0ll);
     0ll;
 }
 

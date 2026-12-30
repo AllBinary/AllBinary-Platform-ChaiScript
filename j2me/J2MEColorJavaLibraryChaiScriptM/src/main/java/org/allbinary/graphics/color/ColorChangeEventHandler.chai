@@ -16,6 +16,16 @@
 // jpackage org.allbinary.graphics.color
 // jclass ColorChangeEventHandler extends BasicEventHandler
 global ColorChangeEventHandler__sinit = 0ll;
+global ColorChangeEventHandler__sv_CLASS_LOCK_OBJECT = 0ll;
+def ColorChangeEventHandler__sget_CLASS_LOCK_OBJECT() {
+    ColorChangeEventHandler__clinit();
+    ColorChangeEventHandler__sv_CLASS_LOCK_OBJECT;
+}
+def ColorChangeEventHandler__sset_CLASS_LOCK_OBJECT(v) {
+    ColorChangeEventHandler__clinit();
+    ColorChangeEventHandler__sv_CLASS_LOCK_OBJECT = v;
+    v;
+}
 global ColorChangeEventHandler__sv_eventHandler = 0ll;
 def ColorChangeEventHandler__sget_eventHandler() {
     ColorChangeEventHandler__clinit();
@@ -32,6 +42,7 @@ def ColorChangeEventHandler__clinit() {
     }
     ColorChangeEventHandler__sinit = 1ll;
     BasicEventHandler__clinit();
+    ColorChangeEventHandler__sv_CLASS_LOCK_OBJECT = Object__new_0();
     ColorChangeEventHandler__sv_eventHandler = ColorChangeEventHandler__new_0();
     0ll;
 }
@@ -57,7 +68,9 @@ def ColorChangeEventHandler__new_0() {
 }
 def ColorChangeEventHandler__s_getInstance_0() {
     ColorChangeEventHandler__clinit();
-    return ColorChangeEventHandler__sget_eventHandler();
+        if (true) {
+            return ColorChangeEventHandler__sget_eventHandler();
+        }
     0ll;
 }
 
