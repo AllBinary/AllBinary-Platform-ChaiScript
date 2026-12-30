@@ -68,6 +68,42 @@ def GeographicMapCellTypeFactory__s_getInstance_0() {
         return GeographicMapCellTypeFactory__sget_instance();
     0ll;
 }
+def GeographicMapCellTypeFactory__s_getOrCreate_1__pI(p_type) {
+    GeographicMapCellTypeFactory__clinit();
+    var l_type = p_type;
+        var l_registry = GeographicMapCellTypeFactory__s_getInstance_0();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        return jm_resolveType_1__hI(l_registry, l_type);
+    0ll;
+}
+def GeographicMapCellTypeFactory__m_resolveType_1__pI(this_v, p_type) {
+    var l_type = p_type;
+        if ((((l_type < 0ll) ? 1ll : 0ll) != 0ll)) {
+            jthrow(IllegalArgumentException__new_1(jr_str(jr_lit("jls_78_101_103_97_116_105_118_101_32_103_101_111_103_114_97_112_104_105_99_32_99_101_108_108_32_116_121_112_101"))));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        }
+        var l_previous = GeographicMapCellTypeFactory__uget_geographicMapCellTypeArray(this_v);
+        if ((((l_type >= jr_alen(l_previous)) ? 1ll : 0ll) != 0ll)) {
+            var l_expanded = jr_newArray(jr_lmax(ji((l_type + 1ll)), ji((jr_alen(l_previous) * 2ll))));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            jr_arraycopy(l_previous, 0ll, l_expanded, 0ll, jr_alen(l_previous));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+            GeographicMapCellTypeFactory__uset_geographicMapCellTypeArray(this_v, l_expanded);
+        }
+        if ((((jr_aget(GeographicMapCellTypeFactory__uget_geographicMapCellTypeArray(this_v), l_type) == 0ll) ? 1ll : 0ll) != 0ll)) {
+            return GeographicMapCellType__new_2(l_type, 0ll);
+        }
+        return jr_aget(GeographicMapCellTypeFactory__uget_geographicMapCellTypeArray(this_v), l_type);
+    0ll;
+}
 def GeographicMapCellTypeFactory__m_get_1__pI(this_v, p_type) {
     var l_type = p_type;
         return jr_aget(GeographicMapCellTypeFactory__uget_geographicMapCellTypeArray(this_v), l_type);
@@ -106,4 +142,6 @@ def GeographicMapCellTypeFactory__m_isPath_1__pO(this_v, p_cellType) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_78_101_103_97_116_105_118_101_32_103_101_111_103_114_97_112_104_105_99_32_99_101_108_108_32_116_121_112_101"] = [78, 101, 103, 97, 116, 105, 118, 101, 32, 103, 101, 111, 103, 114, 97, 112, 104, 105, 99, 32, 99, 101, 108, 108, 32, 116, 121, 112, 101];
 

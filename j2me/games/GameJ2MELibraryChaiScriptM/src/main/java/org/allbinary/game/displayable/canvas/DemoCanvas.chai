@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // jpackage org.allbinary.game.displayable.canvas
 // jclass DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInterface MenuListener DisplayChangeEventListener DemoPaintableInterface
-// jfield DemoCanvas basicColorFactory myCommandsFactory gameAdStateFactory gameInputStrings gameStateFactory threadFactoryUtil formUtil fullscreenPaintable basicGameDemoPaintable specialAnimationInterface paintedSpecialAnimationInterface fullScreenUtil gameCanvas highScoresHelper realHighScoresPaintable highScoresPaintable state canvasThread timeDelayHelper basicColor abeClientInformation highScoresFactoryInterface menuInputProcessor menuForm gameInitializationInterfaceFactoryInterface initialized demoGameRunnable defaultPaintableInterface paintableInterface overlayPaintable progressPaintable tempWait inputToGameKeyMapping gameRunnable isSingleKeyRepeatableProcessing NONE gameKeyEventFactory lastKeyNotMapped SET_STATE baseGameStatistics
+// jfield DemoCanvas basicColorFactory myCommandsFactory gameAdStateFactory gameInputStrings gameStateFactory threadFactoryUtil formUtil fullscreenPaintable basicGameDemoPaintable specialAnimationInterface paintedSpecialAnimationInterface fullScreenUtil gameCanvas demoEnded highScoresHelper realHighScoresPaintable highScoresPaintable state canvasThread timeDelayHelper basicColor abeClientInformation highScoresFactoryInterface menuInputProcessor menuForm gameInitializationInterfaceFactoryInterface initialized demoGameRunnable defaultPaintableInterface paintableInterface overlayPaintable progressPaintable tempWait inputToGameKeyMapping gameRunnable isSingleKeyRepeatableProcessing NONE gameKeyEventFactory lastKeyNotMapped SET_STATE baseGameStatistics
 global DemoCanvas__sinit = 0ll;
 global DemoCanvas__sv_id = 0ll;
 def DemoCanvas__sget_id() {
@@ -415,12 +415,12 @@ def DemoCanvas__m_initCommands_1__pO(this_v, p_cmdListener) {
         var l_size = jr_alen(l_commandArray);
         if (true) {
             var l_index = 0ll;
-            var jfirst_N106869 = 1ll;
+            var jfirst_N106922 = 1ll;
             while (true) {
-                if ((!(jfirst_N106869 != 0ll))) {
+                if ((!(jfirst_N106922 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N106869 = 0ll;
+                jfirst_N106922 = 0ll;
                 if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
@@ -1333,6 +1333,11 @@ def DemoCanvas__m_run3_0(this_v) {
 }
 def DemoCanvas__m_setRunning_1__pZ(this_v, p_running) {
     var l_running = p_running;
+        if ((l_running != 0ll)) {
+            if (true) {
+                DemoCanvas__uset_demoEnded(this_v, 0ll);
+            }
+        }
         RunnableCanvas__m_setRunning_1__hZ(this_v, l_running);
         if ((jexc != 0ll)) {
             return 0ll;
@@ -1379,6 +1384,12 @@ def DemoCanvas__m_setRunning_1__pZ(this_v, p_running) {
     0ll;
 }
 def DemoCanvas__m_end_0(this_v) {
+        if (true) {
+            if ((DemoCanvas__uget_demoEnded(this_v) != 0ll)) {
+                return 0ll;
+            }
+            DemoCanvas__uset_demoEnded(this_v, 1ll);
+        }
         var l_progressCanvas = ProgressCanvasFactory__s_getInstance_0();
         if ((jexc != 0ll)) {
             return 0ll;
