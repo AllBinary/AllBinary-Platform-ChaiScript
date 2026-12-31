@@ -51,9 +51,20 @@ def StartCanvas__sset_BOT_GAME_STATS(v) {
 }
 def StartCanvas__clinit() {
     if ((StartCanvas__sinit != 0ll)) {
+        if ((StartCanvas__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_116_97_114_116_67_97_110_118_97_115")));
+        }
         return 0ll;
     }
     StartCanvas__sinit = 1ll;
+    StartCanvas__clinitBody();
+    if ((jexc != 0ll)) {
+        StartCanvas__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def StartCanvas__clinitBody() {
     RunnableCanvas__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -246,6 +257,9 @@ def StartCanvas__init_7(this_v, p_abeClientInformation, p_commandListener, p_hig
 }
 def StartCanvas__new_7(p_abeClientInformation, p_commandListener, p_highScoresFactoryInterface, p_paintable, p_overlayPaintable, p_gameInitializationInterfaceFactoryInterface, p_isContinue) {
     StartCanvas__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_StartCanvas, jsize_StartCanvas);
     StartCanvas__init_7(this_v, p_abeClientInformation, p_commandListener, p_highScoresFactoryInterface, p_paintable, p_overlayPaintable, p_gameInitializationInterfaceFactoryInterface, p_isContinue);
     if ((jexc != 0ll)) {
@@ -1237,6 +1251,7 @@ def StartCanvas__m_getType_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_83_116_97_114_116_67_97_110_118_97_115"] = [83, 116, 97, 114, 116, 67, 97, 110, 118, 97, 115];
 jlsc["jls_66_111_116_32_71_97_109_101_32_83_116_97_116_105_115_116_105_99_115_58_32"] = [66, 111, 116, 32, 71, 97, 109, 101, 32, 83, 116, 97, 116, 105, 115, 116, 105, 99, 115, 58, 32];
 jlsc["jls_115_101_116_83_116_97_116_101"] = [115, 101, 116, 83, 116, 97, 116, 101];
 jlsc["jls_75_101_121_32_69_118_101_110_116_32_69_114_114_111_114"] = [75, 101, 121, 32, 69, 118, 101, 110, 116, 32, 69, 114, 114, 111, 114];

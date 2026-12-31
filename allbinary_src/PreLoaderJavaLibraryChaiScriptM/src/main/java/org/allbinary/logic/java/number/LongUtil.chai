@@ -18,9 +18,20 @@
 global LongUtil__sinit = 0ll;
 def LongUtil__clinit() {
     if ((LongUtil__sinit != 0ll)) {
+        if ((LongUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_76_111_110_103_85_116_105_108")));
+        }
         return 0ll;
     }
     LongUtil__sinit = 1ll;
+    LongUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        LongUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def LongUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -40,6 +51,9 @@ def LongUtil__init_0(this_v) {
 }
 def LongUtil__new_0() {
     LongUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_LongUtil, jsize_LongUtil);
     LongUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -49,6 +63,9 @@ def LongUtil__new_0() {
 }
 def LongUtil__s_fillIn_1__pS(p_end) {
     LongUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_end = p_end;
         var l_frameStringBuffer = StringMaker__new_0();
         if ((jexc != 0ll)) {
@@ -93,4 +110,6 @@ def LongUtil__s_fillIn_1__pS(p_end) {
         return jm_toString_0(l_frameStringBuffer);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_76_111_110_103_85_116_105_108"] = [76, 111, 110, 103, 85, 116, 105, 108];
 

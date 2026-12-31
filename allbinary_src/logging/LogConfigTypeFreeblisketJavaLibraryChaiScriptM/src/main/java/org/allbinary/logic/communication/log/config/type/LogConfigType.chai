@@ -35,9 +35,20 @@ def LogConfigType__sset_availableLogConfigTypes(v) {
 }
 def LogConfigType__clinit() {
     if ((LogConfigType__sinit != 0ll)) {
+        if ((LogConfigType__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_76_111_103_67_111_110_102_105_103_84_121_112_101")));
+        }
         return 0ll;
     }
     LogConfigType__sinit = 1ll;
+    LogConfigType__clinitBody();
+    if ((jexc != 0ll)) {
+        LogConfigType__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def LogConfigType__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -73,6 +84,9 @@ def LogConfigType__init_2(this_v, p_name, p_description) {
 }
 def LogConfigType__new_2(p_name, p_description) {
     LogConfigType__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_LogConfigType, jsize_LogConfigType);
     LogConfigType__init_2(this_v, p_name, p_description);
     if ((jexc != 0ll)) {
@@ -98,4 +112,6 @@ def LogConfigType__m_setDescription_1__pS(this_v, p_value) {
         LogConfigType__uset_description(this_v, l_value);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_76_111_103_67_111_110_102_105_103_84_121_112_101"] = [76, 111, 103, 67, 111, 110, 102, 105, 103, 84, 121, 112, 101];
 

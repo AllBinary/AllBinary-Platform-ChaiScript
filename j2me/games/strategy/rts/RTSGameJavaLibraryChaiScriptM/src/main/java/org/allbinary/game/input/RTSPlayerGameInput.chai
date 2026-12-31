@@ -19,9 +19,20 @@
 global RTSPlayerGameInput__sinit = 0ll;
 def RTSPlayerGameInput__clinit() {
     if ((RTSPlayerGameInput__sinit != 0ll)) {
+        if ((RTSPlayerGameInput__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_82_84_83_80_108_97_121_101_114_71_97_109_101_73_110_112_117_116")));
+        }
         return 0ll;
     }
     RTSPlayerGameInput__sinit = 1ll;
+    RTSPlayerGameInput__clinitBody();
+    if ((jexc != 0ll)) {
+        RTSPlayerGameInput__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def RTSPlayerGameInput__clinitBody() {
     PlayerGameInput__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -101,6 +112,9 @@ def RTSPlayerGameInput__init_7(this_v, p_gameCanvas, p_inputList, p_playerInputI
 }
 def RTSPlayerGameInput__new_7(p_gameCanvas, p_inputList, p_playerInputId, p_towerInfoPaintable, p_rtsPlayerLayerInterface, p_layerPositionFinderInterface, p_selectRTSLayerVisitorFactoryInterface) {
     RTSPlayerGameInput__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_RTSPlayerGameInput, jsize_RTSPlayerGameInput);
     RTSPlayerGameInput__init_7(this_v, p_gameCanvas, p_inputList, p_playerInputId, p_towerInfoPaintable, p_rtsPlayerLayerInterface, p_layerPositionFinderInterface, p_selectRTSLayerVisitorFactoryInterface);
     if ((jexc != 0ll)) {
@@ -513,6 +527,7 @@ def RTSPlayerGameInput__m_getScrollPlayerGameInput_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_82_84_83_80_108_97_121_101_114_71_97_109_101_73_110_112_117_116"] = [82, 84, 83, 80, 108, 97, 121, 101, 114, 71, 97, 109, 101, 73, 110, 112, 117, 116];
 jlsc["jls_111_110_68_105_115_112_108_97_121_67_104_97_110_103_101_69_118_101_110_116"] = [111, 110, 68, 105, 115, 112, 108, 97, 121, 67, 104, 97, 110, 103, 101, 69, 118, 101, 110, 116];
 jlsc["jls_79_102_102_32_79_102_32_77_97_112_32_45"] = [79, 102, 102, 32, 79, 102, 32, 77, 97, 112, 32, 45];
 jlsc["jls_115_101_108_101_99_116"] = [115, 101, 108, 101, 99, 116];

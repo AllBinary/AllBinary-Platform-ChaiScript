@@ -51,9 +51,20 @@ def WeakCrypt__sset_KEYMAX(v) {
 }
 def WeakCrypt__clinit() {
     if ((WeakCrypt__sinit != 0ll)) {
+        if ((WeakCrypt__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_87_101_97_107_67_114_121_112_116")));
+        }
         return 0ll;
     }
     WeakCrypt__sinit = 1ll;
+    WeakCrypt__clinitBody();
+    if ((jexc != 0ll)) {
+        WeakCrypt__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def WeakCrypt__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -112,6 +123,9 @@ def WeakCrypt__init_1(this_v, p_key) {
 }
 def WeakCrypt__new_1(p_key) {
     WeakCrypt__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_WeakCrypt, jsize_WeakCrypt);
     WeakCrypt__init_1(this_v, p_key);
     if ((jexc != 0ll)) {
@@ -176,6 +190,7 @@ def WeakCrypt__m_decrypt_1__pS(this_v, p_value) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_87_101_97_107_67_114_121_112_116"] = [87, 101, 97, 107, 67, 114, 121, 112, 116];
 jlsc["jls_113_119_114_101_115_54_113_101_119_114_117_112_111_105_49_49_51_50_55_57_48_106_102_97_104_108_101_97_118_105_56_57_51_57_56"] = [113, 119, 114, 101, 115, 54, 113, 101, 119, 114, 117, 112, 111, 105, 49, 49, 51, 50, 55, 57, 48, 106, 102, 97, 104, 108, 101, 97, 118, 105, 56, 57, 51, 57, 56];
 jlsc["jls_49_52_51_117_107_51_50_108_110_103_102_56_54_55_53_103_116_49_116_118_57_50_49_52_117_118_116_57_50_52_117_116_57_117_57"] = [49, 52, 51, 117, 107, 51, 50, 108, 110, 103, 102, 56, 54, 55, 53, 103, 116, 49, 116, 118, 57, 50, 49, 52, 117, 118, 116, 57, 50, 52, 117, 116, 57, 117, 57];
 jlsc["jls_49_50_107_118_106_108_118_108_107_118_49_49_52_52_53_118_49_50_57_53_49_118_53_49_50_118_57_109_53_49_50_57_53_118_49"] = [49, 50, 107, 118, 106, 108, 118, 108, 107, 118, 49, 49, 52, 52, 53, 118, 49, 50, 57, 53, 49, 118, 53, 49, 50, 118, 57, 109, 53, 49, 50, 57, 53, 118, 49];

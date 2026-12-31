@@ -18,9 +18,20 @@
 global InitException__sinit = 0ll;
 def InitException__clinit() {
     if ((InitException__sinit != 0ll)) {
+        if ((InitException__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_73_110_105_116_69_120_99_101_112_116_105_111_110")));
+        }
         return 0ll;
     }
     InitException__sinit = 1ll;
+    InitException__clinitBody();
+    if ((jexc != 0ll)) {
+        InitException__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def InitException__clinitBody() {
     Exception__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -40,6 +51,9 @@ def InitException__init_0(this_v) {
 }
 def InitException__new_0() {
     InitException__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_InitException, jsize_InitException);
     InitException__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -58,6 +72,9 @@ def InitException__init_1(this_v, p_msg) {
 }
 def InitException__new_1(p_msg) {
     InitException__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_InitException, jsize_InitException);
     InitException__init_1(this_v, p_msg);
     if ((jexc != 0ll)) {
@@ -65,4 +82,6 @@ def InitException__new_1(p_msg) {
     }
     this_v;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_73_110_105_116_69_120_99_101_112_116_105_111_110"] = [73, 110, 105, 116, 69, 120, 99, 101, 112, 116, 105, 111, 110];
 

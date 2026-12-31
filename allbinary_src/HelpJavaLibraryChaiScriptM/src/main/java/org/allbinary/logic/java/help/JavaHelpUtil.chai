@@ -35,9 +35,20 @@ def JavaHelpUtil__sset_instance(v) {
 }
 def JavaHelpUtil__clinit() {
     if ((JavaHelpUtil__sinit != 0ll)) {
+        if ((JavaHelpUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_74_97_118_97_72_101_108_112_85_116_105_108")));
+        }
         return 0ll;
     }
     JavaHelpUtil__sinit = 1ll;
+    JavaHelpUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        JavaHelpUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def JavaHelpUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -73,6 +84,9 @@ def JavaHelpUtil__initFields(this_v) {
 }
 def JavaHelpUtil__s_getInstance_0() {
     JavaHelpUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return JavaHelpUtil__sget_instance();
     0ll;
 }
@@ -86,6 +100,9 @@ def JavaHelpUtil__init_0(this_v) {
 }
 def JavaHelpUtil__new_0() {
     JavaHelpUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_JavaHelpUtil, jsize_JavaHelpUtil);
     JavaHelpUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -189,6 +206,9 @@ def JavaHelpUtil__m_show_1__pO(this_v, p_helpSet) {
 }
 def JavaHelpUtil__s_main_1__pA(p_args) {
     JavaHelpUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_args = p_args;
         while (true) {
             var l_javaHelpUtil = JavaHelpUtil__s_getInstance_0();
@@ -211,6 +231,7 @@ def JavaHelpUtil__s_main_1__pA(p_args) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_74_97_118_97_72_101_108_112_85_116_105_108"] = [74, 97, 118, 97, 72, 101, 108, 112, 85, 116, 105, 108];
 jlsc["jls_115_101_116"] = [115, 101, 116];
 jlsc["jls_67_83_72_32_65_99_116_105_111_110"] = [67, 83, 72, 32, 65, 99, 116, 105, 111, 110];
 jlsc["jls_115_104_111_119"] = [115, 104, 111, 119];

@@ -35,9 +35,20 @@ def RTSGameStrings__sset_instance(v) {
 }
 def RTSGameStrings__clinit() {
     if ((RTSGameStrings__sinit != 0ll)) {
+        if ((RTSGameStrings__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_82_84_83_71_97_109_101_83_116_114_105_110_103_115")));
+        }
         return 0ll;
     }
     RTSGameStrings__sinit = 1ll;
+    RTSGameStrings__clinitBody();
+    if ((jexc != 0ll)) {
+        RTSGameStrings__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def RTSGameStrings__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -124,6 +135,9 @@ def RTSGameStrings__init_0(this_v) {
 }
 def RTSGameStrings__new_0() {
     RTSGameStrings__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_RTSGameStrings, jsize_RTSGameStrings);
     RTSGameStrings__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -133,10 +147,14 @@ def RTSGameStrings__new_0() {
 }
 def RTSGameStrings__s_getInstance_0() {
     RTSGameStrings__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return RTSGameStrings__sget_instance();
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_82_84_83_71_97_109_101_83_116_114_105_110_103_115"] = [82, 84, 83, 71, 97, 109, 101, 83, 116, 114, 105, 110, 103, 115];
 jlsc["jls_80_108_101_97_115_101_32_68_114_97_103"] = [80, 108, 101, 97, 115, 101, 32, 68, 114, 97, 103];
 jlsc["jls_78_111_116_32_89_111_117_114_115"] = [78, 111, 116, 32, 89, 111, 117, 114, 115];
 jlsc["jls_78_101_119_32_85_110_105_116"] = [78, 101, 119, 32, 85, 110, 105, 116];

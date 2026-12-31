@@ -34,9 +34,20 @@ def OpenGLFeatureUtil__sset_instance(v) {
 }
 def OpenGLFeatureUtil__clinit() {
     if ((OpenGLFeatureUtil__sinit != 0ll)) {
+        if ((OpenGLFeatureUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_79_112_101_110_71_76_70_101_97_116_117_114_101_85_116_105_108")));
+        }
         return 0ll;
     }
     OpenGLFeatureUtil__sinit = 1ll;
+    OpenGLFeatureUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        OpenGLFeatureUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def OpenGLFeatureUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -52,6 +63,9 @@ def OpenGLFeatureUtil__initFields(this_v) {
 }
 def OpenGLFeatureUtil__s_getInstance_0() {
     OpenGLFeatureUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return OpenGLFeatureUtil__sget_instance();
     0ll;
 }
@@ -65,6 +79,9 @@ def OpenGLFeatureUtil__init_0(this_v) {
 }
 def OpenGLFeatureUtil__new_0() {
     OpenGLFeatureUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_OpenGLFeatureUtil, jsize_OpenGLFeatureUtil);
     OpenGLFeatureUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -76,4 +93,6 @@ def OpenGLFeatureUtil__m_isAnyThreed_0(this_v) {
         return 0ll;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_79_112_101_110_71_76_70_101_97_116_117_114_101_85_116_105_108"] = [79, 112, 101, 110, 71, 76, 70, 101, 97, 116, 117, 114, 101, 85, 116, 105, 108];
 

@@ -19,9 +19,20 @@
 global ImageMiniMapLayer__sinit = 0ll;
 def ImageMiniMapLayer__clinit() {
     if ((ImageMiniMapLayer__sinit != 0ll)) {
+        if ((ImageMiniMapLayer__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_73_109_97_103_101_77_105_110_105_77_97_112_76_97_121_101_114")));
+        }
         return 0ll;
     }
     ImageMiniMapLayer__sinit = 1ll;
+    ImageMiniMapLayer__clinitBody();
+    if ((jexc != 0ll)) {
+        ImageMiniMapLayer__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ImageMiniMapLayer__clinitBody() {
     MiniMapLayer__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -51,6 +62,9 @@ def ImageMiniMapLayer__init_2(this_v, p_geographicMapInterface, p_viewPosition) 
 }
 def ImageMiniMapLayer__new_2(p_geographicMapInterface, p_viewPosition) {
     ImageMiniMapLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ImageMiniMapLayer, jsize_ImageMiniMapLayer);
     ImageMiniMapLayer__init_2(this_v, p_geographicMapInterface, p_viewPosition);
     if ((jexc != 0ll)) {
@@ -85,4 +99,6 @@ def ImageMiniMapLayer__m_paint_1__pO(this_v, p_graphics) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_73_109_97_103_101_77_105_110_105_77_97_112_76_97_121_101_114"] = [73, 109, 97, 103, 101, 77, 105, 110, 105, 77, 97, 112, 76, 97, 121, 101, 114];
 

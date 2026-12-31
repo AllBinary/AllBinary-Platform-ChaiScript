@@ -19,9 +19,20 @@
 global BasicRandomAI__sinit = 0ll;
 def BasicRandomAI__clinit() {
     if ((BasicRandomAI__sinit != 0ll)) {
+        if ((BasicRandomAI__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_66_97_115_105_99_82_97_110_100_111_109_65_73")));
+        }
         return 0ll;
     }
     BasicRandomAI__sinit = 1ll;
+    BasicRandomAI__clinitBody();
+    if ((jexc != 0ll)) {
+        BasicRandomAI__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def BasicRandomAI__clinitBody() {
     BasicAI__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def BasicRandomAI__init_4(this_v, p_ownerLayerInterface, p_gameInput, p_inputPro
 }
 def BasicRandomAI__new_4(p_ownerLayerInterface, p_gameInput, p_inputProbability, p_visitor) {
     BasicRandomAI__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_BasicRandomAI, jsize_BasicRandomAI);
     BasicRandomAI__init_4(this_v, p_ownerLayerInterface, p_gameInput, p_inputProbability, p_visitor);
     if ((jexc != 0ll)) {
@@ -144,4 +158,6 @@ def BasicRandomAI__m_processAI_1__pO(this_v, p_allBinaryLayerManager) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_66_97_115_105_99_82_97_110_100_111_109_65_73"] = [66, 97, 115, 105, 99, 82, 97, 110, 100, 111, 109, 65, 73];
 

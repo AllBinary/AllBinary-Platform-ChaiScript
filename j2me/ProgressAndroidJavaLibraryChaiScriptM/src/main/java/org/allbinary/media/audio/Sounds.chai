@@ -19,9 +19,20 @@
 global Sounds__sinit = 0ll;
 def Sounds__clinit() {
     if ((Sounds__sinit != 0ll)) {
+        if ((Sounds__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_111_117_110_100_115")));
+        }
         return 0ll;
     }
     Sounds__sinit = 1ll;
+    Sounds__clinitBody();
+    if ((jexc != 0ll)) {
+        Sounds__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def Sounds__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -55,6 +66,9 @@ def Sounds__init_1(this_v, p_soundsFactoryInterface) {
 }
 def Sounds__new_1(p_soundsFactoryInterface) {
     Sounds__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Sounds, jsize_Sounds);
     Sounds__init_1(this_v, p_soundsFactoryInterface);
     if ((jexc != 0ll)) {
@@ -265,4 +279,6 @@ def Sounds__m_closeAll_0(this_v) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_83_111_117_110_100_115"] = [83, 111, 117, 110, 100, 115];
 

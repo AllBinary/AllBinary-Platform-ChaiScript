@@ -18,9 +18,20 @@
 global MyGraphicItemEvent__sinit = 0ll;
 def MyGraphicItemEvent__clinit() {
     if ((MyGraphicItemEvent__sinit != 0ll)) {
+        if ((MyGraphicItemEvent__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_77_121_71_114_97_112_104_105_99_73_116_101_109_69_118_101_110_116")));
+        }
         return 0ll;
     }
     MyGraphicItemEvent__sinit = 1ll;
+    MyGraphicItemEvent__clinitBody();
+    if ((jexc != 0ll)) {
+        MyGraphicItemEvent__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def MyGraphicItemEvent__clinitBody() {
     EventObject__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -41,6 +52,9 @@ def MyGraphicItemEvent__init_1(this_v, p_source) {
 }
 def MyGraphicItemEvent__new_1(p_source) {
     MyGraphicItemEvent__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_MyGraphicItemEvent, jsize_MyGraphicItemEvent);
     MyGraphicItemEvent__init_1(this_v, p_source);
     if ((jexc != 0ll)) {
@@ -80,4 +94,6 @@ def MyGraphicItemEvent__m_getAngle_0(this_v) {
         return jm_getAngle_0(l_myEventSource);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_77_121_71_114_97_112_104_105_99_73_116_101_109_69_118_101_110_116"] = [77, 121, 71, 114, 97, 112, 104, 105, 99, 73, 116, 101, 109, 69, 118, 101, 110, 116];
 

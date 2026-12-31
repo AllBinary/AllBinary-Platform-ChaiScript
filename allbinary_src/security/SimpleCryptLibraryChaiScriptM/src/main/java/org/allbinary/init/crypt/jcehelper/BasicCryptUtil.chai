@@ -35,9 +35,20 @@ def BasicCryptUtil__sset_instance(v) {
 }
 def BasicCryptUtil__clinit() {
     if ((BasicCryptUtil__sinit != 0ll)) {
+        if ((BasicCryptUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_66_97_115_105_99_67_114_121_112_116_85_116_105_108")));
+        }
         return 0ll;
     }
     BasicCryptUtil__sinit = 1ll;
+    BasicCryptUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        BasicCryptUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def BasicCryptUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -72,6 +83,9 @@ def BasicCryptUtil__init_0(this_v) {
 }
 def BasicCryptUtil__new_0() {
     BasicCryptUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_BasicCryptUtil, jsize_BasicCryptUtil);
     BasicCryptUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -81,6 +95,9 @@ def BasicCryptUtil__new_0() {
 }
 def BasicCryptUtil__s_getInstance_0() {
     BasicCryptUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return BasicCryptUtil__sget_instance();
     0ll;
 }
@@ -130,5 +147,6 @@ def BasicCryptUtil__m_getDecryptedInputStream_2__pOO(this_v, p_inputStream, p_cr
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_66_97_115_105_99_67_114_121_112_116_85_116_105_108"] = [66, 97, 115, 105, 99, 67, 114, 121, 112, 116, 85, 116, 105, 108];
 jlsc["jls_60_63_120_109_108"] = [60, 63, 120, 109, 108];
 

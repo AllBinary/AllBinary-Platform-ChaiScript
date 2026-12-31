@@ -19,9 +19,20 @@
 global CustomUriResolver__sinit = 0ll;
 def CustomUriResolver__clinit() {
     if ((CustomUriResolver__sinit != 0ll)) {
+        if ((CustomUriResolver__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_117_115_116_111_109_85_114_105_82_101_115_111_108_118_101_114")));
+        }
         return 0ll;
     }
     CustomUriResolver__sinit = 1ll;
+    CustomUriResolver__clinitBody();
+    if ((jexc != 0ll)) {
+        CustomUriResolver__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def CustomUriResolver__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -53,6 +64,9 @@ def CustomUriResolver__init_2(this_v, p_path, p_basicURIResolver) {
 }
 def CustomUriResolver__new_2(p_path, p_basicURIResolver) {
     CustomUriResolver__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_CustomUriResolver, jsize_CustomUriResolver);
     CustomUriResolver__init_2(this_v, p_path, p_basicURIResolver);
     if ((jexc != 0ll)) {
@@ -167,4 +181,6 @@ def CustomUriResolver__m_toString_0(this_v) {
         return CustomUriResolver__uget_path(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_67_117_115_116_111_109_85_114_105_82_101_115_111_108_118_101_114"] = [67, 117, 115, 116, 111, 109, 85, 114, 105, 82, 101, 115, 111, 108, 118, 101, 114];
 

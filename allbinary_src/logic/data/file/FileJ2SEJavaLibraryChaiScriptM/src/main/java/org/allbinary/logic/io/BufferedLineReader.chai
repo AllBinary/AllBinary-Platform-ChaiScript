@@ -19,9 +19,20 @@
 global BufferedLineReader__sinit = 0ll;
 def BufferedLineReader__clinit() {
     if ((BufferedLineReader__sinit != 0ll)) {
+        if ((BufferedLineReader__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_66_117_102_102_101_114_101_100_76_105_110_101_82_101_97_100_101_114")));
+        }
         return 0ll;
     }
     BufferedLineReader__sinit = 1ll;
+    BufferedLineReader__clinitBody();
+    if ((jexc != 0ll)) {
+        BufferedLineReader__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def BufferedLineReader__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -46,6 +57,9 @@ def BufferedLineReader__init_1(this_v, p_file) {
 }
 def BufferedLineReader__new_1(p_file) {
     BufferedLineReader__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_BufferedLineReader, jsize_BufferedLineReader);
     BufferedLineReader__init_1(this_v, p_file);
     if ((jexc != 0ll)) {
@@ -73,4 +87,6 @@ def BufferedLineReader__m_getCurrent_0(this_v) {
         return 0ll;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_66_117_102_102_101_114_101_100_76_105_110_101_82_101_97_100_101_114"] = [66, 117, 102, 102, 101, 114, 101, 100, 76, 105, 110, 101, 82, 101, 97, 100, 101, 114];
 

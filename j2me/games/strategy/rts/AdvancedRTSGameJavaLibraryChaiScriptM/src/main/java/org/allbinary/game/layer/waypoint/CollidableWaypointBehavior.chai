@@ -18,9 +18,20 @@
 global CollidableWaypointBehavior__sinit = 0ll;
 def CollidableWaypointBehavior__clinit() {
     if ((CollidableWaypointBehavior__sinit != 0ll)) {
+        if ((CollidableWaypointBehavior__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_111_108_108_105_100_97_98_108_101_87_97_121_112_111_105_110_116_66_101_104_97_118_105_111_114")));
+        }
         return 0ll;
     }
     CollidableWaypointBehavior__sinit = 1ll;
+    CollidableWaypointBehavior__clinitBody();
+    if ((jexc != 0ll)) {
+        CollidableWaypointBehavior__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def CollidableWaypointBehavior__clinitBody() {
     CollidableRTSBehavior__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -41,6 +52,9 @@ def CollidableWaypointBehavior__init_1(this_v, p_collidable) {
 }
 def CollidableWaypointBehavior__new_1(p_collidable) {
     CollidableWaypointBehavior__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_CollidableWaypointBehavior, jsize_CollidableWaypointBehavior);
     CollidableWaypointBehavior__init_1(this_v, p_collidable);
     if ((jexc != 0ll)) {
@@ -70,4 +84,6 @@ def CollidableWaypointBehavior__m_collideInterface_2__pOO(this_v, p_ownerLayer, 
     var l_collidableInterface = p_collidableInterface;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_67_111_108_108_105_100_97_98_108_101_87_97_121_112_111_105_110_116_66_101_104_97_118_105_111_114"] = [67, 111, 108, 108, 105, 100, 97, 98, 108, 101, 87, 97, 121, 112, 111, 105, 110, 116, 66, 101, 104, 97, 118, 105, 111, 114];
 

@@ -19,9 +19,20 @@
 global AbeClientLicense__sinit = 0ll;
 def AbeClientLicense__clinit() {
     if ((AbeClientLicense__sinit != 0ll)) {
+        if ((AbeClientLicense__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_98_101_67_108_105_101_110_116_76_105_99_101_110_115_101")));
+        }
         return 0ll;
     }
     AbeClientLicense__sinit = 1ll;
+    AbeClientLicense__clinitBody();
+    if ((jexc != 0ll)) {
+        AbeClientLicense__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def AbeClientLicense__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -114,6 +125,9 @@ def AbeClientLicense__init_1(this_v, p_hashtable) {
 }
 def AbeClientLicense__new_1(p_hashtable) {
     AbeClientLicense__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_AbeClientLicense, jsize_AbeClientLicense);
     AbeClientLicense__init_1(this_v, p_hashtable);
     if ((jexc != 0ll)) {
@@ -123,6 +137,9 @@ def AbeClientLicense__new_1(p_hashtable) {
 }
 def AbeClientLicense__s_hasRequiredKeys_1__pO(p_resultHashtable) {
     AbeClientLicense__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_resultHashtable = p_resultHashtable;
         var l_abeClientInformationData = AbeClientInformationData__s_getInstance_0();
         if ((jexc != 0ll)) {
@@ -266,6 +283,7 @@ def AbeClientLicense__m_getLicenseType_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_65_98_101_67_108_105_101_110_116_76_105_99_101_110_115_101"] = [65, 98, 101, 67, 108, 105, 101, 110, 116, 76, 105, 99, 101, 110, 115, 101];
 jlsc["jls_60_98_114_47_62"] = [60, 98, 114, 47, 62];
 jlsc["jls_76_105_99_101_110_115_101_32_73_100_58_32"] = [76, 105, 99, 101, 110, 115, 101, 32, 73, 100, 58, 32];
 jlsc["jls_73_115_32_86_97_108_105_100_58_32"] = [73, 115, 32, 86, 97, 108, 105, 100, 58, 32];

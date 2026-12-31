@@ -17,9 +17,20 @@
 global WaypointEventHandler__sinit = 0ll;
 def WaypointEventHandler__clinit() {
     if ((WaypointEventHandler__sinit != 0ll)) {
+        if ((WaypointEventHandler__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_87_97_121_112_111_105_110_116_69_118_101_110_116_72_97_110_100_108_101_114")));
+        }
         return 0ll;
     }
     WaypointEventHandler__sinit = 1ll;
+    WaypointEventHandler__clinitBody();
+    if ((jexc != 0ll)) {
+        WaypointEventHandler__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def WaypointEventHandler__clinitBody() {
     BasicEventHandler__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -39,6 +50,9 @@ def WaypointEventHandler__init_0(this_v) {
 }
 def WaypointEventHandler__new_0() {
     WaypointEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_WaypointEventHandler, jsize_WaypointEventHandler);
     WaypointEventHandler__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -56,4 +70,6 @@ def WaypointEventHandler__m_process_2__pOO(this_v, p_eventObject, p_eventListene
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_87_97_121_112_111_105_110_116_69_118_101_110_116_72_97_110_100_108_101_114"] = [87, 97, 121, 112, 111, 105, 110, 116, 69, 118, 101, 110, 116, 72, 97, 110, 100, 108, 101, 114];
 

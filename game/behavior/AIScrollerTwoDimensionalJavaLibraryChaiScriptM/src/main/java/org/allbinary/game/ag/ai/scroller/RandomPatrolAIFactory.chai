@@ -18,9 +18,20 @@
 global RandomPatrolAIFactory__sinit = 0ll;
 def RandomPatrolAIFactory__clinit() {
     if ((RandomPatrolAIFactory__sinit != 0ll)) {
+        if ((RandomPatrolAIFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_82_97_110_100_111_109_80_97_116_114_111_108_65_73_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     RandomPatrolAIFactory__sinit = 1ll;
+    RandomPatrolAIFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        RandomPatrolAIFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def RandomPatrolAIFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -39,6 +50,9 @@ def RandomPatrolAIFactory__init_0(this_v) {
 }
 def RandomPatrolAIFactory__new_0() {
     RandomPatrolAIFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_RandomPatrolAIFactory, jsize_RandomPatrolAIFactory);
     RandomPatrolAIFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -53,4 +67,6 @@ def RandomPatrolAIFactory__m_getInstance_3__pOOO(this_v, p_hashtable, p_ownerLay
         return RandomPatrolAI__new_3(l_hashtable, l_ownerLayerInterface, l_gameInput);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_82_97_110_100_111_109_80_97_116_114_111_108_65_73_70_97_99_116_111_114_121"] = [82, 97, 110, 100, 111, 109, 80, 97, 116, 114, 111, 108, 65, 73, 70, 97, 99, 116, 111, 114, 121];
 

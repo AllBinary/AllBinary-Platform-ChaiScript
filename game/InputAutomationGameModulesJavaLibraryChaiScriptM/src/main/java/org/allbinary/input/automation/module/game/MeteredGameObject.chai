@@ -19,9 +19,20 @@
 global MeteredGameObject__sinit = 0ll;
 def MeteredGameObject__clinit() {
     if ((MeteredGameObject__sinit != 0ll)) {
+        if ((MeteredGameObject__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_77_101_116_101_114_101_100_71_97_109_101_79_98_106_101_99_116")));
+        }
         return 0ll;
     }
     MeteredGameObject__sinit = 1ll;
+    MeteredGameObject__clinitBody();
+    if ((jexc != 0ll)) {
+        MeteredGameObject__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def MeteredGameObject__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -135,6 +146,9 @@ def MeteredGameObject__init_4(this_v, p_bufferedImage, p_minX, p_maxX, p_y) {
 }
 def MeteredGameObject__new_4(p_bufferedImage, p_minX, p_maxX, p_y) {
     MeteredGameObject__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_MeteredGameObject, jsize_MeteredGameObject);
     MeteredGameObject__init_4(this_v, p_bufferedImage, p_minX, p_maxX, p_y);
     if ((jexc != 0ll)) {
@@ -280,6 +294,7 @@ def MeteredGameObject__m_setSize_1__pO(this_v, p_size) {
 // The double literals of this file (exact IEEE bits)
 global jdl_3fedc28f5c28f5c3 = jx_bitsd(4606551914852185539ll);
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_77_101_116_101_114_101_100_71_97_109_101_79_98_106_101_99_116"] = [77, 101, 116, 101, 114, 101, 100, 71, 97, 109, 101, 79, 98, 106, 101, 99, 116];
 jlsc["jls_82_97_116_105_111_115_58_32"] = [82, 97, 116, 105, 111, 115, 58, 32];
 jlsc["jls_105_115_71_111_111_100_58_32"] = [105, 115, 71, 111, 111, 100, 58, 32];
 jlsc["jls_105_115_68_114_111_112_112_105_110_103_58_32"] = [105, 115, 68, 114, 111, 112, 112, 105, 110, 103, 58, 32];

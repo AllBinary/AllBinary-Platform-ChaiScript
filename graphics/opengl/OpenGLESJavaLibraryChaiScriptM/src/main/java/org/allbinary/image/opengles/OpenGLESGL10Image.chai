@@ -19,9 +19,20 @@
 global OpenGLESGL10Image__sinit = 0ll;
 def OpenGLESGL10Image__clinit() {
     if ((OpenGLESGL10Image__sinit != 0ll)) {
+        if ((OpenGLESGL10Image__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_79_112_101_110_71_76_69_83_71_76_49_48_73_109_97_103_101")));
+        }
         return 0ll;
     }
     OpenGLESGL10Image__sinit = 1ll;
+    OpenGLESGL10Image__clinitBody();
+    if ((jexc != 0ll)) {
+        OpenGLESGL10Image__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def OpenGLESGL10Image__clinitBody() {
     OpenGLESImage__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -60,6 +71,9 @@ def OpenGLESGL10Image__init_3(this_v, p_image, p_bitmapFactory, p_textureFactory
 }
 def OpenGLESGL10Image__new_3(p_image, p_bitmapFactory, p_textureFactory) {
     OpenGLESGL10Image__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_OpenGLESGL10Image, jsize_OpenGLESGL10Image);
     OpenGLESGL10Image__init_3(this_v, p_image, p_bitmapFactory, p_textureFactory);
     if ((jexc != 0ll)) {
@@ -540,4 +554,6 @@ def OpenGLESGL10Image_1__m_draw_4__pOIII(this_v, p_gl, p_x, p_y, p_z) {
 }
 // The double literals of this file (exact IEEE bits)
 global jdl_3fe0000000000000 = jx_bitsd(4602678819172646912ll);
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_79_112_101_110_71_76_69_83_71_76_49_48_73_109_97_103_101"] = [79, 112, 101, 110, 71, 76, 69, 83, 71, 76, 49, 48, 73, 109, 97, 103, 101];
 

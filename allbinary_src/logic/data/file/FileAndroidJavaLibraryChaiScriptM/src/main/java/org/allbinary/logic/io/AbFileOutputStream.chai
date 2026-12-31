@@ -19,9 +19,20 @@
 global AbFileOutputStream__sinit = 0ll;
 def AbFileOutputStream__clinit() {
     if ((AbFileOutputStream__sinit != 0ll)) {
+        if ((AbFileOutputStream__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_98_70_105_108_101_79_117_116_112_117_116_83_116_114_101_97_109")));
+        }
         return 0ll;
     }
     AbFileOutputStream__sinit = 1ll;
+    AbFileOutputStream__clinitBody();
+    if ((jexc != 0ll)) {
+        AbFileOutputStream__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def AbFileOutputStream__clinitBody() {
     OutputStream__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -33,12 +44,18 @@ def AbFileOutputStream__initFields(this_v) {
 }
 def AbFileOutputStream__s_createFromAbFile_1__pO(p_file) {
     AbFileOutputStream__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_file = p_file;
         return AbFileOutputStream__new_1(FileOutputStream__new_1(AbFileNativeUtil__s_get_1__hO__qAbFile(l_file)));
     0ll;
 }
 def AbFileOutputStream__s_createFromAbFileAppend_2__pOZ(p_file, p_append) {
     AbFileOutputStream__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_file = p_file;
     var l_append = p_append;
         return AbFileOutputStream__new_1(FileOutputStream__new_1(jm_getPath_0(l_file)));
@@ -46,12 +63,18 @@ def AbFileOutputStream__s_createFromAbFileAppend_2__pOZ(p_file, p_append) {
 }
 def AbFileOutputStream__s_createFromFilePath_1__pS(p_name) {
     AbFileOutputStream__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_name = p_name;
         return AbFileOutputStream__new_1(FileOutputStream__new_1(l_name));
     0ll;
 }
 def AbFileOutputStream__s_createFromFilePathAppend_2__pSZ(p_name, p_append) {
     AbFileOutputStream__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_name = p_name;
     var l_append = p_append;
         return AbFileOutputStream__new_1(FileOutputStream__new_1(l_name));
@@ -69,6 +92,9 @@ def AbFileOutputStream__init_1(this_v, p_fileOutputStream) {
 }
 def AbFileOutputStream__new_1(p_fileOutputStream) {
     AbFileOutputStream__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_AbFileOutputStream, jsize_AbFileOutputStream);
     AbFileOutputStream__init_1(this_v, p_fileOutputStream);
     if ((jexc != 0ll)) {
@@ -113,4 +139,6 @@ def AbFileOutputStream__m_write_1__pI(this_v, p_b) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_65_98_70_105_108_101_79_117_116_112_117_116_83_116_114_101_97_109"] = [65, 98, 70, 105, 108, 101, 79, 117, 116, 112, 117, 116, 83, 116, 114, 101, 97, 109];
 

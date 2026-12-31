@@ -18,9 +18,20 @@
 global BasicArrayListPool__sinit = 0ll;
 def BasicArrayListPool__clinit() {
     if ((BasicArrayListPool__sinit != 0ll)) {
+        if ((BasicArrayListPool__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_66_97_115_105_99_65_114_114_97_121_76_105_115_116_80_111_111_108")));
+        }
         return 0ll;
     }
     BasicArrayListPool__sinit = 1ll;
+    BasicArrayListPool__clinitBody();
+    if ((jexc != 0ll)) {
+        BasicArrayListPool__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def BasicArrayListPool__clinitBody() {
     AbstractArrayListPool__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -41,6 +52,9 @@ def BasicArrayListPool__init_1(this_v, p_cacheableInterfaceFactoryInterface) {
 }
 def BasicArrayListPool__new_1(p_cacheableInterfaceFactoryInterface) {
     BasicArrayListPool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_BasicArrayListPool, jsize_BasicArrayListPool);
     BasicArrayListPool__init_1(this_v, p_cacheableInterfaceFactoryInterface);
     if ((jexc != 0ll)) {
@@ -130,4 +144,6 @@ def BasicArrayListPool__m_releaseUsedBackToPool_1__pO(this_v, p_usedList) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_66_97_115_105_99_65_114_114_97_121_76_105_115_116_80_111_111_108"] = [66, 97, 115, 105, 99, 65, 114, 114, 97, 121, 76, 105, 115, 116, 80, 111, 111, 108];
 

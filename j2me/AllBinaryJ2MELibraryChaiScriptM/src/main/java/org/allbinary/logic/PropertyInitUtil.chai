@@ -34,9 +34,20 @@ def PropertyInitUtil__sset_instance(v) {
 }
 def PropertyInitUtil__clinit() {
     if ((PropertyInitUtil__sinit != 0ll)) {
+        if ((PropertyInitUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_114_111_112_101_114_116_121_73_110_105_116_85_116_105_108")));
+        }
         return 0ll;
     }
     PropertyInitUtil__sinit = 1ll;
+    PropertyInitUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        PropertyInitUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def PropertyInitUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def PropertyInitUtil__init_0(this_v) {
 }
 def PropertyInitUtil__new_0() {
     PropertyInitUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_PropertyInitUtil, jsize_PropertyInitUtil);
     PropertyInitUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -68,6 +82,9 @@ def PropertyInitUtil__new_0() {
 }
 def PropertyInitUtil__s_getInstance_1__pI(p_value) {
     PropertyInitUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_value = p_value;
         var l_commonStrings = CommonStrings__s_getInstance_0();
         if ((jexc != 0ll)) {
@@ -85,5 +102,6 @@ def PropertyInitUtil__s_getInstance_1__pI(p_value) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_80_114_111_112_101_114_116_121_73_110_105_116_85_116_105_108"] = [80, 114, 111, 112, 101, 114, 116, 121, 73, 110, 105, 116, 85, 116, 105, 108];
 jlsc["jls_80_114_111_112_101_114_116_121_73_110_105_116_85_116_105_108_58_32"] = [80, 114, 111, 112, 101, 114, 116, 121, 73, 110, 105, 116, 85, 116, 105, 108, 58, 32];
 

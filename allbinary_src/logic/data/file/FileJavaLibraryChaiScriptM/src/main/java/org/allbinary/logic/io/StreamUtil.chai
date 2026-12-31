@@ -35,9 +35,20 @@ def StreamUtil__sset_instance(v) {
 }
 def StreamUtil__clinit() {
     if ((StreamUtil__sinit != 0ll)) {
+        if ((StreamUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_116_114_101_97_109_85_116_105_108")));
+        }
         return 0ll;
     }
     StreamUtil__sinit = 1ll;
+    StreamUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        StreamUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def StreamUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -57,6 +68,9 @@ def StreamUtil__initFields(this_v) {
 }
 def StreamUtil__s_getInstance_0() {
     StreamUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return StreamUtil__sget_instance();
     0ll;
 }
@@ -70,6 +84,9 @@ def StreamUtil__init_0(this_v) {
 }
 def StreamUtil__new_0() {
     StreamUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_StreamUtil, jsize_StreamUtil);
     StreamUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -185,4 +202,6 @@ def StreamUtil__m_close_1__pO(this_v, p_closeable) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_83_116_114_101_97_109_85_116_105_108"] = [83, 116, 114, 101, 97, 109, 85, 116, 105, 108];
 

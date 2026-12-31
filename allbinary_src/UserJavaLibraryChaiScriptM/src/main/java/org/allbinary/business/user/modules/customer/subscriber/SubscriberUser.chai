@@ -19,9 +19,20 @@
 global SubscriberUser__sinit = 0ll;
 def SubscriberUser__clinit() {
     if ((SubscriberUser__sinit != 0ll)) {
+        if ((SubscriberUser__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_117_98_115_99_114_105_98_101_114_85_115_101_114")));
+        }
         return 0ll;
     }
     SubscriberUser__sinit = 1ll;
+    SubscriberUser__clinitBody();
+    if ((jexc != 0ll)) {
+        SubscriberUser__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def SubscriberUser__clinitBody() {
     User__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -45,6 +56,9 @@ def SubscriberUser__init_0(this_v) {
 }
 def SubscriberUser__new_0() {
     SubscriberUser__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_SubscriberUser, jsize_SubscriberUser);
     SubscriberUser__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -67,6 +81,9 @@ def SubscriberUser__init_1(this_v, p_userHashMap) {
 }
 def SubscriberUser__new_1(p_userHashMap) {
     SubscriberUser__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_SubscriberUser, jsize_SubscriberUser);
     SubscriberUser__init_1(this_v, p_userHashMap);
     if ((jexc != 0ll)) {
@@ -98,4 +115,6 @@ def SubscriberUser__m_isSessionValid_0(this_v) {
         return jm_isSubscribed_0(SubscriberUser__uget_subscription(this_v));
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_83_117_98_115_99_114_105_98_101_114_85_115_101_114"] = [83, 117, 98, 115, 99, 114, 105, 98, 101, 114, 85, 115, 101, 114];
 

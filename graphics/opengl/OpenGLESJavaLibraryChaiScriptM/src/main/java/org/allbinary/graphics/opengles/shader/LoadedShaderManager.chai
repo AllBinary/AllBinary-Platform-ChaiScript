@@ -34,9 +34,20 @@ def LoadedShaderManager__sset_instance(v) {
 }
 def LoadedShaderManager__clinit() {
     if ((LoadedShaderManager__sinit != 0ll)) {
+        if ((LoadedShaderManager__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_76_111_97_100_101_100_83_104_97_100_101_114_77_97_110_97_103_101_114")));
+        }
         return 0ll;
     }
     LoadedShaderManager__sinit = 1ll;
+    LoadedShaderManager__clinitBody();
+    if ((jexc != 0ll)) {
+        LoadedShaderManager__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def LoadedShaderManager__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def LoadedShaderManager__init_0(this_v) {
 }
 def LoadedShaderManager__new_0() {
     LoadedShaderManager__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_LoadedShaderManager, jsize_LoadedShaderManager);
     LoadedShaderManager__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -68,7 +82,12 @@ def LoadedShaderManager__new_0() {
 }
 def LoadedShaderManager__s_getInstance_0() {
     LoadedShaderManager__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return LoadedShaderManager__sget_instance();
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_76_111_97_100_101_100_83_104_97_100_101_114_77_97_110_97_103_101_114"] = [76, 111, 97, 100, 101, 100, 83, 104, 97, 100, 101, 114, 77, 97, 110, 97, 103, 101, 114];
 

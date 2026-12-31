@@ -226,9 +226,20 @@ def FileLog__sset_backupIndex(v) {
 }
 def FileLog__clinit() {
     if ((FileLog__sinit != 0ll)) {
+        if ((FileLog__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_70_105_108_101_76_111_103")));
+        }
         return 0ll;
     }
     FileLog__sinit = 1ll;
+    FileLog__clinitBody();
+    if ((jexc != 0ll)) {
+        FileLog__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def FileLog__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -282,6 +293,9 @@ def FileLog__init_0(this_v) {
 }
 def FileLog__new_0() {
     FileLog__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_FileLog, jsize_FileLog);
     FileLog__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -291,6 +305,9 @@ def FileLog__new_0() {
 }
 def FileLog__s_createLogFile_0() {
     FileLog__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         if (true) {
             while (true) {
                 FileLog__sset_logFile(File__new_2(FileLog__uget_logPath(0ll), FileLog__uget_fileName(0ll)));
@@ -346,6 +363,9 @@ def FileLog__s_createLogFile_0() {
 }
 def FileLog__s_createLogFileBackup_0() {
     FileLog__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         if (true) {
             while (true) {
                 var l_stringMaker = StringMaker__new_0();
@@ -438,6 +458,9 @@ def FileLog__s_createLogFileBackup_0() {
 }
 def FileLog__s_put_3__pSOS(p_specialMessage, p_anyType, p_functionName) {
     FileLog__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_specialMessage = p_specialMessage;
     var l_anyType = p_anyType;
     var l_functionName = p_functionName;
@@ -448,6 +471,9 @@ def FileLog__s_put_3__pSOS(p_specialMessage, p_anyType, p_functionName) {
 }
 def FileLog__s_put_4__pSOSO(p_specialMessage, p_anyType, p_functionName, p_exception) {
     FileLog__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_specialMessage = p_specialMessage;
     var l_anyType = p_anyType;
     var l_functionName = p_functionName;
@@ -548,6 +574,9 @@ def FileLog__s_put_4__pSOSO(p_specialMessage, p_anyType, p_functionName, p_excep
 }
 def FileLog__s_put_3__pSSS(p_specialMessage, p_className, p_functionName) {
     FileLog__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_specialMessage = p_specialMessage;
     var l_className = p_className;
     var l_functionName = p_functionName;
@@ -558,6 +587,9 @@ def FileLog__s_put_3__pSSS(p_specialMessage, p_className, p_functionName) {
 }
 def FileLog__s_put_4__pSSSO(p_specialMessage, p_className, p_functionName, p_exception) {
     FileLog__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_specialMessage = p_specialMessage;
     var l_className = p_className;
     var l_functionName = p_functionName;
@@ -646,10 +678,14 @@ def FileLog__s_put_4__pSSSO(p_specialMessage, p_className, p_functionName, p_exc
 }
 def FileLog__s_getFilePath_0() {
     FileLog__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return jr_concat(FileLog__sget_logPath(), FileLog__sget_fileName());
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_70_105_108_101_76_111_103"] = [70, 105, 108, 101, 76, 111, 103];
 jlsc["jls_103_58_92_108_111_103_92"] = [103, 58, 92, 108, 111, 103, 92];
 jlsc["jls_100_97_116"] = [100, 97, 116];
 jlsc["jls_108_111_103_46"] = [108, 111, 103, 46];

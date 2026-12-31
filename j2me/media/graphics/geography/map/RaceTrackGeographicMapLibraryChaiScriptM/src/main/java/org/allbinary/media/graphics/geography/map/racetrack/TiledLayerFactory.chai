@@ -18,9 +18,20 @@
 global TiledLayerFactory__sinit = 0ll;
 def TiledLayerFactory__clinit() {
     if ((TiledLayerFactory__sinit != 0ll)) {
+        if ((TiledLayerFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_84_105_108_101_100_76_97_121_101_114_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     TiledLayerFactory__sinit = 1ll;
+    TiledLayerFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        TiledLayerFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def TiledLayerFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -39,6 +50,9 @@ def TiledLayerFactory__init_0(this_v) {
 }
 def TiledLayerFactory__new_0() {
     TiledLayerFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_TiledLayerFactory, jsize_TiledLayerFactory);
     TiledLayerFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -64,4 +78,6 @@ def TiledLayerFactory__m_getMiniInstance_1__pO(this_v, p_raceTrackData) {
         return TiledLayer__new_5(jr_alen(jr_aget(l_mapArray, 0ll)), jr_alen(l_mapArray), jm_getMiniTileSetImage_0(l_raceTrackData), jm_getMiniCellWidth_0(l_raceTrackData), jm_getMiniCellHeight_0(l_raceTrackData));
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_84_105_108_101_100_76_97_121_101_114_70_97_99_116_111_114_121"] = [84, 105, 108, 101, 100, 76, 97, 121, 101, 114, 70, 97, 99, 116, 111, 114, 121];
 

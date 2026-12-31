@@ -19,9 +19,20 @@
 global PacePatrolAI__sinit = 0ll;
 def PacePatrolAI__clinit() {
     if ((PacePatrolAI__sinit != 0ll)) {
+        if ((PacePatrolAI__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_97_99_101_80_97_116_114_111_108_65_73")));
+        }
         return 0ll;
     }
     PacePatrolAI__sinit = 1ll;
+    PacePatrolAI__clinitBody();
+    if ((jexc != 0ll)) {
+        PacePatrolAI__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def PacePatrolAI__clinitBody() {
     BasePatrolAI__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -56,6 +67,9 @@ def PacePatrolAI__init_3(this_v, p_hashtable, p_ownerLayerInterface, p_gameInput
 }
 def PacePatrolAI__new_3(p_hashtable, p_ownerLayerInterface, p_gameInput) {
     PacePatrolAI__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_PacePatrolAI, jsize_PacePatrolAI);
     PacePatrolAI__init_3(this_v, p_hashtable, p_ownerLayerInterface, p_gameInput);
     if ((jexc != 0ll)) {
@@ -251,4 +265,6 @@ def PacePatrolAI__m_setFiringDistance_1__pI(this_v, p_firingDistance) {
         PacePatrolAI__uset_firingDistance(this_v, l_firingDistance);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_80_97_99_101_80_97_116_114_111_108_65_73"] = [80, 97, 99, 101, 80, 97, 116, 114, 111, 108, 65, 73];
 

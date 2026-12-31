@@ -19,9 +19,20 @@
 global ColorAverage__sinit = 0ll;
 def ColorAverage__clinit() {
     if ((ColorAverage__sinit != 0ll)) {
+        if ((ColorAverage__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_111_108_111_114_65_118_101_114_97_103_101")));
+        }
         return 0ll;
     }
     ColorAverage__sinit = 1ll;
+    ColorAverage__clinitBody();
+    if ((jexc != 0ll)) {
+        ColorAverage__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ColorAverage__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -53,6 +64,9 @@ def ColorAverage__init_0(this_v) {
 }
 def ColorAverage__new_0() {
     ColorAverage__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ColorAverage, jsize_ColorAverage);
     ColorAverage__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -132,6 +146,7 @@ def ColorAverage__m_setAvgBlue_1__pD(this_v, p_avgBlue) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_67_111_108_111_114_65_118_101_114_97_103_101"] = [67, 111, 108, 111, 114, 65, 118, 101, 114, 97, 103, 101];
 jlsc["jls_103_101_116_65_118_103_82_101_100_40_41_58_32"] = [103, 101, 116, 65, 118, 103, 82, 101, 100, 40, 41, 58, 32];
 jlsc["jls_103_101_116_65_118_103_71_114_101_101_110_40_41_58_32"] = [103, 101, 116, 65, 118, 103, 71, 114, 101, 101, 110, 40, 41, 58, 32];
 

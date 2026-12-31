@@ -19,9 +19,20 @@
 global NoCacheWaypoint__sinit = 0ll;
 def NoCacheWaypoint__clinit() {
     if ((NoCacheWaypoint__sinit != 0ll)) {
+        if ((NoCacheWaypoint__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_78_111_67_97_99_104_101_87_97_121_112_111_105_110_116")));
+        }
         return 0ll;
     }
     NoCacheWaypoint__sinit = 1ll;
+    NoCacheWaypoint__clinitBody();
+    if ((jexc != 0ll)) {
+        NoCacheWaypoint__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def NoCacheWaypoint__clinitBody() {
     WaypointBase__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -44,6 +55,9 @@ def NoCacheWaypoint__init_2(this_v, p_ownerLayer, p_sound) {
 }
 def NoCacheWaypoint__new_2(p_ownerLayer, p_sound) {
     NoCacheWaypoint__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_NoCacheWaypoint, jsize_NoCacheWaypoint);
     NoCacheWaypoint__init_2(this_v, p_ownerLayer, p_sound);
     if ((jexc != 0ll)) {
@@ -246,6 +260,7 @@ def NoCacheWaypoint__m_visit_1__pO(this_v, p_unitLayer) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_78_111_67_97_99_104_101_87_97_121_112_111_105_110_116"] = [78, 111, 67, 97, 99, 104, 101, 87, 97, 121, 112, 111, 105, 110, 116];
 jlsc["jls_83_116_97_114_116_32_115_104_111_117_108_100_32_110_111_116_32_98_101_32_69_110_100_58_32"] = [83, 116, 97, 114, 116, 32, 115, 104, 111, 117, 108, 100, 32, 110, 111, 116, 32, 98, 101, 32, 69, 110, 100, 58, 32];
 jlsc["jls_80_97_116_104_32_109_97_121_32_104_97_118_101_32_98_101_101_110_32_99_108_101_97_114_101_100_32_98_121_32_99_108_101_97_114_105_110_103_32_99_97_99_104_105_110_103"] = [80, 97, 116, 104, 32, 109, 97, 121, 32, 104, 97, 118, 101, 32, 98, 101, 101, 110, 32, 99, 108, 101, 97, 114, 101, 100, 32, 98, 121, 32, 99, 108, 101, 97, 114, 105, 110, 103, 32, 99, 97, 99, 104, 105, 110, 103];
 

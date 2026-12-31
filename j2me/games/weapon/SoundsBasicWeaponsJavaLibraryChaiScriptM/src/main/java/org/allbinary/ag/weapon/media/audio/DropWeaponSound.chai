@@ -34,9 +34,20 @@ def DropWeaponSound__sset_soundInterface(v) {
 }
 def DropWeaponSound__clinit() {
     if ((DropWeaponSound__sinit != 0ll)) {
+        if ((DropWeaponSound__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_68_114_111_112_87_101_97_112_111_110_83_111_117_110_100")));
+        }
         return 0ll;
     }
     DropWeaponSound__sinit = 1ll;
+    DropWeaponSound__clinitBody();
+    if ((jexc != 0ll)) {
+        DropWeaponSound__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def DropWeaponSound__clinitBody() {
     CompositeSound__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -60,6 +71,9 @@ def DropWeaponSound__init_0(this_v) {
 }
 def DropWeaponSound__new_0() {
     DropWeaponSound__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_DropWeaponSound, jsize_DropWeaponSound);
     DropWeaponSound__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -69,9 +83,13 @@ def DropWeaponSound__new_0() {
 }
 def DropWeaponSound__s_getInstance_0() {
     DropWeaponSound__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return DropWeaponSound__sget_soundInterface();
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_68_114_111_112_87_101_97_112_111_110_83_111_117_110_100"] = [68, 114, 111, 112, 87, 101, 97, 112, 111, 110, 83, 111, 117, 110, 100];
 jlsc["jls_114_101_115_111_117_114_99_101_58_47_119_97_118_47_109_105_110_101_46_119_97_118"] = [114, 101, 115, 111, 117, 114, 99, 101, 58, 47, 119, 97, 118, 47, 109, 105, 110, 101, 46, 119, 97, 118];
 

@@ -5,9 +5,20 @@
 global TempExplosionWeaponLayer__sinit = 0ll;
 def TempExplosionWeaponLayer__clinit() {
     if ((TempExplosionWeaponLayer__sinit != 0ll)) {
+        if ((TempExplosionWeaponLayer__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_84_101_109_112_69_120_112_108_111_115_105_111_110_87_101_97_112_111_110_76_97_121_101_114")));
+        }
         return 0ll;
     }
     TempExplosionWeaponLayer__sinit = 1ll;
+    TempExplosionWeaponLayer__clinitBody();
+    if ((jexc != 0ll)) {
+        TempExplosionWeaponLayer__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def TempExplosionWeaponLayer__clinitBody() {
     SimpleWeaponLayer__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -45,6 +56,9 @@ def TempExplosionWeaponLayer__init_6(this_v, p_name, p_movement, p_animationInte
 }
 def TempExplosionWeaponLayer__new_6(p_name, p_movement, p_animationInterface, p_rectangle, p_viewPosition, p_timeDelay) {
     TempExplosionWeaponLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_TempExplosionWeaponLayer, jsize_TempExplosionWeaponLayer);
     TempExplosionWeaponLayer__init_6(this_v, p_name, p_movement, p_animationInterface, p_rectangle, p_viewPosition, p_timeDelay);
     if ((jexc != 0ll)) {
@@ -72,4 +86,6 @@ def TempExplosionWeaponLayer__m_processTick_1__pO(this_v, p_allBinaryLayerManage
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_84_101_109_112_69_120_112_108_111_115_105_111_110_87_101_97_112_111_110_76_97_121_101_114"] = [84, 101, 109, 112, 69, 120, 112, 108, 111, 115, 105, 111, 110, 87, 101, 97, 112, 111, 110, 76, 97, 121, 101, 114];
 

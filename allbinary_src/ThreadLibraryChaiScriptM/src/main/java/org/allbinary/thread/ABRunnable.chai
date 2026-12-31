@@ -19,9 +19,20 @@
 global ABRunnable__sinit = 0ll;
 def ABRunnable__clinit() {
     if ((ABRunnable__sinit != 0ll)) {
+        if ((ABRunnable__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_66_82_117_110_110_97_98_108_101")));
+        }
         return 0ll;
     }
     ABRunnable__sinit = 1ll;
+    ABRunnable__clinitBody();
+    if ((jexc != 0ll)) {
+        ABRunnable__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ABRunnable__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -48,6 +59,9 @@ def ABRunnable__init_0(this_v) {
 }
 def ABRunnable__new_0() {
     ABRunnable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ABRunnable, jsize_ABRunnable);
     ABRunnable__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -79,4 +93,6 @@ def ABRunnable__m_getType_0(this_v) {
         return ((0ll - 1ll));
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_65_66_82_117_110_110_97_98_108_101"] = [65, 66, 82, 117, 110, 110, 97, 98, 108, 101];
 

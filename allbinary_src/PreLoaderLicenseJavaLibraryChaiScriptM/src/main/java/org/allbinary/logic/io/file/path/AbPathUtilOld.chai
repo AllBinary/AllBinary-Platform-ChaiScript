@@ -51,9 +51,20 @@ def AbPathUtilOld__sset_MIN(v) {
 }
 def AbPathUtilOld__clinit() {
     if ((AbPathUtilOld__sinit != 0ll)) {
+        if ((AbPathUtilOld__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_98_80_97_116_104_85_116_105_108_79_108_100")));
+        }
         return 0ll;
     }
     AbPathUtilOld__sinit = 1ll;
+    AbPathUtilOld__clinitBody();
+    if ((jexc != 0ll)) {
+        AbPathUtilOld__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def AbPathUtilOld__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -86,6 +97,9 @@ def AbPathUtilOld__initFields(this_v) {
 }
 def AbPathUtilOld__s_getInstance_0() {
     AbPathUtilOld__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return AbPathUtilOld__sget_instance();
     0ll;
 }
@@ -99,6 +113,9 @@ def AbPathUtilOld__init_0(this_v) {
 }
 def AbPathUtilOld__new_0() {
     AbPathUtilOld__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_AbPathUtilOld, jsize_AbPathUtilOld);
     AbPathUtilOld__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -334,6 +351,7 @@ def AbPathUtilOld__m_removeNameFromPath_1__pS(this_v, p_categoryPath) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_65_98_80_97_116_104_85_116_105_108_79_108_100"] = [65, 98, 80, 97, 116, 104, 85, 116, 105, 108, 79, 108, 100];
 jlsc["jls_67_111_117_108_100_32_110_111_116_32_98_101_32_97_32_102_105_108_101_32_112_97_116_104_32_115_105_110_99_101_32_105_116_115_32_108_101_115_115_32_116_104_97_116_32_52_32_99_104_97_114_97_99_116_101_114_115"] = [67, 111, 117, 108, 100, 32, 110, 111, 116, 32, 98, 101, 32, 97, 32, 102, 105, 108, 101, 32, 112, 97, 116, 104, 32, 115, 105, 110, 99, 101, 32, 105, 116, 115, 32, 108, 101, 115, 115, 32, 116, 104, 97, 116, 32, 52, 32, 99, 104, 97, 114, 97, 99, 116, 101, 114, 115];
 jlsc["jls_70_105_108_101_69_120_116_101_110_115_105_111_110_58_32"] = [70, 105, 108, 101, 69, 120, 116, 101, 110, 115, 105, 111, 110, 58, 32];
 jlsc["jls_103_101_116_69_120_116_101_110_115_105_111_110_40_41"] = [103, 101, 116, 69, 120, 116, 101, 110, 115, 105, 111, 110, 40, 41];

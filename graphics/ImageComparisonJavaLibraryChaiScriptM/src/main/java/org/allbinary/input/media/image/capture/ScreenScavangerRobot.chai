@@ -19,9 +19,20 @@
 global ScreenScavangerRobot__sinit = 0ll;
 def ScreenScavangerRobot__clinit() {
     if ((ScreenScavangerRobot__sinit != 0ll)) {
+        if ((ScreenScavangerRobot__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_99_114_101_101_110_83_99_97_118_97_110_103_101_114_82_111_98_111_116")));
+        }
         return 0ll;
     }
     ScreenScavangerRobot__sinit = 1ll;
+    ScreenScavangerRobot__clinitBody();
+    if ((jexc != 0ll)) {
+        ScreenScavangerRobot__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ScreenScavangerRobot__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -49,6 +60,9 @@ def ScreenScavangerRobot__init_0(this_v) {
 }
 def ScreenScavangerRobot__new_0() {
     ScreenScavangerRobot__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ScreenScavangerRobot, jsize_ScreenScavangerRobot);
     ScreenScavangerRobot__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -94,6 +108,7 @@ def ScreenScavangerRobot__m_getScreenAsBufferedImages_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_83_99_114_101_101_110_83_99_97_118_97_110_103_101_114_82_111_98_111_116"] = [83, 99, 114, 101, 101, 110, 83, 99, 97, 118, 97, 110, 103, 101, 114, 82, 111, 98, 111, 116];
 jlsc["jls_103_101_116_83_99_114_101_101_110_65_115_66_117_102_102_101_114_101_100_73_109_97_103_101_115"] = [103, 101, 116, 83, 99, 114, 101, 101, 110, 65, 115, 66, 117, 102, 102, 101, 114, 101, 100, 73, 109, 97, 103, 101, 115];
 jlsc["jls_74_97_118_97_32_82_111_98_111_116"] = [74, 97, 118, 97, 32, 82, 111, 98, 111, 116];
 jlsc["jls_70_105_110_105_115_104"] = [70, 105, 110, 105, 115, 104];

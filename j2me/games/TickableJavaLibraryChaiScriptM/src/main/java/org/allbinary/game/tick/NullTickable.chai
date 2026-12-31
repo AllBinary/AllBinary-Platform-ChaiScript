@@ -35,9 +35,20 @@ def NullTickable__sset_SINGLETON(v) {
 }
 def NullTickable__clinit() {
     if ((NullTickable__sinit != 0ll)) {
+        if ((NullTickable__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_78_117_108_108_84_105_99_107_97_98_108_101")));
+        }
         return 0ll;
     }
     NullTickable__sinit = 1ll;
+    NullTickable__clinitBody();
+    if ((jexc != 0ll)) {
+        NullTickable__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def NullTickable__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -64,6 +75,9 @@ def NullTickable__init_0(this_v) {
 }
 def NullTickable__new_0() {
     NullTickable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_NullTickable, jsize_NullTickable);
     NullTickable__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -73,6 +87,9 @@ def NullTickable__new_0() {
 }
 def NullTickable__s_getInstance_0() {
     NullTickable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return NullTickable__sget_SINGLETON();
     0ll;
 }
@@ -85,5 +102,6 @@ def NullTickable__m_getName_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_78_117_108_108_84_105_99_107_97_98_108_101"] = [78, 117, 108, 108, 84, 105, 99, 107, 97, 98, 108, 101];
 jlsc["jls_78_117_108_76_84_105_99_107_97_98_108_101"] = [78, 117, 108, 76, 84, 105, 99, 107, 97, 98, 108, 101];
 

@@ -19,9 +19,20 @@
 global StartIntermissionPaintable__sinit = 0ll;
 def StartIntermissionPaintable__clinit() {
     if ((StartIntermissionPaintable__sinit != 0ll)) {
+        if ((StartIntermissionPaintable__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_116_97_114_116_73_110_116_101_114_109_105_115_115_105_111_110_80_97_105_110_116_97_98_108_101")));
+        }
         return 0ll;
     }
     StartIntermissionPaintable__sinit = 1ll;
+    StartIntermissionPaintable__clinitBody();
+    if ((jexc != 0ll)) {
+        StartIntermissionPaintable__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def StartIntermissionPaintable__clinitBody() {
     InitUpdatePaintable__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -104,6 +115,9 @@ def StartIntermissionPaintable__init_4(this_v, p_gameCanvas, p_stringArray, p_ba
 }
 def StartIntermissionPaintable__new_4(p_gameCanvas, p_stringArray, p_basicColor, p_font) {
     StartIntermissionPaintable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_StartIntermissionPaintable, jsize_StartIntermissionPaintable);
     StartIntermissionPaintable__init_4(this_v, p_gameCanvas, p_stringArray, p_basicColor, p_font);
     if ((jexc != 0ll)) {
@@ -228,5 +242,6 @@ def StartIntermissionPaintable__m_getBasicColorP_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_83_116_97_114_116_73_110_116_101_114_109_105_115_115_105_111_110_80_97_105_110_116_97_98_108_101"] = [83, 116, 97, 114, 116, 73, 110, 116, 101, 114, 109, 105, 115, 115, 105, 111, 110, 80, 97, 105, 110, 116, 97, 98, 108, 101];
 jlsc["jls_66_101_103_105_110_32_76_101_118_101_108_32"] = [66, 101, 103, 105, 110, 32, 76, 101, 118, 101, 108, 32];
 

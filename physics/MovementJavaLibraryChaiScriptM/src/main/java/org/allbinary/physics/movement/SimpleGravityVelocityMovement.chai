@@ -19,9 +19,20 @@
 global SimpleGravityVelocityMovement__sinit = 0ll;
 def SimpleGravityVelocityMovement__clinit() {
     if ((SimpleGravityVelocityMovement__sinit != 0ll)) {
+        if ((SimpleGravityVelocityMovement__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_105_109_112_108_101_71_114_97_118_105_116_121_86_101_108_111_99_105_116_121_77_111_118_101_109_101_110_116")));
+        }
         return 0ll;
     }
     SimpleGravityVelocityMovement__sinit = 1ll;
+    SimpleGravityVelocityMovement__clinitBody();
+    if ((jexc != 0ll)) {
+        SimpleGravityVelocityMovement__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def SimpleGravityVelocityMovement__clinitBody() {
     BasicConstantVelocityMovement__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -46,6 +57,9 @@ def SimpleGravityVelocityMovement__init_1(this_v, p_speedBasicDecimal) {
 }
 def SimpleGravityVelocityMovement__new_1(p_speedBasicDecimal) {
     SimpleGravityVelocityMovement__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_SimpleGravityVelocityMovement, jsize_SimpleGravityVelocityMovement);
     SimpleGravityVelocityMovement__init_1(this_v, p_speedBasicDecimal);
     if ((jexc != 0ll)) {
@@ -65,4 +79,6 @@ def SimpleGravityVelocityMovement__m_process_1__pO(this_v, p_layer) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_83_105_109_112_108_101_71_114_97_118_105_116_121_86_101_108_111_99_105_116_121_77_111_118_101_109_101_110_116"] = [83, 105, 109, 112, 108, 101, 71, 114, 97, 118, 105, 116, 121, 86, 101, 108, 111, 99, 105, 116, 121, 77, 111, 118, 101, 109, 101, 110, 116];
 

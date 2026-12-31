@@ -19,9 +19,20 @@
 global OpenGLESGL11VBOImage__sinit = 0ll;
 def OpenGLESGL11VBOImage__clinit() {
     if ((OpenGLESGL11VBOImage__sinit != 0ll)) {
+        if ((OpenGLESGL11VBOImage__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_79_112_101_110_71_76_69_83_71_76_49_49_86_66_79_73_109_97_103_101")));
+        }
         return 0ll;
     }
     OpenGLESGL11VBOImage__sinit = 1ll;
+    OpenGLESGL11VBOImage__clinitBody();
+    if ((jexc != 0ll)) {
+        OpenGLESGL11VBOImage__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def OpenGLESGL11VBOImage__clinitBody() {
     OpenGLESImage__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -80,6 +91,9 @@ def OpenGLESGL11VBOImage__init_3(this_v, p_image, p_bitmapFactory, p_textureFact
 }
 def OpenGLESGL11VBOImage__new_3(p_image, p_bitmapFactory, p_textureFactory) {
     OpenGLESGL11VBOImage__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_OpenGLESGL11VBOImage, jsize_OpenGLESGL11VBOImage);
     OpenGLESGL11VBOImage__init_3(this_v, p_image, p_bitmapFactory, p_textureFactory);
     if ((jexc != 0ll)) {
@@ -358,4 +372,6 @@ def OpenGLESGL11VBOImage__m_draw_4__pOIII(this_v, p_gl, p_x, p_y, p_z) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_79_112_101_110_71_76_69_83_71_76_49_49_86_66_79_73_109_97_103_101"] = [79, 112, 101, 110, 71, 76, 69, 83, 71, 76, 49, 49, 86, 66, 79, 73, 109, 97, 103, 101];
 

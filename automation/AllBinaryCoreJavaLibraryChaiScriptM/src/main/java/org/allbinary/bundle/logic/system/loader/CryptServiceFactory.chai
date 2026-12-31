@@ -19,9 +19,20 @@
 global CryptServiceFactory__sinit = 0ll;
 def CryptServiceFactory__clinit() {
     if ((CryptServiceFactory__sinit != 0ll)) {
+        if ((CryptServiceFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_114_121_112_116_83_101_114_118_105_99_101_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     CryptServiceFactory__sinit = 1ll;
+    CryptServiceFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        CryptServiceFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def CryptServiceFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -53,6 +64,9 @@ def CryptServiceFactory__init_0(this_v) {
 }
 def CryptServiceFactory__new_0() {
     CryptServiceFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_CryptServiceFactory, jsize_CryptServiceFactory);
     CryptServiceFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -77,5 +91,6 @@ def CryptServiceFactory__m_ungetService_3__pOOO(this_v, p_bundle, p_registration
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_67_114_121_112_116_83_101_114_118_105_99_101_70_97_99_116_111_114_121"] = [67, 114, 121, 112, 116, 83, 101, 114, 118, 105, 99, 101, 70, 97, 99, 116, 111, 114, 121];
 jlsc["jls_103_101_116_83_101_114_118_105_99_101"] = [103, 101, 116, 83, 101, 114, 118, 105, 99, 101];
 

@@ -35,9 +35,20 @@ def HashtableUtil__sset_instance(v) {
 }
 def HashtableUtil__clinit() {
     if ((HashtableUtil__sinit != 0ll)) {
+        if ((HashtableUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_72_97_115_104_116_97_98_108_101_85_116_105_108")));
+        }
         return 0ll;
     }
     HashtableUtil__sinit = 1ll;
+    HashtableUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        HashtableUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def HashtableUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -64,6 +75,9 @@ def HashtableUtil__init_0(this_v) {
 }
 def HashtableUtil__new_0() {
     HashtableUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_HashtableUtil, jsize_HashtableUtil);
     HashtableUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -73,6 +87,9 @@ def HashtableUtil__new_0() {
 }
 def HashtableUtil__s_getInstance_0() {
     HashtableUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return HashtableUtil__sget_instance();
     0ll;
 }
@@ -152,4 +169,6 @@ def HashtableUtil__m_getKeysAsList_1__pO(this_v, p_hashtable) {
         return l_list;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_72_97_115_104_116_97_98_108_101_85_116_105_108"] = [72, 97, 115, 104, 116, 97, 98, 108, 101, 85, 116, 105, 108];
 

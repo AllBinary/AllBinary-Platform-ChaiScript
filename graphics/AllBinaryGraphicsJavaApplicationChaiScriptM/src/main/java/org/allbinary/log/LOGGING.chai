@@ -339,9 +339,20 @@ def LOGGING__sset_WINDOWEVENT(v) {
 }
 def LOGGING__clinit() {
     if ((LOGGING__sinit != 0ll)) {
+        if ((LOGGING__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_76_79_71_71_73_78_71")));
+        }
         return 0ll;
     }
     LOGGING__sinit = 1ll;
+    LOGGING__clinitBody();
+    if ((jexc != 0ll)) {
+        LOGGING__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def LOGGING__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -447,6 +458,9 @@ def LOGGING__init_1(this_v, p_value) {
 }
 def LOGGING__new_1(p_value) {
     LOGGING__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_LOGGING, jsize_LOGGING);
     LOGGING__init_1(this_v, p_value);
     if ((jexc != 0ll)) {
@@ -456,6 +470,9 @@ def LOGGING__new_1(p_value) {
 }
 def LOGGING__s_contains_1__pO(p_logType) {
     LOGGING__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_logType = p_logType;
         return jm_contains_1__hS(LOGGING__sget_logging(), jm_toString_0(l_logType));
     0ll;
@@ -465,6 +482,7 @@ def LOGGING__m_toString_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_76_79_71_71_73_78_71"] = [76, 79, 71, 71, 73, 78, 71];
 jlsc["jls_71_114_97_112_104_105_99_115_32_80_97_105_110_116"] = [71, 114, 97, 112, 104, 105, 99, 115, 32, 80, 97, 105, 110, 116];
 jlsc["jls_71_114_97_112_104_105_99_115_32_67_114_101_97_116_105_111_110"] = [71, 114, 97, 112, 104, 105, 99, 115, 32, 67, 114, 101, 97, 116, 105, 111, 110];
 jlsc["jls_71_114_97_112_104_105_99_115_32_68_101_108_101_116_105_111_110"] = [71, 114, 97, 112, 104, 105, 99, 115, 32, 68, 101, 108, 101, 116, 105, 111, 110];

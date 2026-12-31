@@ -35,9 +35,20 @@ def SpriteFactory__sset_instance(v) {
 }
 def SpriteFactory__clinit() {
     if ((SpriteFactory__sinit != 0ll)) {
+        if ((SpriteFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_112_114_105_116_101_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     SpriteFactory__sinit = 1ll;
+    SpriteFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        SpriteFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def SpriteFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -64,6 +75,9 @@ def SpriteFactory__init_0(this_v) {
 }
 def SpriteFactory__new_0() {
     SpriteFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_SpriteFactory, jsize_SpriteFactory);
     SpriteFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -73,6 +87,9 @@ def SpriteFactory__new_0() {
 }
 def SpriteFactory__s_getInstance_0() {
     SpriteFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return SpriteFactory__sget_instance();
     0ll;
 }
@@ -83,4 +100,6 @@ def SpriteFactory__m_createSprite_3__pOII(this_v, p_image, p_frameWidth, p_frame
         return Sprite__new_3(l_image, l_frameWidth, l_frameHeight);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_83_112_114_105_116_101_70_97_99_116_111_114_121"] = [83, 112, 114, 105, 116, 101, 70, 97, 99, 116, 111, 114, 121];
 

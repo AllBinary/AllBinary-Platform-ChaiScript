@@ -35,9 +35,20 @@ def GameStatisticsFactory__sset_instance(v) {
 }
 def GameStatisticsFactory__clinit() {
     if ((GameStatisticsFactory__sinit != 0ll)) {
+        if ((GameStatisticsFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_71_97_109_101_83_116_97_116_105_115_116_105_99_115_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     GameStatisticsFactory__sinit = 1ll;
+    GameStatisticsFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        GameStatisticsFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def GameStatisticsFactory__clinitBody() {
     BaseGameStatistics__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -64,6 +75,9 @@ def GameStatisticsFactory__init_0(this_v) {
 }
 def GameStatisticsFactory__new_0() {
     GameStatisticsFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_GameStatisticsFactory, jsize_GameStatisticsFactory);
     GameStatisticsFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -73,6 +87,9 @@ def GameStatisticsFactory__new_0() {
 }
 def GameStatisticsFactory__s_getInstance_0() {
     GameStatisticsFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return GameStatisticsFactory__sget_instance();
     0ll;
 }
@@ -101,5 +118,6 @@ def GameStatisticsFactory__m_toString_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_71_97_109_101_83_116_97_116_105_115_116_105_99_115_70_97_99_116_111_114_121"] = [71, 97, 109, 101, 83, 116, 97, 116, 105, 115, 116, 105, 99, 115, 70, 97, 99, 116, 111, 114, 121];
 jlsc["jls_79_108_100_32_83_116_97_116_115_32_67_108_101_97_114_101_100"] = [79, 108, 100, 32, 83, 116, 97, 116, 115, 32, 67, 108, 101, 97, 114, 101, 100];
 

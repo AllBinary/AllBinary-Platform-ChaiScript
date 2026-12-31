@@ -34,9 +34,20 @@ def DisposalUtil__sset_instance(v) {
 }
 def DisposalUtil__clinit() {
     if ((DisposalUtil__sinit != 0ll)) {
+        if ((DisposalUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_68_105_115_112_111_115_97_108_85_116_105_108")));
+        }
         return 0ll;
     }
     DisposalUtil__sinit = 1ll;
+    DisposalUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        DisposalUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def DisposalUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def DisposalUtil__init_0(this_v) {
 }
 def DisposalUtil__new_0() {
     DisposalUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_DisposalUtil, jsize_DisposalUtil);
     DisposalUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -68,6 +82,9 @@ def DisposalUtil__new_0() {
 }
 def DisposalUtil__s_getInstance_0() {
     DisposalUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return DisposalUtil__sget_instance();
     0ll;
 }
@@ -83,4 +100,6 @@ def DisposalUtil__m_dispose_1__pO(this_v, p_resource) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_68_105_115_112_111_115_97_108_85_116_105_108"] = [68, 105, 115, 112, 111, 115, 97, 108, 85, 116, 105, 108];
 

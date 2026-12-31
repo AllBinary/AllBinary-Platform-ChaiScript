@@ -35,9 +35,20 @@ def ResourceUtil__sset_instance(v) {
 }
 def ResourceUtil__clinit() {
     if ((ResourceUtil__sinit != 0ll)) {
+        if ((ResourceUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_82_101_115_111_117_114_99_101_85_116_105_108")));
+        }
         return 0ll;
     }
     ResourceUtil__sinit = 1ll;
+    ResourceUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        ResourceUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ResourceUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -57,6 +68,9 @@ def ResourceUtil__initFields(this_v) {
 }
 def ResourceUtil__s_getInstance_0() {
     ResourceUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return ResourceUtil__sget_instance();
     0ll;
 }
@@ -70,6 +84,9 @@ def ResourceUtil__init_0(this_v) {
 }
 def ResourceUtil__new_0() {
     ResourceUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ResourceUtil, jsize_ResourceUtil);
     ResourceUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -262,6 +279,7 @@ def ResourceUtil__m_addResource_2__pSO(this_v, p_resource, p_value) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_82_101_115_111_117_114_99_101_85_116_105_108"] = [82, 101, 115, 111, 117, 114, 99, 101, 85, 116, 105, 108];
 jlsc["jls_115_101_116_76_111_97_100_105_110_103_80_97_116_104_115"] = [115, 101, 116, 76, 111, 97, 100, 105, 110, 103, 80, 97, 116, 104, 115];
 jlsc["jls_114_101_115"] = [114, 101, 115];
 jlsc["jls_47"] = [47];

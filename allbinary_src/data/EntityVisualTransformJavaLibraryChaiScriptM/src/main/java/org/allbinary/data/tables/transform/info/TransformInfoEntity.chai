@@ -19,9 +19,20 @@
 global TransformInfoEntity__sinit = 0ll;
 def TransformInfoEntity__clinit() {
     if ((TransformInfoEntity__sinit != 0ll)) {
+        if ((TransformInfoEntity__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_84_114_97_110_115_102_111_114_109_73_110_102_111_69_110_116_105_116_121")));
+        }
         return 0ll;
     }
     TransformInfoEntity__sinit = 1ll;
+    TransformInfoEntity__clinitBody();
+    if ((jexc != 0ll)) {
+        TransformInfoEntity__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def TransformInfoEntity__clinitBody() {
     AbSqlBean__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -63,6 +74,9 @@ def TransformInfoEntity__init_3(this_v, p_transformInfoObjectConfigGeneratorFact
 }
 def TransformInfoEntity__new_3(p_transformInfoObjectConfigGeneratorFactoryInterface, p_transformInfoObjectConfigAndManipulatorFactoryInterface, p_transformInfoFactoryInterface) {
     TransformInfoEntity__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_TransformInfoEntity, jsize_TransformInfoEntity);
     TransformInfoEntity__init_3(this_v, p_transformInfoObjectConfigGeneratorFactoryInterface, p_transformInfoObjectConfigAndManipulatorFactoryInterface, p_transformInfoFactoryInterface);
     if ((jexc != 0ll)) {
@@ -418,5 +432,6 @@ def TransformInfoEntity__m_dropTable_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_84_114_97_110_115_102_111_114_109_73_110_102_111_69_110_116_105_116_121"] = [84, 114, 97, 110, 115, 102, 111, 114, 109, 73, 110, 102, 111, 69, 110, 116, 105, 116, 121];
 jlsc["jls_116_114_97_110_115_102_111_114_109_105_110_102_111"] = [116, 114, 97, 110, 115, 102, 111, 114, 109, 105, 110, 102, 111];
 

@@ -18,9 +18,20 @@
 global SelectableTextItem__sinit = 0ll;
 def SelectableTextItem__clinit() {
     if ((SelectableTextItem__sinit != 0ll)) {
+        if ((SelectableTextItem__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_101_108_101_99_116_97_98_108_101_84_101_120_116_73_116_101_109")));
+        }
         return 0ll;
     }
     SelectableTextItem__sinit = 1ll;
+    SelectableTextItem__clinitBody();
+    if ((jexc != 0ll)) {
+        SelectableTextItem__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def SelectableTextItem__clinitBody() {
     ABTextItem__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -45,6 +56,9 @@ def SelectableTextItem__init_5(this_v, p_label, p_layout, p_altText, p_backgroun
 }
 def SelectableTextItem__new_5(p_label, p_layout, p_altText, p_backgroundBasicColor, p_foregroundBasicColor) {
     SelectableTextItem__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_SelectableTextItem, jsize_SelectableTextItem);
     SelectableTextItem__init_5(this_v, p_label, p_layout, p_altText, p_backgroundBasicColor, p_foregroundBasicColor);
     if ((jexc != 0ll)) {
@@ -80,4 +94,6 @@ def SelectableTextItem__m_paintXY_3__pOII(this_v, p_graphics, p_x, p_y) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_83_101_108_101_99_116_97_98_108_101_84_101_120_116_73_116_101_109"] = [83, 101, 108, 101, 99, 116, 97, 98, 108, 101, 84, 101, 120, 116, 73, 116, 101, 109];
 

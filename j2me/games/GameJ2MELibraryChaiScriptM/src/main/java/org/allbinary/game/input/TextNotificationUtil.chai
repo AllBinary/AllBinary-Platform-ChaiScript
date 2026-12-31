@@ -35,9 +35,20 @@ def TextNotificationUtil__sset_instance(v) {
 }
 def TextNotificationUtil__clinit() {
     if ((TextNotificationUtil__sinit != 0ll)) {
+        if ((TextNotificationUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_84_101_120_116_78_111_116_105_102_105_99_97_116_105_111_110_85_116_105_108")));
+        }
         return 0ll;
     }
     TextNotificationUtil__sinit = 1ll;
+    TextNotificationUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        TextNotificationUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def TextNotificationUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -72,6 +83,9 @@ def TextNotificationUtil__init_0(this_v) {
 }
 def TextNotificationUtil__new_0() {
     TextNotificationUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_TextNotificationUtil, jsize_TextNotificationUtil);
     TextNotificationUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -81,6 +95,9 @@ def TextNotificationUtil__new_0() {
 }
 def TextNotificationUtil__s_getInstance_0() {
     TextNotificationUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return TextNotificationUtil__sget_instance();
     0ll;
 }
@@ -132,4 +149,6 @@ def TextNotificationUtil__m_fire_1__pS(this_v, p_message) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_84_101_120_116_78_111_116_105_102_105_99_97_116_105_111_110_85_116_105_108"] = [84, 101, 120, 116, 78, 111, 116, 105, 102, 105, 99, 97, 116, 105, 111, 110, 85, 116, 105, 108];
 

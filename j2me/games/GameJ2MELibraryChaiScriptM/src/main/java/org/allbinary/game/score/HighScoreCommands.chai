@@ -35,9 +35,20 @@ def HighScoreCommands__sset_instance(v) {
 }
 def HighScoreCommands__clinit() {
     if ((HighScoreCommands__sinit != 0ll)) {
+        if ((HighScoreCommands__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_72_105_103_104_83_99_111_114_101_67_111_109_109_97_110_100_115")));
+        }
         return 0ll;
     }
     HighScoreCommands__sinit = 1ll;
+    HighScoreCommands__clinitBody();
+    if ((jexc != 0ll)) {
+        HighScoreCommands__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def HighScoreCommands__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -72,6 +83,9 @@ def HighScoreCommands__init_0(this_v) {
 }
 def HighScoreCommands__new_0() {
     HighScoreCommands__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_HighScoreCommands, jsize_HighScoreCommands);
     HighScoreCommands__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -81,10 +95,14 @@ def HighScoreCommands__new_0() {
 }
 def HighScoreCommands__s_getInstance_0() {
     HighScoreCommands__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return HighScoreCommands__sget_instance();
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_72_105_103_104_83_99_111_114_101_67_111_109_109_97_110_100_115"] = [72, 105, 103, 104, 83, 99, 111, 114, 101, 67, 111, 109, 109, 97, 110, 100, 115];
 jlsc["jls_83_99_111_114_101_115"] = [83, 99, 111, 114, 101, 115];
 jlsc["jls_80_101_114_115_111_110_97_108"] = [80, 101, 114, 115, 111, 110, 97, 108];
 jlsc["jls_87_111_114_108_100"] = [87, 111, 114, 108, 100];

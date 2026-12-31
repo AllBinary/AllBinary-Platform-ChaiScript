@@ -34,9 +34,20 @@ def NullABRunnable__sset_instance(v) {
 }
 def NullABRunnable__clinit() {
     if ((NullABRunnable__sinit != 0ll)) {
+        if ((NullABRunnable__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_78_117_108_108_65_66_82_117_110_110_97_98_108_101")));
+        }
         return 0ll;
     }
     NullABRunnable__sinit = 1ll;
+    NullABRunnable__clinitBody();
+    if ((jexc != 0ll)) {
+        NullABRunnable__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def NullABRunnable__clinitBody() {
     ABRunnable__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def NullABRunnable__init_0(this_v) {
 }
 def NullABRunnable__new_0() {
     NullABRunnable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_NullABRunnable, jsize_NullABRunnable);
     NullABRunnable__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -68,6 +82,9 @@ def NullABRunnable__new_0() {
 }
 def NullABRunnable__s_getInstance_0() {
     NullABRunnable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return NullABRunnable__sget_instance();
     0ll;
 }
@@ -77,4 +94,6 @@ def NullABRunnable__m_isRunning_0(this_v) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_78_117_108_108_65_66_82_117_110_110_97_98_108_101"] = [78, 117, 108, 108, 65, 66, 82, 117, 110, 110, 97, 98, 108, 101];
 

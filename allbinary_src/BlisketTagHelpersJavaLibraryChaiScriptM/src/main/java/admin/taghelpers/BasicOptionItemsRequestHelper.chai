@@ -19,9 +19,20 @@
 global BasicOptionItemsRequestHelper__sinit = 0ll;
 def BasicOptionItemsRequestHelper__clinit() {
     if ((BasicOptionItemsRequestHelper__sinit != 0ll)) {
+        if ((BasicOptionItemsRequestHelper__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_66_97_115_105_99_79_112_116_105_111_110_73_116_101_109_115_82_101_113_117_101_115_116_72_101_108_112_101_114")));
+        }
         return 0ll;
     }
     BasicOptionItemsRequestHelper__sinit = 1ll;
+    BasicOptionItemsRequestHelper__clinitBody();
+    if ((jexc != 0ll)) {
+        BasicOptionItemsRequestHelper__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def BasicOptionItemsRequestHelper__clinitBody() {
     ModifyTable__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def BasicOptionItemsRequestHelper__init_2(this_v, p_hashMap, p_pageContext) {
 }
 def BasicOptionItemsRequestHelper__new_2(p_hashMap, p_pageContext) {
     BasicOptionItemsRequestHelper__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_BasicOptionItemsRequestHelper, jsize_BasicOptionItemsRequestHelper);
     BasicOptionItemsRequestHelper__init_2(this_v, p_hashMap, p_pageContext);
     if ((jexc != 0ll)) {
@@ -437,6 +451,7 @@ def BasicOptionItemsRequestHelper__m_update_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_66_97_115_105_99_79_112_116_105_111_110_73_116_101_109_115_82_101_113_117_101_115_116_72_101_108_112_101_114"] = [66, 97, 115, 105, 99, 79, 112, 116, 105, 111, 110, 73, 116, 101, 109, 115, 82, 101, 113, 117, 101, 115, 116, 72, 101, 108, 112, 101, 114];
 jlsc["jls_83_117_99_99_101_115_115_102_117_108_108_121_32_105_110_115_101_114_116_101_100_32"] = [83, 117, 99, 99, 101, 115, 115, 102, 117, 108, 108, 121, 32, 105, 110, 115, 101, 114, 116, 101, 100, 32];
 jlsc["jls_32_105_110_116_111_32_105_116_101_109_115_32_116_97_98_108_101"] = [32, 105, 110, 116, 111, 32, 105, 116, 101, 109, 115, 32, 116, 97, 98, 108, 101];
 jlsc["jls_105_110_115_101_114_116_40_41"] = [105, 110, 115, 101, 114, 116, 40, 41];

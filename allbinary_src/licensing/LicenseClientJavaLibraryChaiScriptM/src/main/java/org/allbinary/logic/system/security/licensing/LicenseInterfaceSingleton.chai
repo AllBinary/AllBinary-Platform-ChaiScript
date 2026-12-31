@@ -34,9 +34,20 @@ def LicenseInterfaceSingleton__sset_licenseInterface(v) {
 }
 def LicenseInterfaceSingleton__clinit() {
     if ((LicenseInterfaceSingleton__sinit != 0ll)) {
+        if ((LicenseInterfaceSingleton__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_76_105_99_101_110_115_101_73_110_116_101_114_102_97_99_101_83_105_110_103_108_101_116_111_110")));
+        }
         return 0ll;
     }
     LicenseInterfaceSingleton__sinit = 1ll;
+    LicenseInterfaceSingleton__clinitBody();
+    if ((jexc != 0ll)) {
+        LicenseInterfaceSingleton__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def LicenseInterfaceSingleton__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def LicenseInterfaceSingleton__init_0(this_v) {
 }
 def LicenseInterfaceSingleton__new_0() {
     LicenseInterfaceSingleton__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_LicenseInterfaceSingleton, jsize_LicenseInterfaceSingleton);
     LicenseInterfaceSingleton__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -68,11 +82,17 @@ def LicenseInterfaceSingleton__new_0() {
 }
 def LicenseInterfaceSingleton__s_getInstance_0() {
     LicenseInterfaceSingleton__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return LicenseInterfaceSingleton__sget_licenseInterface();
     0ll;
 }
 def LicenseInterfaceSingleton__s_init_1__pO(p_licenseInterface) {
     LicenseInterfaceSingleton__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_licenseInterface = p_licenseInterface;
         if ((((l_licenseInterface != 0ll) ? 1ll : 0ll) != 0ll)) {
             LicenseInterfaceSingleton__sset_licenseInterface(l_licenseInterface);
@@ -82,4 +102,6 @@ def LicenseInterfaceSingleton__s_init_1__pO(p_licenseInterface) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_76_105_99_101_110_115_101_73_110_116_101_114_102_97_99_101_83_105_110_103_108_101_116_111_110"] = [76, 105, 99, 101, 110, 115, 101, 73, 110, 116, 101, 114, 102, 97, 99, 101, 83, 105, 110, 103, 108, 101, 116, 111, 110];
 

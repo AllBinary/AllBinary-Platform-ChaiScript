@@ -35,9 +35,20 @@ def CloudStreamUtil__sset_instance(v) {
 }
 def CloudStreamUtil__clinit() {
     if ((CloudStreamUtil__sinit != 0ll)) {
+        if ((CloudStreamUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_108_111_117_100_83_116_114_101_97_109_85_116_105_108")));
+        }
         return 0ll;
     }
     CloudStreamUtil__sinit = 1ll;
+    CloudStreamUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        CloudStreamUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def CloudStreamUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -64,6 +75,9 @@ def CloudStreamUtil__init_0(this_v) {
 }
 def CloudStreamUtil__new_0() {
     CloudStreamUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_CloudStreamUtil, jsize_CloudStreamUtil);
     CloudStreamUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -73,6 +87,9 @@ def CloudStreamUtil__new_0() {
 }
 def CloudStreamUtil__s_getInstance_0() {
     CloudStreamUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return CloudStreamUtil__sget_instance();
     0ll;
 }
@@ -165,6 +182,7 @@ def CloudStreamUtil__m_getFileLocal_1__pO(this_v, p_file) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_67_108_111_117_100_83_116_114_101_97_109_85_116_105_108"] = [67, 108, 111, 117, 100, 83, 116, 114, 101, 97, 109, 85, 116, 105, 108];
 jlsc["jls_67_108_111_117_100_32_70_105_108_101_32_66_121_116_101_115_58_32"] = [67, 108, 111, 117, 100, 32, 70, 105, 108, 101, 32, 66, 121, 116, 101, 115, 58, 32];
 jlsc["jls_112_114_111_99_101_115_115_82_101_113_117_101_115_116_40_41"] = [112, 114, 111, 99, 101, 115, 115, 82, 101, 113, 117, 101, 115, 116, 40, 41];
 jlsc["jls_76_111_99_97_108_32_70_105_108_101_32_66_121_116_101_115_58_32"] = [76, 111, 99, 97, 108, 32, 70, 105, 108, 101, 32, 66, 121, 116, 101, 115, 58, 32];

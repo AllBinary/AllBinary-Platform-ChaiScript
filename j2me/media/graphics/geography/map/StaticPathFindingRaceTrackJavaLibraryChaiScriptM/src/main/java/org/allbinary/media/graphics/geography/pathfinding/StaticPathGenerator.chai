@@ -19,9 +19,20 @@
 global StaticPathGenerator__sinit = 0ll;
 def StaticPathGenerator__clinit() {
     if ((StaticPathGenerator__sinit != 0ll)) {
+        if ((StaticPathGenerator__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_116_97_116_105_99_80_97_116_104_71_101_110_101_114_97_116_111_114")));
+        }
         return 0ll;
     }
     StaticPathGenerator__sinit = 1ll;
+    StaticPathGenerator__clinitBody();
+    if ((jexc != 0ll)) {
+        StaticPathGenerator__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def StaticPathGenerator__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -53,6 +64,9 @@ def StaticPathGenerator__init_0(this_v) {
 }
 def StaticPathGenerator__new_0() {
     StaticPathGenerator__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_StaticPathGenerator, jsize_StaticPathGenerator);
     StaticPathGenerator__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -214,6 +228,7 @@ def StaticPathGenerator__m_createList_4__pOOOI(this_v, p_geographicMapInterface,
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_83_116_97_116_105_99_80_97_116_104_71_101_110_101_114_97_116_111_114"] = [83, 116, 97, 116, 105, 99, 80, 97, 116, 104, 71, 101, 110, 101, 114, 97, 116, 111, 114];
 jlsc["jls_85_115_105_110_103_32_83_116_97_116_105_99_32_80_97_116_104_32_70_105_110_100_105_110_103"] = [85, 115, 105, 110, 103, 32, 83, 116, 97, 116, 105, 99, 32, 80, 97, 116, 104, 32, 70, 105, 110, 100, 105, 110, 103];
 jlsc["jls_85_115_105_110_103_32_67_97_99_104_101_100_32_80_97_116_104_40_115_41_58_32"] = [85, 115, 105, 110, 103, 32, 67, 97, 99, 104, 101, 100, 32, 80, 97, 116, 104, 40, 115, 41, 58, 32];
 

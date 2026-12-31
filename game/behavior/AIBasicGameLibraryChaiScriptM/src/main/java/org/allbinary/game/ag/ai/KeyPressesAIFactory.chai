@@ -18,9 +18,20 @@
 global KeyPressesAIFactory__sinit = 0ll;
 def KeyPressesAIFactory__clinit() {
     if ((KeyPressesAIFactory__sinit != 0ll)) {
+        if ((KeyPressesAIFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_75_101_121_80_114_101_115_115_101_115_65_73_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     KeyPressesAIFactory__sinit = 1ll;
+    KeyPressesAIFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        KeyPressesAIFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def KeyPressesAIFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -39,6 +50,9 @@ def KeyPressesAIFactory__init_0(this_v) {
 }
 def KeyPressesAIFactory__new_0() {
     KeyPressesAIFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_KeyPressesAIFactory, jsize_KeyPressesAIFactory);
     KeyPressesAIFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -61,4 +75,6 @@ def KeyPressesAIFactory__m_getInstance_3__pOOO(this_v, p_hashtable, p_ownerLayer
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_75_101_121_80_114_101_115_115_101_115_65_73_70_97_99_116_111_114_121"] = [75, 101, 121, 80, 114, 101, 115, 115, 101, 115, 65, 73, 70, 97, 99, 116, 111, 114, 121];
 

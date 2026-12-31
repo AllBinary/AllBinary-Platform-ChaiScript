@@ -67,9 +67,20 @@ def FrameLog__sset_actions(v) {
 }
 def FrameLog__clinit() {
     if ((FrameLog__sinit != 0ll)) {
+        if ((FrameLog__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_70_114_97_109_101_76_111_103")));
+        }
         return 0ll;
     }
     FrameLog__sinit = 1ll;
+    FrameLog__clinitBody();
+    if ((jexc != 0ll)) {
+        FrameLog__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def FrameLog__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -111,6 +122,9 @@ def FrameLog__init_1(this_v, p_frame) {
 }
 def FrameLog__new_1(p_frame) {
     FrameLog__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_FrameLog, jsize_FrameLog);
     FrameLog__init_1(this_v, p_frame);
     if ((jexc != 0ll)) {
@@ -234,6 +248,7 @@ def FrameLog__m_getFrame_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_70_114_97_109_101_76_111_103"] = [70, 114, 97, 109, 101, 76, 111, 103];
 jlsc["jls_70_114_97_109_101_58_32"] = [70, 114, 97, 109, 101, 58, 32];
 jlsc["jls_73_110_102_111_58_32_10"] = [73, 110, 102, 111, 58, 32, 10];
 jlsc["jls_65_99_116_105_111_110_115_58_32_10"] = [65, 99, 116, 105, 111, 110, 115, 58, 32, 10];

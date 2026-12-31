@@ -35,9 +35,20 @@ def GameNotification__sset_NULL_GAME_NOTIFICATION_EVENT(v) {
 }
 def GameNotification__clinit() {
     if ((GameNotification__sinit != 0ll)) {
+        if ((GameNotification__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_71_97_109_101_78_111_116_105_102_105_99_97_116_105_111_110")));
+        }
         return 0ll;
     }
     GameNotification__sinit = 1ll;
+    GameNotification__clinitBody();
+    if ((jexc != 0ll)) {
+        GameNotification__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def GameNotification__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -72,6 +83,9 @@ def GameNotification__init_0(this_v) {
 }
 def GameNotification__new_0() {
     GameNotification__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_GameNotification, jsize_GameNotification);
     GameNotification__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -120,4 +134,6 @@ def GameNotification__m_getSize_0(this_v) {
         return jm_size_0(GameNotification__uget_stringList(this_v));
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_71_97_109_101_78_111_116_105_102_105_99_97_116_105_111_110"] = [71, 97, 109, 101, 78, 111, 116, 105, 102, 105, 99, 97, 116, 105, 111, 110];
 

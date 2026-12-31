@@ -21,9 +21,20 @@ def PaintableForm__sset_NULL_PAINTABLE_FORM(v) {
 }
 def PaintableForm__clinit() {
     if ((PaintableForm__sinit != 0ll)) {
+        if ((PaintableForm__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_97_105_110_116_97_98_108_101_70_111_114_109")));
+        }
         return 0ll;
     }
     PaintableForm__sinit = 1ll;
+    PaintableForm__clinitBody();
+    if ((jexc != 0ll)) {
+        PaintableForm__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def PaintableForm__clinitBody() {
     ABCustomForm__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -51,6 +62,9 @@ def PaintableForm__initFields(this_v) {
 }
 def PaintableForm__s_getNullPaintableForm_0() {
     PaintableForm__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         if ((((((PaintableForm__sget_NULL_PAINTABLE_FORM() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             PaintableForm__sset_NULL_PAINTABLE_FORM(PaintableForm__new_4(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jr_newArray(0ll), jgetf_BLACK(BasicColorFactory__s_getInstance_0()), jgetf_WHITE(BasicColorFactory__s_getInstance_0())));
             if ((jexc != 0ll)) {
@@ -80,6 +94,9 @@ def PaintableForm__init_4(this_v, p_title, p_items, p_backgroundBasicColor, p_fo
 }
 def PaintableForm__new_4(p_title, p_items, p_backgroundBasicColor, p_foregroundBasicColor) {
     PaintableForm__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_PaintableForm, jsize_PaintableForm);
     PaintableForm__init_4(this_v, p_title, p_items, p_backgroundBasicColor, p_foregroundBasicColor);
     if ((jexc != 0ll)) {
@@ -110,4 +127,6 @@ def PaintableForm__m_getWidth_0(this_v) {
         return jm_getWidth_0(PaintableForm__uget_rectangle(this_v));
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_80_97_105_110_116_97_98_108_101_70_111_114_109"] = [80, 97, 105, 110, 116, 97, 98, 108, 101, 70, 111, 114, 109];
 

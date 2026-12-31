@@ -35,9 +35,20 @@ def LicenseInitInfoUtil__sset_instance(v) {
 }
 def LicenseInitInfoUtil__clinit() {
     if ((LicenseInitInfoUtil__sinit != 0ll)) {
+        if ((LicenseInitInfoUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_76_105_99_101_110_115_101_73_110_105_116_73_110_102_111_85_116_105_108")));
+        }
         return 0ll;
     }
     LicenseInitInfoUtil__sinit = 1ll;
+    LicenseInitInfoUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        LicenseInitInfoUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def LicenseInitInfoUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -73,6 +84,9 @@ def LicenseInitInfoUtil__initFields(this_v) {
 }
 def LicenseInitInfoUtil__s_getInstance_0() {
     LicenseInitInfoUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return LicenseInitInfoUtil__sget_instance();
     0ll;
 }
@@ -92,6 +106,9 @@ def LicenseInitInfoUtil__init_0(this_v) {
 }
 def LicenseInitInfoUtil__new_0() {
     LicenseInitInfoUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_LicenseInitInfoUtil, jsize_LicenseInitInfoUtil);
     LicenseInitInfoUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -131,6 +148,7 @@ def LicenseInitInfoUtil__m_readAgain_1__pI(this_v, p_initializeCounter) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_76_105_99_101_110_115_101_73_110_105_116_73_110_102_111_85_116_105_108"] = [76, 105, 99, 101, 110, 115, 101, 73, 110, 105, 116, 73, 110, 102, 111, 85, 116, 105, 108];
 jlsc["jls_108_105_99_101_110_115_101_105_110_105_116_100_97_116_97_46_100_97_116"] = [108, 105, 99, 101, 110, 115, 101, 105, 110, 105, 116, 100, 97, 116, 97, 46, 100, 97, 116];
 jlsc["jls_97_98_111_117_116"] = [97, 98, 111, 117, 116];
 jlsc["jls_112_114_105_118_97_99_121_95_112_111_108_105_99_121"] = [112, 114, 105, 118, 97, 99, 121, 95, 112, 111, 108, 105, 99, 121];

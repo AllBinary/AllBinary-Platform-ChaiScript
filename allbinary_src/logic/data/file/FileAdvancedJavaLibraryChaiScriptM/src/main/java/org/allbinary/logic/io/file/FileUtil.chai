@@ -35,9 +35,20 @@ def FileUtil__sset_instance(v) {
 }
 def FileUtil__clinit() {
     if ((FileUtil__sinit != 0ll)) {
+        if ((FileUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_70_105_108_101_85_116_105_108")));
+        }
         return 0ll;
     }
     FileUtil__sinit = 1ll;
+    FileUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        FileUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def FileUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -89,6 +100,9 @@ def FileUtil__initFields(this_v) {
 }
 def FileUtil__s_getInstance_0() {
     FileUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return FileUtil__sget_instance();
     0ll;
 }
@@ -102,6 +116,9 @@ def FileUtil__init_0(this_v) {
 }
 def FileUtil__new_0() {
     FileUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_FileUtil, jsize_FileUtil);
     FileUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -729,6 +746,9 @@ def FileUtil__m_copyFile_4__pOOZZ(this_v, p_fromFile, p_toFile, p_overwriteNewer
 }
 def FileUtil__s_getNewDirectory_1__pO(p_fromFile) {
     FileUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_fromFile = p_fromFile;
         var l_newDirectory = jm_getPath_0(l_fromFile);
         if ((jexc != 0ll)) {
@@ -1445,6 +1465,7 @@ def FileUtil__m_loadFileAsList_3__pOIA(this_v, p_file, p_max, p_byteArray1) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_70_105_108_101_85_116_105_108"] = [70, 105, 108, 101, 85, 116, 105, 108];
 jlsc["jls_87_114_105_116_101_32_102_105_108_101_58_32"] = [87, 114, 105, 116, 101, 32, 102, 105, 108, 101, 58, 32];
 jlsc["jls_32_100_97_116_97_58_32"] = [32, 100, 97, 116, 97, 58, 32];
 jlsc["jls_119_114_105_116_101"] = [119, 114, 105, 116, 101];

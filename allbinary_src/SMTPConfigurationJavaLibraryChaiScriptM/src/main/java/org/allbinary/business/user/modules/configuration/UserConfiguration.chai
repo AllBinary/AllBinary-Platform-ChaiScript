@@ -19,9 +19,20 @@
 global UserConfiguration__sinit = 0ll;
 def UserConfiguration__clinit() {
     if ((UserConfiguration__sinit != 0ll)) {
+        if ((UserConfiguration__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_85_115_101_114_67_111_110_102_105_103_117_114_97_116_105_111_110")));
+        }
         return 0ll;
     }
     UserConfiguration__sinit = 1ll;
+    UserConfiguration__clinitBody();
+    if ((jexc != 0ll)) {
+        UserConfiguration__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def UserConfiguration__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -53,6 +64,9 @@ def UserConfiguration__init_0(this_v) {
 }
 def UserConfiguration__new_0() {
     UserConfiguration__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_UserConfiguration, jsize_UserConfiguration);
     UserConfiguration__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -83,6 +97,9 @@ def UserConfiguration__init_1(this_v, p_hashMap) {
 }
 def UserConfiguration__new_1(p_hashMap) {
     UserConfiguration__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_UserConfiguration, jsize_UserConfiguration);
     UserConfiguration__init_1(this_v, p_hashMap);
     if ((jexc != 0ll)) {
@@ -117,4 +134,6 @@ def UserConfiguration__m_setTimeLastModified_1__pO(this_v, p_timeLastModified) {
         UserConfiguration__uset_timeLastModified(this_v, l_timeLastModified);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_85_115_101_114_67_111_110_102_105_103_117_114_97_116_105_111_110"] = [85, 115, 101, 114, 67, 111, 110, 102, 105, 103, 117, 114, 97, 116, 105, 111, 110];
 

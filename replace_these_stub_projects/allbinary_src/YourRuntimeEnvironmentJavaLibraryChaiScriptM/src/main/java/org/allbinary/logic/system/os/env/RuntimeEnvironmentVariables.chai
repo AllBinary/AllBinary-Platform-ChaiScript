@@ -5,9 +5,20 @@
 global RuntimeEnvironmentVariables__sinit = 0ll;
 def RuntimeEnvironmentVariables__clinit() {
     if ((RuntimeEnvironmentVariables__sinit != 0ll)) {
+        if ((RuntimeEnvironmentVariables__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_82_117_110_116_105_109_101_69_110_118_105_114_111_110_109_101_110_116_86_97_114_105_97_98_108_101_115")));
+        }
         return 0ll;
     }
     RuntimeEnvironmentVariables__sinit = 1ll;
+    RuntimeEnvironmentVariables__clinitBody();
+    if ((jexc != 0ll)) {
+        RuntimeEnvironmentVariables__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def RuntimeEnvironmentVariables__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -35,6 +46,9 @@ def RuntimeEnvironmentVariables__init_0(this_v) {
 }
 def RuntimeEnvironmentVariables__new_0() {
     RuntimeEnvironmentVariables__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_RuntimeEnvironmentVariables, jsize_RuntimeEnvironmentVariables);
     RuntimeEnvironmentVariables__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -406,6 +420,7 @@ def RuntimeEnvironmentVariables__m_setVariable_2__pSS(this_v, p_var, p_val) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_82_117_110_116_105_109_101_69_110_118_105_114_111_110_109_101_110_116_86_97_114_105_97_98_108_101_115"] = [82, 117, 110, 116, 105, 109, 101, 69, 110, 118, 105, 114, 111, 110, 109, 101, 110, 116, 86, 97, 114, 105, 97, 98, 108, 101, 115];
 jlsc["jls_106_97_118_97_46_106_97_118_97_46_104_111_109_101"] = [106, 97, 118, 97, 46, 106, 97, 118, 97, 46, 104, 111, 109, 101];
 jlsc["jls_101_110_118"] = [101, 110, 118];
 jlsc["jls_99_109_100_46_101_120_101_32_47_99_32_115_101_116"] = [99, 109, 100, 46, 101, 120, 101, 32, 47, 99, 32, 115, 101, 116];

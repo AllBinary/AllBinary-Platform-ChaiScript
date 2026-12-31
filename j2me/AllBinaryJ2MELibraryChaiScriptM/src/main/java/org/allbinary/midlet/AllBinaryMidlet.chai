@@ -35,9 +35,20 @@ def AllBinaryMidlet__sset_NULL_ALLBINARY_MIDLET(v) {
 }
 def AllBinaryMidlet__clinit() {
     if ((AllBinaryMidlet__sinit != 0ll)) {
+        if ((AllBinaryMidlet__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_108_108_66_105_110_97_114_121_77_105_100_108_101_116")));
+        }
         return 0ll;
     }
     AllBinaryMidlet__sinit = 1ll;
+    AllBinaryMidlet__clinitBody();
+    if ((jexc != 0ll)) {
+        AllBinaryMidlet__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def AllBinaryMidlet__clinitBody() {
     MIDlet__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -81,6 +92,9 @@ def AllBinaryMidlet__initFields(this_v) {
 }
 def AllBinaryMidlet__s_getNullInstance_0() {
     AllBinaryMidlet__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         if ((((((AllBinaryMidlet__sget_NULL_ALLBINARY_MIDLET() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             AllBinaryMidlet__sset_NULL_ALLBINARY_MIDLET(AllBinaryMidlet__new_0());
             if ((jexc != 0ll)) {
@@ -106,6 +120,9 @@ def AllBinaryMidlet__init_0(this_v) {
 }
 def AllBinaryMidlet__new_0() {
     AllBinaryMidlet__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_AllBinaryMidlet, jsize_AllBinaryMidlet);
     AllBinaryMidlet__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -245,6 +262,7 @@ def AllBinaryMidlet__m_commandAction_2__pOO(this_v, p_command, p_displayable) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_65_108_108_66_105_110_97_114_121_77_105_100_108_101_116"] = [65, 108, 108, 66, 105, 110, 97, 114, 121, 77, 105, 100, 108, 101, 116];
 jlsc["jls_115_101_116_68_105_115_112_108_97_121"] = [115, 101, 116, 68, 105, 115, 112, 108, 97, 121];
 jlsc["jls_83_101_116_116_105_110_103_58_32"] = [83, 101, 116, 116, 105, 110, 103, 58, 32];
 jlsc["jls_32_68_105_115_112_108_97_121_58_32"] = [32, 68, 105, 115, 112, 108, 97, 121, 58, 32];

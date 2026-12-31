@@ -19,9 +19,20 @@
 global Monitor__sinit = 0ll;
 def Monitor__clinit() {
     if ((Monitor__sinit != 0ll)) {
+        if ((Monitor__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_77_111_110_105_116_111_114")));
+        }
         return 0ll;
     }
     Monitor__sinit = 1ll;
+    Monitor__clinitBody();
+    if ((jexc != 0ll)) {
+        Monitor__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def Monitor__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -43,6 +54,9 @@ def Monitor__init_1(this_v, p_data) {
 }
 def Monitor__new_1(p_data) {
     Monitor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Monitor, jsize_Monitor);
     Monitor__init_1(this_v, p_data);
     if ((jexc != 0ll)) {
@@ -59,4 +73,6 @@ def Monitor__m_toString_0(this_v) {
         return Monitor__uget_data(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_77_111_110_105_116_111_114"] = [77, 111, 110, 105, 116, 111, 114];
 

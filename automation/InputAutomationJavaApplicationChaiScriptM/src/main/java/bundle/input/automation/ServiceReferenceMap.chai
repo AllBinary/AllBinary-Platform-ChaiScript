@@ -19,9 +19,20 @@
 global ServiceReferenceMap__sinit = 0ll;
 def ServiceReferenceMap__clinit() {
     if ((ServiceReferenceMap__sinit != 0ll)) {
+        if ((ServiceReferenceMap__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_101_114_118_105_99_101_82_101_102_101_114_101_110_99_101_77_97_112")));
+        }
         return 0ll;
     }
     ServiceReferenceMap__sinit = 1ll;
+    ServiceReferenceMap__clinitBody();
+    if ((jexc != 0ll)) {
+        ServiceReferenceMap__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ServiceReferenceMap__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -43,6 +54,9 @@ def ServiceReferenceMap__init_1(this_v, p_serviceReference) {
 }
 def ServiceReferenceMap__new_1(p_serviceReference) {
     ServiceReferenceMap__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ServiceReferenceMap, jsize_ServiceReferenceMap);
     ServiceReferenceMap__init_1(this_v, p_serviceReference);
     if ((jexc != 0ll)) {
@@ -109,6 +123,9 @@ def ServiceReferenceMap__m_entrySet_0(this_v) {
 }
 def ServiceReferenceMap__s_toString_1__pO(p_map) {
     ServiceReferenceMap__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_map = p_map;
         var l_stringBuffer = StringMaker__new_0();
         if ((jexc != 0ll)) {
@@ -117,4 +134,6 @@ def ServiceReferenceMap__s_toString_1__pO(p_map) {
         return jm_toString_0(l_stringBuffer);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_83_101_114_118_105_99_101_82_101_102_101_114_101_110_99_101_77_97_112"] = [83, 101, 114, 118, 105, 99, 101, 82, 101, 102, 101, 114, 101, 110, 99, 101, 77, 97, 112];
 

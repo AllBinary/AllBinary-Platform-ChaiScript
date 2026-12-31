@@ -34,9 +34,20 @@ def NullAIFactory__sset_NULL_AI(v) {
 }
 def NullAIFactory__clinit() {
     if ((NullAIFactory__sinit != 0ll)) {
+        if ((NullAIFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_78_117_108_108_65_73_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     NullAIFactory__sinit = 1ll;
+    NullAIFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        NullAIFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def NullAIFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def NullAIFactory__init_0(this_v) {
 }
 def NullAIFactory__new_0() {
     NullAIFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_NullAIFactory, jsize_NullAIFactory);
     NullAIFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -75,7 +89,12 @@ def NullAIFactory__m_getInstance_3__pOOO(this_v, p_hashtable, p_ownerLayerInterf
 }
 def NullAIFactory__s_getInstance_0() {
     NullAIFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return NullAIFactory__sget_NULL_AI();
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_78_117_108_108_65_73_70_97_99_116_111_114_121"] = [78, 117, 108, 108, 65, 73, 70, 97, 99, 116, 111, 114, 121];
 

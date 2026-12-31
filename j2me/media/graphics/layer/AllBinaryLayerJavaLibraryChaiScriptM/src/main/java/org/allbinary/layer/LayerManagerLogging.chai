@@ -51,9 +51,20 @@ def LayerManagerLogging__sset_removeFailed(v) {
 }
 def LayerManagerLogging__clinit() {
     if ((LayerManagerLogging__sinit != 0ll)) {
+        if ((LayerManagerLogging__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_76_97_121_101_114_77_97_110_97_103_101_114_76_111_103_103_105_110_103")));
+        }
         return 0ll;
     }
     LayerManagerLogging__sinit = 1ll;
+    LayerManagerLogging__clinitBody();
+    if ((jexc != 0ll)) {
+        LayerManagerLogging__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def LayerManagerLogging__clinitBody() {
     LayerManagerLoggingBase__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -117,6 +128,9 @@ def LayerManagerLogging__init_0(this_v) {
 }
 def LayerManagerLogging__new_0() {
     LayerManagerLogging__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_LayerManagerLogging, jsize_LayerManagerLogging);
     LayerManagerLogging__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -126,6 +140,9 @@ def LayerManagerLogging__new_0() {
 }
 def LayerManagerLogging__s_getInstance_0() {
     LayerManagerLogging__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return LayerManagerLogging__sget_instance();
     0ll;
 }
@@ -284,6 +301,7 @@ def LayerManagerLogging__m_clear_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_76_97_121_101_114_77_97_110_97_103_101_114_76_111_103_103_105_110_103"] = [76, 97, 121, 101, 114, 77, 97, 110, 97, 103, 101, 114, 76, 111, 103, 103, 105, 110, 103];
 jlsc["jls_97_112_112_101_110_100"] = [97, 112, 112, 101, 110, 100];
 jlsc["jls_32_97_112_112_101_110_100_58_32"] = [32, 97, 112, 112, 101, 110, 100, 58, 32];
 jlsc["jls_32_97_116_58_32"] = [32, 97, 116, 58, 32];

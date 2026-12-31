@@ -34,9 +34,20 @@ def MIDPUtil__sset_instance(v) {
 }
 def MIDPUtil__clinit() {
     if ((MIDPUtil__sinit != 0ll)) {
+        if ((MIDPUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_77_73_68_80_85_116_105_108")));
+        }
         return 0ll;
     }
     MIDPUtil__sinit = 1ll;
+    MIDPUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        MIDPUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def MIDPUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def MIDPUtil__init_0(this_v) {
 }
 def MIDPUtil__new_0() {
     MIDPUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_MIDPUtil, jsize_MIDPUtil);
     MIDPUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -68,6 +82,9 @@ def MIDPUtil__new_0() {
 }
 def MIDPUtil__s_getInstance_0() {
     MIDPUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return MIDPUtil__sget_instance();
     0ll;
 }
@@ -101,4 +118,6 @@ def MIDPUtil__m_appendItem_2__pOO(this_v, p_form, p_item) {
         return jm_appendItem_1(l_form, l_item);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_77_73_68_80_85_116_105_108"] = [77, 73, 68, 80, 85, 116, 105, 108];
 

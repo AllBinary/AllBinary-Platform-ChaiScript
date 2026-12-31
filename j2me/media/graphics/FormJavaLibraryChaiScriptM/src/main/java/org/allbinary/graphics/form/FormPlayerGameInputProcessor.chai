@@ -19,9 +19,20 @@
 global FormPlayerGameInputProcessor__sinit = 0ll;
 def FormPlayerGameInputProcessor__clinit() {
     if ((FormPlayerGameInputProcessor__sinit != 0ll)) {
+        if ((FormPlayerGameInputProcessor__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_70_111_114_109_80_108_97_121_101_114_71_97_109_101_73_110_112_117_116_80_114_111_99_101_115_115_111_114")));
+        }
         return 0ll;
     }
     FormPlayerGameInputProcessor__sinit = 1ll;
+    FormPlayerGameInputProcessor__clinitBody();
+    if ((jexc != 0ll)) {
+        FormPlayerGameInputProcessor__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def FormPlayerGameInputProcessor__clinitBody() {
     Processor__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -43,6 +54,9 @@ def FormPlayerGameInputProcessor__init_1(this_v, p_playerGameInputCompositeInter
 }
 def FormPlayerGameInputProcessor__new_1(p_playerGameInputCompositeInterface) {
     FormPlayerGameInputProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_FormPlayerGameInputProcessor, jsize_FormPlayerGameInputProcessor);
     FormPlayerGameInputProcessor__init_1(this_v, p_playerGameInputCompositeInterface);
     if ((jexc != 0ll)) {
@@ -57,4 +71,6 @@ def FormPlayerGameInputProcessor__m_process_0(this_v) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_70_111_114_109_80_108_97_121_101_114_71_97_109_101_73_110_112_117_116_80_114_111_99_101_115_115_111_114"] = [70, 111, 114, 109, 80, 108, 97, 121, 101, 114, 71, 97, 109, 101, 73, 110, 112, 117, 116, 80, 114, 111, 99, 101, 115, 115, 111, 114];
 

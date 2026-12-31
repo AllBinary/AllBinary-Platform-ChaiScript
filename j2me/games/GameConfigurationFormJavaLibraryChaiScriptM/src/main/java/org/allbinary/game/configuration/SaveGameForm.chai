@@ -35,9 +35,20 @@ def SaveGameForm__sset_FORM(v) {
 }
 def SaveGameForm__clinit() {
     if ((SaveGameForm__sinit != 0ll)) {
+        if ((SaveGameForm__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_97_118_101_71_97_109_101_70_111_114_109")));
+        }
         return 0ll;
     }
     SaveGameForm__sinit = 1ll;
+    SaveGameForm__clinitBody();
+    if ((jexc != 0ll)) {
+        SaveGameForm__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def SaveGameForm__clinitBody() {
     CommandForm__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -57,6 +68,9 @@ def SaveGameForm__initFields(this_v) {
 }
 def SaveGameForm__s_createForm_4__pOSOO(p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor) {
     SaveGameForm__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_commandListener = p_commandListener;
     var l_title = p_title;
     var l_backgrounBasicColor = p_backgrounBasicColor;
@@ -70,6 +84,9 @@ def SaveGameForm__s_createForm_4__pOSOO(p_commandListener, p_title, p_backgrounB
 }
 def SaveGameForm__s_getInstance_0() {
     SaveGameForm__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return SaveGameForm__sget_FORM();
     0ll;
 }
@@ -103,6 +120,9 @@ def SaveGameForm__init_4(this_v, p_commandListener, p_title, p_backgrounBasicCol
 }
 def SaveGameForm__new_4(p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor) {
     SaveGameForm__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_SaveGameForm, jsize_SaveGameForm);
     SaveGameForm__init_4(this_v, p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor);
     if ((jexc != 0ll)) {
@@ -135,5 +155,6 @@ def SaveGameForm__m_initCommands_1__pO(this_v, p_cmdListener) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_83_97_118_101_71_97_109_101_70_111_114_109"] = [83, 97, 118, 101, 71, 97, 109, 101, 70, 111, 114, 109];
 jlsc["jls_78_97_109_101_58_32"] = [78, 97, 109, 101, 58, 32];
 

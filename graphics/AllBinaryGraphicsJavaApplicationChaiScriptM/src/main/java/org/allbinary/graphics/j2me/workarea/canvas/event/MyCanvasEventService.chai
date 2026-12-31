@@ -162,9 +162,20 @@ def MyCanvasEventService__sset_CENTER(v) {
 }
 def MyCanvasEventService__clinit() {
     if ((MyCanvasEventService__sinit != 0ll)) {
+        if ((MyCanvasEventService__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_77_121_67_97_110_118_97_115_69_118_101_110_116_83_101_114_118_105_99_101")));
+        }
         return 0ll;
     }
     MyCanvasEventService__sinit = 1ll;
+    MyCanvasEventService__clinitBody();
+    if ((jexc != 0ll)) {
+        MyCanvasEventService__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def MyCanvasEventService__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -220,6 +231,9 @@ def MyCanvasEventService__init_0(this_v) {
 }
 def MyCanvasEventService__new_0() {
     MyCanvasEventService__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_MyCanvasEventService, jsize_MyCanvasEventService);
     MyCanvasEventService__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -229,6 +243,9 @@ def MyCanvasEventService__new_0() {
 }
 def MyCanvasEventService__s_addListener_1__pO(p_listener) {
     MyCanvasEventService__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_listener = p_listener;
         if (true) {
             jm_add_2__hOO(MyCanvasEventService__sget_listenerList(), jr_classNameOf(l_listener), l_listener);
@@ -240,6 +257,9 @@ def MyCanvasEventService__s_addListener_1__pO(p_listener) {
 }
 def MyCanvasEventService__s_removeListener_1__pO(p_listener) {
     MyCanvasEventService__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_listener = p_listener;
         if (true) {
             jm_remove_2__hOO(MyCanvasEventService__sget_listenerList(), jr_classNameOf(l_listener), l_listener);
@@ -251,6 +271,9 @@ def MyCanvasEventService__s_removeListener_1__pO(p_listener) {
 }
 def MyCanvasEventService__s_fire_1__pO(p_evt) {
     MyCanvasEventService__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_evt = p_evt;
         if (true) {
             var l_listeners = jm_getListenerList_0(MyCanvasEventService__uget_listenerList(0ll));
@@ -331,6 +354,7 @@ def MyCanvasEventService__s_fire_1__pO(p_evt) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_77_121_67_97_110_118_97_115_69_118_101_110_116_83_101_114_118_105_99_101"] = [77, 121, 67, 97, 110, 118, 97, 115, 69, 118, 101, 110, 116, 83, 101, 114, 118, 105, 99, 101];
 jlsc["jls_100_101_108_101_116_101"] = [100, 101, 108, 101, 116, 101];
 jlsc["jls_100_117_112_108_105_99_97_116_101"] = [100, 117, 112, 108, 105, 99, 97, 116, 101];
 jlsc["jls_115_101_108_101_99_116"] = [115, 101, 108, 101, 99, 116];

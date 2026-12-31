@@ -35,9 +35,20 @@ def NotificationUtil__sset_SINGLETON(v) {
 }
 def NotificationUtil__clinit() {
     if ((NotificationUtil__sinit != 0ll)) {
+        if ((NotificationUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_78_111_116_105_102_105_99_97_116_105_111_110_85_116_105_108")));
+        }
         return 0ll;
     }
     NotificationUtil__sinit = 1ll;
+    NotificationUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        NotificationUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def NotificationUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -61,6 +72,9 @@ def NotificationUtil__initFields(this_v) {
 }
 def NotificationUtil__s_getInstance_0() {
     NotificationUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return NotificationUtil__sget_SINGLETON();
     0ll;
 }
@@ -89,6 +103,9 @@ def NotificationUtil__init_0(this_v) {
 }
 def NotificationUtil__new_0() {
     NotificationUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_NotificationUtil, jsize_NotificationUtil);
     NotificationUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -138,4 +155,6 @@ def NotificationUtil__m_notify_3__pOSS(this_v, p_command, p_resource, p_message)
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_78_111_116_105_102_105_99_97_116_105_111_110_85_116_105_108"] = [78, 111, 116, 105, 102, 105, 99, 97, 116, 105, 111, 110, 85, 116, 105, 108];
 

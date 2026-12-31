@@ -35,9 +35,20 @@ def ProfilingRefreshHelper__sset_instance(v) {
 }
 def ProfilingRefreshHelper__clinit() {
     if ((ProfilingRefreshHelper__sinit != 0ll)) {
+        if ((ProfilingRefreshHelper__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_114_111_102_105_108_105_110_103_82_101_102_114_101_115_104_72_101_108_112_101_114")));
+        }
         return 0ll;
     }
     ProfilingRefreshHelper__sinit = 1ll;
+    ProfilingRefreshHelper__clinitBody();
+    if ((jexc != 0ll)) {
+        ProfilingRefreshHelper__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ProfilingRefreshHelper__clinitBody() {
     AndroidGameStatistics__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -57,6 +68,9 @@ def ProfilingRefreshHelper__initFields(this_v) {
 }
 def ProfilingRefreshHelper__s_getInstance_0() {
     ProfilingRefreshHelper__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return ProfilingRefreshHelper__sget_instance();
     0ll;
 }
@@ -70,6 +84,9 @@ def ProfilingRefreshHelper__init_0(this_v) {
 }
 def ProfilingRefreshHelper__new_0() {
     ProfilingRefreshHelper__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ProfilingRefreshHelper, jsize_ProfilingRefreshHelper);
     ProfilingRefreshHelper__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -120,6 +137,7 @@ def ProfilingRefreshHelper__m_toString_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_80_114_111_102_105_108_105_110_103_82_101_102_114_101_115_104_72_101_108_112_101_114"] = [80, 114, 111, 102, 105, 108, 105, 110, 103, 82, 101, 102, 114, 101, 115, 104, 72, 101, 108, 112, 101, 114];
 jlsc["jls_32_87_111_114_115_116_58_32"] = [32, 87, 111, 114, 115, 116, 58, 32];
 jlsc["jls_32_66_101_115_116_58_32"] = [32, 66, 101, 115, 116, 58, 32];
 

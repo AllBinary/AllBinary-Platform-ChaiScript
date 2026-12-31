@@ -18,9 +18,20 @@
 global DynamicInitDb__sinit = 0ll;
 def DynamicInitDb__clinit() {
     if ((DynamicInitDb__sinit != 0ll)) {
+        if ((DynamicInitDb__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_68_121_110_97_109_105_99_73_110_105_116_68_98")));
+        }
         return 0ll;
     }
     DynamicInitDb__sinit = 1ll;
+    DynamicInitDb__clinitBody();
+    if ((jexc != 0ll)) {
+        DynamicInitDb__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def DynamicInitDb__clinitBody() {
     InitDb__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -45,6 +56,9 @@ def DynamicInitDb__init_1(this_v, p_abeClientInformation) {
 }
 def DynamicInitDb__new_1(p_abeClientInformation) {
     DynamicInitDb__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_DynamicInitDb, jsize_DynamicInitDb);
     DynamicInitDb__init_1(this_v, p_abeClientInformation);
     if ((jexc != 0ll)) {
@@ -68,6 +82,9 @@ def DynamicInitDb__init_2(this_v, p_abeClientInformation, p_databaseConnectionIn
 }
 def DynamicInitDb__new_2(p_abeClientInformation, p_databaseConnectionInfoInterface) {
     DynamicInitDb__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_DynamicInitDb, jsize_DynamicInitDb);
     DynamicInitDb__init_2(this_v, p_abeClientInformation, p_databaseConnectionInfoInterface);
     if ((jexc != 0ll)) {
@@ -75,4 +92,6 @@ def DynamicInitDb__new_2(p_abeClientInformation, p_databaseConnectionInfoInterfa
     }
     this_v;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_68_121_110_97_109_105_99_73_110_105_116_68_98"] = [68, 121, 110, 97, 109, 105, 99, 73, 110, 105, 116, 68, 98];
 

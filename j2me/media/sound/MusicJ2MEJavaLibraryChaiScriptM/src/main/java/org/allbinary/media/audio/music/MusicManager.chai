@@ -5,9 +5,20 @@
 global MusicManager__sinit = 0ll;
 def MusicManager__clinit() {
     if ((MusicManager__sinit != 0ll)) {
+        if ((MusicManager__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_77_117_115_105_99_77_97_110_97_103_101_114")));
+        }
         return 0ll;
     }
     MusicManager__sinit = 1ll;
+    MusicManager__clinitBody();
+    if ((jexc != 0ll)) {
+        MusicManager__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def MusicManager__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -102,6 +113,9 @@ def MusicManager__init_2(this_v, p_musicServiceClass, p_songList) {
 }
 def MusicManager__new_2(p_musicServiceClass, p_songList) {
     MusicManager__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_MusicManager, jsize_MusicManager);
     MusicManager__init_2(this_v, p_musicServiceClass, p_songList);
     if ((jexc != 0ll)) {
@@ -183,6 +197,10 @@ def MusicManager__m_process_0(this_v) {
                     break;
                 }
                 jsetf_delay(MusicManager__uget_timeDelayHelper(this_v), ji(l_duration));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+                jm_setStartTime_1__hL(MusicManager__uget_timeDelayHelper(this_v), jgetf_startTime(MusicManager__uget_gameTickTimeDelayHelper(this_v)));
                 if ((jexc != 0ll)) {
                     break;
                 }
@@ -382,9 +400,20 @@ def MusicManager__m_stop_0(this_v) {
 global MusicManagerPlayerListener__sinit = 0ll;
 def MusicManagerPlayerListener__clinit() {
     if ((MusicManagerPlayerListener__sinit != 0ll)) {
+        if ((MusicManagerPlayerListener__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_77_117_115_105_99_77_97_110_97_103_101_114_80_108_97_121_101_114_76_105_115_116_101_110_101_114")));
+        }
         return 0ll;
     }
     MusicManagerPlayerListener__sinit = 1ll;
+    MusicManagerPlayerListener__clinitBody();
+    if ((jexc != 0ll)) {
+        MusicManagerPlayerListener__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def MusicManagerPlayerListener__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -407,6 +436,9 @@ def MusicManagerPlayerListener__init_2(this_v, p_jouter, p_musicManager) {
 }
 def MusicManagerPlayerListener__new_2(p_jouter, p_musicManager) {
     MusicManagerPlayerListener__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_MusicManagerPlayerListener, jsize_MusicManagerPlayerListener);
     MusicManagerPlayerListener__init_2(this_v, p_jouter, p_musicManager);
     if ((jexc != 0ll)) {
@@ -433,6 +465,7 @@ def MusicManagerPlayerListener__m_playerUpdate_3__pOSO(this_v, p_player, p_event
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_77_117_115_105_99_77_97_110_97_103_101_114"] = [77, 117, 115, 105, 99, 77, 97, 110, 97, 103, 101, 114];
 jlsc["jls_80_108_97_121_32"] = [80, 108, 97, 121, 32];
 jlsc["jls_32_102_111_114_58_32"] = [32, 102, 111, 114, 58, 32];
 jlsc["jls_32_83_111_110_103_58_32"] = [32, 83, 111, 110, 103, 58, 32];
@@ -442,4 +475,5 @@ jlsc["jls_87_97_105_116_105_110_103_32_102_111_114_32_109_101_100_105_97_32_116_
 jlsc["jls_65_108_114_101_97_100_121_32_80_108_97_121_105_110_103_58_32"] = [65, 108, 114, 101, 97, 100, 121, 32, 80, 108, 97, 121, 105, 110, 103, 58, 32];
 jlsc["jls_76_97_115_116_32_83_111_110_103_32_97_108_114_101_97_100_121_32_101_110_100_101_100_58_32"] = [76, 97, 115, 116, 32, 83, 111, 110, 103, 32, 97, 108, 114, 101, 97, 100, 121, 32, 101, 110, 100, 101, 100, 58, 32];
 jlsc["jls_78_111_32_68_117_114_97_116_105_111_110_32_102_111_114_58_32"] = [78, 111, 32, 68, 117, 114, 97, 116, 105, 111, 110, 32, 102, 111, 114, 58, 32];
+jlsc["jls_77_117_115_105_99_77_97_110_97_103_101_114_80_108_97_121_101_114_76_105_115_116_101_110_101_114"] = [77, 117, 115, 105, 99, 77, 97, 110, 97, 103, 101, 114, 80, 108, 97, 121, 101, 114, 76, 105, 115, 116, 101, 110, 101, 114];
 

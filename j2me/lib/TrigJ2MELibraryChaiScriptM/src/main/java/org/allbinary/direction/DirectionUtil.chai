@@ -35,9 +35,20 @@ def DirectionUtil__sset_instance(v) {
 }
 def DirectionUtil__clinit() {
     if ((DirectionUtil__sinit != 0ll)) {
+        if ((DirectionUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_68_105_114_101_99_116_105_111_110_85_116_105_108")));
+        }
         return 0ll;
     }
     DirectionUtil__sinit = 1ll;
+    DirectionUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        DirectionUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def DirectionUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -61,6 +72,9 @@ def DirectionUtil__initFields(this_v) {
 }
 def DirectionUtil__s_getInstance_0() {
     DirectionUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return DirectionUtil__sget_instance();
     0ll;
 }
@@ -114,6 +128,9 @@ def DirectionUtil__init_0(this_v) {
 }
 def DirectionUtil__new_0() {
     DirectionUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_DirectionUtil, jsize_DirectionUtil);
     DirectionUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -131,4 +148,6 @@ def DirectionUtil__m_getFrameAngle_1__pO(this_v, p_direction) {
         return jr_aget(DirectionUtil__uget_directionArray(this_v), jm_getValue_0(l_direction));
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_68_105_114_101_99_116_105_111_110_85_116_105_108"] = [68, 105, 114, 101, 99, 116, 105, 111, 110, 85, 116, 105, 108];
 

@@ -19,9 +19,20 @@
 global NonPlayerTopViewCharacterBehavior__sinit = 0ll;
 def NonPlayerTopViewCharacterBehavior__clinit() {
     if ((NonPlayerTopViewCharacterBehavior__sinit != 0ll)) {
+        if ((NonPlayerTopViewCharacterBehavior__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_78_111_110_80_108_97_121_101_114_84_111_112_86_105_101_119_67_104_97_114_97_99_116_101_114_66_101_104_97_118_105_111_114")));
+        }
         return 0ll;
     }
     NonPlayerTopViewCharacterBehavior__sinit = 1ll;
+    NonPlayerTopViewCharacterBehavior__clinitBody();
+    if ((jexc != 0ll)) {
+        NonPlayerTopViewCharacterBehavior__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def NonPlayerTopViewCharacterBehavior__clinitBody() {
     TopViewCharacterBehavior__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -48,6 +59,9 @@ def NonPlayerTopViewCharacterBehavior__init_0(this_v) {
 }
 def NonPlayerTopViewCharacterBehavior__new_0() {
     NonPlayerTopViewCharacterBehavior__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_NonPlayerTopViewCharacterBehavior, jsize_NonPlayerTopViewCharacterBehavior);
     NonPlayerTopViewCharacterBehavior__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -125,4 +139,6 @@ def NonPlayerTopViewCharacterBehavior__m_terrainMove_4__pOAII(this_v, p_layer, p
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_78_111_110_80_108_97_121_101_114_84_111_112_86_105_101_119_67_104_97_114_97_99_116_101_114_66_101_104_97_118_105_111_114"] = [78, 111, 110, 80, 108, 97, 121, 101, 114, 84, 111, 112, 86, 105, 101, 119, 67, 104, 97, 114, 97, 99, 116, 101, 114, 66, 101, 104, 97, 118, 105, 111, 114];
 

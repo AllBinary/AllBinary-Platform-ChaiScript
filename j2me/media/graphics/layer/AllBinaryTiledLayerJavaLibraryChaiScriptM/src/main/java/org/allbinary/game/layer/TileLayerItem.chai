@@ -19,9 +19,20 @@
 global TileLayerItem__sinit = 0ll;
 def TileLayerItem__clinit() {
     if ((TileLayerItem__sinit != 0ll)) {
+        if ((TileLayerItem__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_84_105_108_101_76_97_121_101_114_73_116_101_109")));
+        }
         return 0ll;
     }
     TileLayerItem__sinit = 1ll;
+    TileLayerItem__clinitBody();
+    if ((jexc != 0ll)) {
+        TileLayerItem__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def TileLayerItem__clinitBody() {
     ABCustomItem__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -48,6 +59,9 @@ def TileLayerItem__init_6(this_v, p_label, p_tiledLayer, p_layout, p_altText, p_
 }
 def TileLayerItem__new_6(p_label, p_tiledLayer, p_layout, p_altText, p_backgroundBasicColor, p_foregroundBasicColor) {
     TileLayerItem__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_TileLayerItem, jsize_TileLayerItem);
     TileLayerItem__init_6(this_v, p_label, p_tiledLayer, p_layout, p_altText, p_backgroundBasicColor, p_foregroundBasicColor);
     if ((jexc != 0ll)) {
@@ -109,4 +123,6 @@ def TileLayerItem__m_getLabel_0(this_v) {
         return ABCustomItem__m_getLabel_0(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_84_105_108_101_76_97_121_101_114_73_116_101_109"] = [84, 105, 108, 101, 76, 97, 121, 101, 114, 73, 116, 101, 109];
 

@@ -35,9 +35,20 @@ def ShaderUpdater__sset_instance(v) {
 }
 def ShaderUpdater__clinit() {
     if ((ShaderUpdater__sinit != 0ll)) {
+        if ((ShaderUpdater__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_104_97_100_101_114_85_112_100_97_116_101_114")));
+        }
         return 0ll;
     }
     ShaderUpdater__sinit = 1ll;
+    ShaderUpdater__clinitBody();
+    if ((jexc != 0ll)) {
+        ShaderUpdater__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ShaderUpdater__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -68,6 +79,9 @@ def ShaderUpdater__init_0(this_v) {
 }
 def ShaderUpdater__new_0() {
     ShaderUpdater__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ShaderUpdater, jsize_ShaderUpdater);
     ShaderUpdater__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -77,6 +91,9 @@ def ShaderUpdater__new_0() {
 }
 def ShaderUpdater__s_getInstance_0() {
     ShaderUpdater__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return ShaderUpdater__sget_instance();
     0ll;
 }
@@ -85,4 +102,6 @@ def ShaderUpdater__m_onSurfaceCreated_2__pOO(this_v, p_gl, p_eglConfig) {
     var l_eglConfig = p_eglConfig;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_83_104_97_100_101_114_85_112_100_97_116_101_114"] = [83, 104, 97, 100, 101, 114, 85, 112, 100, 97, 116, 101, 114];
 

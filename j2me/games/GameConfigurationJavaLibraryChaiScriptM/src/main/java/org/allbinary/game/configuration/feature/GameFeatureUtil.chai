@@ -35,9 +35,20 @@ def GameFeatureUtil__sset_instance(v) {
 }
 def GameFeatureUtil__clinit() {
     if ((GameFeatureUtil__sinit != 0ll)) {
+        if ((GameFeatureUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_71_97_109_101_70_101_97_116_117_114_101_85_116_105_108")));
+        }
         return 0ll;
     }
     GameFeatureUtil__sinit = 1ll;
+    GameFeatureUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        GameFeatureUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def GameFeatureUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -80,6 +91,9 @@ def GameFeatureUtil__init_0(this_v) {
 }
 def GameFeatureUtil__new_0() {
     GameFeatureUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_GameFeatureUtil, jsize_GameFeatureUtil);
     GameFeatureUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -89,6 +103,9 @@ def GameFeatureUtil__new_0() {
 }
 def GameFeatureUtil__s_getInstance_0() {
     GameFeatureUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return GameFeatureUtil__sget_instance();
     0ll;
 }
@@ -514,6 +531,7 @@ def GameFeatureUtil__m_updateExclusiveList_2__pOO(this_v, p_gameFeature, p_list)
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_71_97_109_101_70_101_97_116_117_114_101_85_116_105_108"] = [71, 97, 109, 101, 70, 101, 97, 116, 117, 114, 101, 85, 116, 105, 108];
 jlsc["jls_111_110_71_97_109_101_70_101_97_116_117_114_101_67_104_97_110_103_101"] = [111, 110, 71, 97, 109, 101, 70, 101, 97, 116, 117, 114, 101, 67, 104, 97, 110, 103, 101];
 jlsc["jls_71_97_109_101_32_70_101_97_116_117_114_101_32_67_104_97_110_103_101_100_58_32"] = [71, 97, 109, 101, 32, 70, 101, 97, 116, 117, 114, 101, 32, 67, 104, 97, 110, 103, 101, 100, 58, 32];
 jlsc["jls_115_101_116_68_101_102_97_117_108_116"] = [115, 101, 116, 68, 101, 102, 97, 117, 108, 116];

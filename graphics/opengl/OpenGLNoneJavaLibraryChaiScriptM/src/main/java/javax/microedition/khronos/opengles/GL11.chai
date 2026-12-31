@@ -2000,9 +2000,20 @@ def GL11__sset_GL_WRITE_ONLY(v) {
 }
 def GL11__clinit() {
     if ((GL11__sinit != 0ll)) {
+        if ((GL11__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_71_76_49_49")));
+        }
         return 0ll;
     }
     GL11__sinit = 1ll;
+    GL11__clinitBody();
+    if ((jexc != 0ll)) {
+        GL11__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def GL11__clinitBody() {
     GL11__sv_GL_ACTIVE_TEXTURE = 34016ll;
     GL11__sv_GL_ADD_SIGNED = 34164ll;
     GL11__sv_GL_ALPHA_SCALE = 3356ll;
@@ -2127,4 +2138,6 @@ def GL11__clinit() {
     GL11__sv_GL_WRITE_ONLY = 35001ll;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_71_76_49_49"] = [71, 76, 49, 49];
 

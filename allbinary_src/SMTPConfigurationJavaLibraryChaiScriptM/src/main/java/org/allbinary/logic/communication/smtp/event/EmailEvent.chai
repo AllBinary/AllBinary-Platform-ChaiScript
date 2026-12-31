@@ -19,9 +19,20 @@
 global EmailEvent__sinit = 0ll;
 def EmailEvent__clinit() {
     if ((EmailEvent__sinit != 0ll)) {
+        if ((EmailEvent__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_69_109_97_105_108_69_118_101_110_116")));
+        }
         return 0ll;
     }
     EmailEvent__sinit = 1ll;
+    EmailEvent__clinitBody();
+    if ((jexc != 0ll)) {
+        EmailEvent__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def EmailEvent__clinitBody() {
     EventObject__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -47,6 +58,9 @@ def EmailEvent__init_4(this_v, p_emailEventHandler, p_userEmailEventNameData, p_
 }
 def EmailEvent__new_4(p_emailEventHandler, p_userEmailEventNameData, p_emailInfo, p_attempts) {
     EmailEvent__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_EmailEvent, jsize_EmailEvent);
     EmailEvent__init_4(this_v, p_emailEventHandler, p_userEmailEventNameData, p_emailInfo, p_attempts);
     if ((jexc != 0ll)) {
@@ -100,6 +114,7 @@ def EmailEvent__m_toString_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_69_109_97_105_108_69_118_101_110_116"] = [69, 109, 97, 105, 108, 69, 118, 101, 110, 116];
 jlsc["jls_69_109_97_105_108_69_118_101_110_116_32_76_111_103_58_32_10"] = [69, 109, 97, 105, 108, 69, 118, 101, 110, 116, 32, 76, 111, 103, 58, 32, 10];
 jlsc["jls_69_118_101_110_116_32_78_97_109_101_58_32"] = [69, 118, 101, 110, 116, 32, 78, 97, 109, 101, 58, 32];
 jlsc["jls_10_78_117_109_98_101_114_32_111_102_32_65_116_116_101_109_112_116_115_58_32"] = [10, 78, 117, 109, 98, 101, 114, 32, 111, 102, 32, 65, 116, 116, 101, 109, 112, 116, 115, 58, 32];

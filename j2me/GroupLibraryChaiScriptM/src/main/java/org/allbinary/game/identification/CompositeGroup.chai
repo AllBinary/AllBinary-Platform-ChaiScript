@@ -19,9 +19,20 @@
 global CompositeGroup__sinit = 0ll;
 def CompositeGroup__clinit() {
     if ((CompositeGroup__sinit != 0ll)) {
+        if ((CompositeGroup__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_111_109_112_111_115_105_116_101_71_114_111_117_112")));
+        }
         return 0ll;
     }
     CompositeGroup__sinit = 1ll;
+    CompositeGroup__clinitBody();
+    if ((jexc != 0ll)) {
+        CompositeGroup__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def CompositeGroup__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -51,6 +62,9 @@ def CompositeGroup__init_1(this_v, p_groupInterface) {
 }
 def CompositeGroup__new_1(p_groupInterface) {
     CompositeGroup__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_CompositeGroup, jsize_CompositeGroup);
     CompositeGroup__init_1(this_v, p_groupInterface);
     if ((jexc != 0ll)) {
@@ -120,4 +134,6 @@ def CompositeGroup__m_getGroup_0(this_v) {
         return CompositeGroup__uget_groupInterface(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_67_111_109_112_111_115_105_116_101_71_114_111_117_112"] = [67, 111, 109, 112, 111, 115, 105, 116, 101, 71, 114, 111, 117, 112];
 

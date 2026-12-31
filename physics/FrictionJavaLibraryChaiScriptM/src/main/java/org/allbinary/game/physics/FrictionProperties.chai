@@ -18,9 +18,20 @@
 global FrictionProperties__sinit = 0ll;
 def FrictionProperties__clinit() {
     if ((FrictionProperties__sinit != 0ll)) {
+        if ((FrictionProperties__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_70_114_105_99_116_105_111_110_80_114_111_112_101_114_116_105_101_115")));
+        }
         return 0ll;
     }
     FrictionProperties__sinit = 1ll;
+    FrictionProperties__clinitBody();
+    if ((jexc != 0ll)) {
+        FrictionProperties__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def FrictionProperties__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -40,6 +51,9 @@ def FrictionProperties__init_0(this_v) {
 }
 def FrictionProperties__new_0() {
     FrictionProperties__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_FrictionProperties, jsize_FrictionProperties);
     FrictionProperties__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -56,4 +70,6 @@ def FrictionProperties__m_friction_2__pOI(this_v, p_velocityProperties, p_nomina
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_70_114_105_99_116_105_111_110_80_114_111_112_101_114_116_105_101_115"] = [70, 114, 105, 99, 116, 105, 111, 110, 80, 114, 111, 112, 101, 114, 116, 105, 101, 115];
 

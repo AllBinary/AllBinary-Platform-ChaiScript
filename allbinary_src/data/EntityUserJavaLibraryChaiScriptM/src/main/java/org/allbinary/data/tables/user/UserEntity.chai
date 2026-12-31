@@ -19,9 +19,20 @@
 global UserEntity__sinit = 0ll;
 def UserEntity__clinit() {
     if ((UserEntity__sinit != 0ll)) {
+        if ((UserEntity__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_85_115_101_114_69_110_116_105_116_121")));
+        }
         return 0ll;
     }
     UserEntity__sinit = 1ll;
+    UserEntity__clinitBody();
+    if ((jexc != 0ll)) {
+        UserEntity__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def UserEntity__clinitBody() {
     AbSqlBean__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -81,6 +92,9 @@ def UserEntity__init_0(this_v) {
 }
 def UserEntity__new_0() {
     UserEntity__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_UserEntity, jsize_UserEntity);
     UserEntity__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -513,6 +527,7 @@ def UserEntity__m_dropTable_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_85_115_101_114_69_110_116_105_116_121"] = [85, 115, 101, 114, 69, 110, 116, 105, 116, 121];
 jlsc["jls_117_115_101_114"] = [117, 115, 101, 114];
 jlsc["jls_67_111_109_109_97_110_100_32_83_117_99_99_101_115_115_32_102_111_114_32_117_115_101_114_58_32"] = [67, 111, 109, 109, 97, 110, 100, 32, 83, 117, 99, 99, 101, 115, 115, 32, 102, 111, 114, 32, 117, 115, 101, 114, 58, 32];
 jlsc["jls_32_80_97_115_115_119_111_114_100_58_32"] = [32, 80, 97, 115, 115, 119, 111, 114, 100, 58, 32];

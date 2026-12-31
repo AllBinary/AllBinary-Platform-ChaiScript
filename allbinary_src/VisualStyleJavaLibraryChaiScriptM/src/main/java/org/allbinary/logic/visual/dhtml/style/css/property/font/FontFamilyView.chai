@@ -18,9 +18,20 @@
 global FontFamilyView__sinit = 0ll;
 def FontFamilyView__clinit() {
     if ((FontFamilyView__sinit != 0ll)) {
+        if ((FontFamilyView__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_70_111_110_116_70_97_109_105_108_121_86_105_101_119")));
+        }
         return 0ll;
     }
     FontFamilyView__sinit = 1ll;
+    FontFamilyView__clinitBody();
+    if ((jexc != 0ll)) {
+        FontFamilyView__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def FontFamilyView__clinitBody() {
     CssPropertyView__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -40,6 +51,9 @@ def FontFamilyView__init_0(this_v) {
 }
 def FontFamilyView__new_0() {
     FontFamilyView__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_FontFamilyView, jsize_FontFamilyView);
     FontFamilyView__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -58,6 +72,9 @@ def FontFamilyView__init_1(this_v, p_node) {
 }
 def FontFamilyView__new_1(p_node) {
     FontFamilyView__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_FontFamilyView, jsize_FontFamilyView);
     FontFamilyView__init_1(this_v, p_node);
     if ((jexc != 0ll)) {
@@ -65,4 +82,6 @@ def FontFamilyView__new_1(p_node) {
     }
     this_v;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_70_111_110_116_70_97_109_105_108_121_86_105_101_119"] = [70, 111, 110, 116, 70, 97, 109, 105, 108, 121, 86, 105, 101, 119];
 

@@ -18,9 +18,20 @@
 global ScreenEmptyListener__sinit = 0ll;
 def ScreenEmptyListener__clinit() {
     if ((ScreenEmptyListener__sinit != 0ll)) {
+        if ((ScreenEmptyListener__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_99_114_101_101_110_69_109_112_116_121_76_105_115_116_101_110_101_114")));
+        }
         return 0ll;
     }
     ScreenEmptyListener__sinit = 1ll;
+    ScreenEmptyListener__clinitBody();
+    if ((jexc != 0ll)) {
+        ScreenEmptyListener__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ScreenEmptyListener__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -39,6 +50,9 @@ def ScreenEmptyListener__init_0(this_v) {
 }
 def ScreenEmptyListener__new_0() {
     ScreenEmptyListener__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ScreenEmptyListener, jsize_ScreenEmptyListener);
     ScreenEmptyListener__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -53,4 +67,6 @@ def ScreenEmptyListener__m_onFullScreen_1__pZ(this_v, p_isFullScreen) {
 def ScreenEmptyListener__m_onFullScreenDisplay_0(this_v) {
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_83_99_114_101_101_110_69_109_112_116_121_76_105_115_116_101_110_101_114"] = [83, 99, 114, 101, 101, 110, 69, 109, 112, 116, 121, 76, 105, 115, 116, 101, 110, 101, 114];
 

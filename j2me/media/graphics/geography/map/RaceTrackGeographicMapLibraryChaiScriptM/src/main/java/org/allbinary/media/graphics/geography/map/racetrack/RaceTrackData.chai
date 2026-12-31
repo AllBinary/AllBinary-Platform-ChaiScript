@@ -19,9 +19,20 @@
 global RaceTrackData__sinit = 0ll;
 def RaceTrackData__clinit() {
     if ((RaceTrackData__sinit != 0ll)) {
+        if ((RaceTrackData__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_82_97_99_101_84_114_97_99_107_68_97_116_97")));
+        }
         return 0ll;
     }
     RaceTrackData__sinit = 1ll;
+    RaceTrackData__clinitBody();
+    if ((jexc != 0ll)) {
+        RaceTrackData__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def RaceTrackData__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -95,6 +106,9 @@ def RaceTrackData__init_7(this_v, p_id, p_cellWidth, p_cellHeight, p_miniCellWid
 }
 def RaceTrackData__new_7(p_id, p_cellWidth, p_cellHeight, p_miniCellWidth, p_miniCellHeight, p_cellTypeIdToGeographicMapCellTypeArray, p_mapArray) {
     RaceTrackData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_RaceTrackData, jsize_RaceTrackData);
     RaceTrackData__init_7(this_v, p_id, p_cellWidth, p_cellHeight, p_miniCellWidth, p_miniCellHeight, p_cellTypeIdToGeographicMapCellTypeArray, p_mapArray);
     if ((jexc != 0ll)) {
@@ -192,4 +206,6 @@ def RaceTrackData__m_getId_0(this_v) {
         return RaceTrackData__uget_id(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_82_97_99_101_84_114_97_99_107_68_97_116_97"] = [82, 97, 99, 101, 84, 114, 97, 99, 107, 68, 97, 116, 97];
 

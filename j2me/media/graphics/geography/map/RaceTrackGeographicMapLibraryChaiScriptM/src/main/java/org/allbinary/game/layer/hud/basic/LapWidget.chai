@@ -19,9 +19,20 @@
 global LapWidget__sinit = 0ll;
 def LapWidget__clinit() {
     if ((LapWidget__sinit != 0ll)) {
+        if ((LapWidget__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_76_97_112_87_105_100_103_101_116")));
+        }
         return 0ll;
     }
     LapWidget__sinit = 1ll;
+    LapWidget__clinitBody();
+    if ((jexc != 0ll)) {
+        LapWidget__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def LapWidget__clinitBody() {
     BasicHud__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -58,6 +69,9 @@ def LapWidget__init_3(this_v, p_location, p_direction, p_basicColor) {
 }
 def LapWidget__new_3(p_location, p_direction, p_basicColor) {
     LapWidget__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_LapWidget, jsize_LapWidget);
     LapWidget__init_3(this_v, p_location, p_direction, p_basicColor);
     if ((jexc != 0ll)) {
@@ -106,6 +120,7 @@ def LapWidget__m_paint_1__pO(this_v, p_graphics) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_76_97_112_87_105_100_103_101_116"] = [76, 97, 112, 87, 105, 100, 103, 101, 116];
 jlsc["jls_76_97_112_32"] = [76, 97, 112, 32];
 jlsc["jls_32_111_102_32"] = [32, 111, 102, 32];
 

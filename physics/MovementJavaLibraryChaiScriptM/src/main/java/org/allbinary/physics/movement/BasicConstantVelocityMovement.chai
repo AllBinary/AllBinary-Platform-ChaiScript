@@ -19,9 +19,20 @@
 global BasicConstantVelocityMovement__sinit = 0ll;
 def BasicConstantVelocityMovement__clinit() {
     if ((BasicConstantVelocityMovement__sinit != 0ll)) {
+        if ((BasicConstantVelocityMovement__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_66_97_115_105_99_67_111_110_115_116_97_110_116_86_101_108_111_99_105_116_121_77_111_118_101_109_101_110_116")));
+        }
         return 0ll;
     }
     BasicConstantVelocityMovement__sinit = 1ll;
+    BasicConstantVelocityMovement__clinitBody();
+    if ((jexc != 0ll)) {
+        BasicConstantVelocityMovement__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def BasicConstantVelocityMovement__clinitBody() {
     Movement__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -56,6 +67,9 @@ def BasicConstantVelocityMovement__init_2(this_v, p_basicDecimal, p_velocityProp
 }
 def BasicConstantVelocityMovement__new_2(p_basicDecimal, p_velocityProperties) {
     BasicConstantVelocityMovement__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_BasicConstantVelocityMovement, jsize_BasicConstantVelocityMovement);
     BasicConstantVelocityMovement__init_2(this_v, p_basicDecimal, p_velocityProperties);
     if ((jexc != 0ll)) {
@@ -142,4 +156,6 @@ def BasicConstantVelocityMovement__m_getSpeedBasicDecimal_0(this_v) {
         return BasicConstantVelocityMovement__uget_speedBasicDecimal(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_66_97_115_105_99_67_111_110_115_116_97_110_116_86_101_108_111_99_105_116_121_77_111_118_101_109_101_110_116"] = [66, 97, 115, 105, 99, 67, 111, 110, 115, 116, 97, 110, 116, 86, 101, 108, 111, 99, 105, 116, 121, 77, 111, 118, 101, 109, 101, 110, 116];
 

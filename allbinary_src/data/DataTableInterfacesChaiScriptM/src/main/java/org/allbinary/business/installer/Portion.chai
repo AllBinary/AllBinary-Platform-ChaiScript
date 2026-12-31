@@ -19,9 +19,20 @@
 global Portion__sinit = 0ll;
 def Portion__clinit() {
     if ((Portion__sinit != 0ll)) {
+        if ((Portion__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_111_114_116_105_111_110")));
+        }
         return 0ll;
     }
     Portion__sinit = 1ll;
+    Portion__clinitBody();
+    if ((jexc != 0ll)) {
+        Portion__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def Portion__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -50,6 +61,9 @@ def Portion__init_1(this_v, p_hashMap) {
 }
 def Portion__new_1(p_hashMap) {
     Portion__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Portion, jsize_Portion);
     Portion__init_1(this_v, p_hashMap);
     if ((jexc != 0ll)) {
@@ -66,6 +80,7 @@ def Portion__m_getTotal_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_80_111_114_116_105_111_110"] = [80, 111, 114, 116, 105, 111, 110];
 jlsc["jls_99_117_114_114_101_110_116"] = [99, 117, 114, 114, 101, 110, 116];
 jlsc["jls_116_111_116_97_108"] = [116, 111, 116, 97, 108];
 

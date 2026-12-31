@@ -34,9 +34,20 @@ def PartInterfaceUtil__sset_SINGLETON(v) {
 }
 def PartInterfaceUtil__clinit() {
     if ((PartInterfaceUtil__sinit != 0ll)) {
+        if ((PartInterfaceUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_97_114_116_73_110_116_101_114_102_97_99_101_85_116_105_108")));
+        }
         return 0ll;
     }
     PartInterfaceUtil__sinit = 1ll;
+    PartInterfaceUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        PartInterfaceUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def PartInterfaceUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def PartInterfaceUtil__init_0(this_v) {
 }
 def PartInterfaceUtil__new_0() {
     PartInterfaceUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_PartInterfaceUtil, jsize_PartInterfaceUtil);
     PartInterfaceUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -68,7 +82,12 @@ def PartInterfaceUtil__new_0() {
 }
 def PartInterfaceUtil__s_getZeroArray_0() {
     PartInterfaceUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return PartInterfaceUtil__sget_SINGLETON();
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_80_97_114_116_73_110_116_101_114_102_97_99_101_85_116_105_108"] = [80, 97, 114, 116, 73, 110, 116, 101, 114, 102, 97, 99, 101, 85, 116, 105, 108];
 

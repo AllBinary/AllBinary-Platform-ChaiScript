@@ -35,9 +35,20 @@ def InputProcessorFactory__sset_instance(v) {
 }
 def InputProcessorFactory__clinit() {
     if ((InputProcessorFactory__sinit != 0ll)) {
+        if ((InputProcessorFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_73_110_112_117_116_80_114_111_99_101_115_115_111_114_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     InputProcessorFactory__sinit = 1ll;
+    InputProcessorFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        InputProcessorFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def InputProcessorFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -64,6 +75,9 @@ def InputProcessorFactory__init_0(this_v) {
 }
 def InputProcessorFactory__new_0() {
     InputProcessorFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_InputProcessorFactory, jsize_InputProcessorFactory);
     InputProcessorFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -73,6 +87,9 @@ def InputProcessorFactory__new_0() {
 }
 def InputProcessorFactory__s_getInstance_0() {
     InputProcessorFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return InputProcessorFactory__sget_instance();
     0ll;
 }
@@ -80,4 +97,6 @@ def InputProcessorFactory__m_getInputProcessor_0(this_v) {
         return InputProcessorFactory__uget_inputProcessor(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_73_110_112_117_116_80_114_111_99_101_115_115_111_114_70_97_99_116_111_114_121"] = [73, 110, 112, 117, 116, 80, 114, 111, 99, 101, 115, 115, 111, 114, 70, 97, 99, 116, 111, 114, 121];
 

@@ -35,9 +35,20 @@ def FileUtil2__sset_instance(v) {
 }
 def FileUtil2__clinit() {
     if ((FileUtil2__sinit != 0ll)) {
+        if ((FileUtil2__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_70_105_108_101_85_116_105_108_50")));
+        }
         return 0ll;
     }
     FileUtil2__sinit = 1ll;
+    FileUtil2__clinitBody();
+    if ((jexc != 0ll)) {
+        FileUtil2__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def FileUtil2__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -65,6 +76,9 @@ def FileUtil2__initFields(this_v) {
 }
 def FileUtil2__s_getInstance_0() {
     FileUtil2__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return FileUtil2__sget_instance();
     0ll;
 }
@@ -78,6 +92,9 @@ def FileUtil2__init_0(this_v) {
 }
 def FileUtil2__new_0() {
     FileUtil2__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_FileUtil2, jsize_FileUtil2);
     FileUtil2__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -111,4 +128,6 @@ def FileUtil2__m_loadFileAsList_3__pOIA(this_v, p_file, p_max, p_byteArray1) {
         return jm_loadFileAsList_3__hOIA(SimpleFileUtil__s_getInstance_0(), l_inputStream, l_max, l_byteArray1);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_70_105_108_101_85_116_105_108_50"] = [70, 105, 108, 101, 85, 116, 105, 108, 50];
 

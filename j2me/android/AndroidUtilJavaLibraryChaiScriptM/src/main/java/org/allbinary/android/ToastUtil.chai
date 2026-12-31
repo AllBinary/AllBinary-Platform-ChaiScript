@@ -21,9 +21,20 @@ def ToastUtil__sset_instance(v) {
 }
 def ToastUtil__clinit() {
     if ((ToastUtil__sinit != 0ll)) {
+        if ((ToastUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_84_111_97_115_116_85_116_105_108")));
+        }
         return 0ll;
     }
     ToastUtil__sinit = 1ll;
+    ToastUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        ToastUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ToastUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -50,6 +61,9 @@ def ToastUtil__init_0(this_v) {
 }
 def ToastUtil__new_0() {
     ToastUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ToastUtil, jsize_ToastUtil);
     ToastUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -59,6 +73,9 @@ def ToastUtil__new_0() {
 }
 def ToastUtil__s_getInstance_0() {
     ToastUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return ToastUtil__sget_instance();
     0ll;
 }
@@ -79,9 +96,20 @@ def ToastUtil__m_makeToast_4__pOOSI(this_v, p_view, p_context, p_message, p_time
 global MakeToast__sinit = 0ll;
 def MakeToast__clinit() {
     if ((MakeToast__sinit != 0ll)) {
+        if ((MakeToast__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_77_97_107_101_84_111_97_115_116")));
+        }
         return 0ll;
     }
     MakeToast__sinit = 1ll;
+    MakeToast__clinitBody();
+    if ((jexc != 0ll)) {
+        MakeToast__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def MakeToast__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -107,6 +135,9 @@ def MakeToast__init_3(this_v, p_context, p_string, p_time) {
 }
 def MakeToast__new_3(p_context, p_string, p_time) {
     MakeToast__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_MakeToast, jsize_MakeToast);
     MakeToast__init_3(this_v, p_context, p_string, p_time);
     if ((jexc != 0ll)) {
@@ -143,4 +174,7 @@ def MakeToast__m_run_0(this_v) {
             }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_84_111_97_115_116_85_116_105_108"] = [84, 111, 97, 115, 116, 85, 116, 105, 108];
+jlsc["jls_77_97_107_101_84_111_97_115_116"] = [77, 97, 107, 101, 84, 111, 97, 115, 116];
 

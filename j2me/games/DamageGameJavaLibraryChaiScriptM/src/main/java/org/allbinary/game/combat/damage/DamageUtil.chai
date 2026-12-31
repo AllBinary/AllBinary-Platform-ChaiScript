@@ -35,9 +35,20 @@ def DamageUtil__sset_instance(v) {
 }
 def DamageUtil__clinit() {
     if ((DamageUtil__sinit != 0ll)) {
+        if ((DamageUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_68_97_109_97_103_101_85_116_105_108")));
+        }
         return 0ll;
     }
     DamageUtil__sinit = 1ll;
+    DamageUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        DamageUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def DamageUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -61,6 +72,9 @@ def DamageUtil__initFields(this_v) {
 }
 def DamageUtil__s_getInstance_0() {
     DamageUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return DamageUtil__sget_instance();
     0ll;
 }
@@ -74,6 +88,9 @@ def DamageUtil__init_0(this_v) {
 }
 def DamageUtil__new_0() {
     DamageUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_DamageUtil, jsize_DamageUtil);
     DamageUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -135,6 +152,7 @@ def DamageUtil__m_debugDamage_2__pOO(this_v, p_collidableInterfaceCompositeInter
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_68_97_109_97_103_101_85_116_105_108"] = [68, 97, 109, 97, 103, 101, 85, 116, 105, 108];
 jlsc["jls_99_111_108_108_105_100_101"] = [99, 111, 108, 108, 105, 100, 101];
 jlsc["jls_67_111_108_108_105_115_105_111_110_32"] = [67, 111, 108, 108, 105, 115, 105, 111, 110, 32];
 jlsc["jls_32_119_105_116_104_58_32"] = [32, 119, 105, 116, 104, 58, 32];

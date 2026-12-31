@@ -19,9 +19,20 @@
 global AdvertisementCampaign__sinit = 0ll;
 def AdvertisementCampaign__clinit() {
     if ((AdvertisementCampaign__sinit != 0ll)) {
+        if ((AdvertisementCampaign__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_100_118_101_114_116_105_115_101_109_101_110_116_67_97_109_112_97_105_103_110")));
+        }
         return 0ll;
     }
     AdvertisementCampaign__sinit = 1ll;
+    AdvertisementCampaign__clinitBody();
+    if ((jexc != 0ll)) {
+        AdvertisementCampaign__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def AdvertisementCampaign__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -43,6 +54,9 @@ def AdvertisementCampaign__init_1(this_v, p_hashMap) {
 }
 def AdvertisementCampaign__new_1(p_hashMap) {
     AdvertisementCampaign__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_AdvertisementCampaign, jsize_AdvertisementCampaign);
     AdvertisementCampaign__init_1(this_v, p_hashMap);
     if ((jexc != 0ll)) {
@@ -79,4 +93,6 @@ def AdvertisementCampaign__m_search_1__pO(this_v, p_advertisementSearchInterface
         return 0ll;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_65_100_118_101_114_116_105_115_101_109_101_110_116_67_97_109_112_97_105_103_110"] = [65, 100, 118, 101, 114, 116, 105, 115, 101, 109, 101, 110, 116, 67, 97, 109, 112, 97, 105, 103, 110];
 

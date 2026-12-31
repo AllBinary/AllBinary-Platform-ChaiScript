@@ -18,9 +18,20 @@
 global KeyUtil__sinit = 0ll;
 def KeyUtil__clinit() {
     if ((KeyUtil__sinit != 0ll)) {
+        if ((KeyUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_75_101_121_85_116_105_108")));
+        }
         return 0ll;
     }
     KeyUtil__sinit = 1ll;
+    KeyUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        KeyUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def KeyUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -40,6 +51,9 @@ def KeyUtil__init_0(this_v) {
 }
 def KeyUtil__new_0() {
     KeyUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_KeyUtil, jsize_KeyUtil);
     KeyUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -49,6 +63,9 @@ def KeyUtil__new_0() {
 }
 def KeyUtil__s_isNormallyDisplayed_1__pI(p_keyCode) {
     KeyUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_keyCode = p_keyCode;
         var jcont_N65655 = 0ll;
         while (true) {
@@ -65,4 +82,6 @@ def KeyUtil__s_isNormallyDisplayed_1__pI(p_keyCode) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_75_101_121_85_116_105_108"] = [75, 101, 121, 85, 116, 105, 108];
 

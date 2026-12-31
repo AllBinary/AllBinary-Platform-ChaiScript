@@ -19,9 +19,20 @@
 global OnDemandLoader__sinit = 0ll;
 def OnDemandLoader__clinit() {
     if ((OnDemandLoader__sinit != 0ll)) {
+        if ((OnDemandLoader__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_79_110_68_101_109_97_110_100_76_111_97_100_101_114")));
+        }
         return 0ll;
     }
     OnDemandLoader__sinit = 1ll;
+    OnDemandLoader__clinitBody();
+    if ((jexc != 0ll)) {
+        OnDemandLoader__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def OnDemandLoader__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -47,6 +58,9 @@ def OnDemandLoader__init_3(this_v, p_onDemandResourcesFactory, p_gameLayerPlacem
 }
 def OnDemandLoader__new_3(p_onDemandResourcesFactory, p_gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, p_resourceAnimationInterfaceFactoryInterfaceFactory) {
     OnDemandLoader__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_OnDemandLoader, jsize_OnDemandLoader);
     OnDemandLoader__init_3(this_v, p_onDemandResourcesFactory, p_gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, p_resourceAnimationInterfaceFactoryInterfaceFactory);
     if ((jexc != 0ll)) {
@@ -169,5 +183,6 @@ def OnDemandLoader__m_initLevel_4__pOOIS(this_v, p_layerPlacementInterfaceBasicA
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_79_110_68_101_109_97_110_100_76_111_97_100_101_114"] = [79, 110, 68, 101, 109, 97, 110, 100, 76, 111, 97, 100, 101, 114];
 jlsc["jls_105_110_105_116_76_101_118_101_108"] = [105, 110, 105, 116, 76, 101, 118, 101, 108];
 

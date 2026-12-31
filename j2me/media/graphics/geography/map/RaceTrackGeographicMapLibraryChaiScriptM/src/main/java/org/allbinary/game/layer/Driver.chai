@@ -35,9 +35,20 @@ def Driver__sset_NULL_DRIVER(v) {
 }
 def Driver__clinit() {
     if ((Driver__sinit != 0ll)) {
+        if ((Driver__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_68_114_105_118_101_114")));
+        }
         return 0ll;
     }
     Driver__sinit = 1ll;
+    Driver__clinitBody();
+    if ((jexc != 0ll)) {
+        Driver__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def Driver__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -81,6 +92,9 @@ def Driver__init_3(this_v, p_turnSpeed, p_trackPathSelectionSkill, p_aggression)
 }
 def Driver__new_3(p_turnSpeed, p_trackPathSelectionSkill, p_aggression) {
     Driver__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Driver, jsize_Driver);
     Driver__init_3(this_v, p_turnSpeed, p_trackPathSelectionSkill, p_aggression);
     if ((jexc != 0ll)) {
@@ -115,4 +129,6 @@ def Driver__m_setAggression_1__pO(this_v, p_aggression) {
         Driver__uset_aggression(this_v, l_aggression);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_68_114_105_118_101_114"] = [68, 114, 105, 118, 101, 114];
 

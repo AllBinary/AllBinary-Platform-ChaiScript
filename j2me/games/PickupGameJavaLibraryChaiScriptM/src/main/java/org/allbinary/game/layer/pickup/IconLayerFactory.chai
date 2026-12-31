@@ -18,9 +18,20 @@
 global IconLayerFactory__sinit = 0ll;
 def IconLayerFactory__clinit() {
     if ((IconLayerFactory__sinit != 0ll)) {
+        if ((IconLayerFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_73_99_111_110_76_97_121_101_114_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     IconLayerFactory__sinit = 1ll;
+    IconLayerFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        IconLayerFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def IconLayerFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -39,6 +50,9 @@ def IconLayerFactory__init_0(this_v) {
 }
 def IconLayerFactory__new_0() {
     IconLayerFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_IconLayerFactory, jsize_IconLayerFactory);
     IconLayerFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -48,10 +62,15 @@ def IconLayerFactory__new_0() {
 }
 def IconLayerFactory__s_getInstance_3__pOII(p_animationInterface, p_width, p_height) {
     IconLayerFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_animationInterface = p_animationInterface;
     var l_width = p_width;
     var l_height = p_height;
         return IconLayer__new_3(l_animationInterface, l_width, l_height);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_73_99_111_110_76_97_121_101_114_70_97_99_116_111_114_121"] = [73, 99, 111, 110, 76, 97, 121, 101, 114, 70, 97, 99, 116, 111, 114, 121];
 

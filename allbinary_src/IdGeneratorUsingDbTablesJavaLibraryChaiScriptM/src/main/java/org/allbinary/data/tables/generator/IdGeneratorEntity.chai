@@ -19,9 +19,20 @@
 global IdGeneratorEntity__sinit = 0ll;
 def IdGeneratorEntity__clinit() {
     if ((IdGeneratorEntity__sinit != 0ll)) {
+        if ((IdGeneratorEntity__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_73_100_71_101_110_101_114_97_116_111_114_69_110_116_105_116_121")));
+        }
         return 0ll;
     }
     IdGeneratorEntity__sinit = 1ll;
+    IdGeneratorEntity__clinitBody();
+    if ((jexc != 0ll)) {
+        IdGeneratorEntity__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def IdGeneratorEntity__clinitBody() {
     AbSqlBean__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -65,6 +76,9 @@ def IdGeneratorEntity__init_0(this_v) {
 }
 def IdGeneratorEntity__new_0() {
     IdGeneratorEntity__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_IdGeneratorEntity, jsize_IdGeneratorEntity);
     IdGeneratorEntity__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -204,6 +218,7 @@ def IdGeneratorEntity__m_deleteWhere_2__pSS(this_v, p_key, p_value) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_73_100_71_101_110_101_114_97_116_111_114_69_110_116_105_116_121"] = [73, 100, 71, 101, 110, 101, 114, 97, 116, 111, 114, 69, 110, 116, 105, 116, 121];
 jlsc["jls_105_100_103_101_110_101_114_97_116_111_114"] = [105, 100, 103, 101, 110, 101, 114, 97, 116, 111, 114];
 jlsc["jls_78_65_77_69"] = [78, 65, 77, 69];
 jlsc["jls_86_65_76_85_69"] = [86, 65, 76, 85, 69];

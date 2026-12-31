@@ -4,9 +4,20 @@
 global CollisionProcessor__sinit = 0ll;
 def CollisionProcessor__clinit() {
     if ((CollisionProcessor__sinit != 0ll)) {
+        if ((CollisionProcessor__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_111_108_108_105_115_105_111_110_80_114_111_99_101_115_115_111_114")));
+        }
         return 0ll;
     }
     CollisionProcessor__sinit = 1ll;
+    CollisionProcessor__clinitBody();
+    if ((jexc != 0ll)) {
+        CollisionProcessor__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def CollisionProcessor__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -25,6 +36,9 @@ def CollisionProcessor__init_0(this_v) {
 }
 def CollisionProcessor__new_0() {
     CollisionProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_CollisionProcessor, jsize_CollisionProcessor);
     CollisionProcessor__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -38,4 +52,6 @@ def CollisionProcessor__m_isCollision_2__pOO(this_v, p_myLayer, p_myLayer2) {
         return 0ll;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_67_111_108_108_105_115_105_111_110_80_114_111_99_101_115_115_111_114"] = [67, 111, 108, 108, 105, 115, 105, 111, 110, 80, 114, 111, 99, 101, 115, 115, 111, 114];
 

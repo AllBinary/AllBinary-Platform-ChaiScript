@@ -35,9 +35,20 @@ def BasicColorFactory__sset_instance(v) {
 }
 def BasicColorFactory__clinit() {
     if ((BasicColorFactory__sinit != 0ll)) {
+        if ((BasicColorFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_66_97_115_105_99_67_111_108_111_114_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     BasicColorFactory__sinit = 1ll;
+    BasicColorFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        BasicColorFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def BasicColorFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -176,6 +187,9 @@ def BasicColorFactory__init_0(this_v) {
 }
 def BasicColorFactory__new_0() {
     BasicColorFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_BasicColorFactory, jsize_BasicColorFactory);
     BasicColorFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -185,6 +199,9 @@ def BasicColorFactory__new_0() {
 }
 def BasicColorFactory__s_getInstance_0() {
     BasicColorFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return BasicColorFactory__sget_instance();
     0ll;
 }
@@ -217,6 +234,7 @@ def BasicColorFactory__m_createInstanceARGB_5__pIIIIS(this_v, p_alphaValue, p_r,
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_66_97_115_105_99_67_111_108_111_114_70_97_99_116_111_114_121"] = [66, 97, 115, 105, 99, 67, 111, 108, 111, 114, 70, 97, 99, 116, 111, 114, 121];
 jlsc["jls_110_117_108_108_32_99_111_108_111_114"] = [110, 117, 108, 108, 32, 99, 111, 108, 111, 114];
 jlsc["jls_114_101_100"] = [114, 101, 100];
 jlsc["jls_108_105_103_104_116_32_114_101_100"] = [108, 105, 103, 104, 116, 32, 114, 101, 100];

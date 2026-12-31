@@ -35,9 +35,20 @@ def OperatingSystems__sset_instance(v) {
 }
 def OperatingSystems__clinit() {
     if ((OperatingSystems__sinit != 0ll)) {
+        if ((OperatingSystems__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_79_112_101_114_97_116_105_110_103_83_121_115_116_101_109_115")));
+        }
         return 0ll;
     }
     OperatingSystems__sinit = 1ll;
+    OperatingSystems__clinitBody();
+    if ((jexc != 0ll)) {
+        OperatingSystems__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def OperatingSystems__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -109,6 +120,9 @@ def OperatingSystems__init_0(this_v) {
 }
 def OperatingSystems__new_0() {
     OperatingSystems__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_OperatingSystems, jsize_OperatingSystems);
     OperatingSystems__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -127,10 +141,14 @@ def OperatingSystems__m_setUnknownSpecificOSAllowed_1__pZ(this_v, p_aUnknownSpec
 }
 def OperatingSystems__s_getInstance_0() {
     OperatingSystems__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return OperatingSystems__sget_instance();
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_79_112_101_114_97_116_105_110_103_83_121_115_116_101_109_115"] = [79, 112, 101, 114, 97, 116, 105, 110, 103, 83, 121, 115, 116, 101, 109, 115];
 jlsc["jls_76_105_110_117_120"] = [76, 105, 110, 117, 120];
 jlsc["jls_87_105_110_100_111_119_115"] = [87, 105, 110, 100, 111, 119, 115];
 jlsc["jls_83_111_108_97_114_105_115"] = [83, 111, 108, 97, 114, 105, 115];

@@ -19,9 +19,20 @@
 global PaymentGatewayTag__sinit = 0ll;
 def PaymentGatewayTag__clinit() {
     if ((PaymentGatewayTag__sinit != 0ll)) {
+        if ((PaymentGatewayTag__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_97_121_109_101_110_116_71_97_116_101_119_97_121_84_97_103")));
+        }
         return 0ll;
     }
     PaymentGatewayTag__sinit = 1ll;
+    PaymentGatewayTag__clinitBody();
+    if ((jexc != 0ll)) {
+        PaymentGatewayTag__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def PaymentGatewayTag__clinitBody() {
     TableTag__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -53,6 +64,9 @@ def PaymentGatewayTag__init_0(this_v) {
 }
 def PaymentGatewayTag__new_0() {
     PaymentGatewayTag__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_PaymentGatewayTag, jsize_PaymentGatewayTag);
     PaymentGatewayTag__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -164,6 +178,7 @@ def PaymentGatewayTag__m_doStartTag_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_80_97_121_109_101_110_116_71_97_116_101_119_97_121_84_97_103"] = [80, 97, 121, 109, 101, 110, 116, 71, 97, 116, 101, 119, 97, 121, 84, 97, 103];
 jlsc["jls_76_105_99_101_110_115_105_110_103_69_120_99_101_112_116_105_111_110"] = [76, 105, 99, 101, 110, 115, 105, 110, 103, 69, 120, 99, 101, 112, 116, 105, 111, 110];
 jlsc["jls_60_98_114_32_47_62"] = [60, 98, 114, 32, 47, 62];
 

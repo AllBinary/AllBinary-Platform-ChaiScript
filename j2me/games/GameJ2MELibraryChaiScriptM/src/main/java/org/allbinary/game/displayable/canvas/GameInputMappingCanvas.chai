@@ -67,9 +67,20 @@ def GameInputMappingCanvas__sset_DEFAULT(v) {
 }
 def GameInputMappingCanvas__clinit() {
     if ((GameInputMappingCanvas__sinit != 0ll)) {
+        if ((GameInputMappingCanvas__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_71_97_109_101_73_110_112_117_116_77_97_112_112_105_110_103_67_97_110_118_97_115")));
+        }
         return 0ll;
     }
     GameInputMappingCanvas__sinit = 1ll;
+    GameInputMappingCanvas__clinitBody();
+    if ((jexc != 0ll)) {
+        GameInputMappingCanvas__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def GameInputMappingCanvas__clinitBody() {
     GameCommandCanvas__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -145,6 +156,9 @@ def GameInputMappingCanvas__init_4(this_v, p_abeClientInformation, p_commandList
 }
 def GameInputMappingCanvas__new_4(p_abeClientInformation, p_commandListener, p_allBinaryGameLayerManager, p_helpPaintable) {
     GameInputMappingCanvas__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_GameInputMappingCanvas, jsize_GameInputMappingCanvas);
     GameInputMappingCanvas__init_4(this_v, p_abeClientInformation, p_commandListener, p_allBinaryGameLayerManager, p_helpPaintable);
     if ((jexc != 0ll)) {

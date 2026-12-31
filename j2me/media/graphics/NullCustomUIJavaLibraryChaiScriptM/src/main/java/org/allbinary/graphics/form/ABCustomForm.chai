@@ -5,9 +5,20 @@
 global ABCustomForm__sinit = 0ll;
 def ABCustomForm__clinit() {
     if ((ABCustomForm__sinit != 0ll)) {
+        if ((ABCustomForm__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_66_67_117_115_116_111_109_70_111_114_109")));
+        }
         return 0ll;
     }
     ABCustomForm__sinit = 1ll;
+    ABCustomForm__clinitBody();
+    if ((jexc != 0ll)) {
+        ABCustomForm__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ABCustomForm__clinitBody() {
     CustomScreen__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -39,6 +50,9 @@ def ABCustomForm__init_4(this_v, p_title, p_items, p_backgroundBasicColor, p_for
 }
 def ABCustomForm__new_4(p_title, p_items, p_backgroundBasicColor, p_foregroundBasicColor) {
     ABCustomForm__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ABCustomForm, jsize_ABCustomForm);
     ABCustomForm__init_4(this_v, p_title, p_items, p_backgroundBasicColor, p_foregroundBasicColor);
     if ((jexc != 0ll)) {
@@ -104,4 +118,6 @@ def ABCustomForm__m_getTitle_0(this_v) {
         return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_65_66_67_117_115_116_111_109_70_111_114_109"] = [65, 66, 67, 117, 115, 116, 111, 109, 70, 111, 114, 109];
 

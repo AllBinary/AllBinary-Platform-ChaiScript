@@ -6,9 +6,22 @@
 global ServiceReference__sinit = 0ll;
 def ServiceReference__clinit() {
     if ((ServiceReference__sinit != 0ll)) {
+        if ((ServiceReference__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_101_114_118_105_99_101_82_101_102_101_114_101_110_99_101")));
+        }
         return 0ll;
     }
     ServiceReference__sinit = 1ll;
+    ServiceReference__clinitBody();
+    if ((jexc != 0ll)) {
+        ServiceReference__sinit = 2ll;
+        jr_initFailed();
+    }
     0ll;
 }
+def ServiceReference__clinitBody() {
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_83_101_114_118_105_99_101_82_101_102_101_114_101_110_99_101"] = [83, 101, 114, 118, 105, 99, 101, 82, 101, 102, 101, 114, 101, 110, 99, 101];
 

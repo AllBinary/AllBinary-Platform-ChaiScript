@@ -35,9 +35,20 @@ def LogFormatUtil__sset_instance(v) {
 }
 def LogFormatUtil__clinit() {
     if ((LogFormatUtil__sinit != 0ll)) {
+        if ((LogFormatUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_76_111_103_70_111_114_109_97_116_85_116_105_108")));
+        }
         return 0ll;
     }
     LogFormatUtil__sinit = 1ll;
+    LogFormatUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        LogFormatUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def LogFormatUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -101,6 +112,9 @@ def LogFormatUtil__initFields(this_v) {
 }
 def LogFormatUtil__s_getInstance_0() {
     LogFormatUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return LogFormatUtil__sget_instance();
     0ll;
 }
@@ -114,6 +128,9 @@ def LogFormatUtil__init_0(this_v) {
 }
 def LogFormatUtil__new_0() {
     LogFormatUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_LogFormatUtil, jsize_LogFormatUtil);
     LogFormatUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -258,6 +275,7 @@ def LogFormatUtil__m_getO_1__pO(this_v, p_exception) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_76_111_103_70_111_114_109_97_116_85_116_105_108"] = [76, 111, 103, 70, 111, 114, 109, 97, 116, 85, 116, 105, 108];
 jlsc["jls_10_76_111_103_45_69_114_114_111_114_58_32"] = [10, 76, 111, 103, 45, 69, 114, 114, 111, 114, 58, 32];
 jlsc["jls_69_109_112_116_121"] = [69, 109, 112, 116, 121];
 jlsc["jls_10_83_116_97_99_107_32_84_114_97_99_101_58_32"] = [10, 83, 116, 97, 99, 107, 32, 84, 114, 97, 99, 101, 58, 32];

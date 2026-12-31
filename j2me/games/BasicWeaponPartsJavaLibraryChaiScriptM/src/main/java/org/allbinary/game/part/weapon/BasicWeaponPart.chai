@@ -35,9 +35,20 @@ def BasicWeaponPart__sset_NULL_BASIC_WEAPON_PART(v) {
 }
 def BasicWeaponPart__clinit() {
     if ((BasicWeaponPart__sinit != 0ll)) {
+        if ((BasicWeaponPart__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_66_97_115_105_99_87_101_97_112_111_110_80_97_114_116")));
+        }
         return 0ll;
     }
     BasicWeaponPart__sinit = 1ll;
+    BasicWeaponPart__clinitBody();
+    if ((jexc != 0ll)) {
+        BasicWeaponPart__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def BasicWeaponPart__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -73,6 +84,9 @@ def BasicWeaponPart__initFields(this_v) {
 }
 def BasicWeaponPart__s_createBasicWeaponPart_1__pO(p_animationInterface) {
     BasicWeaponPart__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_animationInterface = p_animationInterface;
         return BasicWeaponPart__new_5(l_animationInterface, AllBinaryLayer__sget_NULL_ALLBINARY_LAYER(), WeaponProperties__sget_NULL_WEAPON_PROPERTIES(), NoScoreable__s_getInstance_0(), RelativeRelationship__sget_NULL_RELATIVE_RELATIONSHIP());
     0ll;
@@ -100,6 +114,9 @@ def BasicWeaponPart__init_5(this_v, p_animationInterface, p_sourceLayerInterface
 }
 def BasicWeaponPart__new_5(p_animationInterface, p_sourceLayerInterface, p_weaponProperties, p_scoreableInterface, p_relativeRelationship) {
     BasicWeaponPart__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_BasicWeaponPart, jsize_BasicWeaponPart);
     BasicWeaponPart__init_5(this_v, p_animationInterface, p_sourceLayerInterface, p_weaponProperties, p_scoreableInterface, p_relativeRelationship);
     if ((jexc != 0ll)) {
@@ -197,4 +214,6 @@ def BasicWeaponPart__m_setWeaponProperties_1__pO(this_v, p_weaponProperties) {
         BasicWeaponPart__uset_weaponProperties(this_v, l_weaponProperties);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_66_97_115_105_99_87_101_97_112_111_110_80_97_114_116"] = [66, 97, 115, 105, 99, 87, 101, 97, 112, 111, 110, 80, 97, 114, 116];
 

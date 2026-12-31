@@ -19,9 +19,20 @@
 global UnitWaypointBehavior__sinit = 0ll;
 def UnitWaypointBehavior__clinit() {
     if ((UnitWaypointBehavior__sinit != 0ll)) {
+        if ((UnitWaypointBehavior__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_85_110_105_116_87_97_121_112_111_105_110_116_66_101_104_97_118_105_111_114")));
+        }
         return 0ll;
     }
     UnitWaypointBehavior__sinit = 1ll;
+    UnitWaypointBehavior__clinitBody();
+    if ((jexc != 0ll)) {
+        UnitWaypointBehavior__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def UnitWaypointBehavior__clinitBody() {
     WaypointBehaviorBase__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -113,6 +124,9 @@ def UnitWaypointBehavior__init_2(this_v, p_associatedAdvancedRTSGameLayer, p_fak
 }
 def UnitWaypointBehavior__new_2(p_associatedAdvancedRTSGameLayer, p_fakeWaypoint) {
     UnitWaypointBehavior__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_UnitWaypointBehavior, jsize_UnitWaypointBehavior);
     UnitWaypointBehavior__init_2(this_v, p_associatedAdvancedRTSGameLayer, p_fakeWaypoint);
     if ((jexc != 0ll)) {
@@ -536,6 +550,7 @@ def UnitWaypointBehavior__m_setTrackingWaypoint_1__pZ(this_v, p_trackingWaypoint
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_85_110_105_116_87_97_121_112_111_105_110_116_66_101_104_97_118_105_111_114"] = [85, 110, 105, 116, 87, 97, 121, 112, 111, 105, 110, 116, 66, 101, 104, 97, 118, 105, 111, 114];
 jlsc["jls_84_114_121_105_110_103_32_116_111_32_97_100_100_32_97_32_100_101_97_100_58_32"] = [84, 114, 121, 105, 110, 103, 32, 116, 111, 32, 97, 100, 100, 32, 97, 32, 100, 101, 97, 100, 58, 32];
 jlsc["jls_82_101_112_101_97_116_105_110_103_32_116_111_111_32_108_111_110_103_58_32"] = [82, 101, 112, 101, 97, 116, 105, 110, 103, 32, 116, 111, 111, 32, 108, 111, 110, 103, 58, 32];
 jlsc["jls_105_115_84_114_97_99_107_105_110_103_87_97_121_112_111_105_110_116_58_32"] = [105, 115, 84, 114, 97, 99, 107, 105, 110, 103, 87, 97, 121, 112, 111, 105, 110, 116, 58, 32];

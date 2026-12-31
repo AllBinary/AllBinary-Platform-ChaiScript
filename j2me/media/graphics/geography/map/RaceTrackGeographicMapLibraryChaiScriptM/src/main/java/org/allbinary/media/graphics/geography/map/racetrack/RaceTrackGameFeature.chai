@@ -50,9 +50,20 @@ def RaceTrackGameFeature__sset_AUTO_FINISH_AI(v) {
 }
 def RaceTrackGameFeature__clinit() {
     if ((RaceTrackGameFeature__sinit != 0ll)) {
+        if ((RaceTrackGameFeature__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_82_97_99_101_84_114_97_99_107_71_97_109_101_70_101_97_116_117_114_101")));
+        }
         return 0ll;
     }
     RaceTrackGameFeature__sinit = 1ll;
+    RaceTrackGameFeature__clinitBody();
+    if ((jexc != 0ll)) {
+        RaceTrackGameFeature__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def RaceTrackGameFeature__clinitBody() {
     GameFeature__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -81,6 +92,9 @@ def RaceTrackGameFeature__init_1(this_v, p_name) {
 }
 def RaceTrackGameFeature__new_1(p_name) {
     RaceTrackGameFeature__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_RaceTrackGameFeature, jsize_RaceTrackGameFeature);
     RaceTrackGameFeature__init_1(this_v, p_name);
     if ((jexc != 0ll)) {
@@ -89,6 +103,7 @@ def RaceTrackGameFeature__new_1(p_name) {
     this_v;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_82_97_99_101_84_114_97_99_107_71_97_109_101_70_101_97_116_117_114_101"] = [82, 97, 99, 101, 84, 114, 97, 99, 107, 71, 97, 109, 101, 70, 101, 97, 116, 117, 114, 101];
 jlsc["jls_77_105_110_105_32_77_97_112"] = [77, 105, 110, 105, 32, 77, 97, 112];
 jlsc["jls_65_117_116_111_32_70_105_110_105_115_104_32_65_73"] = [65, 117, 116, 111, 32, 70, 105, 110, 105, 115, 104, 32, 65, 73];
 

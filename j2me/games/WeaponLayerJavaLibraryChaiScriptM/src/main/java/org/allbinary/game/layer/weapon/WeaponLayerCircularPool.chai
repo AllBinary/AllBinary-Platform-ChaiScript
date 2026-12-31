@@ -18,9 +18,20 @@
 global WeaponLayerCircularPool__sinit = 0ll;
 def WeaponLayerCircularPool__clinit() {
     if ((WeaponLayerCircularPool__sinit != 0ll)) {
+        if ((WeaponLayerCircularPool__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_87_101_97_112_111_110_76_97_121_101_114_67_105_114_99_117_108_97_114_80_111_111_108")));
+        }
         return 0ll;
     }
     WeaponLayerCircularPool__sinit = 1ll;
+    WeaponLayerCircularPool__clinitBody();
+    if ((jexc != 0ll)) {
+        WeaponLayerCircularPool__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def WeaponLayerCircularPool__clinitBody() {
     AllBinaryLayerCircularPool__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -40,6 +51,9 @@ def WeaponLayerCircularPool__init_0(this_v) {
 }
 def WeaponLayerCircularPool__new_0() {
     WeaponLayerCircularPool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_WeaponLayerCircularPool, jsize_WeaponLayerCircularPool);
     WeaponLayerCircularPool__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -71,4 +85,6 @@ def WeaponLayerCircularPool__m_getInstanceWeaponLayer_8__pOIIIIIOO(this_v, p_sou
         return l_weaponLayer;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_87_101_97_112_111_110_76_97_121_101_114_67_105_114_99_117_108_97_114_80_111_111_108"] = [87, 101, 97, 112, 111, 110, 76, 97, 121, 101, 114, 67, 105, 114, 99, 117, 108, 97, 114, 80, 111, 111, 108];
 

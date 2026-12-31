@@ -35,9 +35,20 @@ def GameSkill__sset_hashMap(v) {
 }
 def GameSkill__clinit() {
     if ((GameSkill__sinit != 0ll)) {
+        if ((GameSkill__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_71_97_109_101_83_107_105_108_108")));
+        }
         return 0ll;
     }
     GameSkill__sinit = 1ll;
+    GameSkill__clinitBody();
+    if ((jexc != 0ll)) {
+        GameSkill__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def GameSkill__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -96,6 +107,9 @@ def GameSkill__init_3(this_v, p_gameSkillType, p_extra, p_time) {
 }
 def GameSkill__new_3(p_gameSkillType, p_extra, p_time) {
     GameSkill__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_GameSkill, jsize_GameSkill);
     GameSkill__init_3(this_v, p_gameSkillType, p_extra, p_time);
     if ((jexc != 0ll)) {
@@ -144,6 +158,9 @@ def GameSkill__m_getProperties_0(this_v) {
 }
 def GameSkill__s_getInstance_2__pOS(p_gameSkillType, p_extra) {
     GameSkill__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_gameSkillType = p_gameSkillType;
     var l_extra = p_extra;
         return jm_get_1__hS__qString(GameSkill__sget_hashMap(), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(l_gameSkillType)), jgetf_SPACE(CommonSeps__s_getInstance_0())), l_extra)));
@@ -194,6 +211,7 @@ def GameSkill__m_toString_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_71_97_109_101_83_107_105_108_108"] = [71, 97, 109, 101, 83, 107, 105, 108, 108];
 jlsc["jls_71_97_109_101_83_107_105_108_108_58_32"] = [71, 97, 109, 101, 83, 107, 105, 108, 108, 58, 32];
 jlsc["jls_69_120_116_114_97_58_32"] = [69, 120, 116, 114, 97, 58, 32];
 jlsc["jls_84_105_109_101_58_32"] = [84, 105, 109, 101, 58, 32];

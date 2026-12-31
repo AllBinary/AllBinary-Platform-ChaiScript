@@ -35,9 +35,20 @@ def CompositeShaderUpdater__sset_instanceC(v) {
 }
 def CompositeShaderUpdater__clinit() {
     if ((CompositeShaderUpdater__sinit != 0ll)) {
+        if ((CompositeShaderUpdater__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_111_109_112_111_115_105_116_101_83_104_97_100_101_114_85_112_100_97_116_101_114")));
+        }
         return 0ll;
     }
     CompositeShaderUpdater__sinit = 1ll;
+    CompositeShaderUpdater__clinitBody();
+    if ((jexc != 0ll)) {
+        CompositeShaderUpdater__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def CompositeShaderUpdater__clinitBody() {
     ShaderUpdater__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -61,6 +72,9 @@ def CompositeShaderUpdater__initFields(this_v) {
 }
 def CompositeShaderUpdater__s_getInstance_0() {
     CompositeShaderUpdater__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return CompositeShaderUpdater__sget_instanceC();
     0ll;
 }
@@ -90,6 +104,9 @@ def CompositeShaderUpdater__init_4(this_v, p_uniformBlockArray, p_uniformArray, 
 }
 def CompositeShaderUpdater__new_4(p_uniformBlockArray, p_uniformArray, p_attributeArray, p_attributeHandleArray) {
     CompositeShaderUpdater__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_CompositeShaderUpdater, jsize_CompositeShaderUpdater);
     CompositeShaderUpdater__init_4(this_v, p_uniformBlockArray, p_uniformArray, p_attributeArray, p_attributeHandleArray);
     if ((jexc != 0ll)) {
@@ -107,4 +124,6 @@ def CompositeShaderUpdater__m_onSurfaceDestroyed_1__pO(this_v, p_gl) {
     var l_gl = p_gl;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_67_111_109_112_111_115_105_116_101_83_104_97_100_101_114_85_112_100_97_116_101_114"] = [67, 111, 109, 112, 111, 115, 105, 116, 101, 83, 104, 97, 100, 101, 114, 85, 112, 100, 97, 116, 101, 114];
 

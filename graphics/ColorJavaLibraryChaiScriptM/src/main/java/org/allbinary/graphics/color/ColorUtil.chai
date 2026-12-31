@@ -34,9 +34,20 @@ def ColorUtil__sset_instance(v) {
 }
 def ColorUtil__clinit() {
     if ((ColorUtil__sinit != 0ll)) {
+        if ((ColorUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_111_108_111_114_85_116_105_108")));
+        }
         return 0ll;
     }
     ColorUtil__sinit = 1ll;
+    ColorUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        ColorUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ColorUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def ColorUtil__init_0(this_v) {
 }
 def ColorUtil__new_0() {
     ColorUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ColorUtil, jsize_ColorUtil);
     ColorUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -68,6 +82,9 @@ def ColorUtil__new_0() {
 }
 def ColorUtil__s_getInstance_0() {
     ColorUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return ColorUtil__sget_instance();
     0ll;
 }
@@ -91,4 +108,6 @@ def ColorUtil__m_isDark_1__pO(this_v, p_color) {
         return 0ll;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_67_111_108_111_114_85_116_105_108"] = [67, 111, 108, 111, 114, 85, 116, 105, 108];
 

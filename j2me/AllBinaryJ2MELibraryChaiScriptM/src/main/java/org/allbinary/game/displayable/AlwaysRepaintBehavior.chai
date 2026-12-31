@@ -35,9 +35,20 @@ def AlwaysRepaintBehavior__sset_instanceC(v) {
 }
 def AlwaysRepaintBehavior__clinit() {
     if ((AlwaysRepaintBehavior__sinit != 0ll)) {
+        if ((AlwaysRepaintBehavior__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_108_119_97_121_115_82_101_112_97_105_110_116_66_101_104_97_118_105_111_114")));
+        }
         return 0ll;
     }
     AlwaysRepaintBehavior__sinit = 1ll;
+    AlwaysRepaintBehavior__clinitBody();
+    if ((jexc != 0ll)) {
+        AlwaysRepaintBehavior__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def AlwaysRepaintBehavior__clinitBody() {
     RepaintBehavior__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -64,6 +75,9 @@ def AlwaysRepaintBehavior__init_0(this_v) {
 }
 def AlwaysRepaintBehavior__new_0() {
     AlwaysRepaintBehavior__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_AlwaysRepaintBehavior, jsize_AlwaysRepaintBehavior);
     AlwaysRepaintBehavior__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -73,6 +87,9 @@ def AlwaysRepaintBehavior__new_0() {
 }
 def AlwaysRepaintBehavior__s_getInstance_0() {
     AlwaysRepaintBehavior__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return AlwaysRepaintBehavior__sget_instanceC();
     0ll;
 }

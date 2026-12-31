@@ -19,9 +19,20 @@
 global Bridge__sinit = 0ll;
 def Bridge__clinit() {
     if ((Bridge__sinit != 0ll)) {
+        if ((Bridge__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_66_114_105_100_103_101")));
+        }
         return 0ll;
     }
     Bridge__sinit = 1ll;
+    Bridge__clinitBody();
+    if ((jexc != 0ll)) {
+        Bridge__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def Bridge__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -43,6 +54,9 @@ def Bridge__init_1(this_v, p_data) {
 }
 def Bridge__new_1(p_data) {
     Bridge__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Bridge, jsize_Bridge);
     Bridge__init_1(this_v, p_data);
     if ((jexc != 0ll)) {
@@ -59,4 +73,6 @@ def Bridge__m_toString_0(this_v) {
         return Bridge__uget_data(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_66_114_105_100_103_101"] = [66, 114, 105, 100, 103, 101];
 

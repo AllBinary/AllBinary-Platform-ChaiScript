@@ -18,9 +18,20 @@
 global FakeLayerManager__sinit = 0ll;
 def FakeLayerManager__clinit() {
     if ((FakeLayerManager__sinit != 0ll)) {
+        if ((FakeLayerManager__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_70_97_107_101_76_97_121_101_114_77_97_110_97_103_101_114")));
+        }
         return 0ll;
     }
     FakeLayerManager__sinit = 1ll;
+    FakeLayerManager__clinitBody();
+    if ((jexc != 0ll)) {
+        FakeLayerManager__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def FakeLayerManager__clinitBody() {
     AllBinaryGameLayerManager__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -49,6 +60,9 @@ def FakeLayerManager__init_1(this_v, p_gameInfo) {
 }
 def FakeLayerManager__new_1(p_gameInfo) {
     FakeLayerManager__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_FakeLayerManager, jsize_FakeLayerManager);
     FakeLayerManager__init_1(this_v, p_gameInfo);
     if ((jexc != 0ll)) {
@@ -73,4 +87,6 @@ def FakeLayerManager__m_geographicMapCellTypeArray_0(this_v) {
         return FakeLayerManager__uget_cachedGeographicMapCellTypes(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_70_97_107_101_76_97_121_101_114_77_97_110_97_103_101_114"] = [70, 97, 107, 101, 76, 97, 121, 101, 114, 77, 97, 110, 97, 103, 101, 114];
 

@@ -19,9 +19,20 @@
 global LogData__sinit = 0ll;
 def LogData__clinit() {
     if ((LogData__sinit != 0ll)) {
+        if ((LogData__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_76_111_103_68_97_116_97")));
+        }
         return 0ll;
     }
     LogData__sinit = 1ll;
+    LogData__clinitBody();
+    if ((jexc != 0ll)) {
+        LogData__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def LogData__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -64,6 +75,9 @@ def LogData__init_0(this_v) {
 }
 def LogData__new_0() {
     LogData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_LogData, jsize_LogData);
     LogData__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -72,6 +86,7 @@ def LogData__new_0() {
     this_v;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_76_111_103_68_97_116_97"] = [76, 111, 103, 68, 97, 116, 97];
 jlsc["jls_108_111_103"] = [108, 111, 103];
 jlsc["jls_98_97_107"] = [98, 97, 107];
 jlsc["jls_116_120_116"] = [116, 120, 116];

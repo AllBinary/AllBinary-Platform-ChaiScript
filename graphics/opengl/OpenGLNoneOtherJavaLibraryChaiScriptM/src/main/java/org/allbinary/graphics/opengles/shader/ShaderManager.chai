@@ -35,9 +35,20 @@ def ShaderManager__sset_instance(v) {
 }
 def ShaderManager__clinit() {
     if ((ShaderManager__sinit != 0ll)) {
+        if ((ShaderManager__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_104_97_100_101_114_77_97_110_97_103_101_114")));
+        }
         return 0ll;
     }
     ShaderManager__sinit = 1ll;
+    ShaderManager__clinitBody();
+    if ((jexc != 0ll)) {
+        ShaderManager__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ShaderManager__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -61,6 +72,9 @@ def ShaderManager__initFields(this_v) {
 }
 def ShaderManager__s_getInstance_0() {
     ShaderManager__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return ShaderManager__sget_instance();
     0ll;
 }
@@ -78,6 +92,9 @@ def ShaderManager__init_2(this_v, p_GL_VERTEX_SHADER, p_GL_FRAGMENT_SHADER) {
 }
 def ShaderManager__new_2(p_GL_VERTEX_SHADER, p_GL_FRAGMENT_SHADER) {
     ShaderManager__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ShaderManager, jsize_ShaderManager);
     ShaderManager__init_2(this_v, p_GL_VERTEX_SHADER, p_GL_FRAGMENT_SHADER);
     if ((jexc != 0ll)) {
@@ -102,5 +119,6 @@ def ShaderManager__m_loadShader_4__pOSOI(this_v, p_gl, p_resource, p_stringList,
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_83_104_97_100_101_114_77_97_110_97_103_101_114"] = [83, 104, 97, 100, 101, 114, 77, 97, 110, 97, 103, 101, 114];
 jlsc["jls_108_111_97_100_83_104_97_100_101_114"] = [108, 111, 97, 100, 83, 104, 97, 100, 101, 114];
 

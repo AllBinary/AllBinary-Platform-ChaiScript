@@ -35,9 +35,20 @@ def MyRandomFactory__sset_instance(v) {
 }
 def MyRandomFactory__clinit() {
     if ((MyRandomFactory__sinit != 0ll)) {
+        if ((MyRandomFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_77_121_82_97_110_100_111_109_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     MyRandomFactory__sinit = 1ll;
+    MyRandomFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        MyRandomFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def MyRandomFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -57,6 +68,9 @@ def MyRandomFactory__initFields(this_v) {
 }
 def MyRandomFactory__s_getInstance_0() {
     MyRandomFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return MyRandomFactory__sget_instance();
     0ll;
 }
@@ -74,6 +88,9 @@ def MyRandomFactory__init_0(this_v) {
 }
 def MyRandomFactory__new_0() {
     MyRandomFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_MyRandomFactory, jsize_MyRandomFactory);
     MyRandomFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -241,6 +258,9 @@ def MyRandomFactory__m_shuffle2Total_3__pAAI(this_v, p_intArray, p_intArray2, p_
 }
 def MyRandomFactory__s_main_1__pA(p_args) {
     MyRandomFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_args = p_args;
         var l_randomFactory = MyRandomFactory__s_getInstance_0();
         if ((jexc != 0ll)) {
@@ -422,4 +442,6 @@ def MyRandomFactory__s_main_1__pA(p_args) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_77_121_82_97_110_100_111_109_70_97_99_116_111_114_121"] = [77, 121, 82, 97, 110, 100, 111, 109, 70, 97, 99, 116, 111, 114, 121];
 

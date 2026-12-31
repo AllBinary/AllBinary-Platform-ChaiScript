@@ -34,9 +34,20 @@ def DestroyableBaseBehavior__sset_instance(v) {
 }
 def DestroyableBaseBehavior__clinit() {
     if ((DestroyableBaseBehavior__sinit != 0ll)) {
+        if ((DestroyableBaseBehavior__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_68_101_115_116_114_111_121_97_98_108_101_66_97_115_101_66_101_104_97_118_105_111_114")));
+        }
         return 0ll;
     }
     DestroyableBaseBehavior__sinit = 1ll;
+    DestroyableBaseBehavior__clinitBody();
+    if ((jexc != 0ll)) {
+        DestroyableBaseBehavior__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def DestroyableBaseBehavior__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def DestroyableBaseBehavior__init_0(this_v) {
 }
 def DestroyableBaseBehavior__new_0() {
     DestroyableBaseBehavior__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_DestroyableBaseBehavior, jsize_DestroyableBaseBehavior);
     DestroyableBaseBehavior__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -68,6 +82,9 @@ def DestroyableBaseBehavior__new_0() {
 }
 def DestroyableBaseBehavior__s_getInstance_0() {
     DestroyableBaseBehavior__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return DestroyableBaseBehavior__sget_instance();
     0ll;
 }
@@ -86,4 +103,6 @@ def DestroyableBaseBehavior__m_setDestroyed_1__pZ(this_v, p_destroyed) {
     var l_destroyed = p_destroyed;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_68_101_115_116_114_111_121_97_98_108_101_66_97_115_101_66_101_104_97_118_105_111_114"] = [68, 101, 115, 116, 114, 111, 121, 97, 98, 108, 101, 66, 97, 115, 101, 66, 101, 104, 97, 118, 105, 111, 114];
 

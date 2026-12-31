@@ -34,9 +34,20 @@ def TsUtil__sset_instance(v) {
 }
 def TsUtil__clinit() {
     if ((TsUtil__sinit != 0ll)) {
+        if ((TsUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_84_115_85_116_105_108")));
+        }
         return 0ll;
     }
     TsUtil__sinit = 1ll;
+    TsUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        TsUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def TsUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def TsUtil__init_0(this_v) {
 }
 def TsUtil__new_0() {
     TsUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_TsUtil, jsize_TsUtil);
     TsUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -68,6 +82,9 @@ def TsUtil__new_0() {
 }
 def TsUtil__s_getInstance_0() {
     TsUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return TsUtil__sget_instance();
     0ll;
 }
@@ -141,4 +158,6 @@ def TsUtil__m_gc_0(this_v) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_84_115_85_116_105_108"] = [84, 115, 85, 116, 105, 108];
 

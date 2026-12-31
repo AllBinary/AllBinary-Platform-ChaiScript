@@ -19,9 +19,20 @@
 global RotationAnimationFactory__sinit = 0ll;
 def RotationAnimationFactory__clinit() {
     if ((RotationAnimationFactory__sinit != 0ll)) {
+        if ((RotationAnimationFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_82_111_116_97_116_105_111_110_65_110_105_109_97_116_105_111_110_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     RotationAnimationFactory__sinit = 1ll;
+    RotationAnimationFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        RotationAnimationFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def RotationAnimationFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -33,6 +44,9 @@ def RotationAnimationFactory__initFields(this_v) {
 }
 def RotationAnimationFactory__s_createFactory_0() {
     RotationAnimationFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         var l_totalAngle = jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0());
         if ((jexc != 0ll)) {
             return 0ll;
@@ -54,6 +68,9 @@ def RotationAnimationFactory__init_2(this_v, p_totalAngle, p_angleIncrement) {
 }
 def RotationAnimationFactory__new_2(p_totalAngle, p_angleIncrement) {
     RotationAnimationFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_RotationAnimationFactory, jsize_RotationAnimationFactory);
     RotationAnimationFactory__init_2(this_v, p_totalAngle, p_angleIncrement);
     if ((jexc != 0ll)) {
@@ -75,4 +92,6 @@ def RotationAnimationFactory__m_setInitialScale_1__pO(this_v, p_scaleProperties)
     var l_scaleProperties = p_scaleProperties;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_82_111_116_97_116_105_111_110_65_110_105_109_97_116_105_111_110_70_97_99_116_111_114_121"] = [82, 111, 116, 97, 116, 105, 111, 110, 65, 110, 105, 109, 97, 116, 105, 111, 110, 70, 97, 99, 116, 111, 114, 121];
 

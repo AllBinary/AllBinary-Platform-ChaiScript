@@ -19,9 +19,20 @@
 global TitleAnimation__sinit = 0ll;
 def TitleAnimation__clinit() {
     if ((TitleAnimation__sinit != 0ll)) {
+        if ((TitleAnimation__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_84_105_116_108_101_65_110_105_109_97_116_105_111_110")));
+        }
         return 0ll;
     }
     TitleAnimation__sinit = 1ll;
+    TitleAnimation__clinitBody();
+    if ((jexc != 0ll)) {
+        TitleAnimation__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def TitleAnimation__clinitBody() {
     SpecialAnimation__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -45,6 +56,9 @@ def TitleAnimation__initFields(this_v) {
 }
 def TitleAnimation__s_createAnimation_6__pAAAAII(p_animationInterfaceArray, p_basicColorArray, p_dxArray, p_dyArray, p_y, p_width) {
     TitleAnimation__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_animationInterfaceArray = p_animationInterfaceArray;
     var l_basicColorArray = p_basicColorArray;
     var l_dxArray = p_dxArray;
@@ -89,6 +103,9 @@ def TitleAnimation__init_7(this_v, p_animationInterfaceArray, p_basicColorArray,
 }
 def TitleAnimation__new_7(p_animationInterfaceArray, p_basicColorArray, p_dxArray, p_dyArray, p_y, p_width, p_animationBehavior) {
     TitleAnimation__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_TitleAnimation, jsize_TitleAnimation);
     TitleAnimation__init_7(this_v, p_animationInterfaceArray, p_basicColorArray, p_dxArray, p_dyArray, p_y, p_width, p_animationBehavior);
     if ((jexc != 0ll)) {
@@ -292,4 +309,6 @@ def TitleAnimation__m_paintXY_3__pOII(this_v, p_graphics, p_ax, p_ay) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_84_105_116_108_101_65_110_105_109_97_116_105_111_110"] = [84, 105, 116, 108, 101, 65, 110, 105, 109, 97, 116, 105, 111, 110];
 

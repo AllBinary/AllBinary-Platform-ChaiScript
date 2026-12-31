@@ -19,9 +19,20 @@
 global CategoryEntity__sinit = 0ll;
 def CategoryEntity__clinit() {
     if ((CategoryEntity__sinit != 0ll)) {
+        if ((CategoryEntity__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_97_116_101_103_111_114_121_69_110_116_105_116_121")));
+        }
         return 0ll;
     }
     CategoryEntity__sinit = 1ll;
+    CategoryEntity__clinitBody();
+    if ((jexc != 0ll)) {
+        CategoryEntity__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def CategoryEntity__clinitBody() {
     AbSqlBean__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -54,6 +65,9 @@ def CategoryEntity__init_1(this_v, p_categoryFactoryInterface) {
 }
 def CategoryEntity__new_1(p_categoryFactoryInterface) {
     CategoryEntity__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_CategoryEntity, jsize_CategoryEntity);
     CategoryEntity__init_1(this_v, p_categoryFactoryInterface);
     if ((jexc != 0ll)) {
@@ -75,6 +89,9 @@ def CategoryEntity__init_0(this_v) {
 }
 def CategoryEntity__new_0() {
     CategoryEntity__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_CategoryEntity, jsize_CategoryEntity);
     CategoryEntity__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -239,5 +256,6 @@ def CategoryEntity__m_insert_1__pO__qBasicArrayList(this_v, p_values) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_67_97_116_101_103_111_114_121_69_110_116_105_116_121"] = [67, 97, 116, 101, 103, 111, 114, 121, 69, 110, 116, 105, 116, 121];
 jlsc["jls_99_97_116_101_103_111_114_105_101_115"] = [99, 97, 116, 101, 103, 111, 114, 105, 101, 115];
 

@@ -19,9 +19,20 @@
 global FileDomDataModel__sinit = 0ll;
 def FileDomDataModel__clinit() {
     if ((FileDomDataModel__sinit != 0ll)) {
+        if ((FileDomDataModel__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_70_105_108_101_68_111_109_68_97_116_97_77_111_100_101_108")));
+        }
         return 0ll;
     }
     FileDomDataModel__sinit = 1ll;
+    FileDomDataModel__clinitBody();
+    if ((jexc != 0ll)) {
+        FileDomDataModel__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def FileDomDataModel__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -43,6 +54,9 @@ def FileDomDataModel__init_1(this_v, p_file) {
 }
 def FileDomDataModel__new_1(p_file) {
     FileDomDataModel__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_FileDomDataModel, jsize_FileDomDataModel);
     FileDomDataModel__init_1(this_v, p_file);
     if ((jexc != 0ll)) {
@@ -64,5 +78,6 @@ def FileDomDataModel__m_toXmlNode_1__pO(this_v, p_document) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_70_105_108_101_68_111_109_68_97_116_97_77_111_100_101_108"] = [70, 105, 108, 101, 68, 111, 109, 68, 97, 116, 97, 77, 111, 100, 101, 108];
 jlsc["jls_102_105_108_101"] = [102, 105, 108, 101];
 

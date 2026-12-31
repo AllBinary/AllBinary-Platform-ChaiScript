@@ -51,9 +51,20 @@ def AddFileValidationView__sset_NEXTSTEP(v) {
 }
 def AddFileValidationView__clinit() {
     if ((AddFileValidationView__sinit != 0ll)) {
+        if ((AddFileValidationView__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_100_100_70_105_108_101_86_97_108_105_100_97_116_105_111_110_86_105_101_119")));
+        }
         return 0ll;
     }
     AddFileValidationView__sinit = 1ll;
+    AddFileValidationView__clinitBody();
+    if ((jexc != 0ll)) {
+        AddFileValidationView__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def AddFileValidationView__clinitBody() {
     InventoryItemView__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -90,6 +101,9 @@ def AddFileValidationView__init_1(this_v, p_transformInfoInterface) {
 }
 def AddFileValidationView__new_1(p_transformInfoInterface) {
     AddFileValidationView__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_AddFileValidationView, jsize_AddFileValidationView);
     AddFileValidationView__init_1(this_v, p_transformInfoInterface);
     if ((jexc != 0ll)) {
@@ -634,6 +648,7 @@ def AddFileValidationView__m_getTransformInfoInterface_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_65_100_100_70_105_108_101_86_97_108_105_100_97_116_105_111_110_86_105_101_119"] = [65, 100, 100, 70, 105, 108, 101, 86, 97, 108, 105, 100, 97, 116, 105, 111, 110, 86, 105, 101, 119];
 jlsc["jls_65_100_100_32_80_114_111_100_117_99_116"] = [65, 100, 100, 32, 80, 114, 111, 100, 117, 99, 116];
 jlsc["jls_32_83_116_101_112"] = [32, 83, 116, 101, 112];
 jlsc["jls_73_110_118_97_108_105_100_32_65_100_109_105_110_67_111_109_109_97_110_100_58_32"] = [73, 110, 118, 97, 108, 105, 100, 32, 65, 100, 109, 105, 110, 67, 111, 109, 109, 97, 110, 100, 58, 32];

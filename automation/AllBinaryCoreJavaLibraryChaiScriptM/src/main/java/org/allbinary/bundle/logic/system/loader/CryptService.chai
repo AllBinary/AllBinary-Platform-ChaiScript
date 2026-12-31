@@ -19,9 +19,20 @@
 global CryptService__sinit = 0ll;
 def CryptService__clinit() {
     if ((CryptService__sinit != 0ll)) {
+        if ((CryptService__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_114_121_112_116_83_101_114_118_105_99_101")));
+        }
         return 0ll;
     }
     CryptService__sinit = 1ll;
+    CryptService__clinitBody();
+    if ((jexc != 0ll)) {
+        CryptService__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def CryptService__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -61,6 +72,9 @@ def CryptService__init_0(this_v) {
 }
 def CryptService__new_0() {
     CryptService__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_CryptService, jsize_CryptService);
     CryptService__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -175,6 +189,7 @@ def CryptService__m_showLicenseDialog_2__pOO(this_v, p_abeClientInformation, p_e
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_67_114_121_112_116_83_101_114_118_105_99_101"] = [67, 114, 121, 112, 116, 83, 101, 114, 118, 105, 99, 101];
 jlsc["jls_46_47"] = [46, 47];
 jlsc["jls_83_101_116_32_71_108_111_98_97_108_115_58_32"] = [83, 101, 116, 32, 71, 108, 111, 98, 97, 108, 115, 58, 32];
 jlsc["jls_83_117_98_115_99_114_105_112_116_105_111_110_32_73_110_118_97_108_105_100"] = [83, 117, 98, 115, 99, 114, 105, 112, 116, 105, 111, 110, 32, 73, 110, 118, 97, 108, 105, 100];

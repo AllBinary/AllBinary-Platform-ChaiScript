@@ -19,9 +19,20 @@
 global LayerBounds__sinit = 0ll;
 def LayerBounds__clinit() {
     if ((LayerBounds__sinit != 0ll)) {
+        if ((LayerBounds__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_76_97_121_101_114_66_111_117_110_100_115")));
+        }
         return 0ll;
     }
     LayerBounds__sinit = 1ll;
+    LayerBounds__clinitBody();
+    if ((jexc != 0ll)) {
+        LayerBounds__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def LayerBounds__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -47,6 +58,9 @@ def LayerBounds__init_1(this_v, p_rectangle) {
 }
 def LayerBounds__new_1(p_rectangle) {
     LayerBounds__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_LayerBounds, jsize_LayerBounds);
     LayerBounds__init_1(this_v, p_rectangle);
     if ((jexc != 0ll)) {
@@ -78,4 +92,6 @@ def LayerBounds__m_onBoundsChangeEvent_1__pO(this_v, p_boundsChangeEvent) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_76_97_121_101_114_66_111_117_110_100_115"] = [76, 97, 121, 101, 114, 66, 111, 117, 110, 100, 115];
 

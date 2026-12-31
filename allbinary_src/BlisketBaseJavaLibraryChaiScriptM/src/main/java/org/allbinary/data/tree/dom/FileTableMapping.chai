@@ -19,9 +19,20 @@
 global FileTableMapping__sinit = 0ll;
 def FileTableMapping__clinit() {
     if ((FileTableMapping__sinit != 0ll)) {
+        if ((FileTableMapping__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_70_105_108_101_84_97_98_108_101_77_97_112_112_105_110_103")));
+        }
         return 0ll;
     }
     FileTableMapping__sinit = 1ll;
+    FileTableMapping__clinitBody();
+    if ((jexc != 0ll)) {
+        FileTableMapping__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def FileTableMapping__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -43,6 +54,9 @@ def FileTableMapping__init_1(this_v, p_file) {
 }
 def FileTableMapping__new_1(p_file) {
     FileTableMapping__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_FileTableMapping, jsize_FileTableMapping);
     FileTableMapping__init_1(this_v, p_file);
     if ((jexc != 0ll)) {
@@ -146,4 +160,6 @@ def FileTableMapping__m_toHashMap_0(this_v) {
         return l_filePropertyHashMap;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_70_105_108_101_84_97_98_108_101_77_97_112_112_105_110_103"] = [70, 105, 108, 101, 84, 97, 98, 108, 101, 77, 97, 112, 112, 105, 110, 103];
 

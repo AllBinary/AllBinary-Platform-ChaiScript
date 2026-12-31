@@ -35,9 +35,20 @@ def CollisionTypeFactory__sset_SINGLETON(v) {
 }
 def CollisionTypeFactory__clinit() {
     if ((CollisionTypeFactory__sinit != 0ll)) {
+        if ((CollisionTypeFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_111_108_108_105_115_105_111_110_84_121_112_101_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     CollisionTypeFactory__sinit = 1ll;
+    CollisionTypeFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        CollisionTypeFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def CollisionTypeFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -76,6 +87,9 @@ def CollisionTypeFactory__init_0(this_v) {
 }
 def CollisionTypeFactory__new_0() {
     CollisionTypeFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_CollisionTypeFactory, jsize_CollisionTypeFactory);
     CollisionTypeFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -85,10 +99,14 @@ def CollisionTypeFactory__new_0() {
 }
 def CollisionTypeFactory__s_getInstance_0() {
     CollisionTypeFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return CollisionTypeFactory__sget_SINGLETON();
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_67_111_108_108_105_115_105_111_110_84_121_112_101_70_97_99_116_111_114_121"] = [67, 111, 108, 108, 105, 115, 105, 111, 110, 84, 121, 112, 101, 70, 97, 99, 116, 111, 114, 121];
 jlsc["jls_78_111_110_101"] = [78, 111, 110, 101];
 jlsc["jls_68_97_109_97_103_101"] = [68, 97, 109, 97, 103, 101];
 jlsc["jls_80_105_99_107_117_112"] = [80, 105, 99, 107, 117, 112];

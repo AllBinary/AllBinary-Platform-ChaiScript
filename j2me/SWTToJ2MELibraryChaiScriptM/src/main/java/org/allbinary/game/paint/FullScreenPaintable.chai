@@ -19,9 +19,20 @@
 global FullScreenPaintable__sinit = 0ll;
 def FullScreenPaintable__clinit() {
     if ((FullScreenPaintable__sinit != 0ll)) {
+        if ((FullScreenPaintable__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_70_117_108_108_83_99_114_101_101_110_80_97_105_110_116_97_98_108_101")));
+        }
         return 0ll;
     }
     FullScreenPaintable__sinit = 1ll;
+    FullScreenPaintable__clinitBody();
+    if ((jexc != 0ll)) {
+        FullScreenPaintable__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def FullScreenPaintable__clinitBody() {
     Paintable__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -49,6 +60,9 @@ def FullScreenPaintable__initFields(this_v) {
 }
 def FullScreenPaintable__s_getInstance_0() {
     FullScreenPaintable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return FullScreenPaintable__new_0();
     0ll;
 }
@@ -62,6 +76,9 @@ def FullScreenPaintable__init_0(this_v) {
 }
 def FullScreenPaintable__new_0() {
     FullScreenPaintable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_FullScreenPaintable, jsize_FullScreenPaintable);
     FullScreenPaintable__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -110,5 +127,6 @@ def FullScreenPaintable__m_paint_1__pO(this_v, p_graphics) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_70_117_108_108_83_99_114_101_101_110_80_97_105_110_116_97_98_108_101"] = [70, 117, 108, 108, 83, 99, 114, 101, 101, 110, 80, 97, 105, 110, 116, 97, 98, 108, 101];
 jlsc["jls_70_49_49_32_45_32_84_111_103_103_108_101_32_70_117_108_108_115_99_114_101_101_110"] = [70, 49, 49, 32, 45, 32, 84, 111, 103, 103, 108, 101, 32, 70, 117, 108, 108, 115, 99, 114, 101, 101, 110];
 

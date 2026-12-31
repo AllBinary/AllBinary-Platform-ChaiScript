@@ -19,9 +19,20 @@
 global Basket__sinit = 0ll;
 def Basket__clinit() {
     if ((Basket__sinit != 0ll)) {
+        if ((Basket__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_66_97_115_107_101_116")));
+        }
         return 0ll;
     }
     Basket__sinit = 1ll;
+    Basket__clinitBody();
+    if ((jexc != 0ll)) {
+        Basket__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def Basket__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -45,6 +56,9 @@ def Basket__init_0(this_v) {
 }
 def Basket__new_0() {
     Basket__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Basket, jsize_Basket);
     Basket__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -271,4 +285,6 @@ def Basket__m_getSubTotal_0(this_v) {
         return l_subTotal;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_66_97_115_107_101_116"] = [66, 97, 115, 107, 101, 116];
 

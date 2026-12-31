@@ -34,9 +34,20 @@ def PreLogUtil__sset_LOG_SUCCESS(v) {
 }
 def PreLogUtil__clinit() {
     if ((PreLogUtil__sinit != 0ll)) {
+        if ((PreLogUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_114_101_76_111_103_85_116_105_108")));
+        }
         return 0ll;
     }
     PreLogUtil__sinit = 1ll;
+    PreLogUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        PreLogUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def PreLogUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -60,6 +71,9 @@ def PreLogUtil__init_0(this_v) {
 }
 def PreLogUtil__new_0() {
     PreLogUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_PreLogUtil, jsize_PreLogUtil);
     PreLogUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -69,6 +83,9 @@ def PreLogUtil__new_0() {
 }
 def PreLogUtil__s_put_3__pSOS(p_specialMessage, p_anyType, p_functionName) {
     PreLogUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_specialMessage = p_specialMessage;
     var l_anyType = p_anyType;
     var l_functionName = p_functionName;
@@ -80,6 +97,9 @@ def PreLogUtil__s_put_3__pSOS(p_specialMessage, p_anyType, p_functionName) {
 }
 def PreLogUtil__s_putOE_4__pSOSO(p_specialMessage, p_anyType, p_functionName, p_exception) {
     PreLogUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_specialMessage = p_specialMessage;
     var l_anyType = p_anyType;
     var l_functionName = p_functionName;
@@ -112,6 +132,9 @@ def PreLogUtil__s_putOE_4__pSOSO(p_specialMessage, p_anyType, p_functionName, p_
 }
 def PreLogUtil__s_putS_3__pSSS(p_specialMessage, p_className, p_functionName) {
     PreLogUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_specialMessage = p_specialMessage;
     var l_className = p_className;
     var l_functionName = p_functionName;
@@ -123,6 +146,9 @@ def PreLogUtil__s_putS_3__pSSS(p_specialMessage, p_className, p_functionName) {
 }
 def PreLogUtil__s_putSE_4__pSSSO(p_specialMessage, p_className, p_functionName, p_exception) {
     PreLogUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_specialMessage = p_specialMessage;
     var l_className = p_className;
     var l_functionName = p_functionName;
@@ -143,10 +169,14 @@ def PreLogUtil__s_putSE_4__pSSSO(p_specialMessage, p_className, p_functionName, 
 }
 def PreLogUtil__s_getClassName_1__pO(p_anyType) {
     PreLogUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_anyType = p_anyType;
         return jr_classNameOf(l_anyType);
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_80_114_101_76_111_103_85_116_105_108"] = [80, 114, 101, 76, 111, 103, 85, 116, 105, 108];
 jlsc["jls_111_114_103_46_97_108_108_98_105_110_97_114_121_58_32"] = [111, 114, 103, 46, 97, 108, 108, 98, 105, 110, 97, 114, 121, 58, 32];
 

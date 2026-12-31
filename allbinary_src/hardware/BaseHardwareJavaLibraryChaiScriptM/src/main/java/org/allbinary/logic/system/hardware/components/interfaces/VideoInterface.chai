@@ -18,9 +18,22 @@
 global VideoInterface__sinit = 0ll;
 def VideoInterface__clinit() {
     if ((VideoInterface__sinit != 0ll)) {
+        if ((VideoInterface__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_86_105_100_101_111_73_110_116_101_114_102_97_99_101")));
+        }
         return 0ll;
     }
     VideoInterface__sinit = 1ll;
+    VideoInterface__clinitBody();
+    if ((jexc != 0ll)) {
+        VideoInterface__sinit = 2ll;
+        jr_initFailed();
+    }
     0ll;
 }
+def VideoInterface__clinitBody() {
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_86_105_100_101_111_73_110_116_101_114_102_97_99_101"] = [86, 105, 100, 101, 111, 73, 110, 116, 101, 114, 102, 97, 99, 101];
 

@@ -19,9 +19,20 @@
 global LicenseServerInitFileUtil__sinit = 0ll;
 def LicenseServerInitFileUtil__clinit() {
     if ((LicenseServerInitFileUtil__sinit != 0ll)) {
+        if ((LicenseServerInitFileUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_76_105_99_101_110_115_101_83_101_114_118_101_114_73_110_105_116_70_105_108_101_85_116_105_108")));
+        }
         return 0ll;
     }
     LicenseServerInitFileUtil__sinit = 1ll;
+    LicenseServerInitFileUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        LicenseServerInitFileUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def LicenseServerInitFileUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -52,6 +63,9 @@ def LicenseServerInitFileUtil__init_0(this_v) {
 }
 def LicenseServerInitFileUtil__new_0() {
     LicenseServerInitFileUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_LicenseServerInitFileUtil, jsize_LicenseServerInitFileUtil);
     LicenseServerInitFileUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -181,6 +195,7 @@ def LicenseServerInitFileUtil__m_write_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_76_105_99_101_110_115_101_83_101_114_118_101_114_73_110_105_116_70_105_108_101_85_116_105_108"] = [76, 105, 99, 101, 110, 115, 101, 83, 101, 114, 118, 101, 114, 73, 110, 105, 116, 70, 105, 108, 101, 85, 116, 105, 108];
 jlsc["jls_85_115_105_110_103_32_69_120_105_115_116_105_110_103_32_76_105_99_101_110_115_101_32_70_105_108_101"] = [85, 115, 105, 110, 103, 32, 69, 120, 105, 115, 116, 105, 110, 103, 32, 76, 105, 99, 101, 110, 115, 101, 32, 70, 105, 108, 101];
 jlsc["jls_87_114_105_116_105_110_103_32_68_101_102_97_117_108_116_32_76_105_99_101_110_115_101_32_70_105_108_101"] = [87, 114, 105, 116, 105, 110, 103, 32, 68, 101, 102, 97, 117, 108, 116, 32, 76, 105, 99, 101, 110, 115, 101, 32, 70, 105, 108, 101];
 jlsc["jls_87_114_111_116_101_32_66_121_116_101_115_58_32"] = [87, 114, 111, 116, 101, 32, 66, 121, 116, 101, 115, 58, 32];

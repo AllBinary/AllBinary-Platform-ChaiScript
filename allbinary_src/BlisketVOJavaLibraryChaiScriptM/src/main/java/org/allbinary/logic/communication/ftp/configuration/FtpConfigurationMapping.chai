@@ -19,9 +19,20 @@
 global FtpConfigurationMapping__sinit = 0ll;
 def FtpConfigurationMapping__clinit() {
     if ((FtpConfigurationMapping__sinit != 0ll)) {
+        if ((FtpConfigurationMapping__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_70_116_112_67_111_110_102_105_103_117_114_97_116_105_111_110_77_97_112_112_105_110_103")));
+        }
         return 0ll;
     }
     FtpConfigurationMapping__sinit = 1ll;
+    FtpConfigurationMapping__clinitBody();
+    if ((jexc != 0ll)) {
+        FtpConfigurationMapping__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def FtpConfigurationMapping__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -43,6 +54,9 @@ def FtpConfigurationMapping__init_1(this_v, p_ftpConfigurationInterface) {
 }
 def FtpConfigurationMapping__new_1(p_ftpConfigurationInterface) {
     FtpConfigurationMapping__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_FtpConfigurationMapping, jsize_FtpConfigurationMapping);
     FtpConfigurationMapping__init_1(this_v, p_ftpConfigurationInterface);
     if ((jexc != 0ll)) {
@@ -102,4 +116,6 @@ def FtpConfigurationMapping__m_toVector_0(this_v) {
         return l_vector;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_70_116_112_67_111_110_102_105_103_117_114_97_116_105_111_110_77_97_112_112_105_110_103"] = [70, 116, 112, 67, 111, 110, 102, 105, 103, 117, 114, 97, 116, 105, 111, 110, 77, 97, 112, 112, 105, 110, 103];
 

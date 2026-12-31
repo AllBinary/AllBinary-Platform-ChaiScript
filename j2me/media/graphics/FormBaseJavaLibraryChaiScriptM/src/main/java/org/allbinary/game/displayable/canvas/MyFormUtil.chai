@@ -35,9 +35,20 @@ def MyFormUtil__sset_instance(v) {
 }
 def MyFormUtil__clinit() {
     if ((MyFormUtil__sinit != 0ll)) {
+        if ((MyFormUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_77_121_70_111_114_109_85_116_105_108")));
+        }
         return 0ll;
     }
     MyFormUtil__sinit = 1ll;
+    MyFormUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        MyFormUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def MyFormUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -72,6 +83,9 @@ def MyFormUtil__init_0(this_v) {
 }
 def MyFormUtil__new_0() {
     MyFormUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_MyFormUtil, jsize_MyFormUtil);
     MyFormUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -81,6 +95,9 @@ def MyFormUtil__new_0() {
 }
 def MyFormUtil__s_getInstance_0() {
     MyFormUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return MyFormUtil__sget_instance();
     0ll;
 }
@@ -133,4 +150,6 @@ def MyFormUtil__m_getPopupMenuRectangle_0(this_v) {
         return MyFormUtil__uget_popupMenuRectangle(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_77_121_70_111_114_109_85_116_105_108"] = [77, 121, 70, 111, 114, 109, 85, 116, 105, 108];
 

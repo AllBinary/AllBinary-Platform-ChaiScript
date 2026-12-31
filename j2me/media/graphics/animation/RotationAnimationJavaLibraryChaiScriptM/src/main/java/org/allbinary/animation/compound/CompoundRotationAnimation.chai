@@ -19,9 +19,20 @@
 global CompoundRotationAnimation__sinit = 0ll;
 def CompoundRotationAnimation__clinit() {
     if ((CompoundRotationAnimation__sinit != 0ll)) {
+        if ((CompoundRotationAnimation__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_111_109_112_111_117_110_100_82_111_116_97_116_105_111_110_65_110_105_109_97_116_105_111_110")));
+        }
         return 0ll;
     }
     CompoundRotationAnimation__sinit = 1ll;
+    CompoundRotationAnimation__clinitBody();
+    if ((jexc != 0ll)) {
+        CompoundRotationAnimation__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def CompoundRotationAnimation__clinitBody() {
     RotationAnimation__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -48,6 +59,9 @@ def CompoundRotationAnimation__init_2(this_v, p_animationInterfaceArray, p_anima
 }
 def CompoundRotationAnimation__new_2(p_animationInterfaceArray, p_animationBehavior) {
     CompoundRotationAnimation__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_CompoundRotationAnimation, jsize_CompoundRotationAnimation);
     CompoundRotationAnimation__init_2(this_v, p_animationInterfaceArray, p_animationBehavior);
     if ((jexc != 0ll)) {
@@ -248,4 +262,6 @@ def CompoundRotationAnimation__m_set_1__pO(this_v, p_gl) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_67_111_109_112_111_117_110_100_82_111_116_97_116_105_111_110_65_110_105_109_97_116_105_111_110"] = [67, 111, 109, 112, 111, 117, 110, 100, 82, 111, 116, 97, 116, 105, 111, 110, 65, 110, 105, 109, 97, 116, 105, 111, 110];
 

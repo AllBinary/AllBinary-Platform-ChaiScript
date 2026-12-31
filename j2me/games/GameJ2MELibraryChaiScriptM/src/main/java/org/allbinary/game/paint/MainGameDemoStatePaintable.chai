@@ -19,9 +19,20 @@
 global MainGameDemoStatePaintable__sinit = 0ll;
 def MainGameDemoStatePaintable__clinit() {
     if ((MainGameDemoStatePaintable__sinit != 0ll)) {
+        if ((MainGameDemoStatePaintable__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_77_97_105_110_71_97_109_101_68_101_109_111_83_116_97_116_101_80_97_105_110_116_97_98_108_101")));
+        }
         return 0ll;
     }
     MainGameDemoStatePaintable__sinit = 1ll;
+    MainGameDemoStatePaintable__clinitBody();
+    if ((jexc != 0ll)) {
+        MainGameDemoStatePaintable__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def MainGameDemoStatePaintable__clinitBody() {
     Paintable__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -45,6 +56,9 @@ def MainGameDemoStatePaintable__init_2(this_v, p_ownershipPaintableInterface, p_
 }
 def MainGameDemoStatePaintable__new_2(p_ownershipPaintableInterface, p_menuPaintableInterface) {
     MainGameDemoStatePaintable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_MainGameDemoStatePaintable, jsize_MainGameDemoStatePaintable);
     MainGameDemoStatePaintable__init_2(this_v, p_ownershipPaintableInterface, p_menuPaintableInterface);
     if ((jexc != 0ll)) {
@@ -72,4 +86,6 @@ def MainGameDemoStatePaintable__m_getMenuPaintableInterface_0(this_v) {
         return MainGameDemoStatePaintable__uget_menuPaintableInterface(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_77_97_105_110_71_97_109_101_68_101_109_111_83_116_97_116_101_80_97_105_110_116_97_98_108_101"] = [77, 97, 105, 110, 71, 97, 109, 101, 68, 101, 109, 111, 83, 116, 97, 116, 101, 80, 97, 105, 110, 116, 97, 98, 108, 101];
 

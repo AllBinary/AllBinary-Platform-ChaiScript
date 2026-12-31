@@ -19,9 +19,20 @@
 global LurchRotationAI__sinit = 0ll;
 def LurchRotationAI__clinit() {
     if ((LurchRotationAI__sinit != 0ll)) {
+        if ((LurchRotationAI__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_76_117_114_99_104_82_111_116_97_116_105_111_110_65_73")));
+        }
         return 0ll;
     }
     LurchRotationAI__sinit = 1ll;
+    LurchRotationAI__clinitBody();
+    if ((jexc != 0ll)) {
+        LurchRotationAI__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def LurchRotationAI__clinitBody() {
     LurchAI__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -55,6 +66,9 @@ def LurchRotationAI__init_2(this_v, p_ownerLayerInterface, p_gameInput) {
 }
 def LurchRotationAI__new_2(p_ownerLayerInterface, p_gameInput) {
     LurchRotationAI__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_LurchRotationAI, jsize_LurchRotationAI);
     LurchRotationAI__init_2(this_v, p_ownerLayerInterface, p_gameInput);
     if ((jexc != 0ll)) {
@@ -105,4 +119,6 @@ def LurchRotationAI__m_update_0(this_v) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_76_117_114_99_104_82_111_116_97_116_105_111_110_65_73"] = [76, 117, 114, 99, 104, 82, 111, 116, 97, 116, 105, 111, 110, 65, 73];
 

@@ -35,9 +35,20 @@ def PCComponentFactory__sset_instance(v) {
 }
 def PCComponentFactory__clinit() {
     if ((PCComponentFactory__sinit != 0ll)) {
+        if ((PCComponentFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_67_67_111_109_112_111_110_101_110_116_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     PCComponentFactory__sinit = 1ll;
+    PCComponentFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        PCComponentFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def PCComponentFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -61,6 +72,9 @@ def PCComponentFactory__initFields(this_v) {
 }
 def PCComponentFactory__s_getInstance_0() {
     PCComponentFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return PCComponentFactory__sget_instance();
     0ll;
 }
@@ -74,6 +88,9 @@ def PCComponentFactory__init_0(this_v) {
 }
 def PCComponentFactory__new_0() {
     PCComponentFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_PCComponentFactory, jsize_PCComponentFactory);
     PCComponentFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -219,4 +236,6 @@ def PCComponentFactory__m_getComponentType_1__pS(this_v, p_component) {
         return jm_toString_0(jgetf_UNKNOWN(PCComponentFactory__uget_componentFactory(this_v)));
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_80_67_67_111_109_112_111_110_101_110_116_70_97_99_116_111_114_121"] = [80, 67, 67, 111, 109, 112, 111, 110, 101, 110, 116, 70, 97, 99, 116, 111, 114, 121];
 

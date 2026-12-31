@@ -18,9 +18,20 @@
 global XAxisMathVector__sinit = 0ll;
 def XAxisMathVector__clinit() {
     if ((XAxisMathVector__sinit != 0ll)) {
+        if ((XAxisMathVector__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_88_65_120_105_115_77_97_116_104_86_101_99_116_111_114")));
+        }
         return 0ll;
     }
     XAxisMathVector__sinit = 1ll;
+    XAxisMathVector__clinitBody();
+    if ((jexc != 0ll)) {
+        XAxisMathVector__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def XAxisMathVector__clinitBody() {
     MathVector__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -46,6 +57,9 @@ def XAxisMathVector__init_2(this_v, p_magnitudeBasicDecimal, p_direction) {
 }
 def XAxisMathVector__new_2(p_magnitudeBasicDecimal, p_direction) {
     XAxisMathVector__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_XAxisMathVector, jsize_XAxisMathVector);
     XAxisMathVector__init_2(this_v, p_magnitudeBasicDecimal, p_direction);
     if ((jexc != 0ll)) {
@@ -64,4 +78,6 @@ def XAxisMathVector__m_calculate_0(this_v) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_88_65_120_105_115_77_97_116_104_86_101_99_116_111_114"] = [88, 65, 120, 105, 115, 77, 97, 116, 104, 86, 101, 99, 116, 111, 114];
 

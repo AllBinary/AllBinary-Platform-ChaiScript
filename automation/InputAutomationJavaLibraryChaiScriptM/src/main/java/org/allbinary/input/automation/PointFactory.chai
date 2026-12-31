@@ -34,9 +34,20 @@ def PointFactory__sset_pointArray(v) {
 }
 def PointFactory__clinit() {
     if ((PointFactory__sinit != 0ll)) {
+        if ((PointFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_111_105_110_116_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     PointFactory__sinit = 1ll;
+    PointFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        PointFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def PointFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -60,6 +71,9 @@ def PointFactory__init_0(this_v) {
 }
 def PointFactory__new_0() {
     PointFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_PointFactory, jsize_PointFactory);
     PointFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -69,6 +83,9 @@ def PointFactory__new_0() {
 }
 def PointFactory__s_getInstance_2__pII(p_x, p_y) {
     PointFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_x = p_x;
     var l_y = p_y;
         var l_point = jr_aget(jr_aget(PointFactory__sget_pointArray(), l_x), l_y);
@@ -85,4 +102,6 @@ def PointFactory__s_getInstance_2__pII(p_x, p_y) {
         return l_point;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_80_111_105_110_116_70_97_99_116_111_114_121"] = [80, 111, 105, 110, 116, 70, 97, 99, 116, 111, 114, 121];
 

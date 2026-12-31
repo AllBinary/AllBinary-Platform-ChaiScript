@@ -18,9 +18,20 @@
 global OpenGLVUtilBase__sinit = 0ll;
 def OpenGLVUtilBase__clinit() {
     if ((OpenGLVUtilBase__sinit != 0ll)) {
+        if ((OpenGLVUtilBase__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_79_112_101_110_71_76_86_85_116_105_108_66_97_115_101")));
+        }
         return 0ll;
     }
     OpenGLVUtilBase__sinit = 1ll;
+    OpenGLVUtilBase__clinitBody();
+    if ((jexc != 0ll)) {
+        OpenGLVUtilBase__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def OpenGLVUtilBase__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -39,6 +50,9 @@ def OpenGLVUtilBase__init_0(this_v) {
 }
 def OpenGLVUtilBase__new_0() {
     OpenGLVUtilBase__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_OpenGLVUtilBase, jsize_OpenGLVUtilBase);
     OpenGLVUtilBase__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -67,4 +81,6 @@ def OpenGLVUtilBase__m_glGenerateMipmap_4__pOIIZ(this_v, p_gl, p_textureId, p_ta
     var l_generateMipMap = p_generateMipMap;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_79_112_101_110_71_76_86_85_116_105_108_66_97_115_101"] = [79, 112, 101, 110, 71, 76, 86, 85, 116, 105, 108, 66, 97, 115, 101];
 

@@ -18,9 +18,20 @@
 global InventoryViewFactory__sinit = 0ll;
 def InventoryViewFactory__clinit() {
     if ((InventoryViewFactory__sinit != 0ll)) {
+        if ((InventoryViewFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_73_110_118_101_110_116_111_114_121_86_105_101_119_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     InventoryViewFactory__sinit = 1ll;
+    InventoryViewFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        InventoryViewFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def InventoryViewFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -40,6 +51,9 @@ def InventoryViewFactory__init_0(this_v) {
 }
 def InventoryViewFactory__new_0() {
     InventoryViewFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_InventoryViewFactory, jsize_InventoryViewFactory);
     InventoryViewFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -49,6 +63,9 @@ def InventoryViewFactory__new_0() {
 }
 def InventoryViewFactory__s_getInstance_1__pO(p_searchRequest) {
     InventoryViewFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_searchRequest = p_searchRequest;
         var l_logUtil = LogUtil__s_getInstance_0();
         if ((jexc != 0ll)) {

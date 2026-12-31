@@ -34,9 +34,20 @@ def SpecialAnimation__sset_NULL_SPECIAL_ANIMATION(v) {
 }
 def SpecialAnimation__clinit() {
     if ((SpecialAnimation__sinit != 0ll)) {
+        if ((SpecialAnimation__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_112_101_99_105_97_108_65_110_105_109_97_116_105_111_110")));
+        }
         return 0ll;
     }
     SpecialAnimation__sinit = 1ll;
+    SpecialAnimation__clinitBody();
+    if ((jexc != 0ll)) {
+        SpecialAnimation__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def SpecialAnimation__clinitBody() {
     IndexedAnimation__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -52,6 +63,9 @@ def SpecialAnimation__initFields(this_v) {
 }
 def SpecialAnimation__s_getInstance_0() {
     SpecialAnimation__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return SpecialAnimation__sget_NULL_SPECIAL_ANIMATION();
     0ll;
 }
@@ -66,6 +80,9 @@ def SpecialAnimation__init_1(this_v, p_animationBehavior) {
 }
 def SpecialAnimation__new_1(p_animationBehavior) {
     SpecialAnimation__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_SpecialAnimation, jsize_SpecialAnimation);
     SpecialAnimation__init_1(this_v, p_animationBehavior);
     if ((jexc != 0ll)) {
@@ -97,4 +114,6 @@ def SpecialAnimation__m_close_0(this_v) {
 def SpecialAnimation__m_process_0(this_v) {
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_83_112_101_99_105_97_108_65_110_105_109_97_116_105_111_110"] = [83, 112, 101, 99, 105, 97, 108, 65, 110, 105, 109, 97, 116, 105, 111, 110];
 

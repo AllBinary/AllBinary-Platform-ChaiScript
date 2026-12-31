@@ -19,9 +19,20 @@
 global CustomTextBox__sinit = 0ll;
 def CustomTextBox__clinit() {
     if ((CustomTextBox__sinit != 0ll)) {
+        if ((CustomTextBox__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_117_115_116_111_109_84_101_120_116_66_111_120")));
+        }
         return 0ll;
     }
     CustomTextBox__sinit = 1ll;
+    CustomTextBox__clinitBody();
+    if ((jexc != 0ll)) {
+        CustomTextBox__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def CustomTextBox__clinitBody() {
     GameCommandCanvas__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -70,6 +81,9 @@ def CustomTextBox__init_8(this_v, p_cmdListener, p_label, p_text, p_maxSize, p_c
 }
 def CustomTextBox__new_8(p_cmdListener, p_label, p_text, p_maxSize, p_constraints, p_font, p_backgroundBasicColor, p_foregroundBasicColor) {
     CustomTextBox__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_CustomTextBox, jsize_CustomTextBox);
     CustomTextBox__init_8(this_v, p_cmdListener, p_label, p_text, p_maxSize, p_constraints, p_font, p_backgroundBasicColor, p_foregroundBasicColor);
     if ((jexc != 0ll)) {
@@ -214,5 +228,6 @@ def CustomTextBox__m_getTextFieldItem_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_67_117_115_116_111_109_84_101_120_116_66_111_120"] = [67, 117, 115, 116, 111, 109, 84, 101, 120, 116, 66, 111, 120];
 jlsc["jls_111_110_69_118_101_110_116"] = [111, 110, 69, 118, 101, 110, 116];
 

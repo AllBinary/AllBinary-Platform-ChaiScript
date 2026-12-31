@@ -19,9 +19,20 @@
 global AdvancedRTSLayerFormFactory__sinit = 0ll;
 def AdvancedRTSLayerFormFactory__clinit() {
     if ((AdvancedRTSLayerFormFactory__sinit != 0ll)) {
+        if ((AdvancedRTSLayerFormFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_100_118_97_110_99_101_100_82_84_83_76_97_121_101_114_70_111_114_109_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     AdvancedRTSLayerFormFactory__sinit = 1ll;
+    AdvancedRTSLayerFormFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        AdvancedRTSLayerFormFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def AdvancedRTSLayerFormFactory__clinitBody() {
     RTSLayerFormFactory__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -78,6 +89,9 @@ def AdvancedRTSLayerFormFactory__init_2(this_v, p_label, p_itemArrayFactoryInter
 }
 def AdvancedRTSLayerFormFactory__new_2(p_label, p_itemArrayFactoryInterface) {
     AdvancedRTSLayerFormFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_AdvancedRTSLayerFormFactory, jsize_AdvancedRTSLayerFormFactory);
     AdvancedRTSLayerFormFactory__init_2(this_v, p_label, p_itemArrayFactoryInterface);
     if ((jexc != 0ll)) {
@@ -90,4 +104,6 @@ def AdvancedRTSLayerFormFactory__m_getInstance_1__pO(this_v, p_rtsLayer) {
         return AdvancedRTSLayerFormFactory__uget_scrollSelectionForm(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_65_100_118_97_110_99_101_100_82_84_83_76_97_121_101_114_70_111_114_109_70_97_99_116_111_114_121"] = [65, 100, 118, 97, 110, 99, 101, 100, 82, 84, 83, 76, 97, 121, 101, 114, 70, 111, 114, 109, 70, 97, 99, 116, 111, 114, 121];
 

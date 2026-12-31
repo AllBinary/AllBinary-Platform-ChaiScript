@@ -19,9 +19,20 @@
 global IntegerDimension__sinit = 0ll;
 def IntegerDimension__clinit() {
     if ((IntegerDimension__sinit != 0ll)) {
+        if ((IntegerDimension__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_73_110_116_101_103_101_114_68_105_109_101_110_115_105_111_110")));
+        }
         return 0ll;
     }
     IntegerDimension__sinit = 1ll;
+    IntegerDimension__clinitBody();
+    if ((jexc != 0ll)) {
+        IntegerDimension__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def IntegerDimension__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -51,6 +62,9 @@ def IntegerDimension__init_2(this_v, p_width, p_height) {
 }
 def IntegerDimension__new_2(p_width, p_height) {
     IntegerDimension__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_IntegerDimension, jsize_IntegerDimension);
     IntegerDimension__init_2(this_v, p_width, p_height);
     if ((jexc != 0ll)) {
@@ -76,4 +90,6 @@ def IntegerDimension__m_setHeight_1__pI(this_v, p_height) {
         IntegerDimension__uset_height(this_v, l_height);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_73_110_116_101_103_101_114_68_105_109_101_110_115_105_111_110"] = [73, 110, 116, 101, 103, 101, 114, 68, 105, 109, 101, 110, 115, 105, 111, 110];
 

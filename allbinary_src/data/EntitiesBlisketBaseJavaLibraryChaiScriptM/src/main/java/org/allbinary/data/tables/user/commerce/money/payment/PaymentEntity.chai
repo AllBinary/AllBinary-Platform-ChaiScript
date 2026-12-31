@@ -19,9 +19,20 @@
 global PaymentEntity__sinit = 0ll;
 def PaymentEntity__clinit() {
     if ((PaymentEntity__sinit != 0ll)) {
+        if ((PaymentEntity__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_97_121_109_101_110_116_69_110_116_105_116_121")));
+        }
         return 0ll;
     }
     PaymentEntity__sinit = 1ll;
+    PaymentEntity__clinitBody();
+    if ((jexc != 0ll)) {
+        PaymentEntity__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def PaymentEntity__clinitBody() {
     AbSqlBean__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -53,6 +64,9 @@ def PaymentEntity__init_0(this_v) {
 }
 def PaymentEntity__new_0() {
     PaymentEntity__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_PaymentEntity, jsize_PaymentEntity);
     PaymentEntity__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -447,6 +461,7 @@ def PaymentEntity__m_dropTable_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_80_97_121_109_101_110_116_69_110_116_105_116_121"] = [80, 97, 121, 109, 101, 110, 116, 69, 110, 116, 105, 116, 121];
 jlsc["jls_112_97_121_109_101_110_116"] = [112, 97, 121, 109, 101, 110, 116];
 jlsc["jls_115_101_116_68_101_102_97_117_108_116"] = [115, 101, 116, 68, 101, 102, 97, 117, 108, 116];
 jlsc["jls_103_101_116_68_101_102_97_117_108_116"] = [103, 101, 116, 68, 101, 102, 97, 117, 108, 116];

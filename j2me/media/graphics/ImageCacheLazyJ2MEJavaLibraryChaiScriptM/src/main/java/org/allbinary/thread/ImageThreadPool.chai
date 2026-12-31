@@ -35,9 +35,20 @@ def ImageThreadPool__sset_instance(v) {
 }
 def ImageThreadPool__clinit() {
     if ((ImageThreadPool__sinit != 0ll)) {
+        if ((ImageThreadPool__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_73_109_97_103_101_84_104_114_101_97_100_80_111_111_108")));
+        }
         return 0ll;
     }
     ImageThreadPool__sinit = 1ll;
+    ImageThreadPool__clinitBody();
+    if ((jexc != 0ll)) {
+        ImageThreadPool__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ImageThreadPool__clinitBody() {
     ThreadPool__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -57,6 +68,9 @@ def ImageThreadPool__initFields(this_v) {
 }
 def ImageThreadPool__s_getInstance_0() {
     ImageThreadPool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return ImageThreadPool__sget_instance();
     0ll;
 }
@@ -73,6 +87,9 @@ def ImageThreadPool__init_3(this_v, p_poolName, p_numThreads, p_priority) {
 }
 def ImageThreadPool__new_3(p_poolName, p_numThreads, p_priority) {
     ImageThreadPool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ImageThreadPool, jsize_ImageThreadPool);
     ImageThreadPool__init_3(this_v, p_poolName, p_numThreads, p_priority);
     if ((jexc != 0ll)) {
@@ -99,5 +116,6 @@ def ImageThreadPool__m_completedTask_1__pO(this_v, p_task) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_73_109_97_103_101_84_104_114_101_97_100_80_111_111_108"] = [73, 109, 97, 103, 101, 84, 104, 114, 101, 97, 100, 80, 111, 111, 108];
 jlsc["jls_73_109_97_103_101_76_111_97_100_101_114"] = [73, 109, 97, 103, 101, 76, 111, 97, 100, 101, 114];
 

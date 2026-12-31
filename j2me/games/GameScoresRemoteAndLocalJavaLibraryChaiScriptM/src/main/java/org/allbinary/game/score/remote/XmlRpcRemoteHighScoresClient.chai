@@ -19,9 +19,20 @@
 global XmlRpcRemoteHighScoresClient__sinit = 0ll;
 def XmlRpcRemoteHighScoresClient__clinit() {
     if ((XmlRpcRemoteHighScoresClient__sinit != 0ll)) {
+        if ((XmlRpcRemoteHighScoresClient__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_88_109_108_82_112_99_82_101_109_111_116_101_72_105_103_104_83_99_111_114_101_115_67_108_105_101_110_116")));
+        }
         return 0ll;
     }
     XmlRpcRemoteHighScoresClient__sinit = 1ll;
+    XmlRpcRemoteHighScoresClient__clinitBody();
+    if ((jexc != 0ll)) {
+        XmlRpcRemoteHighScoresClient__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def XmlRpcRemoteHighScoresClient__clinitBody() {
     XmlRpcAbeClient__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -53,6 +64,9 @@ def XmlRpcRemoteHighScoresClient__init_3(this_v, p_clientInfo, p_page, p_remoteM
 }
 def XmlRpcRemoteHighScoresClient__new_3(p_clientInfo, p_page, p_remoteMethod) {
     XmlRpcRemoteHighScoresClient__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_XmlRpcRemoteHighScoresClient, jsize_XmlRpcRemoteHighScoresClient);
     XmlRpcRemoteHighScoresClient__init_3(this_v, p_clientInfo, p_page, p_remoteMethod);
     if ((jexc != 0ll)) {
@@ -176,4 +190,6 @@ def XmlRpcRemoteHighScoresClient__m_get_2__pOO(this_v, p_anyType, p_cryptInterfa
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_88_109_108_82_112_99_82_101_109_111_116_101_72_105_103_104_83_99_111_114_101_115_67_108_105_101_110_116"] = [88, 109, 108, 82, 112, 99, 82, 101, 109, 111, 116, 101, 72, 105, 103, 104, 83, 99, 111, 114, 101, 115, 67, 108, 105, 101, 110, 116];
 

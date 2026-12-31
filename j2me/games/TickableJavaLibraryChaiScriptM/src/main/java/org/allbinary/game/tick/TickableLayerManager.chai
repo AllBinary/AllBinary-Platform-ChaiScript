@@ -18,9 +18,20 @@
 global TickableLayerManager__sinit = 0ll;
 def TickableLayerManager__clinit() {
     if ((TickableLayerManager__sinit != 0ll)) {
+        if ((TickableLayerManager__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_84_105_99_107_97_98_108_101_76_97_121_101_114_77_97_110_97_103_101_114")));
+        }
         return 0ll;
     }
     TickableLayerManager__sinit = 1ll;
+    TickableLayerManager__clinitBody();
+    if ((jexc != 0ll)) {
+        TickableLayerManager__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def TickableLayerManager__clinitBody() {
     LayerManager__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -40,6 +51,9 @@ def TickableLayerManager__init_0(this_v) {
 }
 def TickableLayerManager__new_0() {
     TickableLayerManager__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_TickableLayerManager, jsize_TickableLayerManager);
     TickableLayerManager__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -47,4 +61,6 @@ def TickableLayerManager__new_0() {
     }
     this_v;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_84_105_99_107_97_98_108_101_76_97_121_101_114_77_97_110_97_103_101_114"] = [84, 105, 99, 107, 97, 98, 108, 101, 76, 97, 121, 101, 114, 77, 97, 110, 97, 103, 101, 114];
 

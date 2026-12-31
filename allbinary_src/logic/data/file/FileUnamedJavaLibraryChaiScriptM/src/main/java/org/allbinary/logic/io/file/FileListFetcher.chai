@@ -35,9 +35,20 @@ def FileListFetcher__sset_instance(v) {
 }
 def FileListFetcher__clinit() {
     if ((FileListFetcher__sinit != 0ll)) {
+        if ((FileListFetcher__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_70_105_108_101_76_105_115_116_70_101_116_99_104_101_114")));
+        }
         return 0ll;
     }
     FileListFetcher__sinit = 1ll;
+    FileListFetcher__clinitBody();
+    if ((jexc != 0ll)) {
+        FileListFetcher__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def FileListFetcher__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -64,6 +75,9 @@ def FileListFetcher__init_0(this_v) {
 }
 def FileListFetcher__new_0() {
     FileListFetcher__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_FileListFetcher, jsize_FileListFetcher);
     FileListFetcher__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -73,6 +87,9 @@ def FileListFetcher__new_0() {
 }
 def FileListFetcher__s_getInstance_0() {
     FileListFetcher__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return FileListFetcher__sget_instance();
     0ll;
 }
@@ -383,6 +400,7 @@ def FileListFetcher__m_getDirectories_1__pS(this_v, p_path) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_70_105_108_101_76_105_115_116_70_101_116_99_104_101_114"] = [70, 105, 108, 101, 76, 105, 115, 116, 70, 101, 116, 99, 104, 101, 114];
 jlsc["jls_69_114_114_111_114_58_32"] = [69, 114, 114, 111, 114, 58, 32];
 jlsc["jls_10_77_115_103_58_32"] = [10, 77, 115, 103, 58, 32];
 

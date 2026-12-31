@@ -19,9 +19,20 @@
 global BillingAddressesEntity__sinit = 0ll;
 def BillingAddressesEntity__clinit() {
     if ((BillingAddressesEntity__sinit != 0ll)) {
+        if ((BillingAddressesEntity__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_66_105_108_108_105_110_103_65_100_100_114_101_115_115_101_115_69_110_116_105_116_121")));
+        }
         return 0ll;
     }
     BillingAddressesEntity__sinit = 1ll;
+    BillingAddressesEntity__clinitBody();
+    if ((jexc != 0ll)) {
+        BillingAddressesEntity__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def BillingAddressesEntity__clinitBody() {
     StreetAddressesEntity__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -50,6 +61,9 @@ def BillingAddressesEntity__init_1(this_v, p_userName) {
 }
 def BillingAddressesEntity__new_1(p_userName) {
     BillingAddressesEntity__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_BillingAddressesEntity, jsize_BillingAddressesEntity);
     BillingAddressesEntity__init_1(this_v, p_userName);
     if ((jexc != 0ll)) {
@@ -58,5 +72,6 @@ def BillingAddressesEntity__new_1(p_userName) {
     this_v;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_66_105_108_108_105_110_103_65_100_100_114_101_115_115_101_115_69_110_116_105_116_121"] = [66, 105, 108, 108, 105, 110, 103, 65, 100, 100, 114, 101, 115, 115, 101, 115, 69, 110, 116, 105, 116, 121];
 jlsc["jls_98_105_108_108_105_110_103"] = [98, 105, 108, 108, 105, 110, 103];
 

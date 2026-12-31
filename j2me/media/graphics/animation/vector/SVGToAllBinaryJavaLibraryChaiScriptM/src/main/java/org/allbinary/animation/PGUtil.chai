@@ -20,9 +20,20 @@ def PGUtil__sset_instance(v) {
 }
 def PGUtil__clinit() {
     if ((PGUtil__sinit != 0ll)) {
+        if ((PGUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_71_85_116_105_108")));
+        }
         return 0ll;
     }
     PGUtil__sinit = 1ll;
+    PGUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        PGUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def PGUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -45,6 +56,9 @@ def PGUtil__init_0(this_v) {
 }
 def PGUtil__new_0() {
     PGUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_PGUtil, jsize_PGUtil);
     PGUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -54,6 +68,9 @@ def PGUtil__new_0() {
 }
 def PGUtil__s_getInstance_0() {
     PGUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return PGUtil__sget_instance();
     0ll;
 }
@@ -141,4 +158,6 @@ def PGUtil__m_flattenCubicBezier_12__pIIIIIIIIAAAI(this_v, p_x0, p_y0, p_x1, p_y
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_80_71_85_116_105_108"] = [80, 71, 85, 116, 105, 108];
 

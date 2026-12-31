@@ -18,9 +18,20 @@
 global PaymentGatewayEntityFactory__sinit = 0ll;
 def PaymentGatewayEntityFactory__clinit() {
     if ((PaymentGatewayEntityFactory__sinit != 0ll)) {
+        if ((PaymentGatewayEntityFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_97_121_109_101_110_116_71_97_116_101_119_97_121_69_110_116_105_116_121_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     PaymentGatewayEntityFactory__sinit = 1ll;
+    PaymentGatewayEntityFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        PaymentGatewayEntityFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def PaymentGatewayEntityFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -40,6 +51,9 @@ def PaymentGatewayEntityFactory__init_0(this_v) {
 }
 def PaymentGatewayEntityFactory__new_0() {
     PaymentGatewayEntityFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_PaymentGatewayEntityFactory, jsize_PaymentGatewayEntityFactory);
     PaymentGatewayEntityFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -49,6 +63,9 @@ def PaymentGatewayEntityFactory__new_0() {
 }
 def PaymentGatewayEntityFactory__s_getInstance_0() {
     PaymentGatewayEntityFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         var l_logUtil = LogUtil__s_getInstance_0();
         if ((jexc != 0ll)) {
             return 0ll;

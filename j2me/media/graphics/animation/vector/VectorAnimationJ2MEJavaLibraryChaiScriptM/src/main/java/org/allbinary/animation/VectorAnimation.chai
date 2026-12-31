@@ -19,9 +19,20 @@
 global VectorAnimation__sinit = 0ll;
 def VectorAnimation__clinit() {
     if ((VectorAnimation__sinit != 0ll)) {
+        if ((VectorAnimation__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_86_101_99_116_111_114_65_110_105_109_97_116_105_111_110")));
+        }
         return 0ll;
     }
     VectorAnimation__sinit = 1ll;
+    VectorAnimation__clinitBody();
+    if ((jexc != 0ll)) {
+        VectorAnimation__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def VectorAnimation__clinitBody() {
     IndexedAnimation__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -41,6 +52,9 @@ def VectorAnimation__initFields(this_v) {
 }
 def VectorAnimation__s_createVectorAnimation_3__pAOO(p_currentPoints2, p_basicColor, p_animationBehavior) {
     VectorAnimation__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_currentPoints2 = p_currentPoints2;
     var l_basicColor = p_basicColor;
     var l_animationBehavior = p_animationBehavior;
@@ -100,6 +114,9 @@ def VectorAnimation__init_3(this_v, p_currentPoints, p_basicColor, p_animationBe
 }
 def VectorAnimation__new_3(p_currentPoints, p_basicColor, p_animationBehavior) {
     VectorAnimation__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_VectorAnimation, jsize_VectorAnimation);
     VectorAnimation__init_3(this_v, p_currentPoints, p_basicColor, p_animationBehavior);
     if ((jexc != 0ll)) {
@@ -315,5 +332,6 @@ def VectorAnimation__m_getBasicColorP_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_86_101_99_116_111_114_65_110_105_109_97_116_105_111_110"] = [86, 101, 99, 116, 111, 114, 65, 110, 105, 109, 97, 116, 105, 111, 110];
 jlsc["jls_112_97_105_110_116_86_101_99_116_111_114_115"] = [112, 97, 105, 110, 116, 86, 101, 99, 116, 111, 114, 115];
 

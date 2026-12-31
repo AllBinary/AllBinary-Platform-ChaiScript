@@ -19,9 +19,20 @@
 global AbSqlRow__sinit = 0ll;
 def AbSqlRow__clinit() {
     if ((AbSqlRow__sinit != 0ll)) {
+        if ((AbSqlRow__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_98_83_113_108_82_111_119")));
+        }
         return 0ll;
     }
     AbSqlRow__sinit = 1ll;
+    AbSqlRow__clinitBody();
+    if ((jexc != 0ll)) {
+        AbSqlRow__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def AbSqlRow__clinitBody() {
     AbSqlColumn__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -102,6 +113,9 @@ def AbSqlRow__init_1(this_v, p_databaseConnectionInfoInterface) {
 }
 def AbSqlRow__new_1(p_databaseConnectionInfoInterface) {
     AbSqlRow__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_AbSqlRow, jsize_AbSqlRow);
     AbSqlRow__init_1(this_v, p_databaseConnectionInfoInterface);
     if ((jexc != 0ll)) {
@@ -1634,6 +1648,7 @@ def AbSqlRow__m_getRowsWhereBetween_3__pSSS(this_v, p_betweenColumn, p_smallest,
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_65_98_83_113_108_82_111_119"] = [65, 98, 83, 113, 108, 82, 111, 119];
 jlsc["jls_61_34"] = [61, 34];
 jlsc["jls_92_34"] = [92, 34];
 jlsc["jls_82_111_119_32_86_97_108_117_101_58_32"] = [82, 111, 119, 32, 86, 97, 108, 117, 101, 58, 32];

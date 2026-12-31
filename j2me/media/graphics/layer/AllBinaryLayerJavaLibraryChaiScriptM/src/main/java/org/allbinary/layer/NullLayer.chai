@@ -34,9 +34,20 @@ def NullLayer__sset_instance(v) {
 }
 def NullLayer__clinit() {
     if ((NullLayer__sinit != 0ll)) {
+        if ((NullLayer__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_78_117_108_108_76_97_121_101_114")));
+        }
         return 0ll;
     }
     NullLayer__sinit = 1ll;
+    NullLayer__clinitBody();
+    if ((jexc != 0ll)) {
+        NullLayer__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def NullLayer__clinitBody() {
     Layer__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -52,6 +63,9 @@ def NullLayer__initFields(this_v) {
 }
 def NullLayer__s_getInstance_0() {
     NullLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return NullLayer__sget_instance();
     0ll;
 }
@@ -65,6 +79,9 @@ def NullLayer__init_0(this_v) {
 }
 def NullLayer__new_0() {
     NullLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_NullLayer, jsize_NullLayer);
     NullLayer__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -76,4 +93,6 @@ def NullLayer__m_paint_1__pO(this_v, p_graphics) {
     var l_graphics = p_graphics;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_78_117_108_108_76_97_121_101_114"] = [78, 117, 108, 108, 76, 97, 121, 101, 114];
 

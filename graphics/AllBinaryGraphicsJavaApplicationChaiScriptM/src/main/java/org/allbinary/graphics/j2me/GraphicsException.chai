@@ -19,9 +19,20 @@
 global GraphicsException__sinit = 0ll;
 def GraphicsException__clinit() {
     if ((GraphicsException__sinit != 0ll)) {
+        if ((GraphicsException__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_71_114_97_112_104_105_99_115_69_120_99_101_112_116_105_111_110")));
+        }
         return 0ll;
     }
     GraphicsException__sinit = 1ll;
+    GraphicsException__clinitBody();
+    if ((jexc != 0ll)) {
+        GraphicsException__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def GraphicsException__clinitBody() {
     Exception__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -70,6 +81,9 @@ def GraphicsException__init_3(this_v, p_msg, p_obj, p_method) {
 }
 def GraphicsException__new_3(p_msg, p_obj, p_method) {
     GraphicsException__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_GraphicsException, jsize_GraphicsException);
     GraphicsException__init_3(this_v, p_msg, p_obj, p_method);
     if ((jexc != 0ll)) {
@@ -108,6 +122,9 @@ def GraphicsException__init_b_3(this_v, p_msg, p_className, p_method) {
 }
 def GraphicsException__new_b_3(p_msg, p_className, p_method) {
     GraphicsException__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_GraphicsException, jsize_GraphicsException);
     GraphicsException__init_b_3(this_v, p_msg, p_className, p_method);
     if ((jexc != 0ll)) {
@@ -115,4 +132,6 @@ def GraphicsException__new_b_3(p_msg, p_className, p_method) {
     }
     this_v;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_71_114_97_112_104_105_99_115_69_120_99_101_112_116_105_111_110"] = [71, 114, 97, 112, 104, 105, 99, 115, 69, 120, 99, 101, 112, 116, 105, 111, 110];
 

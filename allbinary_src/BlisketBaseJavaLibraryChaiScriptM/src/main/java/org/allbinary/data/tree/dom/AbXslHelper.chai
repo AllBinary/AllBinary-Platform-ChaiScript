@@ -34,9 +34,20 @@ def AbXslHelper__sset_instance(v) {
 }
 def AbXslHelper__clinit() {
     if ((AbXslHelper__sinit != 0ll)) {
+        if ((AbXslHelper__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_98_88_115_108_72_101_108_112_101_114")));
+        }
         return 0ll;
     }
     AbXslHelper__sinit = 1ll;
+    AbXslHelper__clinitBody();
+    if ((jexc != 0ll)) {
+        AbXslHelper__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def AbXslHelper__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def AbXslHelper__init_0(this_v) {
 }
 def AbXslHelper__new_0() {
     AbXslHelper__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_AbXslHelper, jsize_AbXslHelper);
     AbXslHelper__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -68,6 +82,9 @@ def AbXslHelper__new_0() {
 }
 def AbXslHelper__s_getInstance_0() {
     AbXslHelper__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return AbXslHelper__sget_instance();
     0ll;
 }
@@ -111,4 +128,6 @@ def AbXslHelper__m_translate_2__pSS__qString_String(this_v, p_xsltFilePath, p_xm
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_65_98_88_115_108_72_101_108_112_101_114"] = [65, 98, 88, 115, 108, 72, 101, 108, 112, 101, 114];
 

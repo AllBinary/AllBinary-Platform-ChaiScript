@@ -18,9 +18,20 @@
 global MotionGestureInput__sinit = 0ll;
 def MotionGestureInput__clinit() {
     if ((MotionGestureInput__sinit != 0ll)) {
+        if ((MotionGestureInput__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_77_111_116_105_111_110_71_101_115_116_117_114_101_73_110_112_117_116")));
+        }
         return 0ll;
     }
     MotionGestureInput__sinit = 1ll;
+    MotionGestureInput__clinitBody();
+    if ((jexc != 0ll)) {
+        MotionGestureInput__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def MotionGestureInput__clinitBody() {
     Input__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -50,6 +61,9 @@ def MotionGestureInput__init_2(this_v, p_id, p_name) {
 }
 def MotionGestureInput__new_2(p_id, p_name) {
     MotionGestureInput__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_MotionGestureInput, jsize_MotionGestureInput);
     MotionGestureInput__init_2(this_v, p_id, p_name);
     if ((jexc != 0ll)) {
@@ -57,4 +71,6 @@ def MotionGestureInput__new_2(p_id, p_name) {
     }
     this_v;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_77_111_116_105_111_110_71_101_115_116_117_114_101_73_110_112_117_116"] = [77, 111, 116, 105, 111, 110, 71, 101, 115, 116, 117, 114, 101, 73, 110, 112, 117, 116];
 

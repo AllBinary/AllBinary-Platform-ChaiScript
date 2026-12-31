@@ -35,9 +35,20 @@ def PathFindingInfo__sset_NULL_PATH_FINDING_INFO(v) {
 }
 def PathFindingInfo__clinit() {
     if ((PathFindingInfo__sinit != 0ll)) {
+        if ((PathFindingInfo__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_97_116_104_70_105_110_100_105_110_103_73_110_102_111")));
+        }
         return 0ll;
     }
     PathFindingInfo__sinit = 1ll;
+    PathFindingInfo__clinitBody();
+    if ((jexc != 0ll)) {
+        PathFindingInfo__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def PathFindingInfo__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -71,6 +82,9 @@ def PathFindingInfo__init_3(this_v, p_pathFindingNodeCostInfoFactoryInterface, p
 }
 def PathFindingInfo__new_3(p_pathFindingNodeCostInfoFactoryInterface, p_startPathFindingNodeList, p_endPathFindingNodeList) {
     PathFindingInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_PathFindingInfo, jsize_PathFindingInfo);
     PathFindingInfo__init_3(this_v, p_pathFindingNodeCostInfoFactoryInterface, p_startPathFindingNodeList, p_endPathFindingNodeList);
     if ((jexc != 0ll)) {
@@ -115,4 +129,6 @@ def PathFindingInfo__m_getPathFindingNodeCostInfoFactoryInterface_0(this_v) {
         return PathFindingInfo__uget_pathFindingNodeCostInfoFactoryInterface(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_80_97_116_104_70_105_110_100_105_110_103_73_110_102_111"] = [80, 97, 116, 104, 70, 105, 110, 100, 105, 110, 103, 73, 110, 102, 111];
 

@@ -19,9 +19,20 @@
 global HtmlRadioInput__sinit = 0ll;
 def HtmlRadioInput__clinit() {
     if ((HtmlRadioInput__sinit != 0ll)) {
+        if ((HtmlRadioInput__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_72_116_109_108_82_97_100_105_111_73_110_112_117_116")));
+        }
         return 0ll;
     }
     HtmlRadioInput__sinit = 1ll;
+    HtmlRadioInput__clinitBody();
+    if ((jexc != 0ll)) {
+        HtmlRadioInput__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def HtmlRadioInput__clinitBody() {
     HtmlValueInput__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -49,6 +60,9 @@ def HtmlRadioInput__init_4(this_v, p_before, p_name, p_value, p_after) {
 }
 def HtmlRadioInput__new_4(p_before, p_name, p_value, p_after) {
     HtmlRadioInput__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_HtmlRadioInput, jsize_HtmlRadioInput);
     HtmlRadioInput__init_4(this_v, p_before, p_name, p_value, p_after);
     if ((jexc != 0ll)) {
@@ -64,5 +78,6 @@ def HtmlRadioInput__m_setSelected_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_72_116_109_108_82_97_100_105_111_73_110_112_117_116"] = [72, 116, 109, 108, 82, 97, 100, 105, 111, 73, 110, 112, 117, 116];
 jlsc["jls_99_104_101_99_107_101_100"] = [99, 104, 101, 99, 107, 101, 100];
 

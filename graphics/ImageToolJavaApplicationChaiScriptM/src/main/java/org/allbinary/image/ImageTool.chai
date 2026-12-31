@@ -19,9 +19,20 @@
 global ImageTool__sinit = 0ll;
 def ImageTool__clinit() {
     if ((ImageTool__sinit != 0ll)) {
+        if ((ImageTool__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_73_109_97_103_101_84_111_111_108")));
+        }
         return 0ll;
     }
     ImageTool__sinit = 1ll;
+    ImageTool__clinitBody();
+    if ((jexc != 0ll)) {
+        ImageTool__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ImageTool__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -45,6 +56,9 @@ def ImageTool__init_0(this_v) {
 }
 def ImageTool__new_0() {
     ImageTool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ImageTool, jsize_ImageTool);
     ImageTool__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -54,6 +68,9 @@ def ImageTool__new_0() {
 }
 def ImageTool__s_main_1__pA(p_args) {
     ImageTool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_args = p_args;
         EventQueue__s_invokeLater_1__hO(ImageTool_1__new_1(0ll));
         if ((jexc != 0ll)) {
@@ -116,4 +133,6 @@ def ImageTool_1__m_run_0(this_v) {
                 }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_73_109_97_103_101_84_111_111_108"] = [73, 109, 97, 103, 101, 84, 111, 111, 108];
 

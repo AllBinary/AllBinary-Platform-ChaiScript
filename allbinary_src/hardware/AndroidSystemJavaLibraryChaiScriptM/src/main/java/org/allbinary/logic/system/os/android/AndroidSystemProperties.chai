@@ -35,9 +35,20 @@ def AndroidSystemProperties__sset_SINGLETON(v) {
 }
 def AndroidSystemProperties__clinit() {
     if ((AndroidSystemProperties__sinit != 0ll)) {
+        if ((AndroidSystemProperties__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_110_100_114_111_105_100_83_121_115_116_101_109_80_114_111_112_101_114_116_105_101_115")));
+        }
         return 0ll;
     }
     AndroidSystemProperties__sinit = 1ll;
+    AndroidSystemProperties__clinitBody();
+    if ((jexc != 0ll)) {
+        AndroidSystemProperties__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def AndroidSystemProperties__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -57,6 +68,9 @@ def AndroidSystemProperties__initFields(this_v) {
 }
 def AndroidSystemProperties__s_getInstance_0() {
     AndroidSystemProperties__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return AndroidSystemProperties__sget_SINGLETON();
     0ll;
 }
@@ -71,6 +85,9 @@ def AndroidSystemProperties__init_1(this_v, p_context) {
 }
 def AndroidSystemProperties__new_1(p_context) {
     AndroidSystemProperties__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_AndroidSystemProperties, jsize_AndroidSystemProperties);
     AndroidSystemProperties__init_1(this_v, p_context);
     if ((jexc != 0ll)) {
@@ -186,4 +203,6 @@ def AndroidSystemProperties__m_getUser_0(this_v) {
         return Build__sget_USER();
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_65_110_100_114_111_105_100_83_121_115_116_101_109_80_114_111_112_101_114_116_105_101_115"] = [65, 110, 100, 114, 111, 105, 100, 83, 121, 115, 116, 101, 109, 80, 114, 111, 112, 101, 114, 116, 105, 101, 115];
 

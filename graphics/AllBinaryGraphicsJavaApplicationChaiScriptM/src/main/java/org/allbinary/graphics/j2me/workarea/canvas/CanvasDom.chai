@@ -195,9 +195,20 @@ def CanvasDom__sset_REAL_SIZE(v) {
 }
 def CanvasDom__clinit() {
     if ((CanvasDom__sinit != 0ll)) {
+        if ((CanvasDom__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_97_110_118_97_115_68_111_109")));
+        }
         return 0ll;
     }
     CanvasDom__sinit = 1ll;
+    CanvasDom__clinitBody();
+    if ((jexc != 0ll)) {
+        CanvasDom__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def CanvasDom__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -425,6 +436,9 @@ def CanvasDom__init_1(this_v, p_canvasNode) {
 }
 def CanvasDom__new_1(p_canvasNode) {
     CanvasDom__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_CanvasDom, jsize_CanvasDom);
     CanvasDom__init_1(this_v, p_canvasNode);
     if ((jexc != 0ll)) {
@@ -463,6 +477,9 @@ def CanvasDom__init_b_1(this_v, p_canvasJPanel) {
 }
 def CanvasDom__new_b_1(p_canvasJPanel) {
     CanvasDom__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_CanvasDom, jsize_CanvasDom);
     CanvasDom__init_b_1(this_v, p_canvasJPanel);
     if ((jexc != 0ll)) {
@@ -757,6 +774,7 @@ def CanvasDom__m_getGrid_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_67_97_110_118_97_115_68_111_109"] = [67, 97, 110, 118, 97, 115, 68, 111, 109];
 jlsc["jls_102_114_97_109_101"] = [102, 114, 97, 109, 101];
 jlsc["jls_114_111_116_97_116_101"] = [114, 111, 116, 97, 116, 101];
 jlsc["jls_115_105_122_101"] = [115, 105, 122, 101];

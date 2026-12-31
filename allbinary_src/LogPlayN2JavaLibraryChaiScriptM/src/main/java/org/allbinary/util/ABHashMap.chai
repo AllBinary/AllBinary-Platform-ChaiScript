@@ -18,9 +18,20 @@
 global ABHashMap__sinit = 0ll;
 def ABHashMap__clinit() {
     if ((ABHashMap__sinit != 0ll)) {
+        if ((ABHashMap__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_66_72_97_115_104_77_97_112")));
+        }
         return 0ll;
     }
     ABHashMap__sinit = 1ll;
+    ABHashMap__clinitBody();
+    if ((jexc != 0ll)) {
+        ABHashMap__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ABHashMap__clinitBody() {
     HashMap__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -39,6 +50,9 @@ def ABHashMap__init_0(this_v) {
 }
 def ABHashMap__new_0() {
     ABHashMap__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ABHashMap, jsize_ABHashMap);
     ABHashMap__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -119,4 +133,6 @@ def ABHashMap__m_clone_0(this_v) {
         return HashMap__m_clone_0(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_65_66_72_97_115_104_77_97_112"] = [65, 66, 72, 97, 115, 104, 77, 97, 112];
 

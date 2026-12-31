@@ -34,9 +34,20 @@ def AlphaProcessor__sset_instanceC(v) {
 }
 def AlphaProcessor__clinit() {
     if ((AlphaProcessor__sinit != 0ll)) {
+        if ((AlphaProcessor__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_108_112_104_97_80_114_111_99_101_115_115_111_114")));
+        }
         return 0ll;
     }
     AlphaProcessor__sinit = 1ll;
+    AlphaProcessor__clinitBody();
+    if ((jexc != 0ll)) {
+        AlphaProcessor__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def AlphaProcessor__clinitBody() {
     AlphaBaseProcessor__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def AlphaProcessor__init_0(this_v) {
 }
 def AlphaProcessor__new_0() {
     AlphaProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_AlphaProcessor, jsize_AlphaProcessor);
     AlphaProcessor__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -68,6 +82,9 @@ def AlphaProcessor__new_0() {
 }
 def AlphaProcessor__s_getInstance_0() {
     AlphaProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return AlphaProcessor__sget_instanceC();
     0ll;
 }
@@ -82,4 +99,6 @@ def AlphaProcessor__m_setAlpha_4__pOOOI(this_v, p_imageModifierUtil, p_originalI
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_65_108_112_104_97_80_114_111_99_101_115_115_111_114"] = [65, 108, 112, 104, 97, 80, 114, 111, 99, 101, 115, 115, 111, 114];
 

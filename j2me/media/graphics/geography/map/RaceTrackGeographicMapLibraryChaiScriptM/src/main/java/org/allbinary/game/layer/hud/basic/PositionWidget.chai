@@ -19,9 +19,20 @@
 global PositionWidget__sinit = 0ll;
 def PositionWidget__clinit() {
     if ((PositionWidget__sinit != 0ll)) {
+        if ((PositionWidget__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_111_115_105_116_105_111_110_87_105_100_103_101_116")));
+        }
         return 0ll;
     }
     PositionWidget__sinit = 1ll;
+    PositionWidget__clinitBody();
+    if ((jexc != 0ll)) {
+        PositionWidget__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def PositionWidget__clinitBody() {
     BasicHud__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -51,6 +62,9 @@ def PositionWidget__init_4(this_v, p_position, p_location, p_direction, p_basicC
 }
 def PositionWidget__new_4(p_position, p_location, p_direction, p_basicColor) {
     PositionWidget__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_PositionWidget, jsize_PositionWidget);
     PositionWidget__init_4(this_v, p_position, p_location, p_direction, p_basicColor);
     if ((jexc != 0ll)) {
@@ -81,6 +95,9 @@ def PositionWidget__m_paint_1__pO(this_v, p_graphics) {
 }
 def PositionWidget__s_toString_1__pI(p_position) {
     PositionWidget__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_position = p_position;
         var l_stringBuffer = StringMaker__new_0();
         if ((jexc != 0ll)) {
@@ -115,6 +132,7 @@ def PositionWidget__s_toString_1__pI(p_position) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_80_111_115_105_116_105_111_110_87_105_100_103_101_116"] = [80, 111, 115, 105, 116, 105, 111, 110, 87, 105, 100, 103, 101, 116];
 jlsc["jls_115_116"] = [115, 116];
 jlsc["jls_110_100"] = [110, 100];
 jlsc["jls_114_100"] = [114, 100];

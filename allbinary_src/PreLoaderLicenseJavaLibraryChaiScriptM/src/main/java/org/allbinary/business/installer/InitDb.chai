@@ -19,9 +19,20 @@
 global InitDb__sinit = 0ll;
 def InitDb__clinit() {
     if ((InitDb__sinit != 0ll)) {
+        if ((InitDb__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_73_110_105_116_68_98")));
+        }
         return 0ll;
     }
     InitDb__sinit = 1ll;
+    InitDb__clinitBody();
+    if ((jexc != 0ll)) {
+        InitDb__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def InitDb__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -65,6 +76,9 @@ def InitDb__init_0(this_v) {
 }
 def InitDb__new_0() {
     InitDb__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_InitDb, jsize_InitDb);
     InitDb__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -83,6 +97,9 @@ def InitDb__init_1(this_v, p_dbConnectionInfo) {
 }
 def InitDb__new_1(p_dbConnectionInfo) {
     InitDb__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_InitDb, jsize_InitDb);
     InitDb__init_1(this_v, p_dbConnectionInfo);
     if ((jexc != 0ll)) {
@@ -282,6 +299,7 @@ def InitDb__m_useNormalMainPath_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_73_110_105_116_68_98"] = [73, 110, 105, 116, 68, 98];
 jlsc["jls_103_101_116_72_111_115_116_78_97_109_101"] = [103, 101, 116, 72, 111, 115, 116, 78, 97, 109, 101];
 jlsc["jls_97_100_100_85_115_101_114_115"] = [97, 100, 100, 85, 115, 101, 114, 115];
 jlsc["jls_97_100_100_68_97_116_97_98_97_115_101_115"] = [97, 100, 100, 68, 97, 116, 97, 98, 97, 115, 101, 115];

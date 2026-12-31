@@ -19,9 +19,20 @@
 global PoolType__sinit = 0ll;
 def PoolType__clinit() {
     if ((PoolType__sinit != 0ll)) {
+        if ((PoolType__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_111_111_108_84_121_112_101")));
+        }
         return 0ll;
     }
     PoolType__sinit = 1ll;
+    PoolType__clinitBody();
+    if ((jexc != 0ll)) {
+        PoolType__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def PoolType__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -43,6 +54,9 @@ def PoolType__init_1(this_v, p_cacheType) {
 }
 def PoolType__new_1(p_cacheType) {
     PoolType__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_PoolType, jsize_PoolType);
     PoolType__init_1(this_v, p_cacheType);
     if ((jexc != 0ll)) {
@@ -60,5 +74,6 @@ def PoolType__m_toString_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_80_111_111_108_84_121_112_101"] = [80, 111, 111, 108, 84, 121, 112, 101];
 jlsc["jls_80_111_111_108_84_121_112_101_58_32"] = [80, 111, 111, 108, 84, 121, 112, 101, 58, 32];
 

@@ -35,9 +35,20 @@ def PaymentEntityFactory__sset_instance(v) {
 }
 def PaymentEntityFactory__clinit() {
     if ((PaymentEntityFactory__sinit != 0ll)) {
+        if ((PaymentEntityFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_97_121_109_101_110_116_69_110_116_105_116_121_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     PaymentEntityFactory__sinit = 1ll;
+    PaymentEntityFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        PaymentEntityFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def PaymentEntityFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -57,6 +68,9 @@ def PaymentEntityFactory__initFields(this_v) {
 }
 def PaymentEntityFactory__s_getInstance_0() {
     PaymentEntityFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return PaymentEntityFactory__sget_instance();
     0ll;
 }
@@ -70,6 +84,9 @@ def PaymentEntityFactory__init_0(this_v) {
 }
 def PaymentEntityFactory__new_0() {
     PaymentEntityFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_PaymentEntityFactory, jsize_PaymentEntityFactory);
     PaymentEntityFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -108,4 +125,6 @@ def PaymentEntityFactory__m_getPaymentEntityInstance_0(this_v) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_80_97_121_109_101_110_116_69_110_116_105_116_121_70_97_99_116_111_114_121"] = [80, 97, 121, 109, 101, 110, 116, 69, 110, 116, 105, 116, 121, 70, 97, 99, 116, 111, 114, 121];
 

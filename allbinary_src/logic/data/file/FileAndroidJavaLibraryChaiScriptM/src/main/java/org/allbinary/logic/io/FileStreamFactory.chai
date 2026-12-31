@@ -35,9 +35,20 @@ def FileStreamFactory__sset_SINGLETON(v) {
 }
 def FileStreamFactory__clinit() {
     if ((FileStreamFactory__sinit != 0ll)) {
+        if ((FileStreamFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_70_105_108_101_83_116_114_101_97_109_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     FileStreamFactory__sinit = 1ll;
+    FileStreamFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        FileStreamFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def FileStreamFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -53,6 +64,9 @@ def FileStreamFactory__initFields(this_v) {
 }
 def FileStreamFactory__s_getInstance_0() {
     FileStreamFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         if ((((((FileStreamFactory__sget_SINGLETON() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             FileStreamFactory__sset_SINGLETON(FileStreamFactory__new_1(jm_getContext_0(ResourceUtil__s_getInstance_0())));
             if ((jexc != 0ll)) {
@@ -76,6 +90,9 @@ def FileStreamFactory__init_1(this_v, p_context) {
 }
 def FileStreamFactory__new_1(p_context) {
     FileStreamFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_FileStreamFactory, jsize_FileStreamFactory);
     FileStreamFactory__init_1(this_v, p_context);
     if ((jexc != 0ll)) {
@@ -116,4 +133,6 @@ def FileStreamFactory__m_getContext_0(this_v) {
         return FileStreamFactory__uget_context(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_70_105_108_101_83_116_114_101_97_109_70_97_99_116_111_114_121"] = [70, 105, 108, 101, 83, 116, 114, 101, 97, 109, 70, 97, 99, 116, 111, 114, 121];
 

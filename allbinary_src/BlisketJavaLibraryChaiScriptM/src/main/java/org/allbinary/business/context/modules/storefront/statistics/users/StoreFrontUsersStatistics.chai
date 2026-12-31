@@ -19,9 +19,20 @@
 global StoreFrontUsersStatistics__sinit = 0ll;
 def StoreFrontUsersStatistics__clinit() {
     if ((StoreFrontUsersStatistics__sinit != 0ll)) {
+        if ((StoreFrontUsersStatistics__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_116_111_114_101_70_114_111_110_116_85_115_101_114_115_83_116_97_116_105_115_116_105_99_115")));
+        }
         return 0ll;
     }
     StoreFrontUsersStatistics__sinit = 1ll;
+    StoreFrontUsersStatistics__clinitBody();
+    if ((jexc != 0ll)) {
+        StoreFrontUsersStatistics__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def StoreFrontUsersStatistics__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -94,6 +105,9 @@ def StoreFrontUsersStatistics__init_1(this_v, p_storeFrontInterface) {
 }
 def StoreFrontUsersStatistics__new_1(p_storeFrontInterface) {
     StoreFrontUsersStatistics__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_StoreFrontUsersStatistics, jsize_StoreFrontUsersStatistics);
     StoreFrontUsersStatistics__init_1(this_v, p_storeFrontInterface);
     if ((jexc != 0ll)) {
@@ -190,4 +204,6 @@ def StoreFrontUsersStatistics__m_getKey_0(this_v) {
         return 0ll;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_83_116_111_114_101_70_114_111_110_116_85_115_101_114_115_83_116_97_116_105_115_116_105_99_115"] = [83, 116, 111, 114, 101, 70, 114, 111, 110, 116, 85, 115, 101, 114, 115, 83, 116, 97, 116, 105, 115, 116, 105, 99, 115];
 

@@ -35,9 +35,20 @@ def PrimitiveLongSingleton__sset_instance(v) {
 }
 def PrimitiveLongSingleton__clinit() {
     if ((PrimitiveLongSingleton__sinit != 0ll)) {
+        if ((PrimitiveLongSingleton__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_114_105_109_105_116_105_118_101_76_111_110_103_83_105_110_103_108_101_116_111_110")));
+        }
         return 0ll;
     }
     PrimitiveLongSingleton__sinit = 1ll;
+    PrimitiveLongSingleton__clinitBody();
+    if ((jexc != 0ll)) {
+        PrimitiveLongSingleton__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def PrimitiveLongSingleton__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -80,6 +91,9 @@ def PrimitiveLongSingleton__init_0(this_v) {
 }
 def PrimitiveLongSingleton__new_0() {
     PrimitiveLongSingleton__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_PrimitiveLongSingleton, jsize_PrimitiveLongSingleton);
     PrimitiveLongSingleton__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -89,6 +103,9 @@ def PrimitiveLongSingleton__new_0() {
 }
 def PrimitiveLongSingleton__s_getInstance_0() {
     PrimitiveLongSingleton__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return PrimitiveLongSingleton__sget_instance();
     0ll;
 }
@@ -126,5 +143,6 @@ def PrimitiveLongSingleton__m_getNumberFromChar_1__pC(this_v, p_numberAsChar) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_80_114_105_109_105_116_105_118_101_76_111_110_103_83_105_110_103_108_101_116_111_110"] = [80, 114, 105, 109, 105, 116, 105, 118, 101, 76, 111, 110, 103, 83, 105, 110, 103, 108, 101, 116, 111, 110];
 jlsc["jls_110_117_109_98_101_114_65_115_67_104_97_114_32_119_97_115_32_110_111_116_32_105_110_32_97_114_114_97_121_58_32"] = [110, 117, 109, 98, 101, 114, 65, 115, 67, 104, 97, 114, 32, 119, 97, 115, 32, 110, 111, 116, 32, 105, 110, 32, 97, 114, 114, 97, 121, 58, 32];
 

@@ -21,9 +21,20 @@ def OpenGLTextureFactory__sset_instance(v) {
 }
 def OpenGLTextureFactory__clinit() {
     if ((OpenGLTextureFactory__sinit != 0ll)) {
+        if ((OpenGLTextureFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_79_112_101_110_71_76_84_101_120_116_117_114_101_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     OpenGLTextureFactory__sinit = 1ll;
+    OpenGLTextureFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        OpenGLTextureFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def OpenGLTextureFactory__clinitBody() {
     PlatformTextureBaseFactory__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -43,6 +54,9 @@ def OpenGLTextureFactory__initFields(this_v) {
 }
 def OpenGLTextureFactory__s_getInstance_0() {
     OpenGLTextureFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return OpenGLTextureFactory__sget_instance();
     0ll;
 }
@@ -56,6 +70,9 @@ def OpenGLTextureFactory__init_0(this_v) {
 }
 def OpenGLTextureFactory__new_0() {
     OpenGLTextureFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_OpenGLTextureFactory, jsize_OpenGLTextureFactory);
     OpenGLTextureFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -76,4 +93,6 @@ def OpenGLTextureFactory__m_load_6__pOIIOIZ(this_v, p_gl, p_target, p_level, p_i
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_79_112_101_110_71_76_84_101_120_116_117_114_101_70_97_99_116_111_114_121"] = [79, 112, 101, 110, 71, 76, 84, 101, 120, 116, 117, 114, 101, 70, 97, 99, 116, 111, 114, 121];
 

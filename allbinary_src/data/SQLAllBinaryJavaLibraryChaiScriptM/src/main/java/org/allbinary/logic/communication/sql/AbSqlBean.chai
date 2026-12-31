@@ -19,9 +19,20 @@
 global AbSqlBean__sinit = 0ll;
 def AbSqlBean__clinit() {
     if ((AbSqlBean__sinit != 0ll)) {
+        if ((AbSqlBean__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_98_83_113_108_66_101_97_110")));
+        }
         return 0ll;
     }
     AbSqlBean__sinit = 1ll;
+    AbSqlBean__clinitBody();
+    if ((jexc != 0ll)) {
+        AbSqlBean__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def AbSqlBean__clinitBody() {
     AbSqlRow__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -54,6 +65,9 @@ def AbSqlBean__init_1(this_v, p_databaseConnectionInfoInterface) {
 }
 def AbSqlBean__new_1(p_databaseConnectionInfoInterface) {
     AbSqlBean__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_AbSqlBean, jsize_AbSqlBean);
     AbSqlBean__init_1(this_v, p_databaseConnectionInfoInterface);
     if ((jexc != 0ll)) {
@@ -505,6 +519,7 @@ def AbSqlBean__m_isSubsetOfEntry_3__pSSO(this_v, p_key, p_value, p_columnsAndVal
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_65_98_83_113_108_66_101_97_110"] = [65, 98, 83, 113, 108, 66, 101, 97, 110];
 jlsc["jls_103_101_116_70_105_101_108_100"] = [103, 101, 116, 70, 105, 101, 108, 100];
 jlsc["jls_105_115_83_117_98_115_101_116_79_102_69_110_116_114_121"] = [105, 115, 83, 117, 98, 115, 101, 116, 79, 102, 69, 110, 116, 114, 121];
 

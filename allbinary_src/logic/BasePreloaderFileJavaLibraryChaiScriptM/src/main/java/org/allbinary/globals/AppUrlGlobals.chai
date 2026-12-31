@@ -35,9 +35,20 @@ def AppUrlGlobals__sset_NULL_APP_URL_GLOBALS(v) {
 }
 def AppUrlGlobals__clinit() {
     if ((AppUrlGlobals__sinit != 0ll)) {
+        if ((AppUrlGlobals__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_112_112_85_114_108_71_108_111_98_97_108_115")));
+        }
         return 0ll;
     }
     AppUrlGlobals__sinit = 1ll;
+    AppUrlGlobals__clinitBody();
+    if ((jexc != 0ll)) {
+        AppUrlGlobals__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def AppUrlGlobals__clinitBody() {
     UrlGlobalsInterface__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -68,6 +79,9 @@ def AppUrlGlobals__init_0(this_v) {
 }
 def AppUrlGlobals__new_0() {
     AppUrlGlobals__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_AppUrlGlobals, jsize_AppUrlGlobals);
     AppUrlGlobals__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -104,6 +118,7 @@ def AppUrlGlobals__m_getMainPath_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_65_112_112_85_114_108_71_108_111_98_97_108_115"] = [65, 112, 112, 85, 114, 108, 71, 108, 111, 98, 97, 108, 115];
 jlsc["jls_92"] = [92];
 jlsc["jls_47"] = [47];
 

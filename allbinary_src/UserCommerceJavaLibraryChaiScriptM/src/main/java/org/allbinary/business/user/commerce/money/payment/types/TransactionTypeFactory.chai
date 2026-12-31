@@ -35,9 +35,20 @@ def TransactionTypeFactory__sset_instance(v) {
 }
 def TransactionTypeFactory__clinit() {
     if ((TransactionTypeFactory__sinit != 0ll)) {
+        if ((TransactionTypeFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_84_114_97_110_115_97_99_116_105_111_110_84_121_112_101_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     TransactionTypeFactory__sinit = 1ll;
+    TransactionTypeFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        TransactionTypeFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def TransactionTypeFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -84,6 +95,9 @@ def TransactionTypeFactory__init_0(this_v) {
 }
 def TransactionTypeFactory__new_0() {
     TransactionTypeFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_TransactionTypeFactory, jsize_TransactionTypeFactory);
     TransactionTypeFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -93,10 +107,14 @@ def TransactionTypeFactory__new_0() {
 }
 def TransactionTypeFactory__s_getInstance_0() {
     TransactionTypeFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return TransactionTypeFactory__sget_instance();
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_84_114_97_110_115_97_99_116_105_111_110_84_121_112_101_70_97_99_116_111_114_121"] = [84, 114, 97, 110, 115, 97, 99, 116, 105, 111, 110, 84, 121, 112, 101, 70, 97, 99, 116, 111, 114, 121];
 jlsc["jls_83_97_108_101"] = [83, 97, 108, 101];
 jlsc["jls_67_114_101_100_105_116"] = [67, 114, 101, 100, 105, 116];
 jlsc["jls_65_117_116_104_111_114_105_122_97_116_105_111_110"] = [65, 117, 116, 104, 111, 114, 105, 122, 97, 116, 105, 111, 110];

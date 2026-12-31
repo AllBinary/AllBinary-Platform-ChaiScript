@@ -19,9 +19,20 @@
 global AllBinaryGameLayer__sinit = 0ll;
 def AllBinaryGameLayer__clinit() {
     if ((AllBinaryGameLayer__sinit != 0ll)) {
+        if ((AllBinaryGameLayer__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_108_108_66_105_110_97_114_121_71_97_109_101_76_97_121_101_114")));
+        }
         return 0ll;
     }
     AllBinaryGameLayer__sinit = 1ll;
+    AllBinaryGameLayer__clinitBody();
+    if ((jexc != 0ll)) {
+        AllBinaryGameLayer__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def AllBinaryGameLayer__clinitBody() {
     AllBinaryLayer__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -53,6 +64,9 @@ def AllBinaryGameLayer__initFields(this_v) {
 }
 def AllBinaryGameLayer__s_createPaintable_0() {
     AllBinaryGameLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         if ((((SWTUtil__sget_isSWT() != 0ll) && (jexc == 0ll)))) {
             return SWTBlackPaintable__new_0();
         } else if ((jexc != 0ll)) {
@@ -74,6 +88,9 @@ def AllBinaryGameLayer__init_3(this_v, p_name, p_layerInfo, p_viewPosition) {
 }
 def AllBinaryGameLayer__new_3(p_name, p_layerInfo, p_viewPosition) {
     AllBinaryGameLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_AllBinaryGameLayer, jsize_AllBinaryGameLayer);
     AllBinaryGameLayer__init_3(this_v, p_name, p_layerInfo, p_viewPosition);
     if ((jexc != 0ll)) {
@@ -200,4 +217,6 @@ def AllBinaryGameLayer__m_setHeight_1__pI(this_v, p_height) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_65_108_108_66_105_110_97_114_121_71_97_109_101_76_97_121_101_114"] = [65, 108, 108, 66, 105, 110, 97, 114, 121, 71, 97, 109, 101, 76, 97, 121, 101, 114];
 

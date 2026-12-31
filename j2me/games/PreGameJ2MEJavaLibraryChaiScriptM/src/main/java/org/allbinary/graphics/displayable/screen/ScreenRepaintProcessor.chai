@@ -19,9 +19,20 @@
 global ScreenRepaintProcessor__sinit = 0ll;
 def ScreenRepaintProcessor__clinit() {
     if ((ScreenRepaintProcessor__sinit != 0ll)) {
+        if ((ScreenRepaintProcessor__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_99_114_101_101_110_82_101_112_97_105_110_116_80_114_111_99_101_115_115_111_114")));
+        }
         return 0ll;
     }
     ScreenRepaintProcessor__sinit = 1ll;
+    ScreenRepaintProcessor__clinitBody();
+    if ((jexc != 0ll)) {
+        ScreenRepaintProcessor__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ScreenRepaintProcessor__clinitBody() {
     Processor__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -43,6 +54,9 @@ def ScreenRepaintProcessor__init_1(this_v, p_displayable) {
 }
 def ScreenRepaintProcessor__new_1(p_displayable) {
     ScreenRepaintProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ScreenRepaintProcessor, jsize_ScreenRepaintProcessor);
     ScreenRepaintProcessor__init_1(this_v, p_displayable);
     if ((jexc != 0ll)) {
@@ -57,4 +71,6 @@ def ScreenRepaintProcessor__m_process_0(this_v) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_83_99_114_101_101_110_82_101_112_97_105_110_116_80_114_111_99_101_115_115_111_114"] = [83, 99, 114, 101, 101, 110, 82, 101, 112, 97, 105, 110, 116, 80, 114, 111, 99, 101, 115, 115, 111, 114];
 

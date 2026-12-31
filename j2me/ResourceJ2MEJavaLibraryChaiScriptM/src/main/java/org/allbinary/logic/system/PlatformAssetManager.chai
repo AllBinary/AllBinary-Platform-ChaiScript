@@ -34,9 +34,20 @@ def PlatformAssetManager__sset_instance(v) {
 }
 def PlatformAssetManager__clinit() {
     if ((PlatformAssetManager__sinit != 0ll)) {
+        if ((PlatformAssetManager__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_108_97_116_102_111_114_109_65_115_115_101_116_77_97_110_97_103_101_114")));
+        }
         return 0ll;
     }
     PlatformAssetManager__sinit = 1ll;
+    PlatformAssetManager__clinitBody();
+    if ((jexc != 0ll)) {
+        PlatformAssetManager__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def PlatformAssetManager__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def PlatformAssetManager__init_0(this_v) {
 }
 def PlatformAssetManager__new_0() {
     PlatformAssetManager__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_PlatformAssetManager, jsize_PlatformAssetManager);
     PlatformAssetManager__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -68,6 +82,9 @@ def PlatformAssetManager__new_0() {
 }
 def PlatformAssetManager__s_getInstance_0() {
     PlatformAssetManager__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return PlatformAssetManager__sget_instance();
     0ll;
 }
@@ -84,4 +101,6 @@ def PlatformAssetManager__m_getResourceAsStream_1__pS(this_v, p_resource) {
         return l_inputStream;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_80_108_97_116_102_111_114_109_65_115_115_101_116_77_97_110_97_103_101_114"] = [80, 108, 97, 116, 102, 111, 114, 109, 65, 115, 115, 101, 116, 77, 97, 110, 97, 103, 101, 114];
 

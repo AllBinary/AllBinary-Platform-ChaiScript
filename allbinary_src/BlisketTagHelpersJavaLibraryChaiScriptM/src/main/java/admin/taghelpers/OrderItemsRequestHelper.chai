@@ -19,9 +19,20 @@
 global OrderItemsRequestHelper__sinit = 0ll;
 def OrderItemsRequestHelper__clinit() {
     if ((OrderItemsRequestHelper__sinit != 0ll)) {
+        if ((OrderItemsRequestHelper__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_79_114_100_101_114_73_116_101_109_115_82_101_113_117_101_115_116_72_101_108_112_101_114")));
+        }
         return 0ll;
     }
     OrderItemsRequestHelper__sinit = 1ll;
+    OrderItemsRequestHelper__clinitBody();
+    if ((jexc != 0ll)) {
+        OrderItemsRequestHelper__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def OrderItemsRequestHelper__clinitBody() {
     TagHelper__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -55,6 +66,9 @@ def OrderItemsRequestHelper__init_2(this_v, p_hashMap, p_pageContext) {
 }
 def OrderItemsRequestHelper__new_2(p_hashMap, p_pageContext) {
     OrderItemsRequestHelper__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_OrderItemsRequestHelper, jsize_OrderItemsRequestHelper);
     OrderItemsRequestHelper__init_2(this_v, p_hashMap, p_pageContext);
     if ((jexc != 0ll)) {
@@ -156,6 +170,7 @@ def OrderItemsRequestHelper__m_setOrderStatus_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_79_114_100_101_114_73_116_101_109_115_82_101_113_117_101_115_116_72_101_108_112_101_114"] = [79, 114, 100, 101, 114, 73, 116, 101, 109, 115, 82, 101, 113, 117, 101, 115, 116, 72, 101, 108, 112, 101, 114];
 jlsc["jls_83_116_97_116_117_115_32_115_117_99_99_101_115_115_102_117_108_108_121_32_115_101_116_32_116_111_58_32"] = [83, 116, 97, 116, 117, 115, 32, 115, 117, 99, 99, 101, 115, 115, 102, 117, 108, 108, 121, 32, 115, 101, 116, 32, 116, 111, 58, 32];
 jlsc["jls_115_101_116_79_114_100_101_114_83_116_97_116_117_115_40_110_101_119_83_116_97_116_117_115_41"] = [115, 101, 116, 79, 114, 100, 101, 114, 83, 116, 97, 116, 117, 115, 40, 110, 101, 119, 83, 116, 97, 116, 117, 115, 41];
 jlsc["jls_70_97_105_108_101_100_32_116_111_32_118_105_101_119_32_111_114_100_101_114_32_116_97_98_108_101"] = [70, 97, 105, 108, 101, 100, 32, 116, 111, 32, 118, 105, 101, 119, 32, 111, 114, 100, 101, 114, 32, 116, 97, 98, 108, 101];

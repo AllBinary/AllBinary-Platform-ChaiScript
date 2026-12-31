@@ -19,9 +19,20 @@
 global MultiKeyPressesAI__sinit = 0ll;
 def MultiKeyPressesAI__clinit() {
     if ((MultiKeyPressesAI__sinit != 0ll)) {
+        if ((MultiKeyPressesAI__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_77_117_108_116_105_75_101_121_80_114_101_115_115_101_115_65_73")));
+        }
         return 0ll;
     }
     MultiKeyPressesAI__sinit = 1ll;
+    MultiKeyPressesAI__clinitBody();
+    if ((jexc != 0ll)) {
+        MultiKeyPressesAI__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def MultiKeyPressesAI__clinitBody() {
     KeyPressesAI__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -56,6 +67,9 @@ def MultiKeyPressesAI__init_3(this_v, p_hashtable, p_ownerLayerInterface, p_game
 }
 def MultiKeyPressesAI__new_3(p_hashtable, p_ownerLayerInterface, p_gameInput) {
     MultiKeyPressesAI__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_MultiKeyPressesAI, jsize_MultiKeyPressesAI);
     MultiKeyPressesAI__init_3(this_v, p_hashtable, p_ownerLayerInterface, p_gameInput);
     if ((jexc != 0ll)) {
@@ -181,4 +195,6 @@ def MultiKeyPressesAI__m_enable_0(this_v) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_77_117_108_116_105_75_101_121_80_114_101_115_115_101_115_65_73"] = [77, 117, 108, 116, 105, 75, 101, 121, 80, 114, 101, 115, 115, 101, 115, 65, 73];
 

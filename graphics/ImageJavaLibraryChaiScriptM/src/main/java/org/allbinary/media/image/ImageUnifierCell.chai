@@ -19,9 +19,20 @@
 global ImageUnifierCell__sinit = 0ll;
 def ImageUnifierCell__clinit() {
     if ((ImageUnifierCell__sinit != 0ll)) {
+        if ((ImageUnifierCell__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_73_109_97_103_101_85_110_105_102_105_101_114_67_101_108_108")));
+        }
         return 0ll;
     }
     ImageUnifierCell__sinit = 1ll;
+    ImageUnifierCell__clinitBody();
+    if ((jexc != 0ll)) {
+        ImageUnifierCell__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ImageUnifierCell__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -51,6 +62,9 @@ def ImageUnifierCell__init_2(this_v, p_width, p_height) {
 }
 def ImageUnifierCell__new_2(p_width, p_height) {
     ImageUnifierCell__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ImageUnifierCell, jsize_ImageUnifierCell);
     ImageUnifierCell__init_2(this_v, p_width, p_height);
     if ((jexc != 0ll)) {
@@ -76,4 +90,6 @@ def ImageUnifierCell__m_setHeight_1__pO(this_v, p_height) {
         ImageUnifierCell__uset_height(this_v, l_height);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_73_109_97_103_101_85_110_105_102_105_101_114_67_101_108_108"] = [73, 109, 97, 103, 101, 85, 110, 105, 102, 105, 101, 114, 67, 101, 108, 108];
 

@@ -35,9 +35,20 @@ def AbFile__sset_NULL_FILE(v) {
 }
 def AbFile__clinit() {
     if ((AbFile__sinit != 0ll)) {
+        if ((AbFile__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_98_70_105_108_101")));
+        }
         return 0ll;
     }
     AbFile__sinit = 1ll;
+    AbFile__clinitBody();
+    if ((jexc != 0ll)) {
+        AbFile__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def AbFile__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -53,6 +64,9 @@ def AbFile__initFields(this_v) {
 }
 def AbFile__s_createAbFileWithChild_2__pOS(p_file, p_childPathName) {
     AbFile__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_file = p_file;
     var l_childPathName = p_childPathName;
         return AbFile__new_1(File__new_2(jm_getFile_0(l_file), l_childPathName));
@@ -60,12 +74,18 @@ def AbFile__s_createAbFileWithChild_2__pOS(p_file, p_childPathName) {
 }
 def AbFile__s_createAbFile_1__pS(p_filePath) {
     AbFile__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_filePath = p_filePath;
         return AbFile__new_1(File__new_1(jm_toFileSystemString_0(AbPath__new_2(l_filePath, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))));
     0ll;
 }
 def AbFile__s_createAbFilePathAndName_2__pSS(p_filePath, p_fileName) {
     AbFile__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_filePath = p_filePath;
     var l_fileName = p_fileName;
         return AbFile__new_1(File__new_2(jm_toFileSystemString_0(AbPath__new_2(l_filePath, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))), l_fileName));
@@ -73,12 +93,18 @@ def AbFile__s_createAbFilePathAndName_2__pSS(p_filePath, p_fileName) {
 }
 def AbFile__s_createAbFileFromAbPath_1__pO(p_abPath) {
     AbFile__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_abPath = p_abPath;
         return AbFile__new_1(File__new_1(jm_toFileSystemString_0(l_abPath)));
     0ll;
 }
 def AbFile__s_createAbFileFromRawPath_1__pS(p_filePath) {
     AbFile__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_filePath = p_filePath;
         return AbFile__new_1(File__new_1(l_filePath));
     0ll;
@@ -95,6 +121,9 @@ def AbFile__init_1(this_v, p_file) {
 }
 def AbFile__new_1(p_file) {
     AbFile__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_AbFile, jsize_AbFile);
     AbFile__init_1(this_v, p_file);
     if ((jexc != 0ll)) {
@@ -305,4 +334,6 @@ def AbFile__m_toString_0(this_v) {
         return jm_toString_0(AbFile__uget_file(this_v));
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_65_98_70_105_108_101"] = [65, 98, 70, 105, 108, 101];
 

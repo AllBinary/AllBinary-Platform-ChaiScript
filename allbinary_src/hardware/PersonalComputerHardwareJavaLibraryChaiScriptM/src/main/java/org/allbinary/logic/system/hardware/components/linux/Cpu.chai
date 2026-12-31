@@ -19,9 +19,20 @@
 global Cpu__sinit = 0ll;
 def Cpu__clinit() {
     if ((Cpu__sinit != 0ll)) {
+        if ((Cpu__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_112_117")));
+        }
         return 0ll;
     }
     Cpu__sinit = 1ll;
+    Cpu__clinitBody();
+    if ((jexc != 0ll)) {
+        Cpu__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def Cpu__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -58,6 +69,9 @@ def Cpu__init_1(this_v, p_filePath) {
 }
 def Cpu__new_1(p_filePath) {
     Cpu__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Cpu, jsize_Cpu);
     Cpu__init_1(this_v, p_filePath);
     if ((jexc != 0ll)) {
@@ -79,6 +93,9 @@ def Cpu__init_0(this_v) {
 }
 def Cpu__new_0() {
     Cpu__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Cpu, jsize_Cpu);
     Cpu__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -392,6 +409,7 @@ def Cpu__m_toString_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_67_112_117"] = [67, 112, 117];
 jlsc["jls_47_112_114_111_99_47_99_112_117_105_110_102_111"] = [47, 112, 114, 111, 99, 47, 99, 112, 117, 105, 110, 102, 111];
 jlsc["jls_67_112_117_32_68_97_116_97_58_32"] = [67, 112, 117, 32, 68, 97, 116, 97, 58, 32];
 jlsc["jls_67_112_117_32_70_105_108_101_32_66_97_115_105_99_65_114_114_97_121_76_105_115_116_32_83_105_122_101_58_32"] = [67, 112, 117, 32, 70, 105, 108, 101, 32, 66, 97, 115, 105, 99, 65, 114, 114, 97, 121, 76, 105, 115, 116, 32, 83, 105, 122, 101, 58, 32];

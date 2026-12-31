@@ -35,9 +35,20 @@ def Direction__sset_directionArray(v) {
 }
 def Direction__clinit() {
     if ((Direction__sinit != 0ll)) {
+        if ((Direction__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_68_105_114_101_99_116_105_111_110")));
+        }
         return 0ll;
     }
     Direction__sinit = 1ll;
+    Direction__clinitBody();
+    if ((jexc != 0ll)) {
+        Direction__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def Direction__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -73,6 +84,9 @@ def Direction__init_4(this_v, p_name, p_otherName, p_value, p_frameFactor) {
 }
 def Direction__new_4(p_name, p_otherName, p_value, p_frameFactor) {
     Direction__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Direction, jsize_Direction);
     Direction__init_4(this_v, p_name, p_otherName, p_value, p_frameFactor);
     if ((jexc != 0ll)) {
@@ -82,6 +96,9 @@ def Direction__new_4(p_name, p_otherName, p_value, p_frameFactor) {
 }
 def Direction__s_getInstance_1__pI(p_direction) {
     Direction__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_direction = p_direction;
         return jr_aget(Direction__sget_directionArray(), l_direction);
     0ll;
@@ -135,6 +152,7 @@ def Direction__m_toString_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_68_105_114_101_99_116_105_111_110"] = [68, 105, 114, 101, 99, 116, 105, 111, 110];
 jlsc["jls_68_105_114_101_99_116_105_111_110_58_32"] = [68, 105, 114, 101, 99, 116, 105, 111, 110, 58, 32];
 jlsc["jls_32_79_114_58_32"] = [32, 79, 114, 58, 32];
 jlsc["jls_32_86_97_108_117_101_58_32"] = [32, 86, 97, 108, 117, 101, 58, 32];

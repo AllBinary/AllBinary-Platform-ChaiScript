@@ -19,9 +19,20 @@
 global HealthBar__sinit = 0ll;
 def HealthBar__clinit() {
     if ((HealthBar__sinit != 0ll)) {
+        if ((HealthBar__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_72_101_97_108_116_104_66_97_114")));
+        }
         return 0ll;
     }
     HealthBar__sinit = 1ll;
+    HealthBar__clinitBody();
+    if ((jexc != 0ll)) {
+        HealthBar__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def HealthBar__clinitBody() {
     Paintable__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -56,6 +67,9 @@ def HealthBar__init_4(this_v, p_layerInterface, p_healthInterface, p_animationIn
 }
 def HealthBar__new_4(p_layerInterface, p_healthInterface, p_animationInterface, p_direction) {
     HealthBar__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_HealthBar, jsize_HealthBar);
     HealthBar__init_4(this_v, p_layerInterface, p_healthInterface, p_animationInterface, p_direction);
     if ((jexc != 0ll)) {
@@ -86,4 +100,6 @@ def HealthBar__m_paintThreed_1__pO(this_v, p_graphics) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_72_101_97_108_116_104_66_97_114"] = [72, 101, 97, 108, 116, 104, 66, 97, 114];
 

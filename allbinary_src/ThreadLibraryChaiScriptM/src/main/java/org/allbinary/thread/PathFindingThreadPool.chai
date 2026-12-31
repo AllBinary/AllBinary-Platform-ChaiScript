@@ -34,9 +34,20 @@ def PathFindingThreadPool__sset_instance(v) {
 }
 def PathFindingThreadPool__clinit() {
     if ((PathFindingThreadPool__sinit != 0ll)) {
+        if ((PathFindingThreadPool__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_97_116_104_70_105_110_100_105_110_103_84_104_114_101_97_100_80_111_111_108")));
+        }
         return 0ll;
     }
     PathFindingThreadPool__sinit = 1ll;
+    PathFindingThreadPool__clinitBody();
+    if ((jexc != 0ll)) {
+        PathFindingThreadPool__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def PathFindingThreadPool__clinitBody() {
     ThreadPool__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -52,6 +63,9 @@ def PathFindingThreadPool__initFields(this_v) {
 }
 def PathFindingThreadPool__s_getInstance_0() {
     PathFindingThreadPool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return PathFindingThreadPool__sget_instance();
     0ll;
 }
@@ -68,6 +82,9 @@ def PathFindingThreadPool__init_3(this_v, p_poolName, p_numThreads, p_priority) 
 }
 def PathFindingThreadPool__new_3(p_poolName, p_numThreads, p_priority) {
     PathFindingThreadPool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_PathFindingThreadPool, jsize_PathFindingThreadPool);
     PathFindingThreadPool__init_3(this_v, p_poolName, p_numThreads, p_priority);
     if ((jexc != 0ll)) {
@@ -100,5 +117,6 @@ def PathFindingThreadPool__m_completedTask_1__pO(this_v, p_task) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_80_97_116_104_70_105_110_100_105_110_103_84_104_114_101_97_100_80_111_111_108"] = [80, 97, 116, 104, 70, 105, 110, 100, 105, 110, 103, 84, 104, 114, 101, 97, 100, 80, 111, 111, 108];
 jlsc["jls_80_97_116_104_70_105_110_100_105_110_103"] = [80, 97, 116, 104, 70, 105, 110, 100, 105, 110, 103];
 

@@ -5,9 +5,20 @@
 global BasicHighScoresFactory__sinit = 0ll;
 def BasicHighScoresFactory__clinit() {
     if ((BasicHighScoresFactory__sinit != 0ll)) {
+        if ((BasicHighScoresFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_66_97_115_105_99_72_105_103_104_83_99_111_114_101_115_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     BasicHighScoresFactory__sinit = 1ll;
+    BasicHighScoresFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        BasicHighScoresFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def BasicHighScoresFactory__clinitBody() {
     HighScoresBase__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -54,6 +65,9 @@ def BasicHighScoresFactory__init_2(this_v, p_abeClientInformation, p_softwareInf
 }
 def BasicHighScoresFactory__new_2(p_abeClientInformation, p_softwareInformation) {
     BasicHighScoresFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_BasicHighScoresFactory, jsize_BasicHighScoresFactory);
     BasicHighScoresFactory__init_2(this_v, p_abeClientInformation, p_softwareInformation);
     if ((jexc != 0ll)) {
@@ -108,6 +122,9 @@ def BasicHighScoresFactory__m_createHighScoresHelper_0(this_v) {
 }
 def BasicHighScoresFactory__s_loaded_1__pI(p_index2) {
     BasicHighScoresFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_index2 = p_index2;
         if ((((l_index2 >= 0ll) ? 1ll : 0ll) != 0ll)) {
             return 1ll;
@@ -116,6 +133,7 @@ def BasicHighScoresFactory__s_loaded_1__pI(p_index2) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_66_97_115_105_99_72_105_103_104_83_99_111_114_101_115_70_97_99_116_111_114_121"] = [66, 97, 115, 105, 99, 72, 105, 103, 104, 83, 99, 111, 114, 101, 115, 70, 97, 99, 116, 111, 114, 121];
 jlsc["jls_84_111_112"] = [84, 111, 112];
 jlsc["jls_83_99_111_114_101_115"] = [83, 99, 111, 114, 101, 115];
 jlsc["jls_80_101_114_115_111_110_97_108_32_84_111_112_32_83_99_111_114_101_115"] = [80, 101, 114, 115, 111, 110, 97, 108, 32, 84, 111, 112, 32, 83, 99, 111, 114, 101, 115];

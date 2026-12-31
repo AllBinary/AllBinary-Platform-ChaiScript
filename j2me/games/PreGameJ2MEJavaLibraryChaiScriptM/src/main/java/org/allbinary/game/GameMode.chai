@@ -67,9 +67,20 @@ def GameMode__sset_CLIENT(v) {
 }
 def GameMode__clinit() {
     if ((GameMode__sinit != 0ll)) {
+        if ((GameMode__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_71_97_109_101_77_111_100_101")));
+        }
         return 0ll;
     }
     GameMode__sinit = 1ll;
+    GameMode__clinitBody();
+    if ((jexc != 0ll)) {
+        GameMode__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def GameMode__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -110,6 +121,9 @@ def GameMode__init_1(this_v, p_name) {
 }
 def GameMode__new_1(p_name) {
     GameMode__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_GameMode, jsize_GameMode);
     GameMode__init_1(this_v, p_name);
     if ((jexc != 0ll)) {
@@ -131,6 +145,7 @@ def GameMode__m_toString_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_71_97_109_101_77_111_100_101"] = [71, 97, 109, 101, 77, 111, 100, 101];
 jlsc["jls_83_101_114_118_101_114"] = [83, 101, 114, 118, 101, 114];
 jlsc["jls_67_108_105_101_110_116"] = [67, 108, 105, 101, 110, 116];
 

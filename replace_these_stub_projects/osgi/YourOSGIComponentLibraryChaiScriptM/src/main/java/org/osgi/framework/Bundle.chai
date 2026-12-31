@@ -7,9 +7,22 @@
 global Bundle__sinit = 0ll;
 def Bundle__clinit() {
     if ((Bundle__sinit != 0ll)) {
+        if ((Bundle__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_66_117_110_100_108_101")));
+        }
         return 0ll;
     }
     Bundle__sinit = 1ll;
+    Bundle__clinitBody();
+    if ((jexc != 0ll)) {
+        Bundle__sinit = 2ll;
+        jr_initFailed();
+    }
     0ll;
 }
+def Bundle__clinitBody() {
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_66_117_110_100_108_101"] = [66, 117, 110, 100, 108, 101];
 

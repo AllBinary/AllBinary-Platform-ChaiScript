@@ -4,9 +4,20 @@
 global AndroidGameKey__sinit = 0ll;
 def AndroidGameKey__clinit() {
     if ((AndroidGameKey__sinit != 0ll)) {
+        if ((AndroidGameKey__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_110_100_114_111_105_100_71_97_109_101_75_101_121")));
+        }
         return 0ll;
     }
     AndroidGameKey__sinit = 1ll;
+    AndroidGameKey__clinitBody();
+    if ((jexc != 0ll)) {
+        AndroidGameKey__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def AndroidGameKey__clinitBody() {
     Input__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -36,6 +47,9 @@ def AndroidGameKey__init_2(this_v, p_keyCode, p_name) {
 }
 def AndroidGameKey__new_2(p_keyCode, p_name) {
     AndroidGameKey__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_AndroidGameKey, jsize_AndroidGameKey);
     AndroidGameKey__init_2(this_v, p_keyCode, p_name);
     if ((jexc != 0ll)) {
@@ -49,6 +63,9 @@ def AndroidGameKey__m_toString_0(this_v) {
 }
 def AndroidGameKey__s_getString_1__pI(p_keyCode) {
     AndroidGameKey__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_keyCode = p_keyCode;
         var l_input = jm_getInstanceById_1__hI(InputFactory__s_getInstance_0(), l_keyCode);
         if ((jexc != 0ll)) {
@@ -62,5 +79,6 @@ def AndroidGameKey__s_getString_1__pI(p_keyCode) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_65_110_100_114_111_105_100_71_97_109_101_75_101_121"] = [65, 110, 100, 114, 111, 105, 100, 71, 97, 109, 101, 75, 101, 121];
 jlsc["jls_65_110_100_114_111_105_100_71_97_109_101_75_101_121_58_32"] = [65, 110, 100, 114, 111, 105, 100, 71, 97, 109, 101, 75, 101, 121, 58, 32];
 

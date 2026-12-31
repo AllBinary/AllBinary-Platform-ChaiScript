@@ -19,9 +19,20 @@
 global BasicTextJDialog__sinit = 0ll;
 def BasicTextJDialog__clinit() {
     if ((BasicTextJDialog__sinit != 0ll)) {
+        if ((BasicTextJDialog__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_66_97_115_105_99_84_101_120_116_74_68_105_97_108_111_103")));
+        }
         return 0ll;
     }
     BasicTextJDialog__sinit = 1ll;
+    BasicTextJDialog__clinitBody();
+    if ((jexc != 0ll)) {
+        BasicTextJDialog__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def BasicTextJDialog__clinitBody() {
     JDialog__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -52,6 +63,9 @@ def BasicTextJDialog__init_3(this_v, p_parent, p_modal, p_text) {
 }
 def BasicTextJDialog__new_3(p_parent, p_modal, p_text) {
     BasicTextJDialog__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_BasicTextJDialog, jsize_BasicTextJDialog);
     BasicTextJDialog__init_3(this_v, p_parent, p_modal, p_text);
     if ((jexc != 0ll)) {
@@ -91,6 +105,9 @@ def BasicTextJDialog__init_1(this_v, p_text) {
 }
 def BasicTextJDialog__new_1(p_text) {
     BasicTextJDialog__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_BasicTextJDialog, jsize_BasicTextJDialog);
     BasicTextJDialog__init_1(this_v, p_text);
     if ((jexc != 0ll)) {
@@ -161,6 +178,9 @@ def BasicTextJDialog__m_jButton1ActionPerformed_1__pO(this_v, p_evt) {
 }
 def BasicTextJDialog__s_main_1__pA(p_args) {
     BasicTextJDialog__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_args = p_args;
         EventQueue__s_invokeLater_1__hO(BasicTextJDialog_2__new_1(0ll));
         if ((jexc != 0ll)) {
@@ -228,6 +248,7 @@ def BasicTextJDialog_2__m_run_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_66_97_115_105_99_84_101_120_116_74_68_105_97_108_111_103"] = [66, 97, 115, 105, 99, 84, 101, 120, 116, 74, 68, 105, 97, 108, 111, 103];
 jlsc["jls_79_75"] = [79, 75];
 jlsc["jls_78_111_32_84_101_120_116_32_83_101_116"] = [78, 111, 32, 84, 101, 120, 116, 32, 83, 101, 116];
 jlsc["jls_84_101_115_116"] = [84, 101, 115, 116];

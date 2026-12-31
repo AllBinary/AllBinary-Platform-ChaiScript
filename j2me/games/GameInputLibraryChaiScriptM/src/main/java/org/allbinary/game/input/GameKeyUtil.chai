@@ -34,9 +34,20 @@ def GameKeyUtil__sset_instance(v) {
 }
 def GameKeyUtil__clinit() {
     if ((GameKeyUtil__sinit != 0ll)) {
+        if ((GameKeyUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_71_97_109_101_75_101_121_85_116_105_108")));
+        }
         return 0ll;
     }
     GameKeyUtil__sinit = 1ll;
+    GameKeyUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        GameKeyUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def GameKeyUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def GameKeyUtil__init_0(this_v) {
 }
 def GameKeyUtil__new_0() {
     GameKeyUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_GameKeyUtil, jsize_GameKeyUtil);
     GameKeyUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -79,7 +93,12 @@ def GameKeyUtil__m_isDirectionKey_1__pI(this_v, p_key) {
 }
 def GameKeyUtil__s_getInstance_0() {
     GameKeyUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return GameKeyUtil__sget_instance();
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_71_97_109_101_75_101_121_85_116_105_108"] = [71, 97, 109, 101, 75, 101, 121, 85, 116, 105, 108];
 

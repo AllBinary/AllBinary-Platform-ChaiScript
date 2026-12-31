@@ -19,9 +19,20 @@
 global StaticPagesEntity__sinit = 0ll;
 def StaticPagesEntity__clinit() {
     if ((StaticPagesEntity__sinit != 0ll)) {
+        if ((StaticPagesEntity__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_116_97_116_105_99_80_97_103_101_115_69_110_116_105_116_121")));
+        }
         return 0ll;
     }
     StaticPagesEntity__sinit = 1ll;
+    StaticPagesEntity__clinitBody();
+    if ((jexc != 0ll)) {
+        StaticPagesEntity__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def StaticPagesEntity__clinitBody() {
     AbSqlBean__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -57,6 +68,9 @@ def StaticPagesEntity__init_0(this_v) {
 }
 def StaticPagesEntity__new_0() {
     StaticPagesEntity__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_StaticPagesEntity, jsize_StaticPagesEntity);
     StaticPagesEntity__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -161,5 +175,6 @@ def StaticPagesEntity__m_createTable_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_83_116_97_116_105_99_80_97_103_101_115_69_110_116_105_116_121"] = [83, 116, 97, 116, 105, 99, 80, 97, 103, 101, 115, 69, 110, 116, 105, 116, 121];
 jlsc["jls_115_116_97_116_105_99_112_97_103_101_115"] = [115, 116, 97, 116, 105, 99, 112, 97, 103, 101, 115];
 

@@ -18,9 +18,20 @@
 global YAxisMathVector__sinit = 0ll;
 def YAxisMathVector__clinit() {
     if ((YAxisMathVector__sinit != 0ll)) {
+        if ((YAxisMathVector__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_89_65_120_105_115_77_97_116_104_86_101_99_116_111_114")));
+        }
         return 0ll;
     }
     YAxisMathVector__sinit = 1ll;
+    YAxisMathVector__clinitBody();
+    if ((jexc != 0ll)) {
+        YAxisMathVector__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def YAxisMathVector__clinitBody() {
     MathVector__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -46,6 +57,9 @@ def YAxisMathVector__init_2(this_v, p_magnitudeBasicDecimal, p_direction) {
 }
 def YAxisMathVector__new_2(p_magnitudeBasicDecimal, p_direction) {
     YAxisMathVector__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_YAxisMathVector, jsize_YAxisMathVector);
     YAxisMathVector__init_2(this_v, p_magnitudeBasicDecimal, p_direction);
     if ((jexc != 0ll)) {
@@ -68,4 +82,6 @@ def YAxisMathVector__m_calculate_0(this_v) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_89_65_120_105_115_77_97_116_104_86_101_99_116_111_114"] = [89, 65, 120, 105, 115, 77, 97, 116, 104, 86, 101, 99, 116, 111, 114];
 

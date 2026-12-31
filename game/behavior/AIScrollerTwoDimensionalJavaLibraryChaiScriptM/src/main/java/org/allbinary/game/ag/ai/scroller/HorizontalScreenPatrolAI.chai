@@ -35,9 +35,20 @@ def HorizontalScreenPatrolAI__sset_SOUND(v) {
 }
 def HorizontalScreenPatrolAI__clinit() {
     if ((HorizontalScreenPatrolAI__sinit != 0ll)) {
+        if ((HorizontalScreenPatrolAI__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_72_111_114_105_122_111_110_116_97_108_83_99_114_101_101_110_80_97_116_114_111_108_65_73")));
+        }
         return 0ll;
     }
     HorizontalScreenPatrolAI__sinit = 1ll;
+    HorizontalScreenPatrolAI__clinitBody();
+    if ((jexc != 0ll)) {
+        HorizontalScreenPatrolAI__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def HorizontalScreenPatrolAI__clinitBody() {
     BasicAI__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -102,6 +113,9 @@ def HorizontalScreenPatrolAI__init_3(this_v, p_hashtable, p_ownerLayerInterface,
 }
 def HorizontalScreenPatrolAI__new_3(p_hashtable, p_ownerLayerInterface, p_gameInput) {
     HorizontalScreenPatrolAI__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_HorizontalScreenPatrolAI, jsize_HorizontalScreenPatrolAI);
     HorizontalScreenPatrolAI__init_3(this_v, p_hashtable, p_ownerLayerInterface, p_gameInput);
     if ((jexc != 0ll)) {
@@ -178,5 +192,6 @@ def HorizontalScreenPatrolAI__m_nextDirection_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_72_111_114_105_122_111_110_116_97_108_83_99_114_101_101_110_80_97_116_114_111_108_65_73"] = [72, 111, 114, 105, 122, 111, 110, 116, 97, 108, 83, 99, 114, 101, 101, 110, 80, 97, 116, 114, 111, 108, 65, 73];
 jlsc["jls_78_111_32_83_111_117_110_100_32_80_114_111_118_105_100_101_100_33_33"] = [78, 111, 32, 83, 111, 117, 110, 100, 32, 80, 114, 111, 118, 105, 100, 101, 100, 33, 33];
 

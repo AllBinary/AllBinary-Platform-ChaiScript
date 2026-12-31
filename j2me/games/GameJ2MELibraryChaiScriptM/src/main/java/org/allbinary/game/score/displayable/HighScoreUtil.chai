@@ -35,9 +35,20 @@ def HighScoreUtil__sset_SUBMIT_TEXTBOX_COMMAND(v) {
 }
 def HighScoreUtil__clinit() {
     if ((HighScoreUtil__sinit != 0ll)) {
+        if ((HighScoreUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_72_105_103_104_83_99_111_114_101_85_116_105_108")));
+        }
         return 0ll;
     }
     HighScoreUtil__sinit = 1ll;
+    HighScoreUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        HighScoreUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def HighScoreUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -89,6 +100,9 @@ def HighScoreUtil__init_7(this_v, p_highScoresFactoryInterface, p_highScoresHelp
 }
 def HighScoreUtil__new_7(p_highScoresFactoryInterface, p_highScoresHelper, p_abeClientInformation, p_gameInfo, p_cmdListener, p_name, p_highScore) {
     HighScoreUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_HighScoreUtil, jsize_HighScoreUtil);
     HighScoreUtil__init_7(this_v, p_highScoresFactoryInterface, p_highScoresHelper, p_abeClientInformation, p_gameInfo, p_cmdListener, p_name, p_highScore);
     if ((jexc != 0ll)) {
@@ -191,6 +205,7 @@ def HighScoreUtil__m_submit_1__pO(this_v, p_myCanvas) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_72_105_103_104_83_99_111_114_101_85_116_105_108"] = [72, 105, 103, 104, 83, 99, 111, 114, 101, 85, 116, 105, 108];
 jlsc["jls_83_117_98_109_105_116"] = [83, 117, 98, 109, 105, 116];
 jlsc["jls_115_97_118_101_72_105_103_104_83_99_111_114_101"] = [115, 97, 118, 101, 72, 105, 103, 104, 83, 99, 111, 114, 101];
 jlsc["jls_71_97_109_101_115_32_99_97_110_118_97_115_32_100_105_100_32_110_111_116_32_103_105_118_101_32_117_115_32_97_110_121_32_72_105_103_104_83_99_111_114_101_115"] = [71, 97, 109, 101, 115, 32, 99, 97, 110, 118, 97, 115, 32, 100, 105, 100, 32, 110, 111, 116, 32, 103, 105, 118, 101, 32, 117, 115, 32, 97, 110, 121, 32, 72, 105, 103, 104, 83, 99, 111, 114, 101, 115];

@@ -34,9 +34,20 @@ def MultiplayerBehavior__sset_NULL_MULTIPLAYER_BEHAVIOR(v) {
 }
 def MultiplayerBehavior__clinit() {
     if ((MultiplayerBehavior__sinit != 0ll)) {
+        if ((MultiplayerBehavior__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_77_117_108_116_105_112_108_97_121_101_114_66_101_104_97_118_105_111_114")));
+        }
         return 0ll;
     }
     MultiplayerBehavior__sinit = 1ll;
+    MultiplayerBehavior__clinitBody();
+    if ((jexc != 0ll)) {
+        MultiplayerBehavior__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def MultiplayerBehavior__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -61,6 +72,9 @@ def MultiplayerBehavior__init_1(this_v, p_username) {
 }
 def MultiplayerBehavior__new_1(p_username) {
     MultiplayerBehavior__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_MultiplayerBehavior, jsize_MultiplayerBehavior);
     MultiplayerBehavior__init_1(this_v, p_username);
     if ((jexc != 0ll)) {
@@ -78,4 +92,6 @@ def MultiplayerBehavior__m_getApproximateElapsed_0(this_v) {
         return 0ll;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_77_117_108_116_105_112_108_97_121_101_114_66_101_104_97_118_105_111_114"] = [77, 117, 108, 116, 105, 112, 108, 97, 121, 101, 114, 66, 101, 104, 97, 118, 105, 111, 114];
 

@@ -18,9 +18,20 @@
 global CanvasUtil__sinit = 0ll;
 def CanvasUtil__clinit() {
     if ((CanvasUtil__sinit != 0ll)) {
+        if ((CanvasUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_97_110_118_97_115_85_116_105_108")));
+        }
         return 0ll;
     }
     CanvasUtil__sinit = 1ll;
+    CanvasUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        CanvasUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def CanvasUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -40,6 +51,9 @@ def CanvasUtil__init_0(this_v) {
 }
 def CanvasUtil__new_0() {
     CanvasUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_CanvasUtil, jsize_CanvasUtil);
     CanvasUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -49,6 +63,9 @@ def CanvasUtil__new_0() {
 }
 def CanvasUtil__s_getKeyName_1__pI(p_key) {
     CanvasUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_key = p_key;
         var l_commonPhoneStrings = CommonPhoneStrings__s_getInstance_0();
         if ((jexc != 0ll)) {
@@ -79,5 +96,6 @@ def CanvasUtil__s_getKeyName_1__pI(p_key) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_67_97_110_118_97_115_85_116_105_108"] = [67, 97, 110, 118, 97, 115, 85, 116, 105, 108];
 jlsc["jls_85_78_75_78_79_87_78_32_75_69_89"] = [85, 78, 75, 78, 79, 87, 78, 32, 75, 69, 89];
 

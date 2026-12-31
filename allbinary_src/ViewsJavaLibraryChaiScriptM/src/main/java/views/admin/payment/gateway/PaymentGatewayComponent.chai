@@ -19,9 +19,20 @@
 global PaymentGatewayComponent__sinit = 0ll;
 def PaymentGatewayComponent__clinit() {
     if ((PaymentGatewayComponent__sinit != 0ll)) {
+        if ((PaymentGatewayComponent__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_97_121_109_101_110_116_71_97_116_101_119_97_121_67_111_109_112_111_110_101_110_116")));
+        }
         return 0ll;
     }
     PaymentGatewayComponent__sinit = 1ll;
+    PaymentGatewayComponent__clinitBody();
+    if ((jexc != 0ll)) {
+        PaymentGatewayComponent__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def PaymentGatewayComponent__clinitBody() {
     HttpStoreComponentView__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -48,6 +59,9 @@ def PaymentGatewayComponent__init_2(this_v, p_transformInfoInterface, p_paymentG
 }
 def PaymentGatewayComponent__new_2(p_transformInfoInterface, p_paymentGatewayInterface) {
     PaymentGatewayComponent__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_PaymentGatewayComponent, jsize_PaymentGatewayComponent);
     PaymentGatewayComponent__init_2(this_v, p_transformInfoInterface, p_paymentGatewayInterface);
     if ((jexc != 0ll)) {
@@ -107,6 +121,7 @@ def PaymentGatewayComponent__m_view_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_80_97_121_109_101_110_116_71_97_116_101_119_97_121_67_111_109_112_111_110_101_110_116"] = [80, 97, 121, 109, 101, 110, 116, 71, 97, 116, 101, 119, 97, 121, 67, 111, 109, 112, 111, 110, 101, 110, 116];
 jlsc["jls_70_97_105_108_101_100_32_116_111_32_118_105_101_119_32_112_97_121_109_101_110_116_32_103_97_116_101_119_97_121"] = [70, 97, 105, 108, 101, 100, 32, 116, 111, 32, 118, 105, 101, 119, 32, 112, 97, 121, 109, 101, 110, 116, 32, 103, 97, 116, 101, 119, 97, 121];
 jlsc["jls_118_105_101_119_40_41"] = [118, 105, 101, 119, 40, 41];
 

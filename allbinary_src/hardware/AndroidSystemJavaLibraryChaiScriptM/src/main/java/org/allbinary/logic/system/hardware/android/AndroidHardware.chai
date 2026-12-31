@@ -19,9 +19,20 @@
 global AndroidHardware__sinit = 0ll;
 def AndroidHardware__clinit() {
     if ((AndroidHardware__sinit != 0ll)) {
+        if ((AndroidHardware__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_110_100_114_111_105_100_72_97_114_100_119_97_114_101")));
+        }
         return 0ll;
     }
     AndroidHardware__sinit = 1ll;
+    AndroidHardware__clinitBody();
+    if ((jexc != 0ll)) {
+        AndroidHardware__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def AndroidHardware__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -79,6 +90,9 @@ def AndroidHardware__init_0(this_v) {
 }
 def AndroidHardware__new_0() {
     AndroidHardware__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_AndroidHardware, jsize_AndroidHardware);
     AndroidHardware__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -228,6 +242,7 @@ def AndroidHardware__m_difference_1__pO(this_v, p_hardwareInterface) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_65_110_100_114_111_105_100_72_97_114_100_119_97_114_101"] = [65, 110, 100, 114, 111, 105, 100, 72, 97, 114, 100, 119, 97, 114, 101];
 jlsc["jls_47_112_114_111_99_47_98_117_115_47_105_110_112_117_116_47"] = [47, 112, 114, 111, 99, 47, 98, 117, 115, 47, 105, 110, 112, 117, 116, 47];
 jlsc["jls_100_101_118_105_99_101_115_47"] = [100, 101, 118, 105, 99, 101, 115, 47];
 jlsc["jls_78_111_116_32_69_110_111_117_103_104_32_68_97_116_97_32_70_111_114_32_65_32_86_97_108_105_100_32_76_105_99_101_110_115_101_32_79_110_32_76_105_110_117_120"] = [78, 111, 116, 32, 69, 110, 111, 117, 103, 104, 32, 68, 97, 116, 97, 32, 70, 111, 114, 32, 65, 32, 86, 97, 108, 105, 100, 32, 76, 105, 99, 101, 110, 115, 101, 32, 79, 110, 32, 76, 105, 110, 117, 120];

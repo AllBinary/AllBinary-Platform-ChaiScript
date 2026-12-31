@@ -19,9 +19,20 @@
 global DemoGameMidletEvent__sinit = 0ll;
 def DemoGameMidletEvent__clinit() {
     if ((DemoGameMidletEvent__sinit != 0ll)) {
+        if ((DemoGameMidletEvent__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_68_101_109_111_71_97_109_101_77_105_100_108_101_116_69_118_101_110_116")));
+        }
         return 0ll;
     }
     DemoGameMidletEvent__sinit = 1ll;
+    DemoGameMidletEvent__clinitBody();
+    if ((jexc != 0ll)) {
+        DemoGameMidletEvent__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def DemoGameMidletEvent__clinitBody() {
     AllBinaryEventObject__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -44,6 +55,9 @@ def DemoGameMidletEvent__init_2(this_v, p_anyType, p_demoGameMidletState) {
 }
 def DemoGameMidletEvent__new_2(p_anyType, p_demoGameMidletState) {
     DemoGameMidletEvent__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_DemoGameMidletEvent, jsize_DemoGameMidletEvent);
     DemoGameMidletEvent__init_2(this_v, p_anyType, p_demoGameMidletState);
     if ((jexc != 0ll)) {
@@ -68,4 +82,6 @@ def DemoGameMidletEvent__m_getDemoGameMidletState_0(this_v) {
         return DemoGameMidletEvent__uget_demoGameMidletState(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_68_101_109_111_71_97_109_101_77_105_100_108_101_116_69_118_101_110_116"] = [68, 101, 109, 111, 71, 97, 109, 101, 77, 105, 100, 108, 101, 116, 69, 118, 101, 110, 116];
 

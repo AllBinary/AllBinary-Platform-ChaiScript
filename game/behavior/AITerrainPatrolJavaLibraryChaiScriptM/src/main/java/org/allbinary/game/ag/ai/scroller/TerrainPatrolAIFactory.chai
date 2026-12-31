@@ -18,9 +18,20 @@
 global TerrainPatrolAIFactory__sinit = 0ll;
 def TerrainPatrolAIFactory__clinit() {
     if ((TerrainPatrolAIFactory__sinit != 0ll)) {
+        if ((TerrainPatrolAIFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_84_101_114_114_97_105_110_80_97_116_114_111_108_65_73_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     TerrainPatrolAIFactory__sinit = 1ll;
+    TerrainPatrolAIFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        TerrainPatrolAIFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def TerrainPatrolAIFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -39,6 +50,9 @@ def TerrainPatrolAIFactory__init_0(this_v) {
 }
 def TerrainPatrolAIFactory__new_0() {
     TerrainPatrolAIFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_TerrainPatrolAIFactory, jsize_TerrainPatrolAIFactory);
     TerrainPatrolAIFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -57,4 +71,6 @@ def TerrainPatrolAIFactory__m_getInstance_3__pOOO(this_v, p_hashtable, p_ownerLa
         return TerrainPatrolAI__new_3(l_hashtable, l_ownerLayerInterface, l_gameInput);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_84_101_114_114_97_105_110_80_97_116_114_111_108_65_73_70_97_99_116_111_114_121"] = [84, 101, 114, 114, 97, 105, 110, 80, 97, 116, 114, 111, 108, 65, 73, 70, 97, 99, 116, 111, 114, 121];
 

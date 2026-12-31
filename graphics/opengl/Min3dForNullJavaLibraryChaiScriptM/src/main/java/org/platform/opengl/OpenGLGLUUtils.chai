@@ -20,9 +20,20 @@ def OpenGLGLUUtils__sset_instance(v) {
 }
 def OpenGLGLUUtils__clinit() {
     if ((OpenGLGLUUtils__sinit != 0ll)) {
+        if ((OpenGLGLUUtils__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_79_112_101_110_71_76_71_76_85_85_116_105_108_115")));
+        }
         return 0ll;
     }
     OpenGLGLUUtils__sinit = 1ll;
+    OpenGLGLUUtils__clinitBody();
+    if ((jexc != 0ll)) {
+        OpenGLGLUUtils__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def OpenGLGLUUtils__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -45,6 +56,9 @@ def OpenGLGLUUtils__init_0(this_v) {
 }
 def OpenGLGLUUtils__new_0() {
     OpenGLGLUUtils__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_OpenGLGLUUtils, jsize_OpenGLGLUUtils);
     OpenGLGLUUtils__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -54,6 +68,9 @@ def OpenGLGLUUtils__new_0() {
 }
 def OpenGLGLUUtils__s_getInstance_0() {
     OpenGLGLUUtils__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return OpenGLGLUUtils__sget_instance();
     0ll;
 }
@@ -96,4 +113,6 @@ def OpenGLGLUUtils__m_texImage2D_8__pOSIIZOIZ__qGL10_String_I_I_Z_OpenGLBitmap_I
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_79_112_101_110_71_76_71_76_85_85_116_105_108_115"] = [79, 112, 101, 110, 71, 76, 71, 76, 85, 85, 116, 105, 108, 115];
 

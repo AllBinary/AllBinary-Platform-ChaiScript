@@ -50,9 +50,20 @@ def UserRoleB__sset_roleVector(v) {
 }
 def UserRoleB__clinit() {
     if ((UserRoleB__sinit != 0ll)) {
+        if ((UserRoleB__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_85_115_101_114_82_111_108_101_66")));
+        }
         return 0ll;
     }
     UserRoleB__sinit = 1ll;
+    UserRoleB__clinitBody();
+    if ((jexc != 0ll)) {
+        UserRoleB__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def UserRoleB__clinitBody() {
     UserRole__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -86,6 +97,9 @@ def UserRoleB__init_2(this_v, p_aBasicUserRole, p_aUserFactoryInterface) {
 }
 def UserRoleB__new_2(p_aBasicUserRole, p_aUserFactoryInterface) {
     UserRoleB__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_UserRoleB, jsize_UserRoleB);
     UserRoleB__init_2(this_v, p_aBasicUserRole, p_aUserFactoryInterface);
     if ((jexc != 0ll)) {
@@ -95,6 +109,9 @@ def UserRoleB__new_2(p_aBasicUserRole, p_aUserFactoryInterface) {
 }
 def UserRoleB__s_getRole_1__pS(p_role) {
     UserRoleB__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_role = p_role;
         if (true) {
             UserRoleFactory__s_getInstance_0();
@@ -147,6 +164,9 @@ def UserRoleB__s_getRole_1__pS(p_role) {
 }
 def UserRoleB__s_getAll_0() {
     UserRoleB__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         UserRoleFactory__s_getInstance_0();
         if ((jexc != 0ll)) {
             return 0ll;
@@ -155,5 +175,6 @@ def UserRoleB__s_getAll_0() {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_85_115_101_114_82_111_108_101_66"] = [85, 115, 101, 114, 82, 111, 108, 101, 66];
 jlsc["jls_85_110_97_98_108_101_32_116_111_32_103_101_116_32_114_111_108_101_32_45_32_85_110_107_110_111_119_110_32_82_111_108_101_32_61_32"] = [85, 110, 97, 98, 108, 101, 32, 116, 111, 32, 103, 101, 116, 32, 114, 111, 108, 101, 32, 45, 32, 85, 110, 107, 110, 111, 119, 110, 32, 82, 111, 108, 101, 32, 61, 32];
 

@@ -18,9 +18,20 @@
 global EclipseDisplay__sinit = 0ll;
 def EclipseDisplay__clinit() {
     if ((EclipseDisplay__sinit != 0ll)) {
+        if ((EclipseDisplay__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_69_99_108_105_112_115_101_68_105_115_112_108_97_121")));
+        }
         return 0ll;
     }
     EclipseDisplay__sinit = 1ll;
+    EclipseDisplay__clinitBody();
+    if ((jexc != 0ll)) {
+        EclipseDisplay__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def EclipseDisplay__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -39,6 +50,9 @@ def EclipseDisplay__init_0(this_v) {
 }
 def EclipseDisplay__new_0() {
     EclipseDisplay__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_EclipseDisplay, jsize_EclipseDisplay);
     EclipseDisplay__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -49,4 +63,6 @@ def EclipseDisplay__new_0() {
 def EclipseDisplay__m_sleep_0(this_v) {
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_69_99_108_105_112_115_101_68_105_115_112_108_97_121"] = [69, 99, 108, 105, 112, 115, 101, 68, 105, 115, 112, 108, 97, 121];
 

@@ -35,9 +35,20 @@ def NoHighScoresFactory__sset_instance(v) {
 }
 def NoHighScoresFactory__clinit() {
     if ((NoHighScoresFactory__sinit != 0ll)) {
+        if ((NoHighScoresFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_78_111_72_105_103_104_83_99_111_114_101_115_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     NoHighScoresFactory__sinit = 1ll;
+    NoHighScoresFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        NoHighScoresFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def NoHighScoresFactory__clinitBody() {
     HighScoresBase__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -61,6 +72,9 @@ def NoHighScoresFactory__initFields(this_v) {
 }
 def NoHighScoresFactory__s_getInstance_0() {
     NoHighScoresFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return NoHighScoresFactory__sget_instance();
     0ll;
 }
@@ -74,6 +88,9 @@ def NoHighScoresFactory__init_0(this_v) {
 }
 def NoHighScoresFactory__new_0() {
     NoHighScoresFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_NoHighScoresFactory, jsize_NoHighScoresFactory);
     NoHighScoresFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -99,6 +116,7 @@ def NoHighScoresFactory__m_createHighScoresHelper_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_78_111_72_105_103_104_83_99_111_114_101_115_70_97_99_116_111_114_121"] = [78, 111, 72, 105, 103, 104, 83, 99, 111, 114, 101, 115, 70, 97, 99, 116, 111, 114, 121];
 jlsc["jls_71_101_116_116_105_110_103_32_78_111_32_72_105_103_104_83_99_111_114_101_115"] = [71, 101, 116, 116, 105, 110, 103, 32, 78, 111, 32, 72, 105, 103, 104, 83, 99, 111, 114, 101, 115];
 jlsc["jls_102_101_116_99_104_72_105_103_104_83_99_111_114_101_115"] = [102, 101, 116, 99, 104, 72, 105, 103, 104, 83, 99, 111, 114, 101, 115];
 

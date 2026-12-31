@@ -35,9 +35,20 @@ def Scoreable__sset_ID(v) {
 }
 def Scoreable__clinit() {
     if ((Scoreable__sinit != 0ll)) {
+        if ((Scoreable__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_99_111_114_101_97_98_108_101")));
+        }
         return 0ll;
     }
     Scoreable__sinit = 1ll;
+    Scoreable__clinitBody();
+    if ((jexc != 0ll)) {
+        Scoreable__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def Scoreable__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -63,6 +74,9 @@ def Scoreable__init_1(this_v, p_points) {
 }
 def Scoreable__new_1(p_points) {
     Scoreable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Scoreable, jsize_Scoreable);
     Scoreable__init_1(this_v, p_points);
     if ((jexc != 0ll)) {
@@ -89,4 +103,6 @@ def Scoreable__m_getPoints_0(this_v) {
         return Scoreable__uget_points(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_83_99_111_114_101_97_98_108_101"] = [83, 99, 111, 114, 101, 97, 98, 108, 101];
 

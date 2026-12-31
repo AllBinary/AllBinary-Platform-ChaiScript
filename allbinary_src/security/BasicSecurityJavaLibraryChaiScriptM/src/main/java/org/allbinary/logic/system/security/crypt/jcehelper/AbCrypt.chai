@@ -19,9 +19,20 @@
 global AbCrypt__sinit = 0ll;
 def AbCrypt__clinit() {
     if ((AbCrypt__sinit != 0ll)) {
+        if ((AbCrypt__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_98_67_114_121_112_116")));
+        }
         return 0ll;
     }
     AbCrypt__sinit = 1ll;
+    AbCrypt__clinitBody();
+    if ((jexc != 0ll)) {
+        AbCrypt__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def AbCrypt__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -51,6 +62,9 @@ def AbCrypt__init_1(this_v, p_algorithm) {
 }
 def AbCrypt__new_1(p_algorithm) {
     AbCrypt__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_AbCrypt, jsize_AbCrypt);
     AbCrypt__init_1(this_v, p_algorithm);
     if ((jexc != 0ll)) {
@@ -171,6 +185,7 @@ def AbCrypt__m_decrypt_1__pA(this_v, p_array) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_65_98_67_114_121_112_116"] = [65, 98, 67, 114, 121, 112, 116];
 jlsc["jls_105_110_105_116_32_70_97_105_108_101_100"] = [105, 110, 105, 116, 32, 70, 97, 105, 108, 101, 100];
 jlsc["jls_69_110_99_114_121_112_116_32_70_97_105_108_101_100"] = [69, 110, 99, 114, 121, 112, 116, 32, 70, 97, 105, 108, 101, 100];
 jlsc["jls_101_110_99_114_121_112_116"] = [101, 110, 99, 114, 121, 112, 116];

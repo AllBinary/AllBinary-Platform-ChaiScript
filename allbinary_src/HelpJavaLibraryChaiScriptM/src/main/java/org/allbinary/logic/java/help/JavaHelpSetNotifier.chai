@@ -34,9 +34,20 @@ def JavaHelpSetNotifier__sset_vector(v) {
 }
 def JavaHelpSetNotifier__clinit() {
     if ((JavaHelpSetNotifier__sinit != 0ll)) {
+        if ((JavaHelpSetNotifier__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_74_97_118_97_72_101_108_112_83_101_116_78_111_116_105_102_105_101_114")));
+        }
         return 0ll;
     }
     JavaHelpSetNotifier__sinit = 1ll;
+    JavaHelpSetNotifier__clinitBody();
+    if ((jexc != 0ll)) {
+        JavaHelpSetNotifier__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def JavaHelpSetNotifier__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -60,6 +71,9 @@ def JavaHelpSetNotifier__init_0(this_v) {
 }
 def JavaHelpSetNotifier__new_0() {
     JavaHelpSetNotifier__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_JavaHelpSetNotifier, jsize_JavaHelpSetNotifier);
     JavaHelpSetNotifier__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -69,11 +83,17 @@ def JavaHelpSetNotifier__new_0() {
 }
 def JavaHelpSetNotifier__s_get_0() {
     JavaHelpSetNotifier__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return JavaHelpSetNotifier__sget_vector();
     0ll;
 }
 def JavaHelpSetNotifier__s_isNotified_1__pO(p_helpSet) {
     JavaHelpSetNotifier__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_helpSet = p_helpSet;
         var l_isNotified = 0ll;
         var l_url = jm_getHelpSetURL_0(l_helpSet);
@@ -120,4 +140,6 @@ def JavaHelpSetNotifier__s_isNotified_1__pO(p_helpSet) {
         return l_isNotified;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_74_97_118_97_72_101_108_112_83_101_116_78_111_116_105_102_105_101_114"] = [74, 97, 118, 97, 72, 101, 108, 112, 83, 101, 116, 78, 111, 116, 105, 102, 105, 101, 114];
 

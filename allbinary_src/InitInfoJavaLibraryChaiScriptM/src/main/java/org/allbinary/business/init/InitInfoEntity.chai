@@ -19,9 +19,20 @@
 global InitInfoEntity__sinit = 0ll;
 def InitInfoEntity__clinit() {
     if ((InitInfoEntity__sinit != 0ll)) {
+        if ((InitInfoEntity__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_73_110_105_116_73_110_102_111_69_110_116_105_116_121")));
+        }
         return 0ll;
     }
     InitInfoEntity__sinit = 1ll;
+    InitInfoEntity__clinitBody();
+    if ((jexc != 0ll)) {
+        InitInfoEntity__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def InitInfoEntity__clinitBody() {
     InitSql__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -145,6 +156,9 @@ def InitInfoEntity__init_0(this_v) {
 }
 def InitInfoEntity__new_0() {
     InitInfoEntity__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_InitInfoEntity, jsize_InitInfoEntity);
     InitInfoEntity__init_0(this_v);
     if ((jexc != 0ll)) {

@@ -19,9 +19,20 @@
 global RotationAnimation__sinit = 0ll;
 def RotationAnimation__clinit() {
     if ((RotationAnimation__sinit != 0ll)) {
+        if ((RotationAnimation__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_82_111_116_97_116_105_111_110_65_110_105_109_97_116_105_111_110")));
+        }
         return 0ll;
     }
     RotationAnimation__sinit = 1ll;
+    RotationAnimation__clinitBody();
+    if ((jexc != 0ll)) {
+        RotationAnimation__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def RotationAnimation__clinitBody() {
     IndexedAnimation__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -54,6 +65,9 @@ def RotationAnimation__init_3(this_v, p_angleInfo, p_circularIndexUtil, p_animat
 }
 def RotationAnimation__new_3(p_angleInfo, p_circularIndexUtil, p_animationBehavior) {
     RotationAnimation__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_RotationAnimation, jsize_RotationAnimation);
     RotationAnimation__init_3(this_v, p_angleInfo, p_circularIndexUtil, p_animationBehavior);
     if ((jexc != 0ll)) {
@@ -156,6 +170,7 @@ def RotationAnimation__m_toString_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_82_111_116_97_116_105_111_110_65_110_105_109_97_116_105_111_110"] = [82, 111, 116, 97, 116, 105, 111, 110, 65, 110, 105, 109, 97, 116, 105, 111, 110];
 jlsc["jls_99_105_114_99_117_108_97_114_73_110_100_101_120_85_116_105_108_58_32"] = [99, 105, 114, 99, 117, 108, 97, 114, 73, 110, 100, 101, 120, 85, 116, 105, 108, 58, 32];
 jlsc["jls_97_110_103_108_101_73_110_102_111_58_32"] = [97, 110, 103, 108, 101, 73, 110, 102, 111, 58, 32];
 

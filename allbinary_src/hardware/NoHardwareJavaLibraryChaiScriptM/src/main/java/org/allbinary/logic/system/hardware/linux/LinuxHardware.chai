@@ -18,9 +18,20 @@
 global LinuxHardware__sinit = 0ll;
 def LinuxHardware__clinit() {
     if ((LinuxHardware__sinit != 0ll)) {
+        if ((LinuxHardware__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_76_105_110_117_120_72_97_114_100_119_97_114_101")));
+        }
         return 0ll;
     }
     LinuxHardware__sinit = 1ll;
+    LinuxHardware__clinitBody();
+    if ((jexc != 0ll)) {
+        LinuxHardware__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def LinuxHardware__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -40,6 +51,9 @@ def LinuxHardware__init_0(this_v) {
 }
 def LinuxHardware__new_0() {
     LinuxHardware__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_LinuxHardware, jsize_LinuxHardware);
     LinuxHardware__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -162,4 +176,6 @@ def LinuxHardware__m_isNextHardware_1__pS(this_v, p_nextLine) {
         return 0ll;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_76_105_110_117_120_72_97_114_100_119_97_114_101"] = [76, 105, 110, 117, 120, 72, 97, 114, 100, 119, 97, 114, 101];
 

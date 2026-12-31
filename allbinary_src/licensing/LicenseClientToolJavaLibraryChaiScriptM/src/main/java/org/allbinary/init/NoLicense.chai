@@ -18,9 +18,20 @@
 global NoLicense__sinit = 0ll;
 def NoLicense__clinit() {
     if ((NoLicense__sinit != 0ll)) {
+        if ((NoLicense__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_78_111_76_105_99_101_110_115_101")));
+        }
         return 0ll;
     }
     NoLicense__sinit = 1ll;
+    NoLicense__clinitBody();
+    if ((jexc != 0ll)) {
+        NoLicense__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def NoLicense__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -40,6 +51,9 @@ def NoLicense__init_0(this_v) {
 }
 def NoLicense__new_0() {
     NoLicense__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_NoLicense, jsize_NoLicense);
     NoLicense__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -49,6 +63,9 @@ def NoLicense__new_0() {
 }
 def NoLicense__s_init_2__pOS(p_classLoader, p_pathString) {
     NoLicense__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_classLoader = p_classLoader;
     var l_pathString = p_pathString;
         Globals__s_init_2__hOS(l_classLoader, l_pathString);
@@ -57,4 +74,6 @@ def NoLicense__s_init_2__pOS(p_classLoader, p_pathString) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_78_111_76_105_99_101_110_115_101"] = [78, 111, 76, 105, 99, 101, 110, 115, 101];
 

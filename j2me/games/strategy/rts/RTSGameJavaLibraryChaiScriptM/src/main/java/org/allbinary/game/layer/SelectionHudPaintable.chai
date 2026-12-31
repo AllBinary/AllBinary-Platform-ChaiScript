@@ -19,9 +19,20 @@
 global SelectionHudPaintable__sinit = 0ll;
 def SelectionHudPaintable__clinit() {
     if ((SelectionHudPaintable__sinit != 0ll)) {
+        if ((SelectionHudPaintable__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_101_108_101_99_116_105_111_110_72_117_100_80_97_105_110_116_97_98_108_101")));
+        }
         return 0ll;
     }
     SelectionHudPaintable__sinit = 1ll;
+    SelectionHudPaintable__clinitBody();
+    if ((jexc != 0ll)) {
+        SelectionHudPaintable__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def SelectionHudPaintable__clinitBody() {
     InitUpdatePaintable__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -77,6 +88,9 @@ def SelectionHudPaintable__init_0(this_v) {
 }
 def SelectionHudPaintable__new_0() {
     SelectionHudPaintable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_SelectionHudPaintable, jsize_SelectionHudPaintable);
     SelectionHudPaintable__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -227,4 +241,6 @@ def SelectionHudPaintable__m_paint_1__pO(this_v, p_graphics) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_83_101_108_101_99_116_105_111_110_72_117_100_80_97_105_110_116_97_98_108_101"] = [83, 101, 108, 101, 99, 116, 105, 111, 110, 72, 117, 100, 80, 97, 105, 110, 116, 97, 98, 108, 101];
 

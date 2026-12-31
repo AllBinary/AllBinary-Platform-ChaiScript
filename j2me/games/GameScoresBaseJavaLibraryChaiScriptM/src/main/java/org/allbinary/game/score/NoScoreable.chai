@@ -34,9 +34,20 @@ def NoScoreable__sset_SINGLETON(v) {
 }
 def NoScoreable__clinit() {
     if ((NoScoreable__sinit != 0ll)) {
+        if ((NoScoreable__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_78_111_83_99_111_114_101_97_98_108_101")));
+        }
         return 0ll;
     }
     NoScoreable__sinit = 1ll;
+    NoScoreable__clinitBody();
+    if ((jexc != 0ll)) {
+        NoScoreable__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def NoScoreable__clinitBody() {
     Scoreable__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -52,6 +63,9 @@ def NoScoreable__initFields(this_v) {
 }
 def NoScoreable__s_getInstance_0() {
     NoScoreable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return NoScoreable__sget_SINGLETON();
     0ll;
 }
@@ -65,6 +79,9 @@ def NoScoreable__init_0(this_v) {
 }
 def NoScoreable__new_0() {
     NoScoreable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_NoScoreable, jsize_NoScoreable);
     NoScoreable__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -80,4 +97,6 @@ def NoScoreable__m_removePoints_1__pI(this_v, p_points) {
     var l_points = p_points;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_78_111_83_99_111_114_101_97_98_108_101"] = [78, 111, 83, 99, 111, 114, 101, 97, 98, 108, 101];
 

@@ -19,9 +19,20 @@
 global SimplePathFinderGraphVisitorFactory__sinit = 0ll;
 def SimplePathFinderGraphVisitorFactory__clinit() {
     if ((SimplePathFinderGraphVisitorFactory__sinit != 0ll)) {
+        if ((SimplePathFinderGraphVisitorFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_105_109_112_108_101_80_97_116_104_70_105_110_100_101_114_71_114_97_112_104_86_105_115_105_116_111_114_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     SimplePathFinderGraphVisitorFactory__sinit = 1ll;
+    SimplePathFinderGraphVisitorFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        SimplePathFinderGraphVisitorFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def SimplePathFinderGraphVisitorFactory__clinitBody() {
     PathFinderGraphVisitorFactoryBase__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -47,6 +58,9 @@ def SimplePathFinderGraphVisitorFactory__init_3(this_v, p_edgeMinimum, p_minPath
 }
 def SimplePathFinderGraphVisitorFactory__new_3(p_edgeMinimum, p_minPathWeight, p_maxPathWeight) {
     SimplePathFinderGraphVisitorFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_SimplePathFinderGraphVisitorFactory, jsize_SimplePathFinderGraphVisitorFactory);
     SimplePathFinderGraphVisitorFactory__init_3(this_v, p_edgeMinimum, p_minPathWeight, p_maxPathWeight);
     if ((jexc != 0ll)) {
@@ -59,4 +73,6 @@ def SimplePathFinderGraphVisitorFactory__m_getInstance_1__pO(this_v, p_geographi
         return BasePathFinderGraphVisitor__new_4(l_geographicMapInterface, SimplePathFinderGraphVisitorFactory__uget_edgeMinimum(this_v), SimplePathFinderGraphVisitorFactory__uget_minPathWeight(this_v), SimplePathFinderGraphVisitorFactory__uget_maxPathWeight(this_v));
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_83_105_109_112_108_101_80_97_116_104_70_105_110_100_101_114_71_114_97_112_104_86_105_115_105_116_111_114_70_97_99_116_111_114_121"] = [83, 105, 109, 112, 108, 101, 80, 97, 116, 104, 70, 105, 110, 100, 101, 114, 71, 114, 97, 112, 104, 86, 105, 115, 105, 116, 111, 114, 70, 97, 99, 116, 111, 114, 121];
 

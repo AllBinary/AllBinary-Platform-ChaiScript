@@ -19,9 +19,20 @@
 global AdvancedRTSProperties__sinit = 0ll;
 def AdvancedRTSProperties__clinit() {
     if ((AdvancedRTSProperties__sinit != 0ll)) {
+        if ((AdvancedRTSProperties__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_100_118_97_110_99_101_100_82_84_83_80_114_111_112_101_114_116_105_101_115")));
+        }
         return 0ll;
     }
     AdvancedRTSProperties__sinit = 1ll;
+    AdvancedRTSProperties__clinitBody();
+    if ((jexc != 0ll)) {
+        AdvancedRTSProperties__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def AdvancedRTSProperties__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -33,11 +44,17 @@ def AdvancedRTSProperties__initFields(this_v) {
 }
 def AdvancedRTSProperties__s_createPropertiesSimulated_0() {
     AdvancedRTSProperties__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return AdvancedRTSProperties__new_4(NoShakeAnimationListener__sget_NO_SHAKE_ANIMATION_LISTENER(), AllBinaryNoVibration__sget_NO_VIBRATION(), 0ll, WaypointBehaviorBase__new_0());
     0ll;
 }
 def AdvancedRTSProperties__s_createProperties_0() {
     AdvancedRTSProperties__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return AdvancedRTSProperties__new_4(ShakeAnimationListenerFactory__s_getInstance_0(), AllBinaryVibration__s_getInstance_0(), ji((jm_intValue_0(jm_getValue_0(jgetf_VIBRATION(GameConfigurationCentral__s_getInstance_0()))) * 100ll)), WaypointBehaviorBase__new_0());
     0ll;
 }
@@ -59,6 +76,9 @@ def AdvancedRTSProperties__init_4(this_v, p_shakeListener, p_vibration, p_durati
 }
 def AdvancedRTSProperties__new_4(p_shakeListener, p_vibration, p_duration, p_waypointBehaviorBase) {
     AdvancedRTSProperties__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_AdvancedRTSProperties, jsize_AdvancedRTSProperties);
     AdvancedRTSProperties__init_4(this_v, p_shakeListener, p_vibration, p_duration, p_waypointBehaviorBase);
     if ((jexc != 0ll)) {
@@ -66,4 +86,6 @@ def AdvancedRTSProperties__new_4(p_shakeListener, p_vibration, p_duration, p_way
     }
     this_v;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_65_100_118_97_110_99_101_100_82_84_83_80_114_111_112_101_114_116_105_101_115"] = [65, 100, 118, 97, 110, 99, 101, 100, 82, 84, 83, 80, 114, 111, 112, 101, 114, 116, 105, 101, 115];
 

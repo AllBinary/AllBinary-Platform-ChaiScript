@@ -35,9 +35,20 @@ def ScreenListenerHandler__sset_instance(v) {
 }
 def ScreenListenerHandler__clinit() {
     if ((ScreenListenerHandler__sinit != 0ll)) {
+        if ((ScreenListenerHandler__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_99_114_101_101_110_76_105_115_116_101_110_101_114_72_97_110_100_108_101_114")));
+        }
         return 0ll;
     }
     ScreenListenerHandler__sinit = 1ll;
+    ScreenListenerHandler__clinitBody();
+    if ((jexc != 0ll)) {
+        ScreenListenerHandler__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ScreenListenerHandler__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -64,6 +75,9 @@ def ScreenListenerHandler__init_0(this_v) {
 }
 def ScreenListenerHandler__new_0() {
     ScreenListenerHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ScreenListenerHandler, jsize_ScreenListenerHandler);
     ScreenListenerHandler__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -73,6 +87,9 @@ def ScreenListenerHandler__new_0() {
 }
 def ScreenListenerHandler__s_getInstance_0() {
     ScreenListenerHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return ScreenListenerHandler__sget_instance();
     0ll;
 }
@@ -96,4 +113,6 @@ def ScreenListenerHandler__m_fire_0(this_v) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_83_99_114_101_101_110_76_105_115_116_101_110_101_114_72_97_110_100_108_101_114"] = [83, 99, 114, 101, 101, 110, 76, 105, 115, 116, 101, 110, 101, 114, 72, 97, 110, 100, 108, 101, 114];
 

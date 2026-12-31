@@ -19,9 +19,20 @@
 global AbEmail__sinit = 0ll;
 def AbEmail__clinit() {
     if ((AbEmail__sinit != 0ll)) {
+        if ((AbEmail__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_98_69_109_97_105_108")));
+        }
         return 0ll;
     }
     AbEmail__sinit = 1ll;
+    AbEmail__clinitBody();
+    if ((jexc != 0ll)) {
+        AbEmail__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def AbEmail__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -61,6 +72,9 @@ def AbEmail__init_7(this_v, p_server, p_from, p_to, p_subject, p_textBody, p_htm
 }
 def AbEmail__new_7(p_server, p_from, p_to, p_subject, p_textBody, p_htmlAttachment, p_contentBase) {
     AbEmail__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_AbEmail, jsize_AbEmail);
     AbEmail__init_7(this_v, p_server, p_from, p_to, p_subject, p_textBody, p_htmlAttachment, p_contentBase);
     if ((jexc != 0ll)) {
@@ -97,4 +111,6 @@ def AbEmail__m_toXmlDoc_0(this_v) {
         return jm_toXmlDoc_0(AbEmail__uget_email(this_v));
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_65_98_69_109_97_105_108"] = [65, 98, 69, 109, 97, 105, 108];
 

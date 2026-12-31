@@ -34,9 +34,20 @@ def LayerUtil__sset_HASHTABLE(v) {
 }
 def LayerUtil__clinit() {
     if ((LayerUtil__sinit != 0ll)) {
+        if ((LayerUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_76_97_121_101_114_85_116_105_108")));
+        }
         return 0ll;
     }
     LayerUtil__sinit = 1ll;
+    LayerUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        LayerUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def LayerUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def LayerUtil__init_0(this_v) {
 }
 def LayerUtil__new_0() {
     LayerUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_LayerUtil, jsize_LayerUtil);
     LayerUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -68,6 +82,9 @@ def LayerUtil__new_0() {
 }
 def LayerUtil__s_toString_4__pOIII(p_hashtable, p_x, p_y, p_z) {
     LayerUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_hashtable = p_hashtable;
     var l_x = p_x;
     var l_y = p_y;
@@ -132,5 +149,6 @@ def LayerUtil__s_toString_4__pOIII(p_hashtable, p_x, p_y, p_z) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_76_97_121_101_114_85_116_105_108"] = [76, 97, 121, 101, 114, 85, 116, 105, 108];
 jlsc["jls_72_97_115_104_116_97_98_108_101_58_32"] = [72, 97, 115, 104, 116, 97, 98, 108, 101, 58, 32];
 

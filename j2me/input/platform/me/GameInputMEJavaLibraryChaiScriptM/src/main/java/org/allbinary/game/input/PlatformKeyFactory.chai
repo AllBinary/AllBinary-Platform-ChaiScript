@@ -34,9 +34,20 @@ def PlatformKeyFactory__sset_instance(v) {
 }
 def PlatformKeyFactory__clinit() {
     if ((PlatformKeyFactory__sinit != 0ll)) {
+        if ((PlatformKeyFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_108_97_116_102_111_114_109_75_101_121_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     PlatformKeyFactory__sinit = 1ll;
+    PlatformKeyFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        PlatformKeyFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def PlatformKeyFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def PlatformKeyFactory__init_0(this_v) {
 }
 def PlatformKeyFactory__new_0() {
     PlatformKeyFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_PlatformKeyFactory, jsize_PlatformKeyFactory);
     PlatformKeyFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -68,6 +82,9 @@ def PlatformKeyFactory__new_0() {
 }
 def PlatformKeyFactory__s_getInstance_0() {
     PlatformKeyFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         if ((((((PlatformKeyFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             PlatformKeyFactory__sset_instance(PlatformKeyFactory__new_0());
             if ((jexc != 0ll)) {
@@ -124,4 +141,6 @@ def PlatformKeyFactory__m_isEnter_1__pO(this_v, p_input) {
         return jm_isEnter_1__hO(J2MEKeyFactory__s_getInstance_0(), l_input);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_80_108_97_116_102_111_114_109_75_101_121_70_97_99_116_111_114_121"] = [80, 108, 97, 116, 102, 111, 114, 109, 75, 101, 121, 70, 97, 99, 116, 111, 114, 121];
 

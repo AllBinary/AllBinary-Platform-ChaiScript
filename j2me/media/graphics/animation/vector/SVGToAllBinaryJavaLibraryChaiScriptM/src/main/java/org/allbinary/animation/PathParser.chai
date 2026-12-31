@@ -4,9 +4,20 @@
 global PathParser__sinit = 0ll;
 def PathParser__clinit() {
     if ((PathParser__sinit != 0ll)) {
+        if ((PathParser__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_97_116_104_80_97_114_115_101_114")));
+        }
         return 0ll;
     }
     PathParser__sinit = 1ll;
+    PathParser__clinitBody();
+    if ((jexc != 0ll)) {
+        PathParser__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def PathParser__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -25,6 +36,9 @@ def PathParser__init_0(this_v) {
 }
 def PathParser__new_0() {
     PathParser__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_PathParser, jsize_PathParser);
     PathParser__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -34,6 +48,9 @@ def PathParser__new_0() {
 }
 def PathParser__s_tokenize_1__pS(p_d) {
     PathParser__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_d = p_d;
         var l_tokens = BasicArrayListD__new_0();
         if ((jexc != 0ll)) {
@@ -120,6 +137,9 @@ def PathParser__s_tokenize_1__pS(p_d) {
 }
 def PathParser__s_parsePath_4__pSAAI(p_d, p_outX, p_outY, p_maxPoints) {
     PathParser__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_d = p_d;
     var l_outX = p_outX;
     var l_outY = p_outY;
@@ -345,6 +365,9 @@ def PathParser__s_parsePath_4__pSAAI(p_d, p_outX, p_outY, p_maxPoints) {
 }
 def PathParser__s_isCommand_1__pS(p_tok) {
     PathParser__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_tok = p_tok;
         var l_c = jm_charAt_1__hI(l_tok, 0ll);
         if ((jexc != 0ll)) {
@@ -354,5 +377,6 @@ def PathParser__s_isCommand_1__pS(p_tok) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_80_97_116_104_80_97_114_115_101_114"] = [80, 97, 116, 104, 80, 97, 114, 115, 101, 114];
 jlsc["jls_77_109_76_108_86_118_67_99_90_122"] = [77, 109, 76, 108, 86, 118, 67, 99, 90, 122];
 

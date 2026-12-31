@@ -35,9 +35,20 @@ def SystemProperties__sset_instance(v) {
 }
 def SystemProperties__clinit() {
     if ((SystemProperties__sinit != 0ll)) {
+        if ((SystemProperties__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_121_115_116_101_109_80_114_111_112_101_114_116_105_101_115")));
+        }
         return 0ll;
     }
     SystemProperties__sinit = 1ll;
+    SystemProperties__clinitBody();
+    if ((jexc != 0ll)) {
+        SystemProperties__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def SystemProperties__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -69,6 +80,9 @@ def SystemProperties__initFields(this_v) {
 }
 def SystemProperties__s_getInstance_0() {
     SystemProperties__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return SystemProperties__sget_instance();
     0ll;
 }
@@ -82,6 +96,9 @@ def SystemProperties__init_0(this_v) {
 }
 def SystemProperties__new_0() {
     SystemProperties__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_SystemProperties, jsize_SystemProperties);
     SystemProperties__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -106,6 +123,7 @@ def SystemProperties__m_getUserHomePath_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_83_121_115_116_101_109_80_114_111_112_101_114_116_105_101_115"] = [83, 121, 115, 116, 101, 109, 80, 114, 111, 112, 101, 114, 116, 105, 101, 115];
 jlsc["jls_111_115_46_110_97_109_101"] = [111, 115, 46, 110, 97, 109, 101];
 jlsc["jls_111_115_46_97_114_99_104"] = [111, 115, 46, 97, 114, 99, 104];
 jlsc["jls_111_115_46_118_101_114_115_105_111_110"] = [111, 115, 46, 118, 101, 114, 115, 105, 111, 110];

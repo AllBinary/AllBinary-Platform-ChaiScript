@@ -35,9 +35,20 @@ def TransformGeneratorUtil__sset_instance(v) {
 }
 def TransformGeneratorUtil__clinit() {
     if ((TransformGeneratorUtil__sinit != 0ll)) {
+        if ((TransformGeneratorUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_84_114_97_110_115_102_111_114_109_71_101_110_101_114_97_116_111_114_85_116_105_108")));
+        }
         return 0ll;
     }
     TransformGeneratorUtil__sinit = 1ll;
+    TransformGeneratorUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        TransformGeneratorUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def TransformGeneratorUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -57,6 +68,9 @@ def TransformGeneratorUtil__initFields(this_v) {
 }
 def TransformGeneratorUtil__s_getInstance_0() {
     TransformGeneratorUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return TransformGeneratorUtil__sget_instance();
     0ll;
 }
@@ -70,6 +84,9 @@ def TransformGeneratorUtil__init_0(this_v) {
 }
 def TransformGeneratorUtil__new_0() {
     TransformGeneratorUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_TransformGeneratorUtil, jsize_TransformGeneratorUtil);
     TransformGeneratorUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -157,6 +174,7 @@ def TransformGeneratorUtil__m_generate_3__pOOO__qAbeClientInformationInterface_T
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_84_114_97_110_115_102_111_114_109_71_101_110_101_114_97_116_111_114_85_116_105_108"] = [84, 114, 97, 110, 115, 102, 111, 114, 109, 71, 101, 110, 101, 114, 97, 116, 111, 114, 85, 116, 105, 108];
 jlsc["jls_71_101_110_101_114_97_116_105_110_103_32_86_105_101_119_58_32"] = [71, 101, 110, 101, 114, 97, 116, 105, 110, 103, 32, 86, 105, 101, 119, 58, 32];
 jlsc["jls_103_101_110_101_114_97_116_101_40_41"] = [103, 101, 110, 101, 114, 97, 116, 101, 40, 41];
 jlsc["jls_60_72_84_77_76_62"] = [60, 72, 84, 77, 76, 62];

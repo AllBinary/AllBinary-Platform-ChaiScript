@@ -18,9 +18,20 @@
 global WholesaleUser__sinit = 0ll;
 def WholesaleUser__clinit() {
     if ((WholesaleUser__sinit != 0ll)) {
+        if ((WholesaleUser__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_87_104_111_108_101_115_97_108_101_85_115_101_114")));
+        }
         return 0ll;
     }
     WholesaleUser__sinit = 1ll;
+    WholesaleUser__clinitBody();
+    if ((jexc != 0ll)) {
+        WholesaleUser__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def WholesaleUser__clinitBody() {
     User__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -40,6 +51,9 @@ def WholesaleUser__init_0(this_v) {
 }
 def WholesaleUser__new_0() {
     WholesaleUser__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_WholesaleUser, jsize_WholesaleUser);
     WholesaleUser__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -58,6 +72,9 @@ def WholesaleUser__init_1(this_v, p_userHashMap) {
 }
 def WholesaleUser__new_1(p_userHashMap) {
     WholesaleUser__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_WholesaleUser, jsize_WholesaleUser);
     WholesaleUser__init_1(this_v, p_userHashMap);
     if ((jexc != 0ll)) {
@@ -85,4 +102,6 @@ def WholesaleUser__m_updateSession_1__pO(this_v, p_weblisketSession) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_87_104_111_108_101_115_97_108_101_85_115_101_114"] = [87, 104, 111, 108, 101, 115, 97, 108, 101, 85, 115, 101, 114];
 

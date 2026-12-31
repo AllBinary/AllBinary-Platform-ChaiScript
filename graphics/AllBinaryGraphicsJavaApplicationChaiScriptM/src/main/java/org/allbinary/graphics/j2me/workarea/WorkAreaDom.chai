@@ -67,9 +67,20 @@ def WorkAreaDom__sset_FRAMES(v) {
 }
 def WorkAreaDom__clinit() {
     if ((WorkAreaDom__sinit != 0ll)) {
+        if ((WorkAreaDom__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_87_111_114_107_65_114_101_97_68_111_109")));
+        }
         return 0ll;
     }
     WorkAreaDom__sinit = 1ll;
+    WorkAreaDom__clinitBody();
+    if ((jexc != 0ll)) {
+        WorkAreaDom__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def WorkAreaDom__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -144,6 +155,9 @@ def WorkAreaDom__init_1(this_v, p_document) {
 }
 def WorkAreaDom__new_1(p_document) {
     WorkAreaDom__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_WorkAreaDom, jsize_WorkAreaDom);
     WorkAreaDom__init_1(this_v, p_document);
     if ((jexc != 0ll)) {
@@ -160,6 +174,7 @@ def WorkAreaDom__m_getCanvasNodes_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_87_111_114_107_65_114_101_97_68_111_109"] = [87, 111, 114, 107, 65, 114, 101, 97, 68, 111, 109];
 jlsc["jls_119_111_114_107_65_114_101_97"] = [119, 111, 114, 107, 65, 114, 101, 97];
 jlsc["jls_110_97_109_101"] = [110, 97, 109, 101];
 jlsc["jls_102_114_97_109_101_115"] = [102, 114, 97, 109, 101, 115];

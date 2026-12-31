@@ -19,9 +19,20 @@
 global BasicHud__sinit = 0ll;
 def BasicHud__clinit() {
     if ((BasicHud__sinit != 0ll)) {
+        if ((BasicHud__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_66_97_115_105_99_72_117_100")));
+        }
         return 0ll;
     }
     BasicHud__sinit = 1ll;
+    BasicHud__clinitBody();
+    if ((jexc != 0ll)) {
+        BasicHud__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def BasicHud__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -105,6 +116,9 @@ def BasicHud__init_4(this_v, p_location, p_direction, p_bufferZone, p_basicColor
 }
 def BasicHud__new_4(p_location, p_direction, p_bufferZone, p_basicColor) {
     BasicHud__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_BasicHud, jsize_BasicHud);
     BasicHud__init_4(this_v, p_location, p_direction, p_bufferZone, p_basicColor);
     if ((jexc != 0ll)) {
@@ -468,4 +482,6 @@ def BasicHud__m_paintString_2__pOS(this_v, p_graphics, p_string) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_66_97_115_105_99_72_117_100"] = [66, 97, 115, 105, 99, 72, 117, 100];
 

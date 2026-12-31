@@ -35,9 +35,20 @@ def GitProcessHelper__sset_instance(v) {
 }
 def GitProcessHelper__clinit() {
     if ((GitProcessHelper__sinit != 0ll)) {
+        if ((GitProcessHelper__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_71_105_116_80_114_111_99_101_115_115_72_101_108_112_101_114")));
+        }
         return 0ll;
     }
     GitProcessHelper__sinit = 1ll;
+    GitProcessHelper__clinitBody();
+    if ((jexc != 0ll)) {
+        GitProcessHelper__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def GitProcessHelper__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -57,6 +68,9 @@ def GitProcessHelper__initFields(this_v) {
 }
 def GitProcessHelper__s_getInstance_0() {
     GitProcessHelper__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return GitProcessHelper__sget_instance();
     0ll;
 }
@@ -83,6 +97,9 @@ def GitProcessHelper__init_0(this_v) {
 }
 def GitProcessHelper__new_0() {
     GitProcessHelper__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_GitProcessHelper, jsize_GitProcessHelper);
     GitProcessHelper__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -197,6 +214,7 @@ def GitProcessHelper__m_isTracked_1__pO(this_v, p_file) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_71_105_116_80_114_111_99_101_115_115_72_101_108_112_101_114"] = [71, 105, 116, 80, 114, 111, 99, 101, 115, 115, 72, 101, 108, 112, 101, 114];
 jlsc["jls_84_104_105_115_32_105_115_32_115_108_111_119_32_99_111_110_115_105_100_101_114_32_112_97_116_104_32_101_120_99_108_117_115_105_111_110_32_105_110_115_116_101_97_100"] = [84, 104, 105, 115, 32, 105, 115, 32, 115, 108, 111, 119, 32, 99, 111, 110, 115, 105, 100, 101, 114, 32, 112, 97, 116, 104, 32, 101, 120, 99, 108, 117, 115, 105, 111, 110, 32, 105, 110, 115, 116, 101, 97, 100];
 jlsc["jls_46_106_97_118_97"] = [46, 106, 97, 118, 97];
 jlsc["jls_103_105_116_32_108_115_45_102_105_108_101_115_32_102_97_105_108_101_100_32_102_111_114_32"] = [103, 105, 116, 32, 108, 115, 45, 102, 105, 108, 101, 115, 32, 102, 97, 105, 108, 101, 100, 32, 102, 111, 114, 32];

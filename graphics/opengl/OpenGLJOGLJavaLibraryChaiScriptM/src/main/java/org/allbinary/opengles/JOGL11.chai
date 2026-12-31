@@ -19,9 +19,20 @@
 global JOGL11__sinit = 0ll;
 def JOGL11__clinit() {
     if ((JOGL11__sinit != 0ll)) {
+        if ((JOGL11__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_74_79_71_76_49_49")));
+        }
         return 0ll;
     }
     JOGL11__sinit = 1ll;
+    JOGL11__clinitBody();
+    if ((jexc != 0ll)) {
+        JOGL11__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def JOGL11__clinitBody() {
     JOGL10__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -38,6 +49,9 @@ def JOGL11__init_1(this_v, p_gl) {
 }
 def JOGL11__new_1(p_gl) {
     JOGL11__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_JOGL11, jsize_JOGL11);
     JOGL11__init_1(this_v, p_gl);
     if ((jexc != 0ll)) {
@@ -61,6 +75,9 @@ def JOGL11__init_2(this_v, p_gl, p_gl2) {
 }
 def JOGL11__new_2(p_gl, p_gl2) {
     JOGL11__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_JOGL11, jsize_JOGL11);
     JOGL11__init_2(this_v, p_gl, p_gl2);
     if ((jexc != 0ll)) {
@@ -522,4 +539,6 @@ def JOGL11__m_glVertexPointer_4__pIIII(this_v, p_size, p_type, p_stride, p_offse
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_74_79_71_76_49_49"] = [74, 79, 71, 76, 49, 49];
 

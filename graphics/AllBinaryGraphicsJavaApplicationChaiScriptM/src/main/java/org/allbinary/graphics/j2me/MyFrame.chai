@@ -115,9 +115,20 @@ def MyFrame__sset_statusJLabel(v) {
 }
 def MyFrame__clinit() {
     if ((MyFrame__sinit != 0ll)) {
+        if ((MyFrame__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_77_121_70_114_97_109_101")));
+        }
         return 0ll;
     }
     MyFrame__sinit = 1ll;
+    MyFrame__clinitBody();
+    if ((jexc != 0ll)) {
+        MyFrame__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def MyFrame__clinitBody() {
     JFrame__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -207,6 +218,9 @@ def MyFrame__init_0(this_v) {
 }
 def MyFrame__new_0() {
     MyFrame__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_MyFrame, jsize_MyFrame);
     MyFrame__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -1409,6 +1423,9 @@ def MyFrame__m_keyTyped_1__pO(this_v, p_keyEvent) {
 }
 def MyFrame__s_main_1__pA(p_args) {
     MyFrame__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_args = p_args;
         while (true) {
             AngleFactory__s_getInstance_0();
@@ -2103,6 +2120,7 @@ def MyFrame_22__m_mousePressed_1__pO(this_v, p_evt) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_77_121_70_114_97_109_101"] = [77, 121, 70, 114, 97, 109, 101];
 jlsc["jls_71_58_47_109_110_116_47_98_99_47_109_121_100_101_118_47_119_111_114_107_47_103_114_97_112_104_105_99_115_47_65_108_108_66_105_110_97_114_121_71_114_97_112_104_105_99_115_74_97_118_97_65_112_112_108_105_99_97_116_105_111_110"] = [71, 58, 47, 109, 110, 116, 47, 98, 99, 47, 109, 121, 100, 101, 118, 47, 119, 111, 114, 107, 47, 103, 114, 97, 112, 104, 105, 99, 115, 47, 65, 108, 108, 66, 105, 110, 97, 114, 121, 71, 114, 97, 112, 104, 105, 99, 115, 74, 97, 118, 97, 65, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110];
 jlsc["jls_47_115_97_118_101"] = [47, 115, 97, 118, 101];
 jlsc["jls_47_116_101_109_112_108_97_116_101_115_47_101_120_112_111_114_116"] = [47, 116, 101, 109, 112, 108, 97, 116, 101, 115, 47, 101, 120, 112, 111, 114, 116];

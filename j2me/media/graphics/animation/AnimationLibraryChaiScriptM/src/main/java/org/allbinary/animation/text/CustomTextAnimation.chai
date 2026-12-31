@@ -19,9 +19,20 @@
 global CustomTextAnimation__sinit = 0ll;
 def CustomTextAnimation__clinit() {
     if ((CustomTextAnimation__sinit != 0ll)) {
+        if ((CustomTextAnimation__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_117_115_116_111_109_84_101_120_116_65_110_105_109_97_116_105_111_110")));
+        }
         return 0ll;
     }
     CustomTextAnimation__sinit = 1ll;
+    CustomTextAnimation__clinitBody();
+    if ((jexc != 0ll)) {
+        CustomTextAnimation__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def CustomTextAnimation__clinitBody() {
     TextAnimation__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -61,6 +72,9 @@ def CustomTextAnimation__init_3(this_v, p_text, p_fontSize, p_animationBehavior)
 }
 def CustomTextAnimation__new_3(p_text, p_fontSize, p_animationBehavior) {
     CustomTextAnimation__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_CustomTextAnimation, jsize_CustomTextAnimation);
     CustomTextAnimation__init_3(this_v, p_text, p_fontSize, p_animationBehavior);
     if ((jexc != 0ll)) {
@@ -150,4 +164,6 @@ def CustomTextAnimation__m_getFontHeight_0(this_v) {
         return jm_getHeight_0(CustomTextAnimation__uget_font(this_v));
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_67_117_115_116_111_109_84_101_120_116_65_110_105_109_97_116_105_111_110"] = [67, 117, 115, 116, 111, 109, 84, 101, 120, 116, 65, 110, 105, 109, 97, 116, 105, 111, 110];
 

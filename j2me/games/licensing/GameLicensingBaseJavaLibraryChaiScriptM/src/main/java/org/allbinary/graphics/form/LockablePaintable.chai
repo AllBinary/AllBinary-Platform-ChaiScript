@@ -19,9 +19,20 @@
 global LockablePaintable__sinit = 0ll;
 def LockablePaintable__clinit() {
     if ((LockablePaintable__sinit != 0ll)) {
+        if ((LockablePaintable__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_76_111_99_107_97_98_108_101_80_97_105_110_116_97_98_108_101")));
+        }
         return 0ll;
     }
     LockablePaintable__sinit = 1ll;
+    LockablePaintable__clinitBody();
+    if ((jexc != 0ll)) {
+        LockablePaintable__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def LockablePaintable__clinitBody() {
     ItemPaintable__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -47,6 +58,9 @@ def LockablePaintable__init_1(this_v, p_lockedIndex) {
 }
 def LockablePaintable__new_1(p_lockedIndex) {
     LockablePaintable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_LockablePaintable, jsize_LockablePaintable);
     LockablePaintable__init_1(this_v, p_lockedIndex);
     if ((jexc != 0ll)) {
@@ -77,4 +91,6 @@ def LockablePaintable__m_getAnimation_0(this_v) {
         return LockablePaintable__uget_animation(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_76_111_99_107_97_98_108_101_80_97_105_110_116_97_98_108_101"] = [76, 111, 99, 107, 97, 98, 108, 101, 80, 97, 105, 110, 116, 97, 98, 108, 101];
 

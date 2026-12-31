@@ -19,9 +19,20 @@
 global ProgressCanvas__sinit = 0ll;
 def ProgressCanvas__clinit() {
     if ((ProgressCanvas__sinit != 0ll)) {
+        if ((ProgressCanvas__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_114_111_103_114_101_115_115_67_97_110_118_97_115")));
+        }
         return 0ll;
     }
     ProgressCanvas__sinit = 1ll;
+    ProgressCanvas__clinitBody();
+    if ((jexc != 0ll)) {
+        ProgressCanvas__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ProgressCanvas__clinitBody() {
     RunnableCanvas__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -117,6 +128,9 @@ def ProgressCanvas__init_3(this_v, p_title, p_backgroundBasicColor, p_foreground
 }
 def ProgressCanvas__new_3(p_title, p_backgroundBasicColor, p_foregroundBasicColor) {
     ProgressCanvas__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ProgressCanvas, jsize_ProgressCanvas);
     ProgressCanvas__init_3(this_v, p_title, p_backgroundBasicColor, p_foregroundBasicColor);
     if ((jexc != 0ll)) {
@@ -430,6 +444,7 @@ def ProgressCanvas_1__m_process_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_80_114_111_103_114_101_115_115_67_97_110_118_97_115"] = [80, 114, 111, 103, 114, 101, 115, 115, 67, 97, 110, 118, 97, 115];
 jlsc["jls_66_97_99_107_103_114_111_117_110_100_32_65_73_32_71_97_109_101_32_76_111_97_100_105_110_103_46_46_46"] = [66, 97, 99, 107, 103, 114, 111, 117, 110, 100, 32, 65, 73, 32, 71, 97, 109, 101, 32, 76, 111, 97, 100, 105, 110, 103, 46, 46, 46];
 jlsc["jls_115_116_97_114_116_66_97_99_107_103_114_111_117_110_100"] = [115, 116, 97, 114, 116, 66, 97, 99, 107, 103, 114, 111, 117, 110, 100];
 jlsc["jls_97_100_100_80_111_114_116_105_111_110"] = [97, 100, 100, 80, 111, 114, 116, 105, 111, 110];

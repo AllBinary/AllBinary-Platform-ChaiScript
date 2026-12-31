@@ -19,9 +19,20 @@
 global BuildingLayer__sinit = 0ll;
 def BuildingLayer__clinit() {
     if ((BuildingLayer__sinit != 0ll)) {
+        if ((BuildingLayer__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_66_117_105_108_100_105_110_103_76_97_121_101_114")));
+        }
         return 0ll;
     }
     BuildingLayer__sinit = 1ll;
+    BuildingLayer__clinitBody();
+    if ((jexc != 0ll)) {
+        BuildingLayer__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def BuildingLayer__clinitBody() {
     AdvancedRTSGameLayer__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -37,6 +48,9 @@ def BuildingLayer__initFields(this_v) {
 }
 def BuildingLayer__s_createSimulated_0() {
     BuildingLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         var l_nullAnimationInterfaceFactoryInterface = NullAnimationFactory__s_getFactoryInstance_0();
         if ((jexc != 0ll)) {
             return 0ll;
@@ -124,6 +138,9 @@ def BuildingLayer__init_17(this_v, p_remoteInfo, p_buildingPropertiesFactory, p_
 }
 def BuildingLayer__new_17(p_remoteInfo, p_buildingPropertiesFactory, p_advancedRTSProperties, p_groupInterface, p_rootName, p_name, p_healthInterface, p_rtsFormInput, p_animationInterfaceFactoryInterface, p_emptyAnimationInterfaceFactoryInterface, p_baseAnimationInterfaceFactoryInterface, p_buildAnimationInterfaceFactoryInterface, p_verticleBuildAnimationInterfaceFactoryInterface, p_proceduralAnimationInterfaceFactoryInterface, p_rectangle, p_x, p_y) {
     BuildingLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_BuildingLayer, jsize_BuildingLayer);
     BuildingLayer__init_17(this_v, p_remoteInfo, p_buildingPropertiesFactory, p_advancedRTSProperties, p_groupInterface, p_rootName, p_name, p_healthInterface, p_rtsFormInput, p_animationInterfaceFactoryInterface, p_emptyAnimationInterfaceFactoryInterface, p_baseAnimationInterfaceFactoryInterface, p_buildAnimationInterfaceFactoryInterface, p_verticleBuildAnimationInterfaceFactoryInterface, p_proceduralAnimationInterfaceFactoryInterface, p_rectangle, p_x, p_y);
     if ((jexc != 0ll)) {
@@ -654,6 +671,9 @@ def BuildingLayer__m_getType_0(this_v) {
 }
 def BuildingLayer__s_getStaticType_0() {
     BuildingLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return 2ll;
     0ll;
 }
@@ -670,6 +690,7 @@ def BuildingLayer__m_setFrame_1__pI(this_v, p_index) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_66_117_105_108_100_105_110_103_76_97_121_101_114"] = [66, 117, 105, 108, 100, 105, 110, 103, 76, 97, 121, 101, 114];
 jlsc["jls_111_110_77_111_118_101_109_101_110_116"] = [111, 110, 77, 111, 118, 101, 109, 101, 110, 116];
 jlsc["jls_67_111_115_116_58_32"] = [67, 111, 115, 116, 58, 32];
 jlsc["jls_103_101_116_68_111_119_110_103_114_97_100_101_67_111_115_116"] = [103, 101, 116, 68, 111, 119, 110, 103, 114, 97, 100, 101, 67, 111, 115, 116];

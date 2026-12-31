@@ -5,9 +5,20 @@
 global FillAnimation__sinit = 0ll;
 def FillAnimation__clinit() {
     if ((FillAnimation__sinit != 0ll)) {
+        if ((FillAnimation__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_70_105_108_108_65_110_105_109_97_116_105_111_110")));
+        }
         return 0ll;
     }
     FillAnimation__sinit = 1ll;
+    FillAnimation__clinitBody();
+    if ((jexc != 0ll)) {
+        FillAnimation__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def FillAnimation__clinitBody() {
     IndexedAnimation__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -34,6 +45,9 @@ def FillAnimation__init_4(this_v, p_pixelBuffer, p_width, p_height, p_animationB
 }
 def FillAnimation__new_4(p_pixelBuffer, p_width, p_height, p_animationBehavior) {
     FillAnimation__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_FillAnimation, jsize_FillAnimation);
     FillAnimation__init_4(this_v, p_pixelBuffer, p_width, p_height, p_animationBehavior);
     if ((jexc != 0ll)) {
@@ -120,4 +134,6 @@ def FillAnimation__m_paint_1__pO(this_v, p_g) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_70_105_108_108_65_110_105_109_97_116_105_111_110"] = [70, 105, 108, 108, 65, 110, 105, 109, 97, 116, 105, 111, 110];
 

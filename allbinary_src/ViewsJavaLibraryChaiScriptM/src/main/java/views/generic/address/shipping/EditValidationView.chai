@@ -19,9 +19,20 @@
 global EditValidationView__sinit = 0ll;
 def EditValidationView__clinit() {
     if ((EditValidationView__sinit != 0ll)) {
+        if ((EditValidationView__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_69_100_105_116_86_97_108_105_100_97_116_105_111_110_86_105_101_119")));
+        }
         return 0ll;
     }
     EditValidationView__sinit = 1ll;
+    EditValidationView__clinitBody();
+    if ((jexc != 0ll)) {
+        EditValidationView__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def EditValidationView__clinitBody() {
     ShippingAddressView__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -50,6 +61,9 @@ def EditValidationView__init_1(this_v, p_transformInfoInterface) {
 }
 def EditValidationView__new_1(p_transformInfoInterface) {
     EditValidationView__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_EditValidationView, jsize_EditValidationView);
     EditValidationView__init_1(this_v, p_transformInfoInterface);
     if ((jexc != 0ll)) {
@@ -94,4 +108,6 @@ def EditValidationView__m_getTransformInfoInterface_0(this_v) {
         return ShippingAddressView__m_getTransformInfoInterface_0(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_69_100_105_116_86_97_108_105_100_97_116_105_111_110_86_105_101_119"] = [69, 100, 105, 116, 86, 97, 108, 105, 100, 97, 116, 105, 111, 110, 86, 105, 101, 119];
 

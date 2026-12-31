@@ -19,9 +19,20 @@
 global LineAnimationFactory__sinit = 0ll;
 def LineAnimationFactory__clinit() {
     if ((LineAnimationFactory__sinit != 0ll)) {
+        if ((LineAnimationFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_76_105_110_101_65_110_105_109_97_116_105_111_110_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     LineAnimationFactory__sinit = 1ll;
+    LineAnimationFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        LineAnimationFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def LineAnimationFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -43,6 +54,9 @@ def LineAnimationFactory__init_1(this_v, p_basicColor) {
 }
 def LineAnimationFactory__new_1(p_basicColor) {
     LineAnimationFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_LineAnimationFactory, jsize_LineAnimationFactory);
     LineAnimationFactory__init_1(this_v, p_basicColor);
     if ((jexc != 0ll)) {
@@ -59,4 +73,6 @@ def LineAnimationFactory__m_setInitialScale_1__pO(this_v, p_scaleProperties) {
     var l_scaleProperties = p_scaleProperties;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_76_105_110_101_65_110_105_109_97_116_105_111_110_70_97_99_116_111_114_121"] = [76, 105, 110, 101, 65, 110, 105, 109, 97, 116, 105, 111, 110, 70, 97, 99, 116, 111, 114, 121];
 

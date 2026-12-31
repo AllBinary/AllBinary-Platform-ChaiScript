@@ -42,9 +42,20 @@ def RemoteInfo__sset_REMOTE_INFO(v) {
 }
 def RemoteInfo__clinit() {
     if ((RemoteInfo__sinit != 0ll)) {
+        if ((RemoteInfo__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_82_101_109_111_116_101_73_110_102_111")));
+        }
         return 0ll;
     }
     RemoteInfo__sinit = 1ll;
+    RemoteInfo__clinitBody();
+    if ((jexc != 0ll)) {
+        RemoteInfo__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def RemoteInfo__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -73,6 +84,9 @@ def RemoteInfo__init_4(this_v, p_username, p_actorSessionId, p_playerInputId, p_
 }
 def RemoteInfo__new_4(p_username, p_actorSessionId, p_playerInputId, p_id) {
     RemoteInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_RemoteInfo, jsize_RemoteInfo);
     RemoteInfo__init_4(this_v, p_username, p_actorSessionId, p_playerInputId, p_id);
     if ((jexc != 0ll)) {
@@ -80,4 +94,6 @@ def RemoteInfo__new_4(p_username, p_actorSessionId, p_playerInputId, p_id) {
     }
     this_v;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_82_101_109_111_116_101_73_110_102_111"] = [82, 101, 109, 111, 116, 101, 73, 110, 102, 111];
 

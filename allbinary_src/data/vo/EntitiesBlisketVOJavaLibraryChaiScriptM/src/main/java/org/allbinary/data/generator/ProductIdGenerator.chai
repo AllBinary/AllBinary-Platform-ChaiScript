@@ -19,9 +19,20 @@
 global ProductIdGenerator__sinit = 0ll;
 def ProductIdGenerator__clinit() {
     if ((ProductIdGenerator__sinit != 0ll)) {
+        if ((ProductIdGenerator__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_114_111_100_117_99_116_73_100_71_101_110_101_114_97_116_111_114")));
+        }
         return 0ll;
     }
     ProductIdGenerator__sinit = 1ll;
+    ProductIdGenerator__clinitBody();
+    if ((jexc != 0ll)) {
+        ProductIdGenerator__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ProductIdGenerator__clinitBody() {
     UniqueIdGenerator__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -69,6 +80,9 @@ def ProductIdGenerator__init_0(this_v) {
 }
 def ProductIdGenerator__new_0() {
     ProductIdGenerator__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ProductIdGenerator, jsize_ProductIdGenerator);
     ProductIdGenerator__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -77,5 +91,6 @@ def ProductIdGenerator__new_0() {
     this_v;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_80_114_111_100_117_99_116_73_100_71_101_110_101_114_97_116_111_114"] = [80, 114, 111, 100, 117, 99, 116, 73, 100, 71, 101, 110, 101, 114, 97, 116, 111, 114];
 jlsc["jls_112_114_111_100_117_99_116_73_100"] = [112, 114, 111, 100, 117, 99, 116, 73, 100];
 

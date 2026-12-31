@@ -5,9 +5,20 @@
 global ABCustomImageItem__sinit = 0ll;
 def ABCustomImageItem__clinit() {
     if ((ABCustomImageItem__sinit != 0ll)) {
+        if ((ABCustomImageItem__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_66_67_117_115_116_111_109_73_109_97_103_101_73_116_101_109")));
+        }
         return 0ll;
     }
     ABCustomImageItem__sinit = 1ll;
+    ABCustomImageItem__clinitBody();
+    if ((jexc != 0ll)) {
+        ABCustomImageItem__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ABCustomImageItem__clinitBody() {
     ABCustomItem__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -37,6 +48,9 @@ def ABCustomImageItem__init_6(this_v, p_label, p_image, p_layout, p_altText, p_b
 }
 def ABCustomImageItem__new_6(p_label, p_image, p_layout, p_altText, p_basicColor, p_yOffset) {
     ABCustomImageItem__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ABCustomImageItem, jsize_ABCustomImageItem);
     ABCustomImageItem__init_6(this_v, p_label, p_image, p_layout, p_altText, p_basicColor, p_yOffset);
     if ((jexc != 0ll)) {
@@ -48,4 +62,6 @@ def ABCustomImageItem__m_getImage_0(this_v) {
         return NullImage__sget_NULL_IMAGE();
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_65_66_67_117_115_116_111_109_73_109_97_103_101_73_116_101_109"] = [65, 66, 67, 117, 115, 116, 111, 109, 73, 109, 97, 103, 101, 73, 116, 101, 109];
 

@@ -18,9 +18,20 @@
 global RTSLayerFormFactory__sinit = 0ll;
 def RTSLayerFormFactory__clinit() {
     if ((RTSLayerFormFactory__sinit != 0ll)) {
+        if ((RTSLayerFormFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_82_84_83_76_97_121_101_114_70_111_114_109_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     RTSLayerFormFactory__sinit = 1ll;
+    RTSLayerFormFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        RTSLayerFormFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def RTSLayerFormFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -39,6 +50,9 @@ def RTSLayerFormFactory__init_0(this_v) {
 }
 def RTSLayerFormFactory__new_0() {
     RTSLayerFormFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_RTSLayerFormFactory, jsize_RTSLayerFormFactory);
     RTSLayerFormFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -54,4 +68,6 @@ def RTSLayerFormFactory__m_getInstance_1__pO(this_v, p_rtsLayer) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_82_84_83_76_97_121_101_114_70_111_114_109_70_97_99_116_111_114_121"] = [82, 84, 83, 76, 97, 121, 101, 114, 70, 111, 114, 109, 70, 97, 99, 116, 111, 114, 121];
 

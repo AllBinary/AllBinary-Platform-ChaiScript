@@ -35,9 +35,20 @@ def XmlRpcAbeClient__sset_isOnline(v) {
 }
 def XmlRpcAbeClient__clinit() {
     if ((XmlRpcAbeClient__sinit != 0ll)) {
+        if ((XmlRpcAbeClient__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_88_109_108_82_112_99_65_98_101_67_108_105_101_110_116")));
+        }
         return 0ll;
     }
     XmlRpcAbeClient__sinit = 1ll;
+    XmlRpcAbeClient__clinitBody();
+    if ((jexc != 0ll)) {
+        XmlRpcAbeClient__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def XmlRpcAbeClient__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -169,6 +180,9 @@ def XmlRpcAbeClient__init_2(this_v, p_clientInfo, p_remoteMethod) {
 }
 def XmlRpcAbeClient__new_2(p_clientInfo, p_remoteMethod) {
     XmlRpcAbeClient__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_XmlRpcAbeClient, jsize_XmlRpcAbeClient);
     XmlRpcAbeClient__init_2(this_v, p_clientInfo, p_remoteMethod);
     if ((jexc != 0ll)) {
@@ -270,6 +284,7 @@ def XmlRpcAbeClient__m_getRemoteMethod_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_88_109_108_82_112_99_65_98_101_67_108_105_101_110_116"] = [88, 109, 108, 82, 112, 99, 65, 98, 101, 67, 108, 105, 101, 110, 116];
 jlsc["jls_83_116_97_114_116_32_87_105_116_104_32_83_101_114_118_101_114_32_35"] = [83, 116, 97, 114, 116, 32, 87, 105, 116, 104, 32, 83, 101, 114, 118, 101, 114, 32, 35];
 jlsc["jls_84_114_121_105_110_103_32_83_101_114_118_101_114_32_35"] = [84, 114, 121, 105, 110, 103, 32, 83, 101, 114, 118, 101, 114, 32, 35];
 jlsc["jls_67_108_105_101_110_116_32_73_110_102_111_58_32_10"] = [67, 108, 105, 101, 110, 116, 32, 73, 110, 102, 111, 58, 32, 10];

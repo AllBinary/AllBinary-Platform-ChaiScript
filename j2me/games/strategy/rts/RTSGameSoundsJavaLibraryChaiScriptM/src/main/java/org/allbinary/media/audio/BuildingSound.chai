@@ -33,9 +33,20 @@ def BuildingSound__sset_soundInterface(v) {
 }
 def BuildingSound__clinit() {
     if ((BuildingSound__sinit != 0ll)) {
+        if ((BuildingSound__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_66_117_105_108_100_105_110_103_83_111_117_110_100")));
+        }
         return 0ll;
     }
     BuildingSound__sinit = 1ll;
+    BuildingSound__clinitBody();
+    if ((jexc != 0ll)) {
+        BuildingSound__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def BuildingSound__clinitBody() {
     CompositeSound__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def BuildingSound__init_0(this_v) {
 }
 def BuildingSound__new_0() {
     BuildingSound__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_BuildingSound, jsize_BuildingSound);
     BuildingSound__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -68,9 +82,13 @@ def BuildingSound__new_0() {
 }
 def BuildingSound__s_getInstance_0() {
     BuildingSound__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return BuildingSound__sget_soundInterface();
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_66_117_105_108_100_105_110_103_83_111_117_110_100"] = [66, 117, 105, 108, 100, 105, 110, 103, 83, 111, 117, 110, 100];
 jlsc["jls_114_101_115_111_117_114_99_101_58_47_119_97_118_47_98_117_105_108_100_105_110_103_46_119_97_118"] = [114, 101, 115, 111, 117, 114, 99, 101, 58, 47, 119, 97, 118, 47, 98, 117, 105, 108, 100, 105, 110, 103, 46, 119, 97, 118];
 

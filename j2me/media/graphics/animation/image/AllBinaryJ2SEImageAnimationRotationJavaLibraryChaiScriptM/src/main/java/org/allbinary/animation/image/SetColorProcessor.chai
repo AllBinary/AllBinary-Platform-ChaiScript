@@ -34,9 +34,20 @@ def SetColorProcessor__sset_instanceC(v) {
 }
 def SetColorProcessor__clinit() {
     if ((SetColorProcessor__sinit != 0ll)) {
+        if ((SetColorProcessor__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_101_116_67_111_108_111_114_80_114_111_99_101_115_115_111_114")));
+        }
         return 0ll;
     }
     SetColorProcessor__sinit = 1ll;
+    SetColorProcessor__clinitBody();
+    if ((jexc != 0ll)) {
+        SetColorProcessor__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def SetColorProcessor__clinitBody() {
     ModifierBaseProcessor__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def SetColorProcessor__init_0(this_v) {
 }
 def SetColorProcessor__new_0() {
     SetColorProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_SetColorProcessor, jsize_SetColorProcessor);
     SetColorProcessor__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -68,6 +82,9 @@ def SetColorProcessor__new_0() {
 }
 def SetColorProcessor__s_getInstance_0() {
     SetColorProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return SetColorProcessor__sget_instanceC();
     0ll;
 }
@@ -83,4 +100,6 @@ def SetColorProcessor__m_updateColor_5__pOOOIO(this_v, p_imageModifierUtil, p_or
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_83_101_116_67_111_108_111_114_80_114_111_99_101_115_115_111_114"] = [83, 101, 116, 67, 111, 108, 111, 114, 80, 114, 111, 99, 101, 115, 115, 111, 114];
 

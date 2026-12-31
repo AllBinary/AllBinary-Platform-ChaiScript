@@ -18,9 +18,20 @@
 global RTSPlayerFireGameInputProcessor__sinit = 0ll;
 def RTSPlayerFireGameInputProcessor__clinit() {
     if ((RTSPlayerFireGameInputProcessor__sinit != 0ll)) {
+        if ((RTSPlayerFireGameInputProcessor__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_82_84_83_80_108_97_121_101_114_70_105_114_101_71_97_109_101_73_110_112_117_116_80_114_111_99_101_115_115_111_114")));
+        }
         return 0ll;
     }
     RTSPlayerFireGameInputProcessor__sinit = 1ll;
+    RTSPlayerFireGameInputProcessor__clinitBody();
+    if ((jexc != 0ll)) {
+        RTSPlayerFireGameInputProcessor__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def RTSPlayerFireGameInputProcessor__clinitBody() {
     RTSPlayerGameInputProcessor__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -41,6 +52,9 @@ def RTSPlayerFireGameInputProcessor__init_1(this_v, p_rtsPlayerGameInput) {
 }
 def RTSPlayerFireGameInputProcessor__new_1(p_rtsPlayerGameInput) {
     RTSPlayerFireGameInputProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_RTSPlayerFireGameInputProcessor, jsize_RTSPlayerFireGameInputProcessor);
     RTSPlayerFireGameInputProcessor__init_1(this_v, p_rtsPlayerGameInput);
     if ((jexc != 0ll)) {
@@ -57,4 +71,6 @@ def RTSPlayerFireGameInputProcessor__m_processEvent_2__pOO(this_v, p_allbinaryLa
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_82_84_83_80_108_97_121_101_114_70_105_114_101_71_97_109_101_73_110_112_117_116_80_114_111_99_101_115_115_111_114"] = [82, 84, 83, 80, 108, 97, 121, 101, 114, 70, 105, 114, 101, 71, 97, 109, 101, 73, 110, 112, 117, 116, 80, 114, 111, 99, 101, 115, 115, 111, 114];
 

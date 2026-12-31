@@ -35,9 +35,20 @@ def Category__sset_NOT_ROOT(v) {
 }
 def Category__clinit() {
     if ((Category__sinit != 0ll)) {
+        if ((Category__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_97_116_101_103_111_114_121")));
+        }
         return 0ll;
     }
     Category__sinit = 1ll;
+    Category__clinitBody();
+    if ((jexc != 0ll)) {
+        Category__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def Category__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -110,6 +121,9 @@ def Category__init_1(this_v, p_categoryPropertiesFactoryInterface) {
 }
 def Category__new_1(p_categoryPropertiesFactoryInterface) {
     Category__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Category, jsize_Category);
     Category__init_1(this_v, p_categoryPropertiesFactoryInterface);
     if ((jexc != 0ll)) {
@@ -141,6 +155,9 @@ def Category__init_2(this_v, p_categoryPropertiesFactoryInterface, p_level) {
 }
 def Category__new_2(p_categoryPropertiesFactoryInterface, p_level) {
     Category__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Category, jsize_Category);
     Category__init_2(this_v, p_categoryPropertiesFactoryInterface, p_level);
     if ((jexc != 0ll)) {
@@ -173,6 +190,9 @@ def Category__init_3(this_v, p_rootCategoryInterface, p_parentCategoryInterface,
 }
 def Category__new_3(p_rootCategoryInterface, p_parentCategoryInterface, p_categoryPropertiesFactoryInterface) {
     Category__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Category, jsize_Category);
     Category__init_3(this_v, p_rootCategoryInterface, p_parentCategoryInterface, p_categoryPropertiesFactoryInterface);
     if ((jexc != 0ll)) {
@@ -606,6 +626,7 @@ def Category__m_log_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_67_97_116_101_103_111_114_121"] = [67, 97, 116, 101, 103, 111, 114, 121];
 jlsc["jls_84_104_105_115_32_105_115_32_110_111_116_32_116_104_101_32_114_111_111_116_32_115_111_32_105_116_32_104_97_115_32_110_111_32_102_105_108_101_32_112_97_116_104_46"] = [84, 104, 105, 115, 32, 105, 115, 32, 110, 111, 116, 32, 116, 104, 101, 32, 114, 111, 111, 116, 32, 115, 111, 32, 105, 116, 32, 104, 97, 115, 32, 110, 111, 32, 102, 105, 108, 101, 32, 112, 97, 116, 104, 46];
 jlsc["jls_67_97_116_101_103_111_114_121_40_67_97_116_101_103_111_114_121_80_114_111_112_101_114_116_105_101_115_70_97_99_116_111_114_121_73_110_116_101_114_102_97_99_101_41"] = [67, 97, 116, 101, 103, 111, 114, 121, 40, 67, 97, 116, 101, 103, 111, 114, 121, 80, 114, 111, 112, 101, 114, 116, 105, 101, 115, 70, 97, 99, 116, 111, 114, 121, 73, 110, 116, 101, 114, 102, 97, 99, 101, 41];
 jlsc["jls_97_100_100_105_110_103"] = [97, 100, 100, 105, 110, 103];

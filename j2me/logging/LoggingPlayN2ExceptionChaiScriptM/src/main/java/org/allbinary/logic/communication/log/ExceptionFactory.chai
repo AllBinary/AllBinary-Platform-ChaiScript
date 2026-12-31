@@ -18,9 +18,20 @@
 global ExceptionFactory__sinit = 0ll;
 def ExceptionFactory__clinit() {
     if ((ExceptionFactory__sinit != 0ll)) {
+        if ((ExceptionFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_69_120_99_101_112_116_105_111_110_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     ExceptionFactory__sinit = 1ll;
+    ExceptionFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        ExceptionFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ExceptionFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -39,6 +50,9 @@ def ExceptionFactory__init_0(this_v) {
 }
 def ExceptionFactory__new_0() {
     ExceptionFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ExceptionFactory, jsize_ExceptionFactory);
     ExceptionFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -48,8 +62,13 @@ def ExceptionFactory__new_0() {
 }
 def ExceptionFactory__s_createThrowable_1__pS(p_message) {
     ExceptionFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_message = p_message;
         return Throwable__new_1(l_message);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_69_120_99_101_112_116_105_111_110_70_97_99_116_111_114_121"] = [69, 120, 99, 101, 112, 116, 105, 111, 110, 70, 97, 99, 116, 111, 114, 121];
 

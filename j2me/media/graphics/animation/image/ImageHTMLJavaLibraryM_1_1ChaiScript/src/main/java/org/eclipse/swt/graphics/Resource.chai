@@ -4,9 +4,20 @@
 global Resource__sinit = 0ll;
 def Resource__clinit() {
     if ((Resource__sinit != 0ll)) {
+        if ((Resource__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_82_101_115_111_117_114_99_101")));
+        }
         return 0ll;
     }
     Resource__sinit = 1ll;
+    Resource__clinitBody();
+    if ((jexc != 0ll)) {
+        Resource__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def Resource__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -25,6 +36,9 @@ def Resource__init_0(this_v) {
 }
 def Resource__new_0() {
     Resource__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Resource, jsize_Resource);
     Resource__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -39,4 +53,6 @@ def Resource__m_isDisposed_0(this_v) {
         return 0ll;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_82_101_115_111_117_114_99_101"] = [82, 101, 115, 111, 117, 114, 99, 101];
 

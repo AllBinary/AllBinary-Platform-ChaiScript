@@ -34,9 +34,20 @@ def LockedUtil__sset_instance(v) {
 }
 def LockedUtil__clinit() {
     if ((LockedUtil__sinit != 0ll)) {
+        if ((LockedUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_76_111_99_107_101_100_85_116_105_108")));
+        }
         return 0ll;
     }
     LockedUtil__sinit = 1ll;
+    LockedUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        LockedUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def LockedUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def LockedUtil__init_0(this_v) {
 }
 def LockedUtil__new_0() {
     LockedUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_LockedUtil, jsize_LockedUtil);
     LockedUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -68,6 +82,9 @@ def LockedUtil__new_0() {
 }
 def LockedUtil__s_getInstance_0() {
     LockedUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return LockedUtil__sget_instance();
     0ll;
 }
@@ -80,4 +97,6 @@ def LockedUtil__m_isLockedFeature_1__pO(this_v, p_lockableFeatrue) {
         return 1ll;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_76_111_99_107_101_100_85_116_105_108"] = [76, 111, 99, 107, 101, 100, 85, 116, 105, 108];
 

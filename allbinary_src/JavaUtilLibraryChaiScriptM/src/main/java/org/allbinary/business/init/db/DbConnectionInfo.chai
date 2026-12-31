@@ -19,9 +19,20 @@
 global DbConnectionInfo__sinit = 0ll;
 def DbConnectionInfo__clinit() {
     if ((DbConnectionInfo__sinit != 0ll)) {
+        if ((DbConnectionInfo__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_68_98_67_111_110_110_101_99_116_105_111_110_73_110_102_111")));
+        }
         return 0ll;
     }
     DbConnectionInfo__sinit = 1ll;
+    DbConnectionInfo__clinitBody();
+    if ((jexc != 0ll)) {
+        DbConnectionInfo__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def DbConnectionInfo__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -53,6 +64,9 @@ def DbConnectionInfo__init_0(this_v) {
 }
 def DbConnectionInfo__new_0() {
     DbConnectionInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_DbConnectionInfo, jsize_DbConnectionInfo);
     DbConnectionInfo__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -242,6 +256,7 @@ def DbConnectionInfo__m_getPasswordKey_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_68_98_67_111_110_110_101_99_116_105_111_110_73_110_102_111"] = [68, 98, 67, 111, 110, 110, 101, 99, 116, 105, 111, 110, 73, 110, 102, 111];
 jlsc["jls_58_47_47"] = [58, 47, 47];
 jlsc["jls_63_117_115_101_114_61"] = [63, 117, 115, 101, 114, 61];
 jlsc["jls_38_112_97_115_115_119_111_114_100_61"] = [38, 112, 97, 115, 115, 119, 111, 114, 100, 61];

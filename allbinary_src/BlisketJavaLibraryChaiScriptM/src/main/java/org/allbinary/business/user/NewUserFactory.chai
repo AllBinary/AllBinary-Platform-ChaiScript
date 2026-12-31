@@ -18,9 +18,20 @@
 global NewUserFactory__sinit = 0ll;
 def NewUserFactory__clinit() {
     if ((NewUserFactory__sinit != 0ll)) {
+        if ((NewUserFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_78_101_119_85_115_101_114_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     NewUserFactory__sinit = 1ll;
+    NewUserFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        NewUserFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def NewUserFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -40,6 +51,9 @@ def NewUserFactory__init_0(this_v) {
 }
 def NewUserFactory__new_0() {
     NewUserFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_NewUserFactory, jsize_NewUserFactory);
     NewUserFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -49,11 +63,17 @@ def NewUserFactory__new_0() {
 }
 def NewUserFactory__s_getInstance_0() {
     NewUserFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return User__new_0();
     0ll;
 }
 def NewUserFactory__s_getInstance_1__pO(p_transformInfoInterface) {
     NewUserFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_transformInfoInterface = p_transformInfoInterface;
         var l_httpTransformInfoInterface = l_transformInfoInterface;
         var l_httpServletRequest = jm_getRequest_0(jm_getPageContext_0(l_httpTransformInfoInterface));
@@ -77,6 +97,9 @@ def NewUserFactory__s_getInstance_1__pO(p_transformInfoInterface) {
 }
 def NewUserFactory__s_getInstance_2__pOO(p_httpServletRequest, p_propertiesHashMap) {
     NewUserFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_httpServletRequest = p_httpServletRequest;
     var l_propertiesHashMap = p_propertiesHashMap;
         if ((((l_propertiesHashMap != 0ll) ? 1ll : 0ll) != 0ll)) {
@@ -102,5 +125,6 @@ def NewUserFactory__s_getInstance_2__pOO(p_httpServletRequest, p_propertiesHashM
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_78_101_119_85_115_101_114_70_97_99_116_111_114_121"] = [78, 101, 119, 85, 115, 101, 114, 70, 97, 99, 116, 111, 114, 121];
 jlsc["jls_78_117_108_108_32_72_97_115_104_77_97_112"] = [78, 117, 108, 108, 32, 72, 97, 115, 104, 77, 97, 112];
 

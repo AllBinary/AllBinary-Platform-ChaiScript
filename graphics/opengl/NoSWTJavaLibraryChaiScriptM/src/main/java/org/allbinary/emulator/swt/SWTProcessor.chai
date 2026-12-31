@@ -35,9 +35,20 @@ def SWTProcessor__sset_instance(v) {
 }
 def SWTProcessor__clinit() {
     if ((SWTProcessor__sinit != 0ll)) {
+        if ((SWTProcessor__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_87_84_80_114_111_99_101_115_115_111_114")));
+        }
         return 0ll;
     }
     SWTProcessor__sinit = 1ll;
+    SWTProcessor__clinitBody();
+    if ((jexc != 0ll)) {
+        SWTProcessor__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def SWTProcessor__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -64,6 +75,9 @@ def SWTProcessor__init_0(this_v) {
 }
 def SWTProcessor__new_0() {
     SWTProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_SWTProcessor, jsize_SWTProcessor);
     SWTProcessor__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -73,6 +87,9 @@ def SWTProcessor__new_0() {
 }
 def SWTProcessor__s_getInstance_0() {
     SWTProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return SWTProcessor__sget_instance();
     0ll;
 }
@@ -84,4 +101,6 @@ def SWTProcessor__m_process_1__pO(this_v, p_display) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_83_87_84_80_114_111_99_101_115_115_111_114"] = [83, 87, 84, 80, 114, 111, 99, 101, 115, 115, 111, 114];
 

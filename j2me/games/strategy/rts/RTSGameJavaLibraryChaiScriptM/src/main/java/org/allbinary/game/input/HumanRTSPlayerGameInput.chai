@@ -19,9 +19,20 @@
 global HumanRTSPlayerGameInput__sinit = 0ll;
 def HumanRTSPlayerGameInput__clinit() {
     if ((HumanRTSPlayerGameInput__sinit != 0ll)) {
+        if ((HumanRTSPlayerGameInput__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_72_117_109_97_110_82_84_83_80_108_97_121_101_114_71_97_109_101_73_110_112_117_116")));
+        }
         return 0ll;
     }
     HumanRTSPlayerGameInput__sinit = 1ll;
+    HumanRTSPlayerGameInput__clinitBody();
+    if ((jexc != 0ll)) {
+        HumanRTSPlayerGameInput__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def HumanRTSPlayerGameInput__clinitBody() {
     RTSPlayerGameInput__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -122,6 +133,9 @@ def HumanRTSPlayerGameInput__init_8(this_v, p_gameCanvas, p_inputList, p_playerI
 }
 def HumanRTSPlayerGameInput__new_8(p_gameCanvas, p_inputList, p_playerInputId, p_towerInfoPaintable, p_rtsPlayerLayerInterface, p_layerPositionFinderInterface, p_selectRTSLayerVisitorFactoryInterface, p_touchButtonsBuilderFactory) {
     HumanRTSPlayerGameInput__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_HumanRTSPlayerGameInput, jsize_HumanRTSPlayerGameInput);
     HumanRTSPlayerGameInput__init_8(this_v, p_gameCanvas, p_inputList, p_playerInputId, p_towerInfoPaintable, p_rtsPlayerLayerInterface, p_layerPositionFinderInterface, p_selectRTSLayerVisitorFactoryInterface, p_touchButtonsBuilderFactory);
     if ((jexc != 0ll)) {
@@ -796,6 +810,7 @@ def HumanRTSPlayerGameInput__m_setSelectedRtsLayer_1__pO(this_v, p_selectedRtsLa
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_72_117_109_97_110_82_84_83_80_108_97_121_101_114_71_97_109_101_73_110_112_117_116"] = [72, 117, 109, 97, 110, 82, 84, 83, 80, 108, 97, 121, 101, 114, 71, 97, 109, 101, 73, 110, 112, 117, 116];
 jlsc["jls_80_111_115_115_105_98_108_101_58_32"] = [80, 111, 115, 115, 105, 98, 108, 101, 58, 32];
 jlsc["jls_65_116_58_32"] = [65, 116, 58, 32];
 jlsc["jls_109_97_107_101_83_101_108_101_99_116_105_111_110"] = [109, 97, 107, 101, 83, 101, 108, 101, 99, 116, 105, 111, 110];

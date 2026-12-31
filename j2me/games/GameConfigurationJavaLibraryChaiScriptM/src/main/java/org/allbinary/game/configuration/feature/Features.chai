@@ -35,9 +35,20 @@ def Features__sset_SINGLETON(v) {
 }
 def Features__clinit() {
     if ((Features__sinit != 0ll)) {
+        if ((Features__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_70_101_97_116_117_114_101_115")));
+        }
         return 0ll;
     }
     Features__sinit = 1ll;
+    Features__clinitBody();
+    if ((jexc != 0ll)) {
+        Features__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def Features__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -61,6 +72,9 @@ def Features__initFields(this_v) {
 }
 def Features__s_getInstance_0() {
     Features__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         if ((((((Features__sget_SINGLETON() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             Features__sset_SINGLETON(Features__new_0());
             if ((jexc != 0ll)) {
@@ -94,6 +108,9 @@ def Features__init_0(this_v) {
 }
 def Features__new_0() {
     Features__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Features, jsize_Features);
     Features__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -303,5 +320,6 @@ def Features__m_toggle_1__pO(this_v, p_gameFeature) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_70_101_97_116_117_114_101_115"] = [70, 101, 97, 116, 117, 114, 101, 115];
 jlsc["jls_114_101_109_111_118_101_68_101_102_97_117_108_116"] = [114, 101, 109, 111, 118, 101, 68, 101, 102, 97, 117, 108, 116];
 

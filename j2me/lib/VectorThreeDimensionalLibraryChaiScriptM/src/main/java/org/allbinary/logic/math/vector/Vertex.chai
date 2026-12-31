@@ -19,9 +19,20 @@
 global Vertex__sinit = 0ll;
 def Vertex__clinit() {
     if ((Vertex__sinit != 0ll)) {
+        if ((Vertex__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_86_101_114_116_101_120")));
+        }
         return 0ll;
     }
     Vertex__sinit = 1ll;
+    Vertex__clinitBody();
+    if ((jexc != 0ll)) {
+        Vertex__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def Vertex__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -53,6 +64,9 @@ def Vertex__init_0(this_v) {
 }
 def Vertex__new_0() {
     Vertex__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Vertex, jsize_Vertex);
     Vertex__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -104,4 +118,6 @@ def Vertex__m_toString_0(this_v) {
         return jm_toString_0(l_stringBuffer);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_86_101_114_116_101_120"] = [86, 101, 114, 116, 101, 120];
 

@@ -18,9 +18,20 @@
 global AutoValidationInventoryView__sinit = 0ll;
 def AutoValidationInventoryView__clinit() {
     if ((AutoValidationInventoryView__sinit != 0ll)) {
+        if ((AutoValidationInventoryView__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_117_116_111_86_97_108_105_100_97_116_105_111_110_73_110_118_101_110_116_111_114_121_86_105_101_119")));
+        }
         return 0ll;
     }
     AutoValidationInventoryView__sinit = 1ll;
+    AutoValidationInventoryView__clinitBody();
+    if ((jexc != 0ll)) {
+        AutoValidationInventoryView__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def AutoValidationInventoryView__clinitBody() {
     InventoryView__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -41,6 +52,9 @@ def AutoValidationInventoryView__init_1(this_v, p_transformInfoInterface) {
 }
 def AutoValidationInventoryView__new_1(p_transformInfoInterface) {
     AutoValidationInventoryView__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_AutoValidationInventoryView, jsize_AutoValidationInventoryView);
     AutoValidationInventoryView__init_1(this_v, p_transformInfoInterface);
     if ((jexc != 0ll)) {
@@ -69,4 +83,6 @@ def AutoValidationInventoryView__m_getTransformInfoInterface_0(this_v) {
         return InventoryView__m_getTransformInfoInterface_0(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_65_117_116_111_86_97_108_105_100_97_116_105_111_110_73_110_118_101_110_116_111_114_121_86_105_101_119"] = [65, 117, 116, 111, 86, 97, 108, 105, 100, 97, 116, 105, 111, 110, 73, 110, 118, 101, 110, 116, 111, 114, 121, 86, 105, 101, 119];
 

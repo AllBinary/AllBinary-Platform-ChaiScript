@@ -19,9 +19,20 @@
 global DeleteCloud__sinit = 0ll;
 def DeleteCloud__clinit() {
     if ((DeleteCloud__sinit != 0ll)) {
+        if ((DeleteCloud__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_68_101_108_101_116_101_67_108_111_117_100")));
+        }
         return 0ll;
     }
     DeleteCloud__sinit = 1ll;
+    DeleteCloud__clinitBody();
+    if ((jexc != 0ll)) {
+        DeleteCloud__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def DeleteCloud__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -45,6 +56,9 @@ def DeleteCloud__init_0(this_v) {
 }
 def DeleteCloud__new_0() {
     DeleteCloud__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_DeleteCloud, jsize_DeleteCloud);
     DeleteCloud__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -196,6 +210,7 @@ def DeleteCloud__m_delete_3__pSII(this_v, p_prePath, p_current, p_total) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_68_101_108_101_116_101_67_108_111_117_100"] = [68, 101, 108, 101, 116, 101, 67, 108, 111, 117, 100];
 jlsc["jls_99_111_109_46_118_111_98_106_101_99_116_46_97_112_112_101_110_103_105_110_101_46_106_97_118_97_46_105_111"] = [99, 111, 109, 46, 118, 111, 98, 106, 101, 99, 116, 46, 97, 112, 112, 101, 110, 103, 105, 110, 101, 46, 106, 97, 118, 97, 46, 105, 111];
 jlsc["jls_83_101_97_114_99_104_101_100_58_32"] = [83, 101, 97, 114, 99, 104, 101, 100, 58, 32];
 jlsc["jls_32_66_97_115_105_99_65_114_114_97_121_76_105_115_116_58_32"] = [32, 66, 97, 115, 105, 99, 65, 114, 114, 97, 121, 76, 105, 115, 116, 58, 32];

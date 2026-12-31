@@ -51,9 +51,20 @@ def ThreadPool__sset_NORMAL_PRIORITY(v) {
 }
 def ThreadPool__clinit() {
     if ((ThreadPool__sinit != 0ll)) {
+        if ((ThreadPool__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_84_104_114_101_97_100_80_111_111_108")));
+        }
         return 0ll;
     }
     ThreadPool__sinit = 1ll;
+    ThreadPool__clinitBody();
+    if ((jexc != 0ll)) {
+        ThreadPool__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ThreadPool__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -119,6 +130,9 @@ def ThreadPool__init_3(this_v, p_poolName, p_numThreads, p_priority) {
 }
 def ThreadPool__new_3(p_poolName, p_numThreads, p_priority) {
     ThreadPool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ThreadPool, jsize_ThreadPool);
     ThreadPool__init_3(this_v, p_poolName, p_numThreads, p_priority);
     if ((jexc != 0ll)) {
@@ -368,5 +382,6 @@ def ThreadPool__m_createName_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_84_104_114_101_97_100_80_111_111_108"] = [84, 104, 114, 101, 97, 100, 80, 111, 111, 108];
 jlsc["jls_45_80_111_111_108_101_100_84_104_114_101_97_100_45"] = [45, 80, 111, 111, 108, 101, 100, 84, 104, 114, 101, 97, 100, 45];
 

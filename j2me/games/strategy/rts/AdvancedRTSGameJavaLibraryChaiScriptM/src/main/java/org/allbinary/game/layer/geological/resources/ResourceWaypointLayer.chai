@@ -18,9 +18,20 @@
 global ResourceWaypointLayer__sinit = 0ll;
 def ResourceWaypointLayer__clinit() {
     if ((ResourceWaypointLayer__sinit != 0ll)) {
+        if ((ResourceWaypointLayer__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_82_101_115_111_117_114_99_101_87_97_121_112_111_105_110_116_76_97_121_101_114")));
+        }
         return 0ll;
     }
     ResourceWaypointLayer__sinit = 1ll;
+    ResourceWaypointLayer__clinitBody();
+    if ((jexc != 0ll)) {
+        ResourceWaypointLayer__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ResourceWaypointLayer__clinitBody() {
     WaypointLayer__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -50,6 +61,9 @@ def ResourceWaypointLayer__init_10(this_v, p_remoteInfo, p_parentLayer, p_groupI
 }
 def ResourceWaypointLayer__new_10(p_remoteInfo, p_parentLayer, p_groupInterface, p_rootName, p_name, p_animationInterfaceFactoryInterface, p_proceduralAnimationInterfaceFactoryInterface, p_rectangle, p_x, p_y) {
     ResourceWaypointLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ResourceWaypointLayer, jsize_ResourceWaypointLayer);
     ResourceWaypointLayer__init_10(this_v, p_remoteInfo, p_parentLayer, p_groupInterface, p_rootName, p_name, p_animationInterfaceFactoryInterface, p_proceduralAnimationInterfaceFactoryInterface, p_rectangle, p_x, p_y);
     if ((jexc != 0ll)) {
@@ -81,4 +95,6 @@ def ResourceWaypointLayer__m_getHudPaintable_0(this_v) {
         return l_rtsLayerHudPaintable;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_82_101_115_111_117_114_99_101_87_97_121_112_111_105_110_116_76_97_121_101_114"] = [82, 101, 115, 111, 117, 114, 99, 101, 87, 97, 121, 112, 111, 105, 110, 116, 76, 97, 121, 101, 114];
 

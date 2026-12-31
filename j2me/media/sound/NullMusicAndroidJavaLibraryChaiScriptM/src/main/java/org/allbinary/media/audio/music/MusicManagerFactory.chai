@@ -18,9 +18,20 @@
 global MusicManagerFactory__sinit = 0ll;
 def MusicManagerFactory__clinit() {
     if ((MusicManagerFactory__sinit != 0ll)) {
+        if ((MusicManagerFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_77_117_115_105_99_77_97_110_97_103_101_114_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     MusicManagerFactory__sinit = 1ll;
+    MusicManagerFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        MusicManagerFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def MusicManagerFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -39,6 +50,9 @@ def MusicManagerFactory__init_0(this_v) {
 }
 def MusicManagerFactory__new_0() {
     MusicManagerFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_MusicManagerFactory, jsize_MusicManagerFactory);
     MusicManagerFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -48,10 +62,14 @@ def MusicManagerFactory__new_0() {
 }
 def MusicManagerFactory__s_createMusicManager_1__pO(p_soundList) {
     MusicManagerFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_soundList = p_soundList;
         return MusicManager__new_2(jr_classLiteral(jr_str(jr_lit("jls_77_117_115_105_99_83_101_114_118_105_99_101"))), l_soundList);
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_77_117_115_105_99_77_97_110_97_103_101_114_70_97_99_116_111_114_121"] = [77, 117, 115, 105, 99, 77, 97, 110, 97, 103, 101, 114, 70, 97, 99, 116, 111, 114, 121];
 jlsc["jls_77_117_115_105_99_83_101_114_118_105_99_101"] = [77, 117, 115, 105, 99, 83, 101, 114, 118, 105, 99, 101];
 

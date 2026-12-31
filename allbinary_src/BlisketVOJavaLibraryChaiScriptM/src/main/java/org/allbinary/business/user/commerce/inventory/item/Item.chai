@@ -19,9 +19,20 @@
 global Item__sinit = 0ll;
 def Item__clinit() {
     if ((Item__sinit != 0ll)) {
+        if ((Item__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_73_116_101_109")));
+        }
         return 0ll;
     }
     Item__sinit = 1ll;
+    Item__clinitBody();
+    if ((jexc != 0ll)) {
+        Item__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def Item__clinitBody() {
     BasicItem__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -46,6 +57,9 @@ def Item__init_1(this_v, p_itemHashMap) {
 }
 def Item__new_1(p_itemHashMap) {
     Item__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Item, jsize_Item);
     Item__init_1(this_v, p_itemHashMap);
     if ((jexc != 0ll)) {
@@ -75,6 +89,9 @@ def Item__init_0(this_v) {
 }
 def Item__new_0() {
     Item__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Item, jsize_Item);
     Item__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -220,4 +237,6 @@ def Item__m_toHashMap_0(this_v) {
         return l_hashMap;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_73_116_101_109"] = [73, 116, 101, 109];
 

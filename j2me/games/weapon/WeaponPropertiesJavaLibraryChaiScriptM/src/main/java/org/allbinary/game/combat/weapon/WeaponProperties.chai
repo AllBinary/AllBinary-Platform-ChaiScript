@@ -99,9 +99,20 @@ def WeaponProperties__sset_RELOAD(v) {
 }
 def WeaponProperties__clinit() {
     if ((WeaponProperties__sinit != 0ll)) {
+        if ((WeaponProperties__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_87_101_97_112_111_110_80_114_111_112_101_114_116_105_101_115")));
+        }
         return 0ll;
     }
     WeaponProperties__sinit = 1ll;
+    WeaponProperties__clinitBody();
+    if ((jexc != 0ll)) {
+        WeaponProperties__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def WeaponProperties__clinitBody() {
     SimpleWeaponProperties__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -207,6 +218,9 @@ def WeaponProperties__init_5(this_v, p_reloadTime, p_targetingTime, p_speed, p_d
 }
 def WeaponProperties__new_5(p_reloadTime, p_targetingTime, p_speed, p_damage, p_dissipation) {
     WeaponProperties__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_WeaponProperties, jsize_WeaponProperties);
     WeaponProperties__init_5(this_v, p_reloadTime, p_targetingTime, p_speed, p_damage, p_dissipation);
     if ((jexc != 0ll)) {
@@ -308,6 +322,7 @@ def WeaponProperties__m_toString_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_87_101_97_112_111_110_80_114_111_112_101_114_116_105_101_115"] = [87, 101, 97, 112, 111, 110, 80, 114, 111, 112, 101, 114, 116, 105, 101, 115];
 jlsc["jls_68_97_109_97_103_101_58_32"] = [68, 97, 109, 97, 103, 101, 58, 32];
 jlsc["jls_82_97_110_103_101_58_32"] = [82, 97, 110, 103, 101, 58, 32];
 jlsc["jls_82_101_108_111_97_100_58_32"] = [82, 101, 108, 111, 97, 100, 58, 32];

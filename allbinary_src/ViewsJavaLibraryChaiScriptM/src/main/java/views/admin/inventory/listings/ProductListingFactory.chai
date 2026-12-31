@@ -18,9 +18,20 @@
 global ProductListingFactory__sinit = 0ll;
 def ProductListingFactory__clinit() {
     if ((ProductListingFactory__sinit != 0ll)) {
+        if ((ProductListingFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_114_111_100_117_99_116_76_105_115_116_105_110_103_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     ProductListingFactory__sinit = 1ll;
+    ProductListingFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        ProductListingFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ProductListingFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -40,6 +51,9 @@ def ProductListingFactory__init_0(this_v) {
 }
 def ProductListingFactory__new_0() {
     ProductListingFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ProductListingFactory, jsize_ProductListingFactory);
     ProductListingFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -49,6 +63,9 @@ def ProductListingFactory__new_0() {
 }
 def ProductListingFactory__s_getInstance_1__pO(p_searchRequest) {
     ProductListingFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_searchRequest = p_searchRequest;
         var l_logUtil = LogUtil__s_getInstance_0();
         if ((jexc != 0ll)) {

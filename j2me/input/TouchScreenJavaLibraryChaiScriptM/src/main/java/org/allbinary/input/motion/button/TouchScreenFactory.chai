@@ -35,9 +35,20 @@ def TouchScreenFactory__sset_SINGLETON(v) {
 }
 def TouchScreenFactory__clinit() {
     if ((TouchScreenFactory__sinit != 0ll)) {
+        if ((TouchScreenFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_84_111_117_99_104_83_99_114_101_101_110_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     TouchScreenFactory__sinit = 1ll;
+    TouchScreenFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        TouchScreenFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def TouchScreenFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -95,6 +106,9 @@ def TouchScreenFactory__init_0(this_v) {
 }
 def TouchScreenFactory__new_0() {
     TouchScreenFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_TouchScreenFactory, jsize_TouchScreenFactory);
     TouchScreenFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -104,6 +118,9 @@ def TouchScreenFactory__new_0() {
 }
 def TouchScreenFactory__s_getInstance_0() {
     TouchScreenFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return TouchScreenFactory__sget_SINGLETON();
     0ll;
 }
@@ -184,6 +201,7 @@ def TouchScreenFactory__m_toString_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_84_111_117_99_104_83_99_114_101_101_110_70_97_99_116_111_114_121"] = [84, 111, 117, 99, 104, 83, 99, 114, 101, 101, 110, 70, 97, 99, 116, 111, 114, 121];
 jlsc["jls_84_111_117_99_104_83_99_114_101_101_110_58_32"] = [84, 111, 117, 99, 104, 83, 99, 114, 101, 101, 110, 58, 32];
 jlsc["jls_32_77_117_108_116_105_84_111_117_99_104_58_32"] = [32, 77, 117, 108, 116, 105, 84, 111, 117, 99, 104, 58, 32];
 jlsc["jls_32_68_105_115_116_105_110_99_116_32_77_117_108_116_105_84_111_117_99_104_58_32"] = [32, 68, 105, 115, 116, 105, 110, 99, 116, 32, 77, 117, 108, 116, 105, 84, 111, 117, 99, 104, 58, 32];

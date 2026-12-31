@@ -83,9 +83,20 @@ def BasePatrolAI__sset_SPEED(v) {
 }
 def BasePatrolAI__clinit() {
     if ((BasePatrolAI__sinit != 0ll)) {
+        if ((BasePatrolAI__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_66_97_115_101_80_97_116_114_111_108_65_73")));
+        }
         return 0ll;
     }
     BasePatrolAI__sinit = 1ll;
+    BasePatrolAI__clinitBody();
+    if ((jexc != 0ll)) {
+        BasePatrolAI__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def BasePatrolAI__clinitBody() {
     BasicAI__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -140,6 +151,9 @@ def BasePatrolAI__init_3(this_v, p_hashtable, p_ownerLayerInterface, p_gameInput
 }
 def BasePatrolAI__new_3(p_hashtable, p_ownerLayerInterface, p_gameInput) {
     BasePatrolAI__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_BasePatrolAI, jsize_BasePatrolAI);
     BasePatrolAI__init_3(this_v, p_hashtable, p_ownerLayerInterface, p_gameInput);
     if ((jexc != 0ll)) {
@@ -215,4 +229,6 @@ def BasePatrolAI__m_nextDirection_0(this_v) {
 def BasePatrolAI__m_disable_0(this_v) {
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_66_97_115_101_80_97_116_114_111_108_65_73"] = [66, 97, 115, 101, 80, 97, 116, 114, 111, 108, 65, 73];
 

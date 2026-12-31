@@ -19,9 +19,20 @@
 global NumberLayersSequenceAI__sinit = 0ll;
 def NumberLayersSequenceAI__clinit() {
     if ((NumberLayersSequenceAI__sinit != 0ll)) {
+        if ((NumberLayersSequenceAI__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_78_117_109_98_101_114_76_97_121_101_114_115_83_101_113_117_101_110_99_101_65_73")));
+        }
         return 0ll;
     }
     NumberLayersSequenceAI__sinit = 1ll;
+    NumberLayersSequenceAI__clinitBody();
+    if ((jexc != 0ll)) {
+        NumberLayersSequenceAI__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def NumberLayersSequenceAI__clinitBody() {
     SequenceAI__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -46,6 +57,9 @@ def NumberLayersSequenceAI__init_4(this_v, p_numberOfEnemiesLeft, p_artificialIn
 }
 def NumberLayersSequenceAI__new_4(p_numberOfEnemiesLeft, p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput) {
     NumberLayersSequenceAI__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_NumberLayersSequenceAI, jsize_NumberLayersSequenceAI);
     NumberLayersSequenceAI__init_4(this_v, p_numberOfEnemiesLeft, p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput);
     if ((jexc != 0ll)) {
@@ -73,4 +87,6 @@ def NumberLayersSequenceAI__m_processAI_1__pO(this_v, p_allBinaryLayerManager) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_78_117_109_98_101_114_76_97_121_101_114_115_83_101_113_117_101_110_99_101_65_73"] = [78, 117, 109, 98, 101, 114, 76, 97, 121, 101, 114, 115, 83, 101, 113, 117, 101, 110, 99, 101, 65, 73];
 

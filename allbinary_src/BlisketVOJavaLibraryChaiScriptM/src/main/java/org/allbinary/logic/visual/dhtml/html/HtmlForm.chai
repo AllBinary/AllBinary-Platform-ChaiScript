@@ -19,9 +19,20 @@
 global HtmlForm__sinit = 0ll;
 def HtmlForm__clinit() {
     if ((HtmlForm__sinit != 0ll)) {
+        if ((HtmlForm__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_72_116_109_108_70_111_114_109")));
+        }
         return 0ll;
     }
     HtmlForm__sinit = 1ll;
+    HtmlForm__clinitBody();
+    if ((jexc != 0ll)) {
+        HtmlForm__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def HtmlForm__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -79,6 +90,9 @@ def HtmlForm__init_1(this_v, p_action) {
 }
 def HtmlForm__new_1(p_action) {
     HtmlForm__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_HtmlForm, jsize_HtmlForm);
     HtmlForm__init_1(this_v, p_action);
     if ((jexc != 0ll)) {
@@ -161,6 +175,7 @@ def HtmlForm__m_toString_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_72_116_109_108_70_111_114_109"] = [72, 116, 109, 108, 70, 111, 114, 109];
 jlsc["jls_60_102_111_114_109_32"] = [60, 102, 111, 114, 109, 32];
 jlsc["jls_62"] = [62];
 jlsc["jls_60_47_102_111_114_109_62"] = [60, 47, 102, 111, 114, 109, 62];

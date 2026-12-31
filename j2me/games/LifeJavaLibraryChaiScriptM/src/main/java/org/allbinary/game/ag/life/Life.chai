@@ -35,9 +35,20 @@ def Life__sset_NO_LIFE(v) {
 }
 def Life__clinit() {
     if ((Life__sinit != 0ll)) {
+        if ((Life__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_76_105_102_101")));
+        }
         return 0ll;
     }
     Life__sinit = 1ll;
+    Life__clinitBody();
+    if ((jexc != 0ll)) {
+        Life__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def Life__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -53,6 +64,9 @@ def Life__initFields(this_v) {
 }
 def Life__s_createLife_0() {
     Life__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         while (true) {
             var jret_N66089 = Life__new_2(jr_i16(0ll), jr_i16(0ll));
             if ((jexc != 0ll)) {
@@ -95,6 +109,9 @@ def Life__init_2(this_v, p_lives, p_maxlives) {
 }
 def Life__new_2(p_lives, p_maxlives) {
     Life__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Life, jsize_Life);
     Life__init_2(this_v, p_lives, p_maxlives);
     if ((jexc != 0ll)) {
@@ -176,5 +193,6 @@ def Life__m_setStartLives_1__pI(this_v, p_startLives) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_76_105_102_101"] = [76, 105, 102, 101];
 jlsc["jls_84_111_32_77_97_110_121_32_76_105_118_101_115"] = [84, 111, 32, 77, 97, 110, 121, 32, 76, 105, 118, 101, 115];
 

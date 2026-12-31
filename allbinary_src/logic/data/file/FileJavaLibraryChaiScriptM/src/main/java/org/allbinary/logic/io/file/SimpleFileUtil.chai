@@ -35,9 +35,20 @@ def SimpleFileUtil__sset_instance(v) {
 }
 def SimpleFileUtil__clinit() {
     if ((SimpleFileUtil__sinit != 0ll)) {
+        if ((SimpleFileUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_105_109_112_108_101_70_105_108_101_85_116_105_108")));
+        }
         return 0ll;
     }
     SimpleFileUtil__sinit = 1ll;
+    SimpleFileUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        SimpleFileUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def SimpleFileUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -84,6 +95,9 @@ def SimpleFileUtil__init_0(this_v) {
 }
 def SimpleFileUtil__new_0() {
     SimpleFileUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_SimpleFileUtil, jsize_SimpleFileUtil);
     SimpleFileUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -93,21 +107,33 @@ def SimpleFileUtil__new_0() {
 }
 def SimpleFileUtil__s_getInstance_0() {
     SimpleFileUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return SimpleFileUtil__sget_instance();
     0ll;
 }
 def SimpleFileUtil__s_nullOutputStream_0() {
     SimpleFileUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return NullOutputStream__sget_NULL_OUTPUT_STREAM();
     0ll;
 }
 def SimpleFileUtil__s_nullWriter_0() {
     SimpleFileUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return NullWriter__sget_NULL_WRITER();
     0ll;
 }
 def SimpleFileUtil__s_nullReader_0() {
     SimpleFileUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return NullReader__sget_NULL_READER();
     0ll;
 }
@@ -240,4 +266,6 @@ def SimpleFileUtil__m_createStringFromArrayOfStrings_1__pA(this_v, p_stringArray
         return jm_toString_0(l_stringMaker);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_83_105_109_112_108_101_70_105_108_101_85_116_105_108"] = [83, 105, 109, 112, 108, 101, 70, 105, 108, 101, 85, 116, 105, 108];
 

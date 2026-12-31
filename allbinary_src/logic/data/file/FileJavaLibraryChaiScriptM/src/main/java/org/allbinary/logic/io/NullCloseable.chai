@@ -34,9 +34,20 @@ def NullCloseable__sset_NULL_CLOSEABLE(v) {
 }
 def NullCloseable__clinit() {
     if ((NullCloseable__sinit != 0ll)) {
+        if ((NullCloseable__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_78_117_108_108_67_108_111_115_101_97_98_108_101")));
+        }
         return 0ll;
     }
     NullCloseable__sinit = 1ll;
+    NullCloseable__clinitBody();
+    if ((jexc != 0ll)) {
+        NullCloseable__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def NullCloseable__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def NullCloseable__init_0(this_v) {
 }
 def NullCloseable__new_0() {
     NullCloseable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_NullCloseable, jsize_NullCloseable);
     NullCloseable__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -69,4 +83,6 @@ def NullCloseable__new_0() {
 def NullCloseable__m_close_0(this_v) {
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_78_117_108_108_67_108_111_115_101_97_98_108_101"] = [78, 117, 108, 108, 67, 108, 111, 115, 101, 97, 98, 108, 101];
 

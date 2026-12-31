@@ -19,9 +19,20 @@
 global TimedVectorAnimation__sinit = 0ll;
 def TimedVectorAnimation__clinit() {
     if ((TimedVectorAnimation__sinit != 0ll)) {
+        if ((TimedVectorAnimation__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_84_105_109_101_100_86_101_99_116_111_114_65_110_105_109_97_116_105_111_110")));
+        }
         return 0ll;
     }
     TimedVectorAnimation__sinit = 1ll;
+    TimedVectorAnimation__clinitBody();
+    if ((jexc != 0ll)) {
+        TimedVectorAnimation__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def TimedVectorAnimation__clinitBody() {
     VectorAnimation__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -48,6 +59,9 @@ def TimedVectorAnimation__init_3(this_v, p_currentPoints, p_basicColor, p_animat
 }
 def TimedVectorAnimation__new_3(p_currentPoints, p_basicColor, p_animationBehavior) {
     TimedVectorAnimation__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_TimedVectorAnimation, jsize_TimedVectorAnimation);
     TimedVectorAnimation__init_3(this_v, p_currentPoints, p_basicColor, p_animationBehavior);
     if ((jexc != 0ll)) {
@@ -66,4 +80,6 @@ def TimedVectorAnimation__m_nextFrame_0(this_v) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_84_105_109_101_100_86_101_99_116_111_114_65_110_105_109_97_116_105_111_110"] = [84, 105, 109, 101, 100, 86, 101, 99, 116, 111, 114, 65, 110, 105, 109, 97, 116, 105, 111, 110];
 

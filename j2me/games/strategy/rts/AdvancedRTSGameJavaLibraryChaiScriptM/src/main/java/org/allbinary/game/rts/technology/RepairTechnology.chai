@@ -19,9 +19,20 @@
 global RepairTechnology__sinit = 0ll;
 def RepairTechnology__clinit() {
     if ((RepairTechnology__sinit != 0ll)) {
+        if ((RepairTechnology__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_82_101_112_97_105_114_84_101_99_104_110_111_108_111_103_121")));
+        }
         return 0ll;
     }
     RepairTechnology__sinit = 1ll;
+    RepairTechnology__clinitBody();
+    if ((jexc != 0ll)) {
+        RepairTechnology__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def RepairTechnology__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -43,6 +54,9 @@ def RepairTechnology__init_1(this_v, p_maxLevel) {
 }
 def RepairTechnology__new_1(p_maxLevel) {
     RepairTechnology__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_RepairTechnology, jsize_RepairTechnology);
     RepairTechnology__init_1(this_v, p_maxLevel);
     if ((jexc != 0ll)) {
@@ -111,4 +125,6 @@ def RepairTechnology__m_isSelfUpgradeable_0(this_v) {
         return 0ll;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_82_101_112_97_105_114_84_101_99_104_110_111_108_111_103_121"] = [82, 101, 112, 97, 105, 114, 84, 101, 99, 104, 110, 111, 108, 111, 103, 121];
 

@@ -19,9 +19,20 @@
 global QuoteRequest__sinit = 0ll;
 def QuoteRequest__clinit() {
     if ((QuoteRequest__sinit != 0ll)) {
+        if ((QuoteRequest__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_81_117_111_116_101_82_101_113_117_101_115_116")));
+        }
         return 0ll;
     }
     QuoteRequest__sinit = 1ll;
+    QuoteRequest__clinitBody();
+    if ((jexc != 0ll)) {
+        QuoteRequest__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def QuoteRequest__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -91,6 +102,9 @@ def QuoteRequest__init_2(this_v, p_userName, p_request) {
 }
 def QuoteRequest__new_2(p_userName, p_request) {
     QuoteRequest__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_QuoteRequest, jsize_QuoteRequest);
     QuoteRequest__init_2(this_v, p_userName, p_request);
     if ((jexc != 0ll)) {
@@ -149,6 +163,9 @@ def QuoteRequest__init_1(this_v, p_hashMap) {
 }
 def QuoteRequest__new_1(p_hashMap) {
     QuoteRequest__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_QuoteRequest, jsize_QuoteRequest);
     QuoteRequest__init_1(this_v, p_hashMap);
     if ((jexc != 0ll)) {
@@ -475,6 +492,7 @@ def QuoteRequest__m_getComments_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_81_117_111_116_101_82_101_113_117_101_115_116"] = [81, 117, 111, 116, 101, 82, 101, 113, 117, 101, 115, 116];
 jlsc["jls_67_114_101_97_116_101_100_32_119_105_116_104_58_32"] = [67, 114, 101, 97, 116, 101, 100, 32, 119, 105, 116, 104, 58, 32];
 jlsc["jls_70_97_105_108_101_100_32_116_111_32_118_97_108_105_100_97_116_101_32_102_111_114_109"] = [70, 97, 105, 108, 101, 100, 32, 116, 111, 32, 118, 97, 108, 105, 100, 97, 116, 101, 32, 102, 111, 114, 109];
 jlsc["jls_80_108_101_97_115_101_32_101_110_116_101_114_32_97_32_85_115_101_114_32_78_97_109_101_32_119_105_116_104_32_109_111_114_101_32_116_104_97_110_32_52_32_99_104_97_114_97_99_116_101_114_115_46_60_98_114_62"] = [80, 108, 101, 97, 115, 101, 32, 101, 110, 116, 101, 114, 32, 97, 32, 85, 115, 101, 114, 32, 78, 97, 109, 101, 32, 119, 105, 116, 104, 32, 109, 111, 114, 101, 32, 116, 104, 97, 110, 32, 52, 32, 99, 104, 97, 114, 97, 99, 116, 101, 114, 115, 46, 60, 98, 114, 62];

@@ -19,9 +19,20 @@
 global CategoryHierarchy__sinit = 0ll;
 def CategoryHierarchy__clinit() {
     if ((CategoryHierarchy__sinit != 0ll)) {
+        if ((CategoryHierarchy__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_97_116_101_103_111_114_121_72_105_101_114_97_114_99_104_121")));
+        }
         return 0ll;
     }
     CategoryHierarchy__sinit = 1ll;
+    CategoryHierarchy__clinitBody();
+    if ((jexc != 0ll)) {
+        CategoryHierarchy__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def CategoryHierarchy__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -52,6 +63,9 @@ def CategoryHierarchy__init_2(this_v, p_rootCategoryInterface, p_parentCategoryI
 }
 def CategoryHierarchy__new_2(p_rootCategoryInterface, p_parentCategoryInterface) {
     CategoryHierarchy__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_CategoryHierarchy, jsize_CategoryHierarchy);
     CategoryHierarchy__init_2(this_v, p_rootCategoryInterface, p_parentCategoryInterface);
     if ((jexc != 0ll)) {
@@ -81,6 +95,9 @@ def CategoryHierarchy__init_3(this_v, p_rootCategoryInterface, p_parentCategoryI
 }
 def CategoryHierarchy__new_3(p_rootCategoryInterface, p_parentCategoryInterface, p_level) {
     CategoryHierarchy__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_CategoryHierarchy, jsize_CategoryHierarchy);
     CategoryHierarchy__init_3(this_v, p_rootCategoryInterface, p_parentCategoryInterface, p_level);
     if ((jexc != 0ll)) {
@@ -117,6 +134,9 @@ def CategoryHierarchy__init_b_3(this_v, p_rootCategoryInterface, p_parentCategor
 }
 def CategoryHierarchy__new_b_3(p_rootCategoryInterface, p_parentCategoryInterface, p_categoryPropertiesHashMap) {
     CategoryHierarchy__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_CategoryHierarchy, jsize_CategoryHierarchy);
     CategoryHierarchy__init_b_3(this_v, p_rootCategoryInterface, p_parentCategoryInterface, p_categoryPropertiesHashMap);
     if ((jexc != 0ll)) {
@@ -155,4 +175,6 @@ def CategoryHierarchy__m_getParent_0(this_v) {
         return CategoryHierarchy__uget_parentCategoryInterface(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_67_97_116_101_103_111_114_121_72_105_101_114_97_114_99_104_121"] = [67, 97, 116, 101, 103, 111, 114, 121, 72, 105, 101, 114, 97, 114, 99, 104, 121];
 

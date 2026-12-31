@@ -19,9 +19,20 @@
 global PreGameLockableFormPaintableFactory__sinit = 0ll;
 def PreGameLockableFormPaintableFactory__clinit() {
     if ((PreGameLockableFormPaintableFactory__sinit != 0ll)) {
+        if ((PreGameLockableFormPaintableFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_114_101_71_97_109_101_76_111_99_107_97_98_108_101_70_111_114_109_80_97_105_110_116_97_98_108_101_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     PreGameLockableFormPaintableFactory__sinit = 1ll;
+    PreGameLockableFormPaintableFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        PreGameLockableFormPaintableFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def PreGameLockableFormPaintableFactory__clinitBody() {
     ItemPaintableFactory__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -43,6 +54,9 @@ def PreGameLockableFormPaintableFactory__init_1(this_v, p_lockedIndex) {
 }
 def PreGameLockableFormPaintableFactory__new_1(p_lockedIndex) {
     PreGameLockableFormPaintableFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_PreGameLockableFormPaintableFactory, jsize_PreGameLockableFormPaintableFactory);
     PreGameLockableFormPaintableFactory__init_1(this_v, p_lockedIndex);
     if ((jexc != 0ll)) {
@@ -55,4 +69,6 @@ def PreGameLockableFormPaintableFactory__m_getInstanceItemPaintable_1__pO(this_v
         return PreGameLockablePaintable__new_2(l_paintableForm, PreGameLockableFormPaintableFactory__uget_lockedIndex(this_v));
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_80_114_101_71_97_109_101_76_111_99_107_97_98_108_101_70_111_114_109_80_97_105_110_116_97_98_108_101_70_97_99_116_111_114_121"] = [80, 114, 101, 71, 97, 109, 101, 76, 111, 99, 107, 97, 98, 108, 101, 70, 111, 114, 109, 80, 97, 105, 110, 116, 97, 98, 108, 101, 70, 97, 99, 116, 111, 114, 121];
 

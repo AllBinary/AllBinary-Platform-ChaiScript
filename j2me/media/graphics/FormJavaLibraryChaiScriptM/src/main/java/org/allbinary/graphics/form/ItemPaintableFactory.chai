@@ -34,9 +34,20 @@ def ItemPaintableFactory__sset_instance(v) {
 }
 def ItemPaintableFactory__clinit() {
     if ((ItemPaintableFactory__sinit != 0ll)) {
+        if ((ItemPaintableFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_73_116_101_109_80_97_105_110_116_97_98_108_101_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     ItemPaintableFactory__sinit = 1ll;
+    ItemPaintableFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        ItemPaintableFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ItemPaintableFactory__clinitBody() {
     ItemPaintable__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def ItemPaintableFactory__init_0(this_v) {
 }
 def ItemPaintableFactory__new_0() {
     ItemPaintableFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ItemPaintableFactory, jsize_ItemPaintableFactory);
     ItemPaintableFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -68,6 +82,9 @@ def ItemPaintableFactory__new_0() {
 }
 def ItemPaintableFactory__s_getInstance_0() {
     ItemPaintableFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return ItemPaintableFactory__sget_instance();
     0ll;
 }
@@ -76,4 +93,6 @@ def ItemPaintableFactory__m_getInstanceItemPaintable_1__pO(this_v, p_paintableFo
         return ItemPaintableFactory__sget_instance();
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_73_116_101_109_80_97_105_110_116_97_98_108_101_70_97_99_116_111_114_121"] = [73, 116, 101, 109, 80, 97, 105, 110, 116, 97, 98, 108, 101, 70, 97, 99, 116, 111, 114, 121];
 

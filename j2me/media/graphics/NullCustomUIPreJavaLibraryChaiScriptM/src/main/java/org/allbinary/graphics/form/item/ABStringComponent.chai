@@ -20,9 +20,20 @@ def ABStringComponent__sset_NULL_STRING_COMPONENT(v) {
 }
 def ABStringComponent__clinit() {
     if ((ABStringComponent__sinit != 0ll)) {
+        if ((ABStringComponent__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_66_83_116_114_105_110_103_67_111_109_112_111_110_101_110_116")));
+        }
         return 0ll;
     }
     ABStringComponent__sinit = 1ll;
+    ABStringComponent__clinitBody();
+    if ((jexc != 0ll)) {
+        ABStringComponent__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ABStringComponent__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -52,6 +63,9 @@ def ABStringComponent__init_2(this_v, p_backgroundBasicColor, p_foregroundBasicC
 }
 def ABStringComponent__new_2(p_backgroundBasicColor, p_foregroundBasicColor) {
     ABStringComponent__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ABStringComponent, jsize_ABStringComponent);
     ABStringComponent__init_2(this_v, p_backgroundBasicColor, p_foregroundBasicColor);
     if ((jexc != 0ll)) {
@@ -67,4 +81,6 @@ def ABStringComponent__m_setForegroundBasicColor_1__pO(this_v, p_foregroundBasic
     var l_foregroundBasicColor = p_foregroundBasicColor;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_65_66_83_116_114_105_110_103_67_111_109_112_111_110_101_110_116"] = [65, 66, 83, 116, 114, 105, 110, 103, 67, 111, 109, 112, 111, 110, 101, 110, 116];
 

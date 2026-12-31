@@ -19,9 +19,20 @@
 global BasicOptionItemsHelperFactory__sinit = 0ll;
 def BasicOptionItemsHelperFactory__clinit() {
     if ((BasicOptionItemsHelperFactory__sinit != 0ll)) {
+        if ((BasicOptionItemsHelperFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_66_97_115_105_99_79_112_116_105_111_110_73_116_101_109_115_72_101_108_112_101_114_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     BasicOptionItemsHelperFactory__sinit = 1ll;
+    BasicOptionItemsHelperFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        BasicOptionItemsHelperFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def BasicOptionItemsHelperFactory__clinitBody() {
     TagHelperFactory__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -45,6 +56,9 @@ def BasicOptionItemsHelperFactory__init_0(this_v) {
 }
 def BasicOptionItemsHelperFactory__new_0() {
     BasicOptionItemsHelperFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_BasicOptionItemsHelperFactory, jsize_BasicOptionItemsHelperFactory);
     BasicOptionItemsHelperFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -81,4 +95,6 @@ def BasicOptionItemsHelperFactory__m_getInstance_2__pOO(this_v, p_hashMap, p_pag
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_66_97_115_105_99_79_112_116_105_111_110_73_116_101_109_115_72_101_108_112_101_114_70_97_99_116_111_114_121"] = [66, 97, 115, 105, 99, 79, 112, 116, 105, 111, 110, 73, 116, 101, 109, 115, 72, 101, 108, 112, 101, 114, 70, 97, 99, 116, 111, 114, 121];
 

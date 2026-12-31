@@ -34,9 +34,20 @@ def HardwareFactory__sset_instance(v) {
 }
 def HardwareFactory__clinit() {
     if ((HardwareFactory__sinit != 0ll)) {
+        if ((HardwareFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_72_97_114_100_119_97_114_101_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     HardwareFactory__sinit = 1ll;
+    HardwareFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        HardwareFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def HardwareFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -52,6 +63,9 @@ def HardwareFactory__initFields(this_v) {
 }
 def HardwareFactory__s_getInstance_0() {
     HardwareFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return HardwareFactory__sget_instance();
     0ll;
 }
@@ -65,6 +79,9 @@ def HardwareFactory__init_0(this_v) {
 }
 def HardwareFactory__new_0() {
     HardwareFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_HardwareFactory, jsize_HardwareFactory);
     HardwareFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -74,6 +91,9 @@ def HardwareFactory__new_0() {
 }
 def HardwareFactory__s_getInstance_1__pO(p_os) {
     HardwareFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_os = p_os;
         while (true) {
             var l_operatingSystems = OperatingSystems__s_getInstance_0();
@@ -117,5 +137,6 @@ def HardwareFactory__s_getInstance_1__pO(p_os) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_72_97_114_100_119_97_114_101_70_97_99_116_111_114_121"] = [72, 97, 114, 100, 119, 97, 114, 101, 70, 97, 99, 116, 111, 114, 121];
 jlsc["jls_78_111_32_72_97_114_100_119_97_114_101_32_73_109_112_32_102_111_114_58_32"] = [78, 111, 32, 72, 97, 114, 100, 119, 97, 114, 101, 32, 73, 109, 112, 32, 102, 111, 114, 58, 32];
 

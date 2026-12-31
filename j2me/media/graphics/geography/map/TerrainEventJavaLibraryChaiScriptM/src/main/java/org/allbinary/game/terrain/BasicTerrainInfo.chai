@@ -35,9 +35,20 @@ def BasicTerrainInfo__sset_NULL_BASIC_TERRAIN_INFO(v) {
 }
 def BasicTerrainInfo__clinit() {
     if ((BasicTerrainInfo__sinit != 0ll)) {
+        if ((BasicTerrainInfo__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_66_97_115_105_99_84_101_114_114_97_105_110_73_110_102_111")));
+        }
         return 0ll;
     }
     BasicTerrainInfo__sinit = 1ll;
+    BasicTerrainInfo__clinitBody();
+    if ((jexc != 0ll)) {
+        BasicTerrainInfo__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def BasicTerrainInfo__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -63,6 +74,9 @@ def BasicTerrainInfo__init_1(this_v, p_angle) {
 }
 def BasicTerrainInfo__new_1(p_angle) {
     BasicTerrainInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_BasicTerrainInfo, jsize_BasicTerrainInfo);
     BasicTerrainInfo__init_1(this_v, p_angle);
     if ((jexc != 0ll)) {
@@ -79,4 +93,6 @@ def BasicTerrainInfo__m_setAngle_1__pO(this_v, p_angle) {
         BasicTerrainInfo__uset_angle(this_v, l_angle);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_66_97_115_105_99_84_101_114_114_97_105_110_73_110_102_111"] = [66, 97, 115, 105, 99, 84, 101, 114, 114, 97, 105, 110, 73, 110, 102, 111];
 

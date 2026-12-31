@@ -19,9 +19,20 @@
 global FtpConfiguration__sinit = 0ll;
 def FtpConfiguration__clinit() {
     if ((FtpConfiguration__sinit != 0ll)) {
+        if ((FtpConfiguration__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_70_116_112_67_111_110_102_105_103_117_114_97_116_105_111_110")));
+        }
         return 0ll;
     }
     FtpConfiguration__sinit = 1ll;
+    FtpConfiguration__clinitBody();
+    if ((jexc != 0ll)) {
+        FtpConfiguration__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def FtpConfiguration__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -41,6 +52,9 @@ def FtpConfiguration__init_0(this_v) {
 }
 def FtpConfiguration__new_0() {
     FtpConfiguration__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_FtpConfiguration, jsize_FtpConfiguration);
     FtpConfiguration__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -75,6 +89,9 @@ def FtpConfiguration__init_1(this_v, p_hashMap) {
 }
 def FtpConfiguration__new_1(p_hashMap) {
     FtpConfiguration__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_FtpConfiguration, jsize_FtpConfiguration);
     FtpConfiguration__init_1(this_v, p_hashMap);
     if ((jexc != 0ll)) {
@@ -118,4 +135,6 @@ def FtpConfiguration__m_setPassword_1__pS(this_v, p_value) {
         FtpConfiguration__uset_ftpPassword(this_v, l_value);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_70_116_112_67_111_110_102_105_103_117_114_97_116_105_111_110"] = [70, 116, 112, 67, 111, 110, 102, 105, 103, 117, 114, 97, 116, 105, 111, 110];
 

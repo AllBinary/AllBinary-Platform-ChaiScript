@@ -35,9 +35,20 @@ def StatusFactory__sset_instance(v) {
 }
 def StatusFactory__clinit() {
     if ((StatusFactory__sinit != 0ll)) {
+        if ((StatusFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_116_97_116_117_115_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     StatusFactory__sinit = 1ll;
+    StatusFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        StatusFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def StatusFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -72,6 +83,9 @@ def StatusFactory__init_0(this_v) {
 }
 def StatusFactory__new_0() {
     StatusFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_StatusFactory, jsize_StatusFactory);
     StatusFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -81,6 +95,9 @@ def StatusFactory__new_0() {
 }
 def StatusFactory__s_getInstance_0() {
     StatusFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return StatusFactory__sget_instance();
     0ll;
 }
@@ -105,6 +122,7 @@ def StatusFactory__m_setStatus_1__pS(this_v, p_status) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_83_116_97_116_117_115_70_97_99_116_111_114_121"] = [83, 116, 97, 116, 117, 115, 70, 97, 99, 116, 111, 114, 121];
 jlsc["jls_115_101_116_83_116_97_116_117_115"] = [115, 101, 116, 83, 116, 97, 116, 117, 115];
 jlsc["jls_83_116_97_116_117_115_58_32"] = [83, 116, 97, 116, 117, 115, 58, 32];
 

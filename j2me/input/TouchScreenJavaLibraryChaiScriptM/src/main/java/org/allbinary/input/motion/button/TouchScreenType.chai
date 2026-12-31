@@ -19,9 +19,20 @@
 global TouchScreenType__sinit = 0ll;
 def TouchScreenType__clinit() {
     if ((TouchScreenType__sinit != 0ll)) {
+        if ((TouchScreenType__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_84_111_117_99_104_83_99_114_101_101_110_84_121_112_101")));
+        }
         return 0ll;
     }
     TouchScreenType__sinit = 1ll;
+    TouchScreenType__clinitBody();
+    if ((jexc != 0ll)) {
+        TouchScreenType__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def TouchScreenType__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -43,6 +54,9 @@ def TouchScreenType__init_1(this_v, p_name) {
 }
 def TouchScreenType__new_1(p_name) {
     TouchScreenType__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_TouchScreenType, jsize_TouchScreenType);
     TouchScreenType__init_1(this_v, p_name);
     if ((jexc != 0ll)) {
@@ -58,4 +72,6 @@ def TouchScreenType__m_toString_0(this_v) {
         return jm_getName_0(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_84_111_117_99_104_83_99_114_101_101_110_84_121_112_101"] = [84, 111, 117, 99, 104, 83, 99, 114, 101, 101, 110, 84, 121, 112, 101];
 

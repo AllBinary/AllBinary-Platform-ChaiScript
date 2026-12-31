@@ -19,9 +19,20 @@
 global AcceptableResponse__sinit = 0ll;
 def AcceptableResponse__clinit() {
     if ((AcceptableResponse__sinit != 0ll)) {
+        if ((AcceptableResponse__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_99_99_101_112_116_97_98_108_101_82_101_115_112_111_110_115_101")));
+        }
         return 0ll;
     }
     AcceptableResponse__sinit = 1ll;
+    AcceptableResponse__clinitBody();
+    if ((jexc != 0ll)) {
+        AcceptableResponse__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def AcceptableResponse__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -68,6 +79,9 @@ def AcceptableResponse__init_3(this_v, p_candidate, p_tagName, p_index) {
 }
 def AcceptableResponse__new_3(p_candidate, p_tagName, p_index) {
     AcceptableResponse__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_AcceptableResponse, jsize_AcceptableResponse);
     AcceptableResponse__init_3(this_v, p_candidate, p_tagName, p_index);
     if ((jexc != 0ll)) {
@@ -75,4 +89,6 @@ def AcceptableResponse__new_3(p_candidate, p_tagName, p_index) {
     }
     this_v;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_65_99_99_101_112_116_97_98_108_101_82_101_115_112_111_110_115_101"] = [65, 99, 99, 101, 112, 116, 97, 98, 108, 101, 82, 101, 115, 112, 111, 110, 115, 101];
 

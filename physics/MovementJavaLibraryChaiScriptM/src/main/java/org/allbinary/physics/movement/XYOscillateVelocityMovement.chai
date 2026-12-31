@@ -19,9 +19,20 @@
 global XYOscillateVelocityMovement__sinit = 0ll;
 def XYOscillateVelocityMovement__clinit() {
     if ((XYOscillateVelocityMovement__sinit != 0ll)) {
+        if ((XYOscillateVelocityMovement__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_88_89_79_115_99_105_108_108_97_116_101_86_101_108_111_99_105_116_121_77_111_118_101_109_101_110_116")));
+        }
         return 0ll;
     }
     XYOscillateVelocityMovement__sinit = 1ll;
+    XYOscillateVelocityMovement__clinitBody();
+    if ((jexc != 0ll)) {
+        XYOscillateVelocityMovement__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def XYOscillateVelocityMovement__clinitBody() {
     BasicConstantVelocityMovement__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -46,6 +57,9 @@ def XYOscillateVelocityMovement__init_3(this_v, p_speedBasicDecimal, p_oscillate
 }
 def XYOscillateVelocityMovement__new_3(p_speedBasicDecimal, p_oscillateMin, p_oscillateMax) {
     XYOscillateVelocityMovement__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_XYOscillateVelocityMovement, jsize_XYOscillateVelocityMovement);
     XYOscillateVelocityMovement__init_3(this_v, p_speedBasicDecimal, p_oscillateMin, p_oscillateMax);
     if ((jexc != 0ll)) {
@@ -87,4 +101,6 @@ def XYOscillateVelocityMovement__m_process_1__pO(this_v, p_layer) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_88_89_79_115_99_105_108_108_97_116_101_86_101_108_111_99_105_116_121_77_111_118_101_109_101_110_116"] = [88, 89, 79, 115, 99, 105, 108, 108, 97, 116, 101, 86, 101, 108, 111, 99, 105, 116, 121, 77, 111, 118, 101, 109, 101, 110, 116];
 

@@ -35,9 +35,20 @@ def MyFontProcessor__sset_instance(v) {
 }
 def MyFontProcessor__clinit() {
     if ((MyFontProcessor__sinit != 0ll)) {
+        if ((MyFontProcessor__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_77_121_70_111_110_116_80_114_111_99_101_115_115_111_114")));
+        }
         return 0ll;
     }
     MyFontProcessor__sinit = 1ll;
+    MyFontProcessor__clinitBody();
+    if ((jexc != 0ll)) {
+        MyFontProcessor__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def MyFontProcessor__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -64,6 +75,9 @@ def MyFontProcessor__init_0(this_v) {
 }
 def MyFontProcessor__new_0() {
     MyFontProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_MyFontProcessor, jsize_MyFontProcessor);
     MyFontProcessor__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -73,12 +87,18 @@ def MyFontProcessor__new_0() {
 }
 def MyFontProcessor__s_defaultCharWidth_1__pO(p_font) {
     MyFontProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_font = p_font;
         return jm_charWidth_1__hC(l_font, 67ll);
     0ll;
 }
 def MyFontProcessor__s_defaultStringWidth_2__pOI(p_font, p_size) {
     MyFontProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_font = p_font;
     var l_size = p_size;
         return ji((MyFontProcessor__s_defaultCharWidth_1__hO(l_font) * l_size));
@@ -86,6 +106,9 @@ def MyFontProcessor__s_defaultStringWidth_2__pOI(p_font, p_size) {
 }
 def MyFontProcessor__s_getInstance_0() {
     MyFontProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return MyFontProcessor__sget_instance();
     0ll;
 }
@@ -102,4 +125,6 @@ def MyFontProcessor__m_process_1__pO(this_v, p_graphics) {
     var l_graphics = p_graphics;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_77_121_70_111_110_116_80_114_111_99_101_115_115_111_114"] = [77, 121, 70, 111, 110, 116, 80, 114, 111, 99, 101, 115, 115, 111, 114];
 

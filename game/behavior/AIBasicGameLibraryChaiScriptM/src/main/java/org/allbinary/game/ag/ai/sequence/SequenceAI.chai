@@ -35,9 +35,20 @@ def SequenceAI__sset_SEQUENCE_AI(v) {
 }
 def SequenceAI__clinit() {
     if ((SequenceAI__sinit != 0ll)) {
+        if ((SequenceAI__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_101_113_117_101_110_99_101_65_73")));
+        }
         return 0ll;
     }
     SequenceAI__sinit = 1ll;
+    SequenceAI__clinitBody();
+    if ((jexc != 0ll)) {
+        SequenceAI__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def SequenceAI__clinitBody() {
     ArrayAI__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -64,6 +75,9 @@ def SequenceAI__init_3(this_v, p_artificialIntelligenceInterfaceArray, p_ownerLa
 }
 def SequenceAI__new_3(p_artificialIntelligenceInterfaceArray, p_ownerLayerInterface, p_gameInput) {
     SequenceAI__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_SequenceAI, jsize_SequenceAI);
     SequenceAI__init_3(this_v, p_artificialIntelligenceInterfaceArray, p_ownerLayerInterface, p_gameInput);
     if ((jexc != 0ll)) {
@@ -134,6 +148,7 @@ def SequenceAI__m_toString_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_83_101_113_117_101_110_99_101_65_73"] = [83, 101, 113, 117, 101, 110, 99, 101, 65, 73];
 jlsc["jls_83_101_113_117_101_110_99_101_32_65_73"] = [83, 101, 113, 117, 101, 110, 99, 101, 32, 65, 73];
 jlsc["jls_32_83_101_108_101_99_116_101_100_32_65_73_58_32"] = [32, 83, 101, 108, 101, 99, 116, 101, 100, 32, 65, 73, 58, 32];
 

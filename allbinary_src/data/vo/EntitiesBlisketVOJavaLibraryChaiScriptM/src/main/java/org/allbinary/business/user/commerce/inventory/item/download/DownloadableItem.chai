@@ -19,9 +19,20 @@
 global DownloadableItem__sinit = 0ll;
 def DownloadableItem__clinit() {
     if ((DownloadableItem__sinit != 0ll)) {
+        if ((DownloadableItem__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_68_111_119_110_108_111_97_100_97_98_108_101_73_116_101_109")));
+        }
         return 0ll;
     }
     DownloadableItem__sinit = 1ll;
+    DownloadableItem__clinitBody();
+    if ((jexc != 0ll)) {
+        DownloadableItem__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def DownloadableItem__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -71,6 +82,9 @@ def DownloadableItem__init_1(this_v, p_id) {
 }
 def DownloadableItem__new_1(p_id) {
     DownloadableItem__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_DownloadableItem, jsize_DownloadableItem);
     DownloadableItem__init_1(this_v, p_id);
     if ((jexc != 0ll)) {
@@ -195,6 +209,9 @@ def DownloadableItem__init_b_1(this_v, p_hashMap) {
 }
 def DownloadableItem__new_b_1(p_hashMap) {
     DownloadableItem__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_DownloadableItem, jsize_DownloadableItem);
     DownloadableItem__init_b_1(this_v, p_hashMap);
     if ((jexc != 0ll)) {
@@ -395,6 +412,7 @@ def DownloadableItem__m_getRetries_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_68_111_119_110_108_111_97_100_97_98_108_101_73_116_101_109"] = [68, 111, 119, 110, 108, 111, 97, 100, 97, 98, 108, 101, 73, 116, 101, 109];
 jlsc["jls_74_97_118_97"] = [74, 97, 118, 97];
 jlsc["jls_65_110_100_114_111_105_100"] = [65, 110, 100, 114, 111, 105, 100];
 

@@ -19,9 +19,20 @@
 global KeyValuePersistance__sinit = 0ll;
 def KeyValuePersistance__clinit() {
     if ((KeyValuePersistance__sinit != 0ll)) {
+        if ((KeyValuePersistance__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_75_101_121_86_97_108_117_101_80_101_114_115_105_115_116_97_110_99_101")));
+        }
         return 0ll;
     }
     KeyValuePersistance__sinit = 1ll;
+    KeyValuePersistance__clinitBody();
+    if ((jexc != 0ll)) {
+        KeyValuePersistance__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def KeyValuePersistance__clinitBody() {
     BasicPersitance__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -46,6 +57,9 @@ def KeyValuePersistance__init_1(this_v, p_recordId) {
 }
 def KeyValuePersistance__new_1(p_recordId) {
     KeyValuePersistance__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_KeyValuePersistance, jsize_KeyValuePersistance);
     KeyValuePersistance__init_1(this_v, p_recordId);
     if ((jexc != 0ll)) {
@@ -331,4 +345,6 @@ def KeyValuePersistance__m_get_1__pI(this_v, p_index) {
         return l_hashtable;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_75_101_121_86_97_108_117_101_80_101_114_115_105_115_116_97_110_99_101"] = [75, 101, 121, 86, 97, 108, 117, 101, 80, 101, 114, 115, 105, 115, 116, 97, 110, 99, 101];
 

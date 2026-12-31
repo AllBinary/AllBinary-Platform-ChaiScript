@@ -35,9 +35,20 @@ def GPoint__sset_POINT_LABEL(v) {
 }
 def GPoint__clinit() {
     if ((GPoint__sinit != 0ll)) {
+        if ((GPoint__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_71_80_111_105_110_116")));
+        }
         return 0ll;
     }
     GPoint__sinit = 1ll;
+    GPoint__clinitBody();
+    if ((jexc != 0ll)) {
+        GPoint__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def GPoint__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -53,6 +64,9 @@ def GPoint__initFields(this_v) {
 }
 def GPoint__s_getInstance_1__pO(p_point) {
     GPoint__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_point = p_point;
         return GPoint__new_3(jm_getX_0(l_point), jm_getY_0(l_point), jm_getZ_0(l_point));
     0ll;
@@ -73,6 +87,9 @@ def GPoint__init_3(this_v, p_x, p_y, p_z) {
 }
 def GPoint__new_3(p_x, p_y, p_z) {
     GPoint__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_GPoint, jsize_GPoint);
     GPoint__init_3(this_v, p_x, p_y, p_z);
     if ((jexc != 0ll)) {
@@ -110,6 +127,9 @@ def GPoint__m_toString_0(this_v) {
 }
 def GPoint__s_toStringStatic_3__pIII(p_x, p_y, p_z) {
     GPoint__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_x = p_x;
     var l_y = p_y;
     var l_z = p_z;
@@ -161,5 +181,6 @@ def GPoint__s_toStringStatic_3__pIII(p_x, p_y, p_z) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_71_80_111_105_110_116"] = [71, 80, 111, 105, 110, 116];
 jlsc["jls_80_111_105_110_116_58_32"] = [80, 111, 105, 110, 116, 58, 32];
 

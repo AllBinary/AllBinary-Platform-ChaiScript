@@ -19,9 +19,20 @@
 global Payment__sinit = 0ll;
 def Payment__clinit() {
     if ((Payment__sinit != 0ll)) {
+        if ((Payment__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_97_121_109_101_110_116")));
+        }
         return 0ll;
     }
     Payment__sinit = 1ll;
+    Payment__clinitBody();
+    if ((jexc != 0ll)) {
+        Payment__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def Payment__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -121,6 +132,9 @@ def Payment__init_1(this_v, p_payment) {
 }
 def Payment__new_1(p_payment) {
     Payment__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Payment, jsize_Payment);
     Payment__init_1(this_v, p_payment);
     if ((jexc != 0ll)) {
@@ -195,6 +209,9 @@ def Payment__init_b_1(this_v, p_request) {
 }
 def Payment__new_b_1(p_request) {
     Payment__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Payment, jsize_Payment);
     Payment__init_b_1(this_v, p_request);
     if ((jexc != 0ll)) {
@@ -212,6 +229,9 @@ def Payment__init_0(this_v) {
 }
 def Payment__new_0() {
     Payment__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Payment, jsize_Payment);
     Payment__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -505,5 +525,6 @@ def Payment__m_validationInfo_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_80_97_121_109_101_110_116"] = [80, 97, 121, 109, 101, 110, 116];
 jlsc["jls_73_110_118_97_108_105_100_32_35"] = [73, 110, 118, 97, 108, 105, 100, 32, 35];
 

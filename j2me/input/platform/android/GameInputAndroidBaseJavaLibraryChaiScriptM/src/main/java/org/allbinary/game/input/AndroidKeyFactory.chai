@@ -5,9 +5,20 @@
 global AndroidKeyFactory__sinit = 0ll;
 def AndroidKeyFactory__clinit() {
     if ((AndroidKeyFactory__sinit != 0ll)) {
+        if ((AndroidKeyFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_110_100_114_111_105_100_75_101_121_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     AndroidKeyFactory__sinit = 1ll;
+    AndroidKeyFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        AndroidKeyFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def AndroidKeyFactory__clinitBody() {
     ActivityFractureUtil__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -494,6 +505,9 @@ def AndroidKeyFactory__init_0(this_v) {
 }
 def AndroidKeyFactory__new_0() {
     AndroidKeyFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_AndroidKeyFactory, jsize_AndroidKeyFactory);
     AndroidKeyFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -580,6 +594,7 @@ def AndroidKeyFactory__m_isEnter_1__pO(this_v, p_input) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_65_110_100_114_111_105_100_75_101_121_70_97_99_116_111_114_121"] = [65, 110, 100, 114, 111, 105, 100, 75, 101, 121, 70, 97, 99, 116, 111, 114, 121];
 jlsc["jls_85_78_75_78_79_87_78"] = [85, 78, 75, 78, 79, 87, 78];
 jlsc["jls_83_79_70_84_95_76_69_70_84"] = [83, 79, 70, 84, 95, 76, 69, 70, 84];
 jlsc["jls_83_79_70_84_95_82_73_71_72_84"] = [83, 79, 70, 84, 95, 82, 73, 71, 72, 84];

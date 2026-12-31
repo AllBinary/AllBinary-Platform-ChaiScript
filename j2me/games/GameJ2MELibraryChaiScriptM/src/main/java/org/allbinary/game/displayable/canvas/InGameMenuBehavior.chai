@@ -34,9 +34,20 @@ def InGameMenuBehavior__sset_instanceC(v) {
 }
 def InGameMenuBehavior__clinit() {
     if ((InGameMenuBehavior__sinit != 0ll)) {
+        if ((InGameMenuBehavior__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_73_110_71_97_109_101_77_101_110_117_66_101_104_97_118_105_111_114")));
+        }
         return 0ll;
     }
     InGameMenuBehavior__sinit = 1ll;
+    InGameMenuBehavior__clinitBody();
+    if ((jexc != 0ll)) {
+        InGameMenuBehavior__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def InGameMenuBehavior__clinitBody() {
     BaseMenuBehavior__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def InGameMenuBehavior__init_0(this_v) {
 }
 def InGameMenuBehavior__new_0() {
     InGameMenuBehavior__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_InGameMenuBehavior, jsize_InGameMenuBehavior);
     InGameMenuBehavior__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -68,6 +82,9 @@ def InGameMenuBehavior__new_0() {
 }
 def InGameMenuBehavior__s_getInstance_0() {
     InGameMenuBehavior__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return InGameMenuBehavior__sget_instanceC();
     0ll;
 }
@@ -120,4 +137,6 @@ def InGameMenuBehavior__m_closeMenu_1__pO(this_v, p_allBinaryGameCanvas) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_73_110_71_97_109_101_77_101_110_117_66_101_104_97_118_105_111_114"] = [73, 110, 71, 97, 109, 101, 77, 101, 110, 117, 66, 101, 104, 97, 118, 105, 111, 114];
 

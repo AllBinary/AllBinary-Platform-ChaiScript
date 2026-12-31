@@ -34,9 +34,20 @@ def ValidatorBase__sset_instance(v) {
 }
 def ValidatorBase__clinit() {
     if ((ValidatorBase__sinit != 0ll)) {
+        if ((ValidatorBase__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_86_97_108_105_100_97_116_111_114_66_97_115_101")));
+        }
         return 0ll;
     }
     ValidatorBase__sinit = 1ll;
+    ValidatorBase__clinitBody();
+    if ((jexc != 0ll)) {
+        ValidatorBase__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ValidatorBase__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -52,6 +63,9 @@ def ValidatorBase__initFields(this_v) {
 }
 def ValidatorBase__s_getInstance_0() {
     ValidatorBase__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return ValidatorBase__sget_instance();
     0ll;
 }
@@ -65,6 +79,9 @@ def ValidatorBase__init_0(this_v) {
 }
 def ValidatorBase__new_0() {
     ValidatorBase__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ValidatorBase, jsize_ValidatorBase);
     ValidatorBase__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -88,4 +105,6 @@ def ValidatorBase__m_toList_0(this_v) {
         return jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0());
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_86_97_108_105_100_97_116_111_114_66_97_115_101"] = [86, 97, 108, 105, 100, 97, 116, 111, 114, 66, 97, 115, 101];
 

@@ -115,9 +115,20 @@ def Email__sset_SMTP_LOCAL_HOST(v) {
 }
 def Email__clinit() {
     if ((Email__sinit != 0ll)) {
+        if ((Email__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_69_109_97_105_108")));
+        }
         return 0ll;
     }
     Email__sinit = 1ll;
+    Email__clinitBody();
+    if ((jexc != 0ll)) {
+        Email__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def Email__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -181,6 +192,9 @@ def Email__init_7(this_v, p_from, p_to, p_subject, p_server, p_textBody, p_htmlA
 }
 def Email__new_7(p_from, p_to, p_subject, p_server, p_textBody, p_htmlAttachment, p_contentBase) {
     Email__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Email, jsize_Email);
     Email__init_7(this_v, p_from, p_to, p_subject, p_server, p_textBody, p_htmlAttachment, p_contentBase);
     if ((jexc != 0ll)) {
@@ -211,6 +225,9 @@ def Email__init_8(this_v, p_from, p_to, p_subject, p_server, p_textBody, p_htmlA
 }
 def Email__new_8(p_from, p_to, p_subject, p_server, p_textBody, p_htmlAttachment, p_contentBase, p_isDebug) {
     Email__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Email, jsize_Email);
     Email__init_8(this_v, p_from, p_to, p_subject, p_server, p_textBody, p_htmlAttachment, p_contentBase, p_isDebug);
     if ((jexc != 0ll)) {
@@ -644,6 +661,7 @@ def Email__m_toXmlDoc_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_69_109_97_105_108"] = [69, 109, 97, 105, 108];
 jlsc["jls_109_97_105_108_46_100_101_98_117_103"] = [109, 97, 105, 108, 46, 100, 101, 98, 117, 103];
 jlsc["jls_109_97_105_108_46_115_109_116_112_46_104_111_115_116"] = [109, 97, 105, 108, 46, 115, 109, 116, 112, 46, 104, 111, 115, 116];
 jlsc["jls_109_97_105_108_46_115_109_116_112_46_112_111_114_116"] = [109, 97, 105, 108, 46, 115, 109, 116, 112, 46, 112, 111, 114, 116];

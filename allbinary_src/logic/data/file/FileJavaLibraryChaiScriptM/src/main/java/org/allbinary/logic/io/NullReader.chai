@@ -34,9 +34,20 @@ def NullReader__sset_NULL_READER(v) {
 }
 def NullReader__clinit() {
     if ((NullReader__sinit != 0ll)) {
+        if ((NullReader__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_78_117_108_108_82_101_97_100_101_114")));
+        }
         return 0ll;
     }
     NullReader__sinit = 1ll;
+    NullReader__clinitBody();
+    if ((jexc != 0ll)) {
+        NullReader__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def NullReader__clinitBody() {
     Reader__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def NullReader__init_0(this_v) {
 }
 def NullReader__new_0() {
     NullReader__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_NullReader, jsize_NullReader);
     NullReader__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -89,4 +103,6 @@ def NullReader__m_skip_1__pL(this_v, p_n) {
 def NullReader__m_close_0(this_v) {
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_78_117_108_108_82_101_97_100_101_114"] = [78, 117, 108, 108, 82, 101, 97, 100, 101, 114];
 

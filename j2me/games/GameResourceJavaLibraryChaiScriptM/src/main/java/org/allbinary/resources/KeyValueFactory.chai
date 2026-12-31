@@ -35,9 +35,20 @@ def KeyValueFactory__sset_instance(v) {
 }
 def KeyValueFactory__clinit() {
     if ((KeyValueFactory__sinit != 0ll)) {
+        if ((KeyValueFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_75_101_121_86_97_108_117_101_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     KeyValueFactory__sinit = 1ll;
+    KeyValueFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        KeyValueFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def KeyValueFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -64,6 +75,9 @@ def KeyValueFactory__init_0(this_v) {
 }
 def KeyValueFactory__new_0() {
     KeyValueFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_KeyValueFactory, jsize_KeyValueFactory);
     KeyValueFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -73,6 +87,9 @@ def KeyValueFactory__new_0() {
 }
 def KeyValueFactory__s_getInstance_0() {
     KeyValueFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return KeyValueFactory__sget_instance();
     0ll;
 }
@@ -86,4 +103,6 @@ def KeyValueFactory__m_get_1__pS(this_v, p_key) {
         return jm_get_1__hO(KeyValueFactory__uget_MAP(this_v), l_key);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_75_101_121_86_97_108_117_101_70_97_99_116_111_114_121"] = [75, 101, 121, 86, 97, 108, 117, 101, 70, 97, 99, 116, 111, 114, 121];
 

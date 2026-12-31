@@ -19,9 +19,20 @@
 global PathFinder__sinit = 0ll;
 def PathFinder__clinit() {
     if ((PathFinder__sinit != 0ll)) {
+        if ((PathFinder__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_97_116_104_70_105_110_100_101_114")));
+        }
         return 0ll;
     }
     PathFinder__sinit = 1ll;
+    PathFinder__clinitBody();
+    if ((jexc != 0ll)) {
+        PathFinder__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def PathFinder__clinitBody() {
     GeographicPathFinderBase__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -68,6 +79,9 @@ def PathFinder__init_0(this_v) {
 }
 def PathFinder__new_0() {
     PathFinder__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_PathFinder, jsize_PathFinder);
     PathFinder__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -725,5 +739,6 @@ def PathFinder__m_extractPath_2__pOO(this_v, p_start, p_current) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_80_97_116_104_70_105_110_100_101_114"] = [80, 97, 116, 104, 70, 105, 110, 100, 101, 114];
 jlsc["jls_115_101_97_114_99_104"] = [115, 101, 97, 114, 99, 104];
 

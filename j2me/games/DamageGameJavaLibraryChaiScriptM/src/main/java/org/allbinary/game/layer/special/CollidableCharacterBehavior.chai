@@ -18,9 +18,20 @@
 global CollidableCharacterBehavior__sinit = 0ll;
 def CollidableCharacterBehavior__clinit() {
     if ((CollidableCharacterBehavior__sinit != 0ll)) {
+        if ((CollidableCharacterBehavior__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_111_108_108_105_100_97_98_108_101_67_104_97_114_97_99_116_101_114_66_101_104_97_118_105_111_114")));
+        }
         return 0ll;
     }
     CollidableCharacterBehavior__sinit = 1ll;
+    CollidableCharacterBehavior__clinitBody();
+    if ((jexc != 0ll)) {
+        CollidableCharacterBehavior__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def CollidableCharacterBehavior__clinitBody() {
     CollidableDestroyableDamageableBehavior__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -41,6 +52,9 @@ def CollidableCharacterBehavior__init_1(this_v, p_collidable) {
 }
 def CollidableCharacterBehavior__new_1(p_collidable) {
     CollidableCharacterBehavior__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_CollidableCharacterBehavior, jsize_CollidableCharacterBehavior);
     CollidableCharacterBehavior__init_1(this_v, p_collidable);
     if ((jexc != 0ll)) {
@@ -84,4 +98,6 @@ def CollidableCharacterBehavior__m_collideInterface_2__pOO(this_v, p_ownerLayer,
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_67_111_108_108_105_100_97_98_108_101_67_104_97_114_97_99_116_101_114_66_101_104_97_118_105_111_114"] = [67, 111, 108, 108, 105, 100, 97, 98, 108, 101, 67, 104, 97, 114, 97, 99, 116, 101, 114, 66, 101, 104, 97, 118, 105, 111, 114];
 

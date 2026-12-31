@@ -35,9 +35,20 @@ def ThreadFactoryUtil__sset_instance(v) {
 }
 def ThreadFactoryUtil__clinit() {
     if ((ThreadFactoryUtil__sinit != 0ll)) {
+        if ((ThreadFactoryUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_84_104_114_101_97_100_70_97_99_116_111_114_121_85_116_105_108")));
+        }
         return 0ll;
     }
     ThreadFactoryUtil__sinit = 1ll;
+    ThreadFactoryUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        ThreadFactoryUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ThreadFactoryUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -64,6 +75,9 @@ def ThreadFactoryUtil__init_0(this_v) {
 }
 def ThreadFactoryUtil__new_0() {
     ThreadFactoryUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ThreadFactoryUtil, jsize_ThreadFactoryUtil);
     ThreadFactoryUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -73,6 +87,9 @@ def ThreadFactoryUtil__new_0() {
 }
 def ThreadFactoryUtil__s_getInstance_0() {
     ThreadFactoryUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return ThreadFactoryUtil__sget_instance();
     0ll;
 }
@@ -150,6 +167,7 @@ def ThreadFactoryUtil__m_start_1__pO(this_v, p_thread) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_84_104_114_101_97_100_70_97_99_116_111_114_121_85_116_105_108"] = [84, 104, 114, 101, 97, 100, 70, 97, 99, 116, 111, 114, 121, 85, 116, 105, 108];
 jlsc["jls_85_115_105_110_103_32_80_115_101_117_100_111_32_84_104_114_101_97_100_32_102_111_114_32_68_101_109_111_67_97_110_118_97_115_47_65_108_108_66_105_110_97_114_121_71_97_109_101_67_97_110_118_97_115_32_117_110_100_101_114_32_80_108_97_121_78_47_72_84_77_76_53_58_32"] = [85, 115, 105, 110, 103, 32, 80, 115, 101, 117, 100, 111, 32, 84, 104, 114, 101, 97, 100, 32, 102, 111, 114, 32, 68, 101, 109, 111, 67, 97, 110, 118, 97, 115, 47, 65, 108, 108, 66, 105, 110, 97, 114, 121, 71, 97, 109, 101, 67, 97, 110, 118, 97, 115, 32, 117, 110, 100, 101, 114, 32, 80, 108, 97, 121, 78, 47, 72, 84, 77, 76, 53, 58, 32];
 jlsc["jls_85_115_105_110_103_32_80_115_101_117_100_111_32_84_104_114_101_97_100_32_102_111_114_32_82_117_110_110_97_98_108_101_32_117_110_100_101_114_32_80_108_97_121_78_47_72_84_77_76_53_58_32"] = [85, 115, 105, 110, 103, 32, 80, 115, 101, 117, 100, 111, 32, 84, 104, 114, 101, 97, 100, 32, 102, 111, 114, 32, 82, 117, 110, 110, 97, 98, 108, 101, 32, 117, 110, 100, 101, 114, 32, 80, 108, 97, 121, 78, 47, 72, 84, 77, 76, 53, 58, 32];
 

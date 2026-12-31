@@ -3890,9 +3890,20 @@ def GL10__sset_GL_ZERO(v) {
 }
 def GL10__clinit() {
     if ((GL10__sinit != 0ll)) {
+        if ((GL10__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_71_76_49_48")));
+        }
         return 0ll;
     }
     GL10__sinit = 1ll;
+    GL10__clinitBody();
+    if ((jexc != 0ll)) {
+        GL10__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def GL10__clinitBody() {
     GL10__sv_GL_ADD = 260ll;
     GL10__sv_GL_ALIASED_LINE_WIDTH_RANGE = 33902ll;
     GL10__sv_GL_ALIASED_POINT_SIZE_RANGE = 33901ll;
@@ -4132,4 +4143,6 @@ def GL10__clinit() {
     GL10__sv_GL_ZERO = 0ll;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_71_76_49_48"] = [71, 76, 49, 48];
 

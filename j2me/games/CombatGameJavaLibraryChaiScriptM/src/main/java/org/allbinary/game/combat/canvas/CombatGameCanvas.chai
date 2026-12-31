@@ -34,9 +34,20 @@ def CombatGameCanvas__sset_basicLayerProcessor(v) {
 }
 def CombatGameCanvas__clinit() {
     if ((CombatGameCanvas__sinit != 0ll)) {
+        if ((CombatGameCanvas__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_111_109_98_97_116_71_97_109_101_67_97_110_118_97_115")));
+        }
         return 0ll;
     }
     CombatGameCanvas__sinit = 1ll;
+    CombatGameCanvas__clinitBody();
+    if ((jexc != 0ll)) {
+        CombatGameCanvas__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def CombatGameCanvas__clinitBody() {
     AllBinaryGameCanvas__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -65,6 +76,9 @@ def CombatGameCanvas__init_5(this_v, p_cmdListener, p_gameLayerManager, p_highSc
 }
 def CombatGameCanvas__new_5(p_cmdListener, p_gameLayerManager, p_highScoresFactoryInterface, p_gameInitializationInterfaceFactoryInterface, p_buffered) {
     CombatGameCanvas__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_CombatGameCanvas, jsize_CombatGameCanvas);
     CombatGameCanvas__init_5(this_v, p_cmdListener, p_gameLayerManager, p_highScoresFactoryInterface, p_gameInitializationInterfaceFactoryInterface, p_buffered);
     if ((jexc != 0ll)) {
@@ -212,6 +226,7 @@ def CombatGameCanvas__m_cleanupManager_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_67_111_109_98_97_116_71_97_109_101_67_97_110_118_97_115"] = [67, 111, 109, 98, 97, 116, 71, 97, 109, 101, 67, 97, 110, 118, 97, 115];
 jlsc["jls_68_101_115_116_114_111_121_32_69_118_101_110_116_115"] = [68, 101, 115, 116, 114, 111, 121, 32, 69, 118, 101, 110, 116, 115];
 jlsc["jls_66_97_115_105_99_32_80_114_111_99_101_115_115_111_114_115"] = [66, 97, 115, 105, 99, 32, 80, 114, 111, 99, 101, 115, 115, 111, 114, 115];
 

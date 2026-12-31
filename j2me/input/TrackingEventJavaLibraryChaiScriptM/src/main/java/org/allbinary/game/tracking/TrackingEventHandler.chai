@@ -34,9 +34,20 @@ def TrackingEventHandler__sset_instance(v) {
 }
 def TrackingEventHandler__clinit() {
     if ((TrackingEventHandler__sinit != 0ll)) {
+        if ((TrackingEventHandler__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_84_114_97_99_107_105_110_103_69_118_101_110_116_72_97_110_100_108_101_114")));
+        }
         return 0ll;
     }
     TrackingEventHandler__sinit = 1ll;
+    TrackingEventHandler__clinitBody();
+    if ((jexc != 0ll)) {
+        TrackingEventHandler__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def TrackingEventHandler__clinitBody() {
     BasicEventHandler__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -52,6 +63,9 @@ def TrackingEventHandler__initFields(this_v) {
 }
 def TrackingEventHandler__s_getInstance_0() {
     TrackingEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return TrackingEventHandler__sget_instance();
     0ll;
 }
@@ -65,6 +79,9 @@ def TrackingEventHandler__init_0(this_v) {
 }
 def TrackingEventHandler__new_0() {
     TrackingEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_TrackingEventHandler, jsize_TrackingEventHandler);
     TrackingEventHandler__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -82,4 +99,6 @@ def TrackingEventHandler__m_process_2__pOO(this_v, p_eventObject, p_eventListene
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_84_114_97_99_107_105_110_103_69_118_101_110_116_72_97_110_100_108_101_114"] = [84, 114, 97, 99, 107, 105, 110, 103, 69, 118, 101, 110, 116, 72, 97, 110, 100, 108, 101, 114];
 

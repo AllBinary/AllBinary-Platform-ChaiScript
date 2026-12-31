@@ -19,9 +19,20 @@
 global ShippingAddressesEntity__sinit = 0ll;
 def ShippingAddressesEntity__clinit() {
     if ((ShippingAddressesEntity__sinit != 0ll)) {
+        if ((ShippingAddressesEntity__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_104_105_112_112_105_110_103_65_100_100_114_101_115_115_101_115_69_110_116_105_116_121")));
+        }
         return 0ll;
     }
     ShippingAddressesEntity__sinit = 1ll;
+    ShippingAddressesEntity__clinitBody();
+    if ((jexc != 0ll)) {
+        ShippingAddressesEntity__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ShippingAddressesEntity__clinitBody() {
     StreetAddressesEntity__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -50,6 +61,9 @@ def ShippingAddressesEntity__init_1(this_v, p_userName) {
 }
 def ShippingAddressesEntity__new_1(p_userName) {
     ShippingAddressesEntity__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ShippingAddressesEntity, jsize_ShippingAddressesEntity);
     ShippingAddressesEntity__init_1(this_v, p_userName);
     if ((jexc != 0ll)) {
@@ -58,5 +72,6 @@ def ShippingAddressesEntity__new_1(p_userName) {
     this_v;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_83_104_105_112_112_105_110_103_65_100_100_114_101_115_115_101_115_69_110_116_105_116_121"] = [83, 104, 105, 112, 112, 105, 110, 103, 65, 100, 100, 114, 101, 115, 115, 101, 115, 69, 110, 116, 105, 116, 121];
 jlsc["jls_115_104_105_112_112_105_110_103"] = [115, 104, 105, 112, 112, 105, 110, 103];
 

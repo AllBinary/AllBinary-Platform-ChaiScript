@@ -19,9 +19,20 @@
 global MineLayerFactory__sinit = 0ll;
 def MineLayerFactory__clinit() {
     if ((MineLayerFactory__sinit != 0ll)) {
+        if ((MineLayerFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_77_105_110_101_76_97_121_101_114_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     MineLayerFactory__sinit = 1ll;
+    MineLayerFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        MineLayerFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def MineLayerFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -43,6 +54,9 @@ def MineLayerFactory__init_1(this_v, p_viewPositionFactoryInterface) {
 }
 def MineLayerFactory__new_1(p_viewPositionFactoryInterface) {
     MineLayerFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_MineLayerFactory, jsize_MineLayerFactory);
     MineLayerFactory__init_1(this_v, p_viewPositionFactoryInterface);
     if ((jexc != 0ll)) {
@@ -54,4 +68,6 @@ def MineLayerFactory__m_getInstance_0(this_v) {
         return MineLayer__new_1(jm_getInstance_0(MineLayerFactory__uget_viewPositionFactoryInterface(this_v)));
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_77_105_110_101_76_97_121_101_114_70_97_99_116_111_114_121"] = [77, 105, 110, 101, 76, 97, 121, 101, 114, 70, 97, 99, 116, 111, 114, 121];
 

@@ -50,9 +50,20 @@ def CustomLoaderHelperFactory__sset_FACTORYNAME(v) {
 }
 def CustomLoaderHelperFactory__clinit() {
     if ((CustomLoaderHelperFactory__sinit != 0ll)) {
+        if ((CustomLoaderHelperFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_117_115_116_111_109_76_111_97_100_101_114_72_101_108_112_101_114_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     CustomLoaderHelperFactory__sinit = 1ll;
+    CustomLoaderHelperFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        CustomLoaderHelperFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def CustomLoaderHelperFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -80,6 +91,9 @@ def CustomLoaderHelperFactory__init_0(this_v) {
 }
 def CustomLoaderHelperFactory__new_0() {
     CustomLoaderHelperFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_CustomLoaderHelperFactory, jsize_CustomLoaderHelperFactory);
     CustomLoaderHelperFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -103,6 +117,6 @@ def CustomLoaderHelperFactory__m_getInstance_1__pO(this_v, p_abeClientInformatio
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
-jlsc["jls_97_100_109_105_110_46_116_97_103_104_101_108_112_101_114_115_46_67_117_115_116_111_109_76_111_97_100_101_114_72_101_108_112_101_114"] = [97, 100, 109, 105, 110, 46, 116, 97, 103, 104, 101, 108, 112, 101, 114, 115, 46, 67, 117, 115, 116, 111, 109, 76, 111, 97, 100, 101, 114, 72, 101, 108, 112, 101, 114];
 jlsc["jls_67_117_115_116_111_109_76_111_97_100_101_114_72_101_108_112_101_114_70_97_99_116_111_114_121"] = [67, 117, 115, 116, 111, 109, 76, 111, 97, 100, 101, 114, 72, 101, 108, 112, 101, 114, 70, 97, 99, 116, 111, 114, 121];
+jlsc["jls_97_100_109_105_110_46_116_97_103_104_101_108_112_101_114_115_46_67_117_115_116_111_109_76_111_97_100_101_114_72_101_108_112_101_114"] = [97, 100, 109, 105, 110, 46, 116, 97, 103, 104, 101, 108, 112, 101, 114, 115, 46, 67, 117, 115, 116, 111, 109, 76, 111, 97, 100, 101, 114, 72, 101, 108, 112, 101, 114];
 

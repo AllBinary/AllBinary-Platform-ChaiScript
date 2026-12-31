@@ -21,9 +21,20 @@ def OpenGLLogUtil__sset_instance(v) {
 }
 def OpenGLLogUtil__clinit() {
     if ((OpenGLLogUtil__sinit != 0ll)) {
+        if ((OpenGLLogUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_79_112_101_110_71_76_76_111_103_85_116_105_108")));
+        }
         return 0ll;
     }
     OpenGLLogUtil__sinit = 1ll;
+    OpenGLLogUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        OpenGLLogUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def OpenGLLogUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -58,6 +69,9 @@ def OpenGLLogUtil__init_0(this_v) {
 }
 def OpenGLLogUtil__new_0() {
     OpenGLLogUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_OpenGLLogUtil, jsize_OpenGLLogUtil);
     OpenGLLogUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -67,6 +81,9 @@ def OpenGLLogUtil__new_0() {
 }
 def OpenGLLogUtil__s_getInstance_0() {
     OpenGLLogUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return OpenGLLogUtil__sget_instance();
     0ll;
 }
@@ -179,6 +196,7 @@ def OpenGLLogUtil__m_logError_2__pOO(this_v, p_gl, p_image) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_79_112_101_110_71_76_76_111_103_85_116_105_108"] = [79, 112, 101, 110, 71, 76, 76, 111, 103, 85, 116, 105, 108];
 jlsc["jls_32_77_97_120_32_84_101_120_116_117_114_101_32_83_105_122_101_58_32"] = [32, 77, 97, 120, 32, 84, 101, 120, 116, 117, 114, 101, 32, 83, 105, 122, 101, 58, 32];
 jlsc["jls_108_111_103_69_114_114_111_114"] = [108, 111, 103, 69, 114, 114, 111, 114];
 jlsc["jls_32_73_109_97_103_101_58_32"] = [32, 73, 109, 97, 103, 101, 58, 32];

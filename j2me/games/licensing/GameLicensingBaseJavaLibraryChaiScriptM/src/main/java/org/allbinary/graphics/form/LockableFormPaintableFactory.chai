@@ -19,9 +19,20 @@
 global LockableFormPaintableFactory__sinit = 0ll;
 def LockableFormPaintableFactory__clinit() {
     if ((LockableFormPaintableFactory__sinit != 0ll)) {
+        if ((LockableFormPaintableFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_76_111_99_107_97_98_108_101_70_111_114_109_80_97_105_110_116_97_98_108_101_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     LockableFormPaintableFactory__sinit = 1ll;
+    LockableFormPaintableFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        LockableFormPaintableFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def LockableFormPaintableFactory__clinitBody() {
     ItemPaintableFactory__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -43,6 +54,9 @@ def LockableFormPaintableFactory__init_1(this_v, p_lockedIndex) {
 }
 def LockableFormPaintableFactory__new_1(p_lockedIndex) {
     LockableFormPaintableFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_LockableFormPaintableFactory, jsize_LockableFormPaintableFactory);
     LockableFormPaintableFactory__init_1(this_v, p_lockedIndex);
     if ((jexc != 0ll)) {
@@ -55,4 +69,6 @@ def LockableFormPaintableFactory__m_getInstanceItemPaintable_1__pO(this_v, p_pai
         return LockablePaintable__new_1(LockableFormPaintableFactory__uget_lockedIndex(this_v));
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_76_111_99_107_97_98_108_101_70_111_114_109_80_97_105_110_116_97_98_108_101_70_97_99_116_111_114_121"] = [76, 111, 99, 107, 97, 98, 108, 101, 70, 111, 114, 109, 80, 97, 105, 110, 116, 97, 98, 108, 101, 70, 97, 99, 116, 111, 114, 121];
 

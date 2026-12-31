@@ -19,9 +19,20 @@
 global FormPaintable__sinit = 0ll;
 def FormPaintable__clinit() {
     if ((FormPaintable__sinit != 0ll)) {
+        if ((FormPaintable__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_70_111_114_109_80_97_105_110_116_97_98_108_101")));
+        }
         return 0ll;
     }
     FormPaintable__sinit = 1ll;
+    FormPaintable__clinitBody();
+    if ((jexc != 0ll)) {
+        FormPaintable__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def FormPaintable__clinitBody() {
     Paintable__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -43,6 +54,9 @@ def FormPaintable__init_1(this_v, p_form) {
 }
 def FormPaintable__new_1(p_form) {
     FormPaintable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_FormPaintable, jsize_FormPaintable);
     FormPaintable__init_1(this_v, p_form);
     if ((jexc != 0ll)) {
@@ -62,4 +76,6 @@ def FormPaintable__m_getForm_0(this_v) {
         return FormPaintable__uget_form(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_70_111_114_109_80_97_105_110_116_97_98_108_101"] = [70, 111, 114, 109, 80, 97, 105, 110, 116, 97, 98, 108, 101];
 

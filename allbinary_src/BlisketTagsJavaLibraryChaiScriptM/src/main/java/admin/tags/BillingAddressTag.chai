@@ -19,9 +19,20 @@
 global BillingAddressTag__sinit = 0ll;
 def BillingAddressTag__clinit() {
     if ((BillingAddressTag__sinit != 0ll)) {
+        if ((BillingAddressTag__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_66_105_108_108_105_110_103_65_100_100_114_101_115_115_84_97_103")));
+        }
         return 0ll;
     }
     BillingAddressTag__sinit = 1ll;
+    BillingAddressTag__clinitBody();
+    if ((jexc != 0ll)) {
+        BillingAddressTag__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def BillingAddressTag__clinitBody() {
     TableTag__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -53,6 +64,9 @@ def BillingAddressTag__init_0(this_v) {
 }
 def BillingAddressTag__new_0() {
     BillingAddressTag__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_BillingAddressTag, jsize_BillingAddressTag);
     BillingAddressTag__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -217,6 +231,7 @@ def BillingAddressTag__m_doStartTag_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_66_105_108_108_105_110_103_65_100_100_114_101_115_115_84_97_103"] = [66, 105, 108, 108, 105, 110, 103, 65, 100, 100, 114, 101, 115, 115, 84, 97, 103];
 jlsc["jls_115_101_116"] = [115, 101, 116];
 jlsc["jls_70_97_105_108_101_100_32_116_111_32_115_101_116_32_98_105_108_108_105_110_103_32_65_100_100_114_101_115_115"] = [70, 97, 105, 108, 101, 100, 32, 116, 111, 32, 115, 101, 116, 32, 98, 105, 108, 108, 105, 110, 103, 32, 65, 100, 100, 114, 101, 115, 115];
 jlsc["jls_115_101_116_40_41"] = [115, 101, 116, 40, 41];

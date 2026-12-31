@@ -19,9 +19,20 @@
 global ColorFillBasePaintable__sinit = 0ll;
 def ColorFillBasePaintable__clinit() {
     if ((ColorFillBasePaintable__sinit != 0ll)) {
+        if ((ColorFillBasePaintable__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_111_108_111_114_70_105_108_108_66_97_115_101_80_97_105_110_116_97_98_108_101")));
+        }
         return 0ll;
     }
     ColorFillBasePaintable__sinit = 1ll;
+    ColorFillBasePaintable__clinitBody();
+    if ((jexc != 0ll)) {
+        ColorFillBasePaintable__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ColorFillBasePaintable__clinitBody() {
     Paintable__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -50,6 +61,9 @@ def ColorFillBasePaintable__init_1(this_v, p_basicColor) {
 }
 def ColorFillBasePaintable__new_1(p_basicColor) {
     ColorFillBasePaintable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ColorFillBasePaintable, jsize_ColorFillBasePaintable);
     ColorFillBasePaintable__init_1(this_v, p_basicColor);
     if ((jexc != 0ll)) {
@@ -83,4 +97,6 @@ def ColorFillBasePaintable__m_paint_1__pO(this_v, p_graphics) {
     var l_graphics = p_graphics;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_67_111_108_111_114_70_105_108_108_66_97_115_101_80_97_105_110_116_97_98_108_101"] = [67, 111, 108, 111, 114, 70, 105, 108, 108, 66, 97, 115, 101, 80, 97, 105, 110, 116, 97, 98, 108, 101];
 

@@ -19,9 +19,20 @@
 global ScoreableAddOnlyForHud__sinit = 0ll;
 def ScoreableAddOnlyForHud__clinit() {
     if ((ScoreableAddOnlyForHud__sinit != 0ll)) {
+        if ((ScoreableAddOnlyForHud__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_99_111_114_101_97_98_108_101_65_100_100_79_110_108_121_70_111_114_72_117_100")));
+        }
         return 0ll;
     }
     ScoreableAddOnlyForHud__sinit = 1ll;
+    ScoreableAddOnlyForHud__clinitBody();
+    if ((jexc != 0ll)) {
+        ScoreableAddOnlyForHud__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ScoreableAddOnlyForHud__clinitBody() {
     Scoreable__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -47,6 +58,9 @@ def ScoreableAddOnlyForHud__init_1(this_v, p_scoreVectorGraphic) {
 }
 def ScoreableAddOnlyForHud__new_1(p_scoreVectorGraphic) {
     ScoreableAddOnlyForHud__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ScoreableAddOnlyForHud, jsize_ScoreableAddOnlyForHud);
     ScoreableAddOnlyForHud__init_1(this_v, p_scoreVectorGraphic);
     if ((jexc != 0ll)) {
@@ -74,4 +88,6 @@ def ScoreableAddOnlyForHud__m_getScoreHudWidget_0(this_v) {
         return ScoreableAddOnlyForHud__uget_scoreHudWidget(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_83_99_111_114_101_97_98_108_101_65_100_100_79_110_108_121_70_111_114_72_117_100"] = [83, 99, 111, 114, 101, 97, 98, 108, 101, 65, 100, 100, 79, 110, 108, 121, 70, 111, 114, 72, 117, 100];
 

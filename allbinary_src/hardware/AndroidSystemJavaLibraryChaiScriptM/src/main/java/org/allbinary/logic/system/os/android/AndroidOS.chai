@@ -19,9 +19,20 @@
 global AndroidOS__sinit = 0ll;
 def AndroidOS__clinit() {
     if ((AndroidOS__sinit != 0ll)) {
+        if ((AndroidOS__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_110_100_114_111_105_100_79_83")));
+        }
         return 0ll;
     }
     AndroidOS__sinit = 1ll;
+    AndroidOS__clinitBody();
+    if ((jexc != 0ll)) {
+        AndroidOS__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def AndroidOS__clinitBody() {
     GenericOperatingSystem__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -316,6 +327,9 @@ def AndroidOS__init_0(this_v) {
 }
 def AndroidOS__new_0() {
     AndroidOS__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_AndroidOS, jsize_AndroidOS);
     AndroidOS__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -369,6 +383,7 @@ def AndroidOS__m_toString_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_65_110_100_114_111_105_100_79_83"] = [65, 110, 100, 114, 111, 105, 100, 79, 83];
 jlsc["jls_68_101_118_105_99_101_73_100"] = [68, 101, 118, 105, 99, 101, 73, 100];
 jlsc["jls_68_101_118_105_99_101_83_111_102_116_119_97_114_101_86_101_114_115_105_111_110"] = [68, 101, 118, 105, 99, 101, 83, 111, 102, 116, 119, 97, 114, 101, 86, 101, 114, 115, 105, 111, 110];
 jlsc["jls_76_105_110_101_49_78_117_109_98_101_114"] = [76, 105, 110, 101, 49, 78, 117, 109, 98, 101, 114];

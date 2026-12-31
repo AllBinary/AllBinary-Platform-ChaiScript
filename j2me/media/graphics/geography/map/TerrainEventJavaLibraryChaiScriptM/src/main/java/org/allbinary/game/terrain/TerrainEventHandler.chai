@@ -35,9 +35,20 @@ def TerrainEventHandler__sset_hashtable(v) {
 }
 def TerrainEventHandler__clinit() {
     if ((TerrainEventHandler__sinit != 0ll)) {
+        if ((TerrainEventHandler__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_84_101_114_114_97_105_110_69_118_101_110_116_72_97_110_100_108_101_114")));
+        }
         return 0ll;
     }
     TerrainEventHandler__sinit = 1ll;
+    TerrainEventHandler__clinitBody();
+    if ((jexc != 0ll)) {
+        TerrainEventHandler__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def TerrainEventHandler__clinitBody() {
     BasicEventHandler__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -57,6 +68,9 @@ def TerrainEventHandler__initFields(this_v) {
 }
 def TerrainEventHandler__s_init_0() {
     TerrainEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         TerrainEventHandler__sset_hashtable(jm_createHashtable_0(StdUtil__s_getInstance_0()));
         if ((jexc != 0ll)) {
             return 0ll;
@@ -65,6 +79,9 @@ def TerrainEventHandler__s_init_0() {
 }
 def TerrainEventHandler__s_getInstance_1__pO(p_anyType) {
     TerrainEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_anyType = p_anyType;
         var l_eventHandlerCanBeNull = jm_get_1__hO__qAny(TerrainEventHandler__sget_hashtable(), l_anyType);
         if ((jexc != 0ll)) {
@@ -93,6 +110,9 @@ def TerrainEventHandler__init_0(this_v) {
 }
 def TerrainEventHandler__new_0() {
     TerrainEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_TerrainEventHandler, jsize_TerrainEventHandler);
     TerrainEventHandler__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -188,4 +208,6 @@ def TerrainEventHandler__m_process_2__pOO(this_v, p_eventObject, p_eventListener
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_84_101_114_114_97_105_110_69_118_101_110_116_72_97_110_100_108_101_114"] = [84, 101, 114, 114, 97, 105, 110, 69, 118, 101, 110, 116, 72, 97, 110, 100, 108, 101, 114];
 

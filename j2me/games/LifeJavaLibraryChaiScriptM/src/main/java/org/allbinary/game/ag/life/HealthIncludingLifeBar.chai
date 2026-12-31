@@ -19,9 +19,20 @@
 global HealthIncludingLifeBar__sinit = 0ll;
 def HealthIncludingLifeBar__clinit() {
     if ((HealthIncludingLifeBar__sinit != 0ll)) {
+        if ((HealthIncludingLifeBar__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_72_101_97_108_116_104_73_110_99_108_117_100_105_110_103_76_105_102_101_66_97_114")));
+        }
         return 0ll;
     }
     HealthIncludingLifeBar__sinit = 1ll;
+    HealthIncludingLifeBar__clinitBody();
+    if ((jexc != 0ll)) {
+        HealthIncludingLifeBar__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def HealthIncludingLifeBar__clinitBody() {
     Paintable__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -33,6 +44,9 @@ def HealthIncludingLifeBar__initFields(this_v) {
 }
 def HealthIncludingLifeBar__s_createHealthIncludingLifeBar_5__pOOOII(p_layerInterface, p_life, p_healthInterface, p_location, p_direction) {
     HealthIncludingLifeBar__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_layerInterface = p_layerInterface;
     var l_life = p_life;
     var l_healthInterface = p_healthInterface;
@@ -68,6 +82,9 @@ def HealthIncludingLifeBar__init_5(this_v, p_layerInterface, p_life, p_healthInt
 }
 def HealthIncludingLifeBar__new_5(p_layerInterface, p_life, p_healthInterface, p_animationInterface, p_direction) {
     HealthIncludingLifeBar__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_HealthIncludingLifeBar, jsize_HealthIncludingLifeBar);
     HealthIncludingLifeBar__init_5(this_v, p_layerInterface, p_life, p_healthInterface, p_animationInterface, p_direction);
     if ((jexc != 0ll)) {
@@ -98,4 +115,6 @@ def HealthIncludingLifeBar__m_paintThreed_1__pO(this_v, p_graphics) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_72_101_97_108_116_104_73_110_99_108_117_100_105_110_103_76_105_102_101_66_97_114"] = [72, 101, 97, 108, 116, 104, 73, 110, 99, 108, 117, 100, 105, 110, 103, 76, 105, 102, 101, 66, 97, 114];
 

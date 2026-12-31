@@ -19,9 +19,20 @@
 global MathVector__sinit = 0ll;
 def MathVector__clinit() {
     if ((MathVector__sinit != 0ll)) {
+        if ((MathVector__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_77_97_116_104_86_101_99_116_111_114")));
+        }
         return 0ll;
     }
     MathVector__sinit = 1ll;
+    MathVector__clinitBody();
+    if ((jexc != 0ll)) {
+        MathVector__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def MathVector__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -45,6 +56,9 @@ def MathVector__init_2(this_v, p_magnitudeBasicDecimal, p_direction) {
 }
 def MathVector__new_2(p_magnitudeBasicDecimal, p_direction) {
     MathVector__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_MathVector, jsize_MathVector);
     MathVector__init_2(this_v, p_magnitudeBasicDecimal, p_direction);
     if ((jexc != 0ll)) {
@@ -64,4 +78,6 @@ def MathVector__m_getResult_0(this_v) {
         return MathVector__uget_resultBasicDecimal(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_77_97_116_104_86_101_99_116_111_114"] = [77, 97, 116, 104, 86, 101, 99, 116, 111, 114];
 

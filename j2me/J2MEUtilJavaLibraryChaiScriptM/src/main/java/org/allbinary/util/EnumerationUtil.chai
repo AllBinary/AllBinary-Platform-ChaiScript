@@ -34,9 +34,20 @@ def EnumerationUtil__sset_instance(v) {
 }
 def EnumerationUtil__clinit() {
     if ((EnumerationUtil__sinit != 0ll)) {
+        if ((EnumerationUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_69_110_117_109_101_114_97_116_105_111_110_85_116_105_108")));
+        }
         return 0ll;
     }
     EnumerationUtil__sinit = 1ll;
+    EnumerationUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        EnumerationUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def EnumerationUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def EnumerationUtil__init_0(this_v) {
 }
 def EnumerationUtil__new_0() {
     EnumerationUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_EnumerationUtil, jsize_EnumerationUtil);
     EnumerationUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -68,6 +82,9 @@ def EnumerationUtil__new_0() {
 }
 def EnumerationUtil__s_getInstance_0() {
     EnumerationUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return EnumerationUtil__sget_instance();
     0ll;
 }
@@ -99,4 +116,6 @@ def EnumerationUtil__m_getAsArray_1__pO(this_v, p_enumeration) {
         return jm_toArray_0(l_basicArrayList);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_69_110_117_109_101_114_97_116_105_111_110_85_116_105_108"] = [69, 110, 117, 109, 101, 114, 97, 116, 105, 111, 110, 85, 116, 105, 108];
 

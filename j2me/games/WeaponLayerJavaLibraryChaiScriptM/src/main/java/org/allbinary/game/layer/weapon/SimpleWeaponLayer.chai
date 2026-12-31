@@ -18,9 +18,20 @@
 global SimpleWeaponLayer__sinit = 0ll;
 def SimpleWeaponLayer__clinit() {
     if ((SimpleWeaponLayer__sinit != 0ll)) {
+        if ((SimpleWeaponLayer__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_105_109_112_108_101_87_101_97_112_111_110_76_97_121_101_114")));
+        }
         return 0ll;
     }
     SimpleWeaponLayer__sinit = 1ll;
+    SimpleWeaponLayer__clinitBody();
+    if ((jexc != 0ll)) {
+        SimpleWeaponLayer__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def SimpleWeaponLayer__clinitBody() {
     WeaponLayer__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -32,6 +43,9 @@ def SimpleWeaponLayer__initFields(this_v) {
 }
 def SimpleWeaponLayer__s_createDestroyed_0() {
     SimpleWeaponLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return jm_getInstanceAnimation_1__hU(jm_getProcedural_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0(), jgetf_THIRD_EXPLOSION_RESOURCE(ExplosionResources__s_getInstance_0())), jm_getInstance_1__hI__qI(NullIndexedAnimationFactory__s_getFactoryInstance_0(), 0ll));
     0ll;
 }
@@ -57,6 +71,9 @@ def SimpleWeaponLayer__init_8(this_v, p_name, p_remoteInfo, p_multiPlayerType, p
 }
 def SimpleWeaponLayer__new_8(p_name, p_remoteInfo, p_multiPlayerType, p_movement, p_animationInterface, p_destroyedAnimationInterface, p_rectangle, p_viewPosition) {
     SimpleWeaponLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_SimpleWeaponLayer, jsize_SimpleWeaponLayer);
     SimpleWeaponLayer__init_8(this_v, p_name, p_remoteInfo, p_multiPlayerType, p_movement, p_animationInterface, p_destroyedAnimationInterface, p_rectangle, p_viewPosition);
     if ((jexc != 0ll)) {
@@ -64,4 +81,6 @@ def SimpleWeaponLayer__new_8(p_name, p_remoteInfo, p_multiPlayerType, p_movement
     }
     this_v;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_83_105_109_112_108_101_87_101_97_112_111_110_76_97_121_101_114"] = [83, 105, 109, 112, 108, 101, 87, 101, 97, 112, 111, 110, 76, 97, 121, 101, 114];
 

@@ -19,9 +19,20 @@
 global HardDriveController__sinit = 0ll;
 def HardDriveController__clinit() {
     if ((HardDriveController__sinit != 0ll)) {
+        if ((HardDriveController__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_72_97_114_100_68_114_105_118_101_67_111_110_116_114_111_108_108_101_114")));
+        }
         return 0ll;
     }
     HardDriveController__sinit = 1ll;
+    HardDriveController__clinitBody();
+    if ((jexc != 0ll)) {
+        HardDriveController__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def HardDriveController__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -43,6 +54,9 @@ def HardDriveController__init_1(this_v, p_data) {
 }
 def HardDriveController__new_1(p_data) {
     HardDriveController__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_HardDriveController, jsize_HardDriveController);
     HardDriveController__init_1(this_v, p_data);
     if ((jexc != 0ll)) {
@@ -59,4 +73,6 @@ def HardDriveController__m_toString_0(this_v) {
         return HardDriveController__uget_data(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_72_97_114_100_68_114_105_118_101_67_111_110_116_114_111_108_108_101_114"] = [72, 97, 114, 100, 68, 114, 105, 118, 101, 67, 111, 110, 116, 114, 111, 108, 108, 101, 114];
 

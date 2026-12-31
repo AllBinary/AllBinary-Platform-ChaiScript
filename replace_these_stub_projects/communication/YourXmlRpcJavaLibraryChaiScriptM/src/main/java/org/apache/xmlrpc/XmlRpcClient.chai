@@ -5,9 +5,20 @@
 global XmlRpcClient__sinit = 0ll;
 def XmlRpcClient__clinit() {
     if ((XmlRpcClient__sinit != 0ll)) {
+        if ((XmlRpcClient__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_88_109_108_82_112_99_67_108_105_101_110_116")));
+        }
         return 0ll;
     }
     XmlRpcClient__sinit = 1ll;
+    XmlRpcClient__clinitBody();
+    if ((jexc != 0ll)) {
+        XmlRpcClient__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def XmlRpcClient__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -32,6 +43,9 @@ def XmlRpcClient__init_1(this_v, p_url) {
 }
 def XmlRpcClient__new_1(p_url) {
     XmlRpcClient__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_XmlRpcClient, jsize_XmlRpcClient);
     XmlRpcClient__init_1(this_v, p_url);
     if ((jexc != 0ll)) {
@@ -61,4 +75,6 @@ def XmlRpcClient__m_executeWithCrypt_3__pSOO(this_v, p_method, p_params, p_crypt
         return jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_88_109_108_82_112_99_67_108_105_101_110_116"] = [88, 109, 108, 82, 112, 99, 67, 108, 105, 101, 110, 116];
 

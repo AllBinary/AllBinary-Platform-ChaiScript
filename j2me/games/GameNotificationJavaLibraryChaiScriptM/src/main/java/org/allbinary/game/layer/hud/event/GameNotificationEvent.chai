@@ -19,9 +19,20 @@
 global GameNotificationEvent__sinit = 0ll;
 def GameNotificationEvent__clinit() {
     if ((GameNotificationEvent__sinit != 0ll)) {
+        if ((GameNotificationEvent__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_71_97_109_101_78_111_116_105_102_105_99_97_116_105_111_110_69_118_101_110_116")));
+        }
         return 0ll;
     }
     GameNotificationEvent__sinit = 1ll;
+    GameNotificationEvent__clinitBody();
+    if ((jexc != 0ll)) {
+        GameNotificationEvent__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def GameNotificationEvent__clinitBody() {
     AllBinaryEventObject__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -64,6 +75,9 @@ def GameNotificationEvent__init_5(this_v, p_anyType, p_string, p_seconds, p_basi
 }
 def GameNotificationEvent__new_5(p_anyType, p_string, p_seconds, p_basicColor, p_permanent) {
     GameNotificationEvent__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_GameNotificationEvent, jsize_GameNotificationEvent);
     GameNotificationEvent__init_5(this_v, p_anyType, p_string, p_seconds, p_basicColor, p_permanent);
     if ((jexc != 0ll)) {
@@ -97,4 +111,6 @@ def GameNotificationEvent__m_setBasicColorP_1__pO(this_v, p_basicColor) {
         GameNotificationEvent__uset_basicColor(this_v, l_basicColor);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_71_97_109_101_78_111_116_105_102_105_99_97_116_105_111_110_69_118_101_110_116"] = [71, 97, 109, 101, 78, 111, 116, 105, 102, 105, 99, 97, 116, 105, 111, 110, 69, 118, 101, 110, 116];
 

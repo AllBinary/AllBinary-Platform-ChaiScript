@@ -19,9 +19,20 @@
 global ImageArraySpecialAnimation__sinit = 0ll;
 def ImageArraySpecialAnimation__clinit() {
     if ((ImageArraySpecialAnimation__sinit != 0ll)) {
+        if ((ImageArraySpecialAnimation__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_73_109_97_103_101_65_114_114_97_121_83_112_101_99_105_97_108_65_110_105_109_97_116_105_111_110")));
+        }
         return 0ll;
     }
     ImageArraySpecialAnimation__sinit = 1ll;
+    ImageArraySpecialAnimation__clinitBody();
+    if ((jexc != 0ll)) {
+        ImageArraySpecialAnimation__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ImageArraySpecialAnimation__clinitBody() {
     ImageArrayAnimation__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def ImageArraySpecialAnimation__init_2(this_v, p_imageArray, p_animationBehavior
 }
 def ImageArraySpecialAnimation__new_2(p_imageArray, p_animationBehavior) {
     ImageArraySpecialAnimation__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ImageArraySpecialAnimation, jsize_ImageArraySpecialAnimation);
     ImageArraySpecialAnimation__init_2(this_v, p_imageArray, p_animationBehavior);
     if ((jexc != 0ll)) {
@@ -130,4 +144,6 @@ def ImageArraySpecialAnimation__m_paintXY_3__pOII(this_v, p_graphics, p_x, p_y) 
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_73_109_97_103_101_65_114_114_97_121_83_112_101_99_105_97_108_65_110_105_109_97_116_105_111_110"] = [73, 109, 97, 103, 101, 65, 114, 114, 97, 121, 83, 112, 101, 99, 105, 97, 108, 65, 110, 105, 109, 97, 116, 105, 111, 110];
 

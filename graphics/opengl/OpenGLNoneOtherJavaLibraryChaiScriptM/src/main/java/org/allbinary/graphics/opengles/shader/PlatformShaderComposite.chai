@@ -18,9 +18,20 @@
 global PlatformShaderComposite__sinit = 0ll;
 def PlatformShaderComposite__clinit() {
     if ((PlatformShaderComposite__sinit != 0ll)) {
+        if ((PlatformShaderComposite__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_108_97_116_102_111_114_109_83_104_97_100_101_114_67_111_109_112_111_115_105_116_101")));
+        }
         return 0ll;
     }
     PlatformShaderComposite__sinit = 1ll;
+    PlatformShaderComposite__clinitBody();
+    if ((jexc != 0ll)) {
+        PlatformShaderComposite__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def PlatformShaderComposite__clinitBody() {
     ShaderComposite__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -47,6 +58,9 @@ def PlatformShaderComposite__init_7(this_v, p_requiresOpenGLVersion, p_shaderArr
 }
 def PlatformShaderComposite__new_7(p_requiresOpenGLVersion, p_shaderArray, p_compositeShaderUpdater, p_shaderInitializer, p_modelViewProjection, p_colorOpenGLProcessor, p_vertexOpenGLProcessor) {
     PlatformShaderComposite__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_PlatformShaderComposite, jsize_PlatformShaderComposite);
     PlatformShaderComposite__init_7(this_v, p_requiresOpenGLVersion, p_shaderArray, p_compositeShaderUpdater, p_shaderInitializer, p_modelViewProjection, p_colorOpenGLProcessor, p_vertexOpenGLProcessor);
     if ((jexc != 0ll)) {
@@ -54,4 +68,6 @@ def PlatformShaderComposite__new_7(p_requiresOpenGLVersion, p_shaderArray, p_com
     }
     this_v;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_80_108_97_116_102_111_114_109_83_104_97_100_101_114_67_111_109_112_111_115_105_116_101"] = [80, 108, 97, 116, 102, 111, 114, 109, 83, 104, 97, 100, 101, 114, 67, 111, 109, 112, 111, 115, 105, 116, 101];
 

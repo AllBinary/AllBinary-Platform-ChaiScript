@@ -19,9 +19,20 @@
 global BasicStoreFront__sinit = 0ll;
 def BasicStoreFront__clinit() {
     if ((BasicStoreFront__sinit != 0ll)) {
+        if ((BasicStoreFront__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_66_97_115_105_99_83_116_111_114_101_70_114_111_110_116")));
+        }
         return 0ll;
     }
     BasicStoreFront__sinit = 1ll;
+    BasicStoreFront__clinitBody();
+    if ((jexc != 0ll)) {
+        BasicStoreFront__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def BasicStoreFront__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -41,6 +52,9 @@ def BasicStoreFront__init_0(this_v) {
 }
 def BasicStoreFront__new_0() {
     BasicStoreFront__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_BasicStoreFront, jsize_BasicStoreFront);
     BasicStoreFront__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -175,6 +189,9 @@ def BasicStoreFront__init_1(this_v, p_storeHashMap) {
 }
 def BasicStoreFront__new_1(p_storeHashMap) {
     BasicStoreFront__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_BasicStoreFront, jsize_BasicStoreFront);
     BasicStoreFront__init_1(this_v, p_storeHashMap);
     if ((jexc != 0ll)) {
@@ -388,4 +405,6 @@ def BasicStoreFront__m_getLastModified_0(this_v) {
         return BasicStoreFront__uget_lastModified(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_66_97_115_105_99_83_116_111_114_101_70_114_111_110_116"] = [66, 97, 115, 105, 99, 83, 116, 111, 114, 101, 70, 114, 111, 110, 116];
 

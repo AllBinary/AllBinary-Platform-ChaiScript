@@ -19,9 +19,20 @@
 global Usb__sinit = 0ll;
 def Usb__clinit() {
     if ((Usb__sinit != 0ll)) {
+        if ((Usb__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_85_115_98")));
+        }
         return 0ll;
     }
     Usb__sinit = 1ll;
+    Usb__clinitBody();
+    if ((jexc != 0ll)) {
+        Usb__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def Usb__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -43,6 +54,9 @@ def Usb__init_1(this_v, p_data) {
 }
 def Usb__new_1(p_data) {
     Usb__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Usb, jsize_Usb);
     Usb__init_1(this_v, p_data);
     if ((jexc != 0ll)) {
@@ -59,4 +73,6 @@ def Usb__m_toString_0(this_v) {
         return Usb__uget_data(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_85_115_98"] = [85, 115, 98];
 

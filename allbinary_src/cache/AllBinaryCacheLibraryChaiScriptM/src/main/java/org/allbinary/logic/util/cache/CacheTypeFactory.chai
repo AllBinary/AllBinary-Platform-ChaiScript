@@ -21,9 +21,20 @@ def CacheTypeFactory__sset_instance(v) {
 }
 def CacheTypeFactory__clinit() {
     if ((CacheTypeFactory__sinit != 0ll)) {
+        if ((CacheTypeFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_97_99_104_101_84_121_112_101_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     CacheTypeFactory__sinit = 1ll;
+    CacheTypeFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        CacheTypeFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def CacheTypeFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -62,6 +73,9 @@ def CacheTypeFactory__init_0(this_v) {
 }
 def CacheTypeFactory__new_0() {
     CacheTypeFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_CacheTypeFactory, jsize_CacheTypeFactory);
     CacheTypeFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -71,9 +85,13 @@ def CacheTypeFactory__new_0() {
 }
 def CacheTypeFactory__s_getInstance_0() {
     CacheTypeFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return CacheTypeFactory__sget_instance();
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_67_97_99_104_101_84_121_112_101_70_97_99_116_111_114_121"] = [67, 97, 99, 104, 101, 84, 121, 112, 101, 70, 97, 99, 116, 111, 114, 121];
 jlsc["jls_83_101_116"] = [83, 101, 116];
 

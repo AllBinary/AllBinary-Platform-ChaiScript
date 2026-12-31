@@ -19,9 +19,20 @@
 global LoadGameForm__sinit = 0ll;
 def LoadGameForm__clinit() {
     if ((LoadGameForm__sinit != 0ll)) {
+        if ((LoadGameForm__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_76_111_97_100_71_97_109_101_70_111_114_109")));
+        }
         return 0ll;
     }
     LoadGameForm__sinit = 1ll;
+    LoadGameForm__clinitBody();
+    if ((jexc != 0ll)) {
+        LoadGameForm__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def LoadGameForm__clinitBody() {
     CommandForm__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -61,6 +72,9 @@ def LoadGameForm__init_4(this_v, p_commandListener, p_title, p_backgrounBasicCol
 }
 def LoadGameForm__new_4(p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor) {
     LoadGameForm__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_LoadGameForm, jsize_LoadGameForm);
     LoadGameForm__init_4(this_v, p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor);
     if ((jexc != 0ll)) {
@@ -222,6 +236,7 @@ def LoadGameForm__m_getSelectedText_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_76_111_97_100_71_97_109_101_70_111_114_109"] = [76, 111, 97, 100, 71, 97, 109, 101, 70, 111, 114, 109];
 jlsc["jls_83_101_108_101_99_116_32_65_32_83_97_118_101_100_32_71_97_109_101"] = [83, 101, 108, 101, 99, 116, 32, 65, 32, 83, 97, 118, 101, 100, 32, 71, 97, 109, 101];
 jlsc["jls_78_111_32_83_97_118_101_100_32_71_97_109_101_115"] = [78, 111, 32, 83, 97, 118, 101, 100, 32, 71, 97, 109, 101, 115];
 jlsc["jls_103_101_116_67_104_111_105_99_101_71_114_111_117_112"] = [103, 101, 116, 67, 104, 111, 105, 99, 101, 71, 114, 111, 117, 112];

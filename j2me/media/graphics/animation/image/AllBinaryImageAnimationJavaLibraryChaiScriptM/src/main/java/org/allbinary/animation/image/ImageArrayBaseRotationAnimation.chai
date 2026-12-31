@@ -19,9 +19,20 @@
 global ImageArrayBaseRotationAnimation__sinit = 0ll;
 def ImageArrayBaseRotationAnimation__clinit() {
     if ((ImageArrayBaseRotationAnimation__sinit != 0ll)) {
+        if ((ImageArrayBaseRotationAnimation__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_73_109_97_103_101_65_114_114_97_121_66_97_115_101_82_111_116_97_116_105_111_110_65_110_105_109_97_116_105_111_110")));
+        }
         return 0ll;
     }
     ImageArrayBaseRotationAnimation__sinit = 1ll;
+    ImageArrayBaseRotationAnimation__clinitBody();
+    if ((jexc != 0ll)) {
+        ImageArrayBaseRotationAnimation__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ImageArrayBaseRotationAnimation__clinitBody() {
     RotationAnimation__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -65,6 +76,9 @@ def ImageArrayBaseRotationAnimation__init_3(this_v, p_originalImageArray, p_angl
 }
 def ImageArrayBaseRotationAnimation__new_3(p_originalImageArray, p_angleInfo, p_animationBehavior) {
     ImageArrayBaseRotationAnimation__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ImageArrayBaseRotationAnimation, jsize_ImageArrayBaseRotationAnimation);
     ImageArrayBaseRotationAnimation__init_3(this_v, p_originalImageArray, p_angleInfo, p_animationBehavior);
     if ((jexc != 0ll)) {
@@ -305,4 +319,6 @@ def ImageArrayBaseRotationAnimation__m_finalize_0(this_v) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_73_109_97_103_101_65_114_114_97_121_66_97_115_101_82_111_116_97_116_105_111_110_65_110_105_109_97_116_105_111_110"] = [73, 109, 97, 103, 101, 65, 114, 114, 97, 121, 66, 97, 115, 101, 82, 111, 116, 97, 116, 105, 111, 110, 65, 110, 105, 109, 97, 116, 105, 111, 110];
 

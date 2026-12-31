@@ -51,9 +51,20 @@ def VirtualKeyboardAPI3__sset_MIN_API(v) {
 }
 def VirtualKeyboardAPI3__clinit() {
     if ((VirtualKeyboardAPI3__sinit != 0ll)) {
+        if ((VirtualKeyboardAPI3__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_86_105_114_116_117_97_108_75_101_121_98_111_97_114_100_65_80_73_51")));
+        }
         return 0ll;
     }
     VirtualKeyboardAPI3__sinit = 1ll;
+    VirtualKeyboardAPI3__clinitBody();
+    if ((jexc != 0ll)) {
+        VirtualKeyboardAPI3__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def VirtualKeyboardAPI3__clinitBody() {
     VirtualKeyboard__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -100,6 +111,9 @@ def VirtualKeyboardAPI3__init_1(this_v, p_activity) {
 }
 def VirtualKeyboardAPI3__new_1(p_activity) {
     VirtualKeyboardAPI3__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_VirtualKeyboardAPI3, jsize_VirtualKeyboardAPI3);
     VirtualKeyboardAPI3__init_1(this_v, p_activity);
     if ((jexc != 0ll)) {
@@ -168,4 +182,6 @@ def VirtualKeyboardAPI3__m_hideVirtualKeyboard_0(this_v) {
         VirtualKeyboardAPI3__uset_virtualKeyboard(this_v, 0ll);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_86_105_114_116_117_97_108_75_101_121_98_111_97_114_100_65_80_73_51"] = [86, 105, 114, 116, 117, 97, 108, 75, 101, 121, 98, 111, 97, 114, 100, 65, 80, 73, 51];
 

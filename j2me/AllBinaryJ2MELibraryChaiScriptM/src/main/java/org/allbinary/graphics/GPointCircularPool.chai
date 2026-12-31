@@ -18,9 +18,20 @@
 global GPointCircularPool__sinit = 0ll;
 def GPointCircularPool__clinit() {
     if ((GPointCircularPool__sinit != 0ll)) {
+        if ((GPointCircularPool__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_71_80_111_105_110_116_67_105_114_99_117_108_97_114_80_111_111_108")));
+        }
         return 0ll;
     }
     GPointCircularPool__sinit = 1ll;
+    GPointCircularPool__clinitBody();
+    if ((jexc != 0ll)) {
+        GPointCircularPool__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def GPointCircularPool__clinitBody() {
     BaseCircularPool__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -69,6 +80,9 @@ def GPointCircularPool__init_1(this_v, p_size) {
 }
 def GPointCircularPool__new_1(p_size) {
     GPointCircularPool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_GPointCircularPool, jsize_GPointCircularPool);
     GPointCircularPool__init_1(this_v, p_size);
     if ((jexc != 0ll)) {
@@ -76,4 +90,6 @@ def GPointCircularPool__new_1(p_size) {
     }
     this_v;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_71_80_111_105_110_116_67_105_114_99_117_108_97_114_80_111_111_108"] = [71, 80, 111, 105, 110, 116, 67, 105, 114, 99, 117, 108, 97, 114, 80, 111, 111, 108];
 

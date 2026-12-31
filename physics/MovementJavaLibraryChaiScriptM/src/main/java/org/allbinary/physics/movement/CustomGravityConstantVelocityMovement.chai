@@ -19,9 +19,20 @@
 global CustomGravityConstantVelocityMovement__sinit = 0ll;
 def CustomGravityConstantVelocityMovement__clinit() {
     if ((CustomGravityConstantVelocityMovement__sinit != 0ll)) {
+        if ((CustomGravityConstantVelocityMovement__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_117_115_116_111_109_71_114_97_118_105_116_121_67_111_110_115_116_97_110_116_86_101_108_111_99_105_116_121_77_111_118_101_109_101_110_116")));
+        }
         return 0ll;
     }
     CustomGravityConstantVelocityMovement__sinit = 1ll;
+    CustomGravityConstantVelocityMovement__clinitBody();
+    if ((jexc != 0ll)) {
+        CustomGravityConstantVelocityMovement__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def CustomGravityConstantVelocityMovement__clinitBody() {
     BasicConstantVelocityMovement__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -48,6 +59,9 @@ def CustomGravityConstantVelocityMovement__init_2(this_v, p_speedBasicDecimal, p
 }
 def CustomGravityConstantVelocityMovement__new_2(p_speedBasicDecimal, p_customGravity) {
     CustomGravityConstantVelocityMovement__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_CustomGravityConstantVelocityMovement, jsize_CustomGravityConstantVelocityMovement);
     CustomGravityConstantVelocityMovement__init_2(this_v, p_speedBasicDecimal, p_customGravity);
     if ((jexc != 0ll)) {
@@ -75,4 +89,6 @@ def CustomGravityConstantVelocityMovement__m_process_1__pO(this_v, p_layer) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_67_117_115_116_111_109_71_114_97_118_105_116_121_67_111_110_115_116_97_110_116_86_101_108_111_99_105_116_121_77_111_118_101_109_101_110_116"] = [67, 117, 115, 116, 111, 109, 71, 114, 97, 118, 105, 116, 121, 67, 111, 110, 115, 116, 97, 110, 116, 86, 101, 108, 111, 99, 105, 116, 121, 77, 111, 118, 101, 109, 101, 110, 116];
 

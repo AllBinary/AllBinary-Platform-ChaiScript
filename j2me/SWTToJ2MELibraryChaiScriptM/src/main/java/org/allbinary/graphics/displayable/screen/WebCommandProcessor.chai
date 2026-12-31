@@ -35,9 +35,20 @@ def WebCommandProcessor__sset_instance(v) {
 }
 def WebCommandProcessor__clinit() {
     if ((WebCommandProcessor__sinit != 0ll)) {
+        if ((WebCommandProcessor__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_87_101_98_67_111_109_109_97_110_100_80_114_111_99_101_115_115_111_114")));
+        }
         return 0ll;
     }
     WebCommandProcessor__sinit = 1ll;
+    WebCommandProcessor__clinitBody();
+    if ((jexc != 0ll)) {
+        WebCommandProcessor__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def WebCommandProcessor__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -72,6 +83,9 @@ def WebCommandProcessor__init_0(this_v) {
 }
 def WebCommandProcessor__new_0() {
     WebCommandProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_WebCommandProcessor, jsize_WebCommandProcessor);
     WebCommandProcessor__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -81,6 +95,9 @@ def WebCommandProcessor__new_0() {
 }
 def WebCommandProcessor__s_getInstance_0() {
     WebCommandProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return WebCommandProcessor__sget_instance();
     0ll;
 }
@@ -117,5 +134,6 @@ def WebCommandProcessor__m_process_3__pOOO(this_v, p_midletCommandListener, p_co
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_87_101_98_67_111_109_109_97_110_100_80_114_111_99_101_115_115_111_114"] = [87, 101, 98, 67, 111, 109, 109, 97, 110, 100, 80, 114, 111, 99, 101, 115, 115, 111, 114];
 jlsc["jls_112_114_111_99_101_115_115"] = [112, 114, 111, 99, 101, 115, 115];
 

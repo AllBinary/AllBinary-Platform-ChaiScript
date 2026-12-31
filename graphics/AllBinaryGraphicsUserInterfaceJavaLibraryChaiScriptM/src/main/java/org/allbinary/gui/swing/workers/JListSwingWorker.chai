@@ -19,9 +19,20 @@
 global JListSwingWorker__sinit = 0ll;
 def JListSwingWorker__clinit() {
     if ((JListSwingWorker__sinit != 0ll)) {
+        if ((JListSwingWorker__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_74_76_105_115_116_83_119_105_110_103_87_111_114_107_101_114")));
+        }
         return 0ll;
     }
     JListSwingWorker__sinit = 1ll;
+    JListSwingWorker__clinitBody();
+    if ((jexc != 0ll)) {
+        JListSwingWorker__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def JListSwingWorker__clinitBody() {
     SwingWorker__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -51,6 +62,9 @@ def JListSwingWorker__init_2(this_v, p_jList, p_listModel) {
 }
 def JListSwingWorker__new_2(p_jList, p_listModel) {
     JListSwingWorker__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_JListSwingWorker, jsize_JListSwingWorker);
     JListSwingWorker__init_2(this_v, p_jList, p_listModel);
     if ((jexc != 0ll)) {
@@ -87,4 +101,6 @@ def JListSwingWorker__m_setListModel_1__pO(this_v, p_listModel) {
         JListSwingWorker__uset_listModel(this_v, l_listModel);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_74_76_105_115_116_83_119_105_110_103_87_111_114_107_101_114"] = [74, 76, 105, 115, 116, 83, 119, 105, 110, 103, 87, 111, 114, 107, 101, 114];
 

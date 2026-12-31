@@ -19,9 +19,20 @@
 global DbInitInfo__sinit = 0ll;
 def DbInitInfo__clinit() {
     if ((DbInitInfo__sinit != 0ll)) {
+        if ((DbInitInfo__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_68_98_73_110_105_116_73_110_102_111")));
+        }
         return 0ll;
     }
     DbInitInfo__sinit = 1ll;
+    DbInitInfo__clinitBody();
+    if ((jexc != 0ll)) {
+        DbInitInfo__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def DbInitInfo__clinitBody() {
     DbConnectionInfo__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -47,6 +58,9 @@ def DbInitInfo__init_2(this_v, p_initFileName, p_read) {
 }
 def DbInitInfo__new_2(p_initFileName, p_read) {
     DbInitInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_DbInitInfo, jsize_DbInitInfo);
     DbInitInfo__init_2(this_v, p_initFileName, p_read);
     if ((jexc != 0ll)) {
@@ -83,6 +97,7 @@ def DbInitInfo__m_setHasRead_1__pZ(this_v, p_value) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_68_98_73_110_105_116_73_110_102_111"] = [68, 98, 73, 110, 105, 116, 73, 110, 102, 111];
 jlsc["jls_85_114_108_58_32"] = [85, 114, 108, 58, 32];
 jlsc["jls_103_101_116_85_114_108"] = [103, 101, 116, 85, 114, 108];
 

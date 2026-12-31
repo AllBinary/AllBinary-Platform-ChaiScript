@@ -19,9 +19,20 @@
 global HelperFactory__sinit = 0ll;
 def HelperFactory__clinit() {
     if ((HelperFactory__sinit != 0ll)) {
+        if ((HelperFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_72_101_108_112_101_114_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     HelperFactory__sinit = 1ll;
+    HelperFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        HelperFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def HelperFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -45,6 +56,9 @@ def HelperFactory__init_0(this_v) {
 }
 def HelperFactory__new_0() {
     HelperFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_HelperFactory, jsize_HelperFactory);
     HelperFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -54,6 +68,9 @@ def HelperFactory__new_0() {
 }
 def HelperFactory__s_getInstance_5__pOSSOO__qAbeClientInformationInterface_String_String_HashMap_HttpServletRequest(p_abeClientInformation, p_factoryName, p_className, p_hashMap, p_httpServletRequest) {
     HelperFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_abeClientInformation = p_abeClientInformation;
     var l_factoryName = p_factoryName;
     var l_className = p_className;
@@ -139,6 +156,9 @@ def HelperFactory__s_getInstance_5__pOSSOO__qAbeClientInformationInterface_Strin
 }
 def HelperFactory__s_getInstance_5__pOSSOO__qAbeClientInformationInterface_String_String_HashMap_PageContext(p_abeClientInformation, p_factoryName, p_className, p_hashMap, p_pageContext) {
     HelperFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_abeClientInformation = p_abeClientInformation;
     var l_factoryName = p_factoryName;
     var l_className = p_className;
@@ -227,6 +247,9 @@ def HelperFactory__s_getInstance_5__pOSSOO__qAbeClientInformationInterface_Strin
 }
 def HelperFactory__s_getInstance_6__pOSSOOO(p_abeClientInformation, p_factoryName, p_className, p_hashMap, p_specialhashMap, p_pageContext) {
     HelperFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_abeClientInformation = p_abeClientInformation;
     var l_factoryName = p_factoryName;
     var l_className = p_className;
@@ -324,6 +347,9 @@ def HelperFactory__s_getInstance_6__pOSSOOO(p_abeClientInformation, p_factoryNam
 }
 def HelperFactory__s_getInstance_3__pOSS(p_abeClientInformation, p_factoryName, p_className) {
     HelperFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_abeClientInformation = p_abeClientInformation;
     var l_factoryName = p_factoryName;
     var l_className = p_className;
@@ -381,6 +407,7 @@ def HelperFactory__s_getInstance_3__pOSS(p_abeClientInformation, p_factoryName, 
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_72_101_108_112_101_114_70_97_99_116_111_114_121"] = [72, 101, 108, 112, 101, 114, 70, 97, 99, 116, 111, 114, 121];
 jlsc["jls_106_97_118_97_120_46_115_101_114_118_108_101_116_46_104_116_116_112_46_72_116_116_112_83_101_114_118_108_101_116_82_101_113_117_101_115_116"] = [106, 97, 118, 97, 120, 46, 115, 101, 114, 118, 108, 101, 116, 46, 104, 116, 116, 112, 46, 72, 116, 116, 112, 83, 101, 114, 118, 108, 101, 116, 82, 101, 113, 117, 101, 115, 116];
 jlsc["jls_70_97_105_108_101_100_32_84_111_32_71_101_116_32_73_110_115_116_97_110_99_101_32_65_114_103_115_58_32_72_97_115_104_77_97_112_61"] = [70, 97, 105, 108, 101, 100, 32, 84, 111, 32, 71, 101, 116, 32, 73, 110, 115, 116, 97, 110, 99, 101, 32, 65, 114, 103, 115, 58, 32, 72, 97, 115, 104, 77, 97, 112, 61];
 jlsc["jls_32_72_116_116_112_83_101_114_118_108_101_116_82_101_113_117_101_115_116_61"] = [32, 72, 116, 116, 112, 83, 101, 114, 118, 108, 101, 116, 82, 101, 113, 117, 101, 115, 116, 61];

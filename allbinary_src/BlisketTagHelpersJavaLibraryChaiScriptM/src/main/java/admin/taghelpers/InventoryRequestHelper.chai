@@ -19,9 +19,20 @@
 global InventoryRequestHelper__sinit = 0ll;
 def InventoryRequestHelper__clinit() {
     if ((InventoryRequestHelper__sinit != 0ll)) {
+        if ((InventoryRequestHelper__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_73_110_118_101_110_116_111_114_121_82_101_113_117_101_115_116_72_101_108_112_101_114")));
+        }
         return 0ll;
     }
     InventoryRequestHelper__sinit = 1ll;
+    InventoryRequestHelper__clinitBody();
+    if ((jexc != 0ll)) {
+        InventoryRequestHelper__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def InventoryRequestHelper__clinitBody() {
     ModifyTable__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -63,6 +74,9 @@ def InventoryRequestHelper__init_2(this_v, p_propertiesHashMap, p_pageContext) {
 }
 def InventoryRequestHelper__new_2(p_propertiesHashMap, p_pageContext) {
     InventoryRequestHelper__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_InventoryRequestHelper, jsize_InventoryRequestHelper);
     InventoryRequestHelper__init_2(this_v, p_propertiesHashMap, p_pageContext);
     if ((jexc != 0ll)) {
@@ -233,6 +247,7 @@ def InventoryRequestHelper__m_getItemInterface_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_73_110_118_101_110_116_111_114_121_82_101_113_117_101_115_116_72_101_108_112_101_114"] = [73, 110, 118, 101, 110, 116, 111, 114, 121, 82, 101, 113, 117, 101, 115, 116, 72, 101, 108, 112, 101, 114];
 jlsc["jls_83_117_99_99_101_115_115_102_117_108_108_121_32_65_100_100_101_100_32_80_114_111_100_117_99_116"] = [83, 117, 99, 99, 101, 115, 115, 102, 117, 108, 108, 121, 32, 65, 100, 100, 101, 100, 32, 80, 114, 111, 100, 117, 99, 116];
 jlsc["jls_105_110_115_101_114_116_40_41"] = [105, 110, 115, 101, 114, 116, 40, 41];
 jlsc["jls_70_97_105_108_101_100_32_116_111_32_97_100_100_32_105_116_101_109_32_116_111_32_73_110_118_101_110_116_111_114_121"] = [70, 97, 105, 108, 101, 100, 32, 116, 111, 32, 97, 100, 100, 32, 105, 116, 101, 109, 32, 116, 111, 32, 73, 110, 118, 101, 110, 116, 111, 114, 121];

@@ -35,9 +35,20 @@ def AbPath__sset_NETWORK_SEP(v) {
 }
 def AbPath__clinit() {
     if ((AbPath__sinit != 0ll)) {
+        if ((AbPath__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_98_80_97_116_104")));
+        }
         return 0ll;
     }
     AbPath__sinit = 1ll;
+    AbPath__clinitBody();
+    if ((jexc != 0ll)) {
+        AbPath__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def AbPath__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -89,6 +100,9 @@ def AbPath__initFields(this_v) {
 }
 def AbPath__s_createAbPath_0() {
     AbPath__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         while (true) {
             var l_EMPTY_STRING = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
             if ((jexc != 0ll)) {
@@ -153,6 +167,9 @@ def AbPath__init_2(this_v, p_aPath, p_name) {
 }
 def AbPath__new_2(p_aPath, p_name) {
     AbPath__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_AbPath, jsize_AbPath);
     AbPath__init_2(this_v, p_aPath, p_name);
     if ((jexc != 0ll)) {
@@ -315,6 +332,7 @@ def AbPath__m_setPath_1__pS(this_v, p_path) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_65_98_80_97_116_104"] = [65, 98, 80, 97, 116, 104];
 jlsc["jls_58_47"] = [58, 47];
 jlsc["jls_83_104_111_117_108_100_32_78_111_116_32_72_97_118_101_32_77_111_114_101_32_84_104_97_110_32_84_119_111_32_83_101_112_115"] = [83, 104, 111, 117, 108, 100, 32, 78, 111, 116, 32, 72, 97, 118, 101, 32, 77, 111, 114, 101, 32, 84, 104, 97, 110, 32, 84, 119, 111, 32, 83, 101, 112, 115];
 

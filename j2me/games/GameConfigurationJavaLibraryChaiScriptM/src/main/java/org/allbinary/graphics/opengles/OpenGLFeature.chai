@@ -18,9 +18,20 @@
 global OpenGLFeature__sinit = 0ll;
 def OpenGLFeature__clinit() {
     if ((OpenGLFeature__sinit != 0ll)) {
+        if ((OpenGLFeature__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_79_112_101_110_71_76_70_101_97_116_117_114_101")));
+        }
         return 0ll;
     }
     OpenGLFeature__sinit = 1ll;
+    OpenGLFeature__clinitBody();
+    if ((jexc != 0ll)) {
+        OpenGLFeature__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def OpenGLFeature__clinitBody() {
     Feature__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -41,6 +52,9 @@ def OpenGLFeature__init_1(this_v, p_name) {
 }
 def OpenGLFeature__new_1(p_name) {
     OpenGLFeature__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_OpenGLFeature, jsize_OpenGLFeature);
     OpenGLFeature__init_1(this_v, p_name);
     if ((jexc != 0ll)) {
@@ -48,4 +62,6 @@ def OpenGLFeature__new_1(p_name) {
     }
     this_v;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_79_112_101_110_71_76_70_101_97_116_117_114_101"] = [79, 112, 101, 110, 71, 76, 70, 101, 97, 116, 117, 114, 101];
 

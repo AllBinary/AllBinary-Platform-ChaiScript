@@ -35,9 +35,20 @@ def GraphicItemFactory__sset_instance(v) {
 }
 def GraphicItemFactory__clinit() {
     if ((GraphicItemFactory__sinit != 0ll)) {
+        if ((GraphicItemFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_71_114_97_112_104_105_99_73_116_101_109_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     GraphicItemFactory__sinit = 1ll;
+    GraphicItemFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        GraphicItemFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def GraphicItemFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -57,6 +68,9 @@ def GraphicItemFactory__initFields(this_v) {
 }
 def GraphicItemFactory__s_getInstance_0() {
     GraphicItemFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return GraphicItemFactory__sget_instance();
     0ll;
 }
@@ -78,6 +92,9 @@ def GraphicItemFactory__init_0(this_v) {
 }
 def GraphicItemFactory__new_0() {
     GraphicItemFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_GraphicItemFactory, jsize_GraphicItemFactory);
     GraphicItemFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -138,4 +155,6 @@ def GraphicItemFactory__m_getInstance_1__pO(this_v, p_graphicItemNodeList) {
         return l_graphicItemHashMap;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_71_114_97_112_104_105_99_73_116_101_109_70_97_99_116_111_114_121"] = [71, 114, 97, 112, 104, 105, 99, 73, 116, 101, 109, 70, 97, 99, 116, 111, 114, 121];
 

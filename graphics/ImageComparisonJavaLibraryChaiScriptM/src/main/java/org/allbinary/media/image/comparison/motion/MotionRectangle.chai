@@ -19,9 +19,20 @@
 global MotionRectangle__sinit = 0ll;
 def MotionRectangle__clinit() {
     if ((MotionRectangle__sinit != 0ll)) {
+        if ((MotionRectangle__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_77_111_116_105_111_110_82_101_99_116_97_110_103_108_101")));
+        }
         return 0ll;
     }
     MotionRectangle__sinit = 1ll;
+    MotionRectangle__clinitBody();
+    if ((jexc != 0ll)) {
+        MotionRectangle__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def MotionRectangle__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -50,6 +61,9 @@ def MotionRectangle__init_1(this_v, p_rectangle) {
 }
 def MotionRectangle__new_1(p_rectangle) {
     MotionRectangle__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_MotionRectangle, jsize_MotionRectangle);
     MotionRectangle__init_1(this_v, p_rectangle);
     if ((jexc != 0ll)) {
@@ -87,4 +101,6 @@ def MotionRectangle__m_clone_0(this_v) {
         return l_motionRectangle;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_77_111_116_105_111_110_82_101_99_116_97_110_103_108_101"] = [77, 111, 116, 105, 111, 110, 82, 101, 99, 116, 97, 110, 103, 108, 101];
 

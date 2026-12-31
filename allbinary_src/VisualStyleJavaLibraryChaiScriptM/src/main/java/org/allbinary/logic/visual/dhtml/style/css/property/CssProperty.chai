@@ -19,9 +19,20 @@
 global CssProperty__sinit = 0ll;
 def CssProperty__clinit() {
     if ((CssProperty__sinit != 0ll)) {
+        if ((CssProperty__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_115_115_80_114_111_112_101_114_116_121")));
+        }
         return 0ll;
     }
     CssProperty__sinit = 1ll;
+    CssProperty__clinitBody();
+    if ((jexc != 0ll)) {
+        CssProperty__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def CssProperty__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -51,6 +62,9 @@ def CssProperty__init_1(this_v, p_name) {
 }
 def CssProperty__new_1(p_name) {
     CssProperty__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_CssProperty, jsize_CssProperty);
     CssProperty__init_1(this_v, p_name);
     if ((jexc != 0ll)) {
@@ -93,6 +107,9 @@ def CssProperty__init_b_1(this_v, p_node) {
 }
 def CssProperty__new_b_1(p_node) {
     CssProperty__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_CssProperty, jsize_CssProperty);
     CssProperty__init_b_1(this_v, p_node);
     if ((jexc != 0ll)) {
@@ -142,6 +159,7 @@ def CssProperty__m_toXmlNode_1__pO(this_v, p_document) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_67_115_115_80_114_111_112_101_114_116_121"] = [67, 115, 115, 80, 114, 111, 112, 101, 114, 116, 121];
 jlsc["jls_78_97_109_101_58_32"] = [78, 97, 109, 101, 58, 32];
 jlsc["jls_67_115_115_80_114_111_112_101_114_116_121_40_41"] = [67, 115, 115, 80, 114, 111, 112, 101, 114, 116, 121, 40, 41];
 jlsc["jls_67_115_115_86_105_101_119_32_72_97_115_104_77_97_112_58_32"] = [67, 115, 115, 86, 105, 101, 119, 32, 72, 97, 115, 104, 77, 97, 112, 58, 32];

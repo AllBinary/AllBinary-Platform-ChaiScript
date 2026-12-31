@@ -19,9 +19,20 @@
 global BoundBounceAI__sinit = 0ll;
 def BoundBounceAI__clinit() {
     if ((BoundBounceAI__sinit != 0ll)) {
+        if ((BoundBounceAI__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_66_111_117_110_100_66_111_117_110_99_101_65_73")));
+        }
         return 0ll;
     }
     BoundBounceAI__sinit = 1ll;
+    BoundBounceAI__clinitBody();
+    if ((jexc != 0ll)) {
+        BoundBounceAI__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def BoundBounceAI__clinitBody() {
     BasicAI__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -51,6 +62,9 @@ def BoundBounceAI__init_4(this_v, p_ownerLayerInterface, p_gameInput, p_layerBou
 }
 def BoundBounceAI__new_4(p_ownerLayerInterface, p_gameInput, p_layerBounds, p_boundsVisitorInterface) {
     BoundBounceAI__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_BoundBounceAI, jsize_BoundBounceAI);
     BoundBounceAI__init_4(this_v, p_ownerLayerInterface, p_gameInput, p_layerBounds, p_boundsVisitorInterface);
     if ((jexc != 0ll)) {
@@ -78,4 +92,6 @@ def BoundBounceAI__m_processAI_1__pO(this_v, p_allBinaryLayerManager) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_66_111_117_110_100_66_111_117_110_99_101_65_73"] = [66, 111, 117, 110, 100, 66, 111, 117, 110, 99, 101, 65, 73];
 

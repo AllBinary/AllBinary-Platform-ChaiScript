@@ -19,9 +19,20 @@
 global Replace__sinit = 0ll;
 def Replace__clinit() {
     if ((Replace__sinit != 0ll)) {
+        if ((Replace__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_82_101_112_108_97_99_101")));
+        }
         return 0ll;
     }
     Replace__sinit = 1ll;
+    Replace__clinitBody();
+    if ((jexc != 0ll)) {
+        Replace__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def Replace__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -71,6 +82,9 @@ def Replace__init_2(this_v, p_key, p_value) {
 }
 def Replace__new_2(p_key, p_value) {
     Replace__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Replace, jsize_Replace);
     Replace__init_2(this_v, p_key, p_value);
     if ((jexc != 0ll)) {
@@ -98,6 +112,9 @@ def Replace__init_b_2(this_v, p_keys, p_values) {
 }
 def Replace__new_b_2(p_keys, p_values) {
     Replace__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Replace, jsize_Replace);
     Replace__init_b_2(this_v, p_keys, p_values);
     if ((jexc != 0ll)) {
@@ -117,6 +134,9 @@ def Replace__init_1(this_v, p_hashMap) {
 }
 def Replace__new_1(p_hashMap) {
     Replace__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Replace, jsize_Replace);
     Replace__init_1(this_v, p_hashMap);
     if ((jexc != 0ll)) {
@@ -389,6 +409,9 @@ def Replace__m_line_1__pS(this_v, p_replace) {
 }
 def Replace__s_main_1__pA(p_args) {
     Replace__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_args = p_args;
         while (true) {
             var l_stringUtil = StringUtil__s_getInstance_0();
@@ -448,6 +471,7 @@ def Replace__s_main_1__pA(p_args) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_82_101_112_108_97_99_101"] = [82, 101, 112, 108, 97, 99, 101];
 jlsc["jls_82_101_112_108_97_99_101_114_115_58_32"] = [82, 101, 112, 108, 97, 99, 101, 114, 115, 58, 32];
 jlsc["jls_97_108_108"] = [97, 108, 108];
 jlsc["jls_102_111_117_110_100_32_107_101_121_32_116_111_116_97_108_58_32"] = [102, 111, 117, 110, 100, 32, 107, 101, 121, 32, 116, 111, 116, 97, 108, 58, 32];

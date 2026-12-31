@@ -35,9 +35,20 @@ def ThemesData__sset_instance(v) {
 }
 def ThemesData__clinit() {
     if ((ThemesData__sinit != 0ll)) {
+        if ((ThemesData__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_84_104_101_109_101_115_68_97_116_97")));
+        }
         return 0ll;
     }
     ThemesData__sinit = 1ll;
+    ThemesData__clinitBody();
+    if ((jexc != 0ll)) {
+        ThemesData__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ThemesData__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -57,6 +68,9 @@ def ThemesData__initFields(this_v) {
 }
 def ThemesData__s_getInstance_0() {
     ThemesData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return ThemesData__sget_instance();
     0ll;
 }
@@ -70,6 +84,9 @@ def ThemesData__init_0(this_v) {
 }
 def ThemesData__new_0() {
     ThemesData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ThemesData, jsize_ThemesData);
     ThemesData__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -78,5 +95,6 @@ def ThemesData__new_0() {
     this_v;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_84_104_101_109_101_115_68_97_116_97"] = [84, 104, 101, 109, 101, 115, 68, 97, 116, 97];
 jlsc["jls_84_72_69_77_69_83_95_78_65_77_69"] = [84, 72, 69, 77, 69, 83, 95, 78, 65, 77, 69];
 

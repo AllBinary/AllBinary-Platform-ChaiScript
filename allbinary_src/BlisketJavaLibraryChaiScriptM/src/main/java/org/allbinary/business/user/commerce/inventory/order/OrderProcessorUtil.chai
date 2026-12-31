@@ -35,9 +35,20 @@ def OrderProcessorUtil__sset_instance(v) {
 }
 def OrderProcessorUtil__clinit() {
     if ((OrderProcessorUtil__sinit != 0ll)) {
+        if ((OrderProcessorUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_79_114_100_101_114_80_114_111_99_101_115_115_111_114_85_116_105_108")));
+        }
         return 0ll;
     }
     OrderProcessorUtil__sinit = 1ll;
+    OrderProcessorUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        OrderProcessorUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def OrderProcessorUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -64,6 +75,9 @@ def OrderProcessorUtil__init_0(this_v) {
 }
 def OrderProcessorUtil__new_0() {
     OrderProcessorUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_OrderProcessorUtil, jsize_OrderProcessorUtil);
     OrderProcessorUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -73,6 +87,9 @@ def OrderProcessorUtil__new_0() {
 }
 def OrderProcessorUtil__s_getInstance_0() {
     OrderProcessorUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return OrderProcessorUtil__sget_instance();
     0ll;
 }
@@ -103,5 +120,6 @@ def OrderProcessorUtil__m_process_2__pSO(this_v, p_userName, p_order) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_79_114_100_101_114_80_114_111_99_101_115_115_111_114_85_116_105_108"] = [79, 114, 100, 101, 114, 80, 114, 111, 99, 101, 115, 115, 111, 114, 85, 116, 105, 108];
 jlsc["jls_79_114_100_101_114_32_80_114_111_99_101_115_115_101_100"] = [79, 114, 100, 101, 114, 32, 80, 114, 111, 99, 101, 115, 115, 101, 100];
 

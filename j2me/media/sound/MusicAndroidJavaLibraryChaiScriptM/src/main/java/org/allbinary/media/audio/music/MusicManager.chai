@@ -5,9 +5,20 @@
 global MusicManager__sinit = 0ll;
 def MusicManager__clinit() {
     if ((MusicManager__sinit != 0ll)) {
+        if ((MusicManager__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_77_117_115_105_99_77_97_110_97_103_101_114")));
+        }
         return 0ll;
     }
     MusicManager__sinit = 1ll;
+    MusicManager__clinitBody();
+    if ((jexc != 0ll)) {
+        MusicManager__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def MusicManager__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -99,6 +110,9 @@ def MusicManager__init_2(this_v, p_musicServiceClass, p_songList) {
 }
 def MusicManager__new_2(p_musicServiceClass, p_songList) {
     MusicManager__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_MusicManager, jsize_MusicManager);
     MusicManager__init_2(this_v, p_musicServiceClass, p_songList);
     if ((jexc != 0ll)) {
@@ -272,6 +286,9 @@ def MusicManager__m_stop_0(this_v) {
 }
 def MusicManager__s_pause_2__pOO(p_activity, p_musicServiceClass) {
     MusicManager__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_activity = p_activity;
     var l_musicServiceClass = p_musicServiceClass;
         var l_commonStateStrings = CommonStateStrings__s_getInstance_0();
@@ -294,6 +311,9 @@ def MusicManager__s_pause_2__pOO(p_activity, p_musicServiceClass) {
 }
 def MusicManager__s_resume_2__pOO(p_activity, p_musicServiceClass) {
     MusicManager__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_activity = p_activity;
     var l_musicServiceClass = p_musicServiceClass;
         if ((((jm_isServiceRunning_1__hS(AndroidServicesUtil__s_getInstance_0(), jm_getName_0(l_musicServiceClass)) != 0ll) && (jexc == 0ll)))) {
@@ -319,6 +339,7 @@ def MusicManager__s_resume_2__pOO(p_activity, p_musicServiceClass) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_77_117_115_105_99_77_97_110_97_103_101_114"] = [77, 117, 115, 105, 99, 77, 97, 110, 97, 103, 101, 114];
 jlsc["jls_80_108_97_121_32"] = [80, 108, 97, 121, 32];
 jlsc["jls_32_102_111_114_58_32"] = [32, 102, 111, 114, 58, 32];
 

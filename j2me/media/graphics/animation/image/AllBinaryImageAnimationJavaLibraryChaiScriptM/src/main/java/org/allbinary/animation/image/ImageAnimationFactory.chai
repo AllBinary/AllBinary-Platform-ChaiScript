@@ -18,9 +18,20 @@
 global ImageAnimationFactory__sinit = 0ll;
 def ImageAnimationFactory__clinit() {
     if ((ImageAnimationFactory__sinit != 0ll)) {
+        if ((ImageAnimationFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_73_109_97_103_101_65_110_105_109_97_116_105_111_110_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     ImageAnimationFactory__sinit = 1ll;
+    ImageAnimationFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        ImageAnimationFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ImageAnimationFactory__clinitBody() {
     BaseImageAnimationFactory__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -32,6 +43,9 @@ def ImageAnimationFactory__initFields(this_v) {
 }
 def ImageAnimationFactory__s_createFactory_1__pO(p_image) {
     ImageAnimationFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_image = p_image;
         return ImageAnimationFactory__new_6(l_image, jm_getWidth_0(l_image), jm_getHeight_0(l_image), 0ll, 0ll, AnimationBehaviorFactory__s_getInstance_0());
     0ll;
@@ -52,6 +66,9 @@ def ImageAnimationFactory__init_6(this_v, p_image, p_width, p_height, p_dx, p_dy
 }
 def ImageAnimationFactory__new_6(p_image, p_width, p_height, p_dx, p_dy, p_animationBehaviorFactory) {
     ImageAnimationFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ImageAnimationFactory, jsize_ImageAnimationFactory);
     ImageAnimationFactory__init_6(this_v, p_image, p_width, p_height, p_dx, p_dy, p_animationBehaviorFactory);
     if ((jexc != 0ll)) {
@@ -86,4 +103,6 @@ def ImageAnimationFactory__m_getInstance_1__pI(this_v, p_instanceId) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_73_109_97_103_101_65_110_105_109_97_116_105_111_110_70_97_99_116_111_114_121"] = [73, 109, 97, 103, 101, 65, 110, 105, 109, 97, 116, 105, 111, 110, 70, 97, 99, 116, 111, 114, 121];
 

@@ -35,9 +35,20 @@ def StdUtil__sset_instance(v) {
 }
 def StdUtil__clinit() {
     if ((StdUtil__sinit != 0ll)) {
+        if ((StdUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_116_100_85_116_105_108")));
+        }
         return 0ll;
     }
     StdUtil__sinit = 1ll;
+    StdUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        StdUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def StdUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -68,6 +79,9 @@ def StdUtil__init_0(this_v) {
 }
 def StdUtil__new_0() {
     StdUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_StdUtil, jsize_StdUtil);
     StdUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -77,6 +91,9 @@ def StdUtil__new_0() {
 }
 def StdUtil__s_getInstance_0() {
     StdUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return StdUtil__sget_instance();
     0ll;
 }
@@ -92,4 +109,6 @@ def StdUtil__m_createHashtable_0(this_v) {
         return ABHashtable__new_0();
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_83_116_100_85_116_105_108"] = [83, 116, 100, 85, 116, 105, 108];
 

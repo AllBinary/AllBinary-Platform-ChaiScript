@@ -35,9 +35,20 @@ def PointsDomUtil__sset_instance(v) {
 }
 def PointsDomUtil__clinit() {
     if ((PointsDomUtil__sinit != 0ll)) {
+        if ((PointsDomUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_111_105_110_116_115_68_111_109_85_116_105_108")));
+        }
         return 0ll;
     }
     PointsDomUtil__sinit = 1ll;
+    PointsDomUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        PointsDomUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def PointsDomUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -84,6 +95,9 @@ def PointsDomUtil__init_0(this_v) {
 }
 def PointsDomUtil__new_0() {
     PointsDomUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_PointsDomUtil, jsize_PointsDomUtil);
     PointsDomUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -93,6 +107,9 @@ def PointsDomUtil__new_0() {
 }
 def PointsDomUtil__s_getInstance_0() {
     PointsDomUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return PointsDomUtil__sget_instance();
     0ll;
 }
@@ -239,6 +256,7 @@ def PointsDomUtil__m_getPointNode_2__pOS(this_v, p_point, p_pointName) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_80_111_105_110_116_115_68_111_109_85_116_105_108"] = [80, 111, 105, 110, 116, 115, 68, 111, 109, 85, 116, 105, 108];
 jlsc["jls_108_105_110_101_115"] = [108, 105, 110, 101, 115];
 jlsc["jls_112_111_105_110_116_79_110_101"] = [112, 111, 105, 110, 116, 79, 110, 101];
 jlsc["jls_112_111_105_110_116_84_119_111"] = [112, 111, 105, 110, 116, 84, 119, 111];

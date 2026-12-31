@@ -19,9 +19,20 @@
 global TouchJ2ME__sinit = 0ll;
 def TouchJ2ME__clinit() {
     if ((TouchJ2ME__sinit != 0ll)) {
+        if ((TouchJ2ME__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_84_111_117_99_104_74_50_77_69")));
+        }
         return 0ll;
     }
     TouchJ2ME__sinit = 1ll;
+    TouchJ2ME__clinitBody();
+    if ((jexc != 0ll)) {
+        TouchJ2ME__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def TouchJ2ME__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -61,6 +72,9 @@ def TouchJ2ME__init_0(this_v) {
 }
 def TouchJ2ME__new_0() {
     TouchJ2ME__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_TouchJ2ME, jsize_TouchJ2ME);
     TouchJ2ME__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -150,6 +164,7 @@ def TouchJ2ME__m_pointerReleased_2__pII(this_v, p_x, p_y) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_84_111_117_99_104_74_50_77_69"] = [84, 111, 117, 99, 104, 74, 50, 77, 69];
 jlsc["jls_112_111_105_110_116_101_114_68_114_97_103_103_101_100"] = [112, 111, 105, 110, 116, 101, 114, 68, 114, 97, 103, 103, 101, 100];
 jlsc["jls_112_111_105_110_116_101_114_80_114_101_115_115_101_100"] = [112, 111, 105, 110, 116, 101, 114, 80, 114, 101, 115, 115, 101, 100];
 jlsc["jls_112_111_105_110_116_101_114_82_101_108_101_97_115_101_100"] = [112, 111, 105, 110, 116, 101, 114, 82, 101, 108, 101, 97, 115, 101, 100];

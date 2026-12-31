@@ -19,9 +19,20 @@
 global ColorChooser__sinit = 0ll;
 def ColorChooser__clinit() {
     if ((ColorChooser__sinit != 0ll)) {
+        if ((ColorChooser__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_111_108_111_114_67_104_111_111_115_101_114")));
+        }
         return 0ll;
     }
     ColorChooser__sinit = 1ll;
+    ColorChooser__clinitBody();
+    if ((jexc != 0ll)) {
+        ColorChooser__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ColorChooser__clinitBody() {
     JPanel__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -45,6 +56,9 @@ def ColorChooser__init_0(this_v) {
 }
 def ColorChooser__new_0() {
     ColorChooser__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ColorChooser, jsize_ColorChooser);
     ColorChooser__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -67,4 +81,6 @@ def ColorChooser__m_initComponents_0(this_v) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_67_111_108_111_114_67_104_111_111_115_101_114"] = [67, 111, 108, 111, 114, 67, 104, 111, 111, 115, 101, 114];
 

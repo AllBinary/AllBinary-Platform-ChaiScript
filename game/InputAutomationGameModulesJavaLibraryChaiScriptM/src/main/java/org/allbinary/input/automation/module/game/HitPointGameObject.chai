@@ -19,9 +19,20 @@
 global HitPointGameObject__sinit = 0ll;
 def HitPointGameObject__clinit() {
     if ((HitPointGameObject__sinit != 0ll)) {
+        if ((HitPointGameObject__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_72_105_116_80_111_105_110_116_71_97_109_101_79_98_106_101_99_116")));
+        }
         return 0ll;
     }
     HitPointGameObject__sinit = 1ll;
+    HitPointGameObject__clinitBody();
+    if ((jexc != 0ll)) {
+        HitPointGameObject__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def HitPointGameObject__clinitBody() {
     MeteredGameObject__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -85,6 +96,9 @@ def HitPointGameObject__init_4(this_v, p_bufferedImage, p_minX, p_maxX, p_y) {
 }
 def HitPointGameObject__new_4(p_bufferedImage, p_minX, p_maxX, p_y) {
     HitPointGameObject__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_HitPointGameObject, jsize_HitPointGameObject);
     HitPointGameObject__init_4(this_v, p_bufferedImage, p_minX, p_maxX, p_y);
     if ((jexc != 0ll)) {
@@ -168,6 +182,7 @@ def HitPointGameObject__m_toString_0(this_v) {
 // The double literals of this file (exact IEEE bits)
 global jdl_3fd0000000000000 = jx_bitsd(4598175219545276416ll);
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_72_105_116_80_111_105_110_116_71_97_109_101_79_98_106_101_99_116"] = [72, 105, 116, 80, 111, 105, 110, 116, 71, 97, 109, 101, 79, 98, 106, 101, 99, 116];
 jlsc["jls_72_80_58_32"] = [72, 80, 58, 32];
 jlsc["jls_105_115_68_97_109_97_103_101_100_58_32"] = [105, 115, 68, 97, 109, 97, 103, 101, 100, 58, 32];
 jlsc["jls_105_115_67_108_111_115_101_68_101_97_116_104_58_32"] = [105, 115, 67, 108, 111, 115, 101, 68, 101, 97, 116, 104, 58, 32];

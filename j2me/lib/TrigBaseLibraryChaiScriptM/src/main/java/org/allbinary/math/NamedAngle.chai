@@ -19,9 +19,20 @@
 global NamedAngle__sinit = 0ll;
 def NamedAngle__clinit() {
     if ((NamedAngle__sinit != 0ll)) {
+        if ((NamedAngle__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_78_97_109_101_100_65_110_103_108_101")));
+        }
         return 0ll;
     }
     NamedAngle__sinit = 1ll;
+    NamedAngle__clinitBody();
+    if ((jexc != 0ll)) {
+        NamedAngle__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def NamedAngle__clinitBody() {
     Angle__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -44,6 +55,9 @@ def NamedAngle__init_2(this_v, p_angle, p_name) {
 }
 def NamedAngle__new_2(p_angle, p_name) {
     NamedAngle__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_NamedAngle, jsize_NamedAngle);
     NamedAngle__init_2(this_v, p_angle, p_name);
     if ((jexc != 0ll)) {
@@ -51,4 +65,6 @@ def NamedAngle__new_2(p_angle, p_name) {
     }
     this_v;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_78_97_109_101_100_65_110_103_108_101"] = [78, 97, 109, 101, 100, 65, 110, 103, 108, 101];
 

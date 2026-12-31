@@ -19,9 +19,20 @@
 global LogTableEntity__sinit = 0ll;
 def LogTableEntity__clinit() {
     if ((LogTableEntity__sinit != 0ll)) {
+        if ((LogTableEntity__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_76_111_103_84_97_98_108_101_69_110_116_105_116_121")));
+        }
         return 0ll;
     }
     LogTableEntity__sinit = 1ll;
+    LogTableEntity__clinitBody();
+    if ((jexc != 0ll)) {
+        LogTableEntity__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def LogTableEntity__clinitBody() {
     AbSqlBean__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -49,6 +60,9 @@ def LogTableEntity__init_0(this_v) {
 }
 def LogTableEntity__new_0() {
     LogTableEntity__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_LogTableEntity, jsize_LogTableEntity);
     LogTableEntity__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -98,5 +112,6 @@ def LogTableEntity__m_dropTable_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_76_111_103_84_97_98_108_101_69_110_116_105_116_121"] = [76, 111, 103, 84, 97, 98, 108, 101, 69, 110, 116, 105, 116, 121];
 jlsc["jls_108_111_103"] = [108, 111, 103];
 

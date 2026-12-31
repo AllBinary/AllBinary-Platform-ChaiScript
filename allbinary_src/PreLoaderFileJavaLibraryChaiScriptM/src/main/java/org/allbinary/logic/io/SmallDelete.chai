@@ -19,9 +19,20 @@
 global SmallDelete__sinit = 0ll;
 def SmallDelete__clinit() {
     if ((SmallDelete__sinit != 0ll)) {
+        if ((SmallDelete__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_109_97_108_108_68_101_108_101_116_101")));
+        }
         return 0ll;
     }
     SmallDelete__sinit = 1ll;
+    SmallDelete__clinitBody();
+    if ((jexc != 0ll)) {
+        SmallDelete__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def SmallDelete__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -55,6 +66,9 @@ def SmallDelete__init_1(this_v, p_fileName) {
 }
 def SmallDelete__new_1(p_fileName) {
     SmallDelete__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_SmallDelete, jsize_SmallDelete);
     SmallDelete__init_1(this_v, p_fileName);
     if ((jexc != 0ll)) {
@@ -176,5 +190,6 @@ def SmallDelete__m_deleteBetween_3__pSSS(this_v, p_start, p_end, p_newText) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_83_109_97_108_108_68_101_108_101_116_101"] = [83, 109, 97, 108, 108, 68, 101, 108, 101, 116, 101];
 jlsc["jls_100_101_108_101_116_101_65_116_83_116_97_114_116"] = [100, 101, 108, 101, 116, 101, 65, 116, 83, 116, 97, 114, 116];
 

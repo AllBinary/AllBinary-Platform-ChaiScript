@@ -35,9 +35,20 @@ def BooleanFactory__sset_instance(v) {
 }
 def BooleanFactory__clinit() {
     if ((BooleanFactory__sinit != 0ll)) {
+        if ((BooleanFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_66_111_111_108_101_97_110_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     BooleanFactory__sinit = 1ll;
+    BooleanFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        BooleanFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def BooleanFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -84,6 +95,9 @@ def BooleanFactory__init_0(this_v) {
 }
 def BooleanFactory__new_0() {
     BooleanFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_BooleanFactory, jsize_BooleanFactory);
     BooleanFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -93,6 +107,9 @@ def BooleanFactory__new_0() {
 }
 def BooleanFactory__s_getInstance_0() {
     BooleanFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return BooleanFactory__sget_instance();
     0ll;
 }
@@ -106,6 +123,7 @@ def BooleanFactory__m_toStringb_1__pZ(this_v, p_bool) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_66_111_111_108_101_97_110_70_97_99_116_111_114_121"] = [66, 111, 111, 108, 101, 97, 110, 70, 97, 99, 116, 111, 114, 121];
 jlsc["jls_121_101_115"] = [121, 101, 115];
 jlsc["jls_110_111"] = [110, 111];
 

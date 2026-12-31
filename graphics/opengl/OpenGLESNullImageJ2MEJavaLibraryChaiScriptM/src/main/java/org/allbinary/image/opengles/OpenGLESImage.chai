@@ -67,9 +67,20 @@ def OpenGLESImage__sset_TYPE(v) {
 }
 def OpenGLESImage__clinit() {
     if ((OpenGLESImage__sinit != 0ll)) {
+        if ((OpenGLESImage__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_79_112_101_110_71_76_69_83_73_109_97_103_101")));
+        }
         return 0ll;
     }
     OpenGLESImage__sinit = 1ll;
+    OpenGLESImage__clinitBody();
+    if ((jexc != 0ll)) {
+        OpenGLESImage__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def OpenGLESImage__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -114,6 +125,9 @@ def OpenGLESImage__init_3(this_v, p_image, p_bitmapFactory, p_textureFactory) {
 }
 def OpenGLESImage__new_3(p_image, p_bitmapFactory, p_textureFactory) {
     OpenGLESImage__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_OpenGLESImage, jsize_OpenGLESImage);
     OpenGLESImage__init_3(this_v, p_image, p_bitmapFactory, p_textureFactory);
     if ((jexc != 0ll)) {
@@ -157,4 +171,6 @@ def OpenGLESImage__m_getType_0(this_v) {
         return OpenGLESImage__sget_TYPE();
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_79_112_101_110_71_76_69_83_73_109_97_103_101"] = [79, 112, 101, 110, 71, 76, 69, 83, 73, 109, 97, 103, 101];
 

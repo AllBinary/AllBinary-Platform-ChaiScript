@@ -19,9 +19,20 @@
 global TerrainEvent__sinit = 0ll;
 def TerrainEvent__clinit() {
     if ((TerrainEvent__sinit != 0ll)) {
+        if ((TerrainEvent__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_84_101_114_114_97_105_110_69_118_101_110_116")));
+        }
         return 0ll;
     }
     TerrainEvent__sinit = 1ll;
+    TerrainEvent__clinitBody();
+    if ((jexc != 0ll)) {
+        TerrainEvent__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def TerrainEvent__clinitBody() {
     AllBinaryEventObject__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -50,6 +61,9 @@ def TerrainEvent__init_1(this_v, p_basicTerrainInfo) {
 }
 def TerrainEvent__new_1(p_basicTerrainInfo) {
     TerrainEvent__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_TerrainEvent, jsize_TerrainEvent);
     TerrainEvent__init_1(this_v, p_basicTerrainInfo);
     if ((jexc != 0ll)) {
@@ -92,6 +106,7 @@ def TerrainEvent__m_setBasicTerrainInfoForCircularStaticPool_1__pO(this_v, p_bas
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_84_101_114_114_97_105_110_69_118_101_110_116"] = [84, 101, 114, 114, 97, 105, 110, 69, 118, 101, 110, 116];
 jlsc["jls_84_101_114_114_97_105_110_69_118_101_110_116_58_32_10"] = [84, 101, 114, 114, 97, 105, 110, 69, 118, 101, 110, 116, 58, 32, 10];
 jlsc["jls_76_97_121_101_114_73_110_116_101_114_102_97_99_101_58_32"] = [76, 97, 121, 101, 114, 73, 110, 116, 101, 114, 102, 97, 99, 101, 58, 32];
 

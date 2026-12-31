@@ -19,9 +19,20 @@
 global ColorDelta__sinit = 0ll;
 def ColorDelta__clinit() {
     if ((ColorDelta__sinit != 0ll)) {
+        if ((ColorDelta__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_111_108_111_114_68_101_108_116_97")));
+        }
         return 0ll;
     }
     ColorDelta__sinit = 1ll;
+    ColorDelta__clinitBody();
+    if ((jexc != 0ll)) {
+        ColorDelta__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ColorDelta__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -55,6 +66,9 @@ def ColorDelta__init_2(this_v, p_rgb1, p_rgb2) {
 }
 def ColorDelta__new_2(p_rgb1, p_rgb2) {
     ColorDelta__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ColorDelta, jsize_ColorDelta);
     ColorDelta__init_2(this_v, p_rgb1, p_rgb2);
     if ((jexc != 0ll)) {
@@ -68,6 +82,9 @@ def ColorDelta__m_getKey_0(this_v) {
 }
 def ColorDelta__s_getKey_2__pII(p_rgb1, p_rgb2) {
     ColorDelta__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_rgb1 = p_rgb1;
     var l_rgb2 = p_rgb2;
         return jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_strOfLong(l_rgb1)), jgetf_UNDERSCORE(CommonSeps__s_getInstance_0())), jr_strOfLong(l_rgb2)));
@@ -96,6 +113,7 @@ def ColorDelta__m_toString_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_67_111_108_111_114_68_101_108_116_97"] = [67, 111, 108, 111, 114, 68, 101, 108, 116, 97];
 jlsc["jls_67_111_108_111_114_68_101_108_116_97_58_32"] = [67, 111, 108, 111, 114, 68, 101, 108, 116, 97, 58, 32];
 jlsc["jls_32_82_71_66_49_58_32"] = [32, 82, 71, 66, 49, 58, 32];
 jlsc["jls_32_82_71_66_50_58_32"] = [32, 82, 71, 66, 50, 58, 32];

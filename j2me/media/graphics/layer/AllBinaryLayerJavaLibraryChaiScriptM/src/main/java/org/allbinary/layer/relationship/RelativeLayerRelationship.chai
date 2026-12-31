@@ -19,9 +19,20 @@
 global RelativeLayerRelationship__sinit = 0ll;
 def RelativeLayerRelationship__clinit() {
     if ((RelativeLayerRelationship__sinit != 0ll)) {
+        if ((RelativeLayerRelationship__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_82_101_108_97_116_105_118_101_76_97_121_101_114_82_101_108_97_116_105_111_110_115_104_105_112")));
+        }
         return 0ll;
     }
     RelativeLayerRelationship__sinit = 1ll;
+    RelativeLayerRelationship__clinitBody();
+    if ((jexc != 0ll)) {
+        RelativeLayerRelationship__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def RelativeLayerRelationship__clinitBody() {
     RelativeRelationship__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -49,6 +60,9 @@ def RelativeLayerRelationship__init_3(this_v, p_layer, p_point, p_typesAllowedLi
 }
 def RelativeLayerRelationship__new_3(p_layer, p_point, p_typesAllowedList) {
     RelativeLayerRelationship__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_RelativeLayerRelationship, jsize_RelativeLayerRelationship);
     RelativeLayerRelationship__init_3(this_v, p_layer, p_point, p_typesAllowedList);
     if ((jexc != 0ll)) {
@@ -68,4 +82,6 @@ def RelativeLayerRelationship__m_getZ_0(this_v) {
         return ji((jm_getZP_0(RelativeLayerRelationship__uget_layer(this_v)) + RelativeRelationship__m_getZ_0(this_v)));
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_82_101_108_97_116_105_118_101_76_97_121_101_114_82_101_108_97_116_105_111_110_115_104_105_112"] = [82, 101, 108, 97, 116, 105, 118, 101, 76, 97, 121, 101, 114, 82, 101, 108, 97, 116, 105, 111, 110, 115, 104, 105, 112];
 

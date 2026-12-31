@@ -242,9 +242,20 @@ def StreetAddressData__sset_COUNTRY(v) {
 }
 def StreetAddressData__clinit() {
     if ((StreetAddressData__sinit != 0ll)) {
+        if ((StreetAddressData__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_116_114_101_101_116_65_100_100_114_101_115_115_68_97_116_97")));
+        }
         return 0ll;
     }
     StreetAddressData__sinit = 1ll;
+    StreetAddressData__clinitBody();
+    if ((jexc != 0ll)) {
+        StreetAddressData__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def StreetAddressData__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -314,6 +325,9 @@ def StreetAddressData__init_0(this_v) {
 }
 def StreetAddressData__new_0() {
     StreetAddressData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_StreetAddressData, jsize_StreetAddressData);
     StreetAddressData__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -322,6 +336,7 @@ def StreetAddressData__new_0() {
     this_v;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_83_116_114_101_101_116_65_100_100_114_101_115_115_68_97_116_97"] = [83, 116, 114, 101, 101, 116, 65, 100, 100, 114, 101, 115, 115, 68, 97, 116, 97];
 jlsc["jls_70_79_82_77"] = [70, 79, 82, 77];
 jlsc["jls_83_84_65_84_69_83"] = [83, 84, 65, 84, 69, 83];
 jlsc["jls_83_84_82_69_69_84_65_68_68_82_69_83_83_95_78_85_77_66_69_82_79_70_65_68_68_82_69_83_83_69_83"] = [83, 84, 82, 69, 69, 84, 65, 68, 68, 82, 69, 83, 83, 95, 78, 85, 77, 66, 69, 82, 79, 70, 65, 68, 68, 82, 69, 83, 83, 69, 83];

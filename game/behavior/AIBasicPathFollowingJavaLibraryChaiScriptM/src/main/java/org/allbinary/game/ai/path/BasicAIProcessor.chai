@@ -19,9 +19,20 @@
 global BasicAIProcessor__sinit = 0ll;
 def BasicAIProcessor__clinit() {
     if ((BasicAIProcessor__sinit != 0ll)) {
+        if ((BasicAIProcessor__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_66_97_115_105_99_65_73_80_114_111_99_101_115_115_111_114")));
+        }
         return 0ll;
     }
     BasicAIProcessor__sinit = 1ll;
+    BasicAIProcessor__clinitBody();
+    if ((jexc != 0ll)) {
+        BasicAIProcessor__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def BasicAIProcessor__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -67,6 +78,9 @@ def BasicAIProcessor__init_6(this_v, p_name, p_geographicMapCellHistory, p_geogr
 }
 def BasicAIProcessor__new_6(p_name, p_geographicMapCellHistory, p_geographicMapCellPathHistoryInfo, p_chosenPathList, p_angleInfo, p_seed) {
     BasicAIProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_BasicAIProcessor, jsize_BasicAIProcessor);
     BasicAIProcessor__init_6(this_v, p_name, p_geographicMapCellHistory, p_geographicMapCellPathHistoryInfo, p_chosenPathList, p_angleInfo, p_seed);
     if ((jexc != 0ll)) {
@@ -199,4 +213,6 @@ def BasicAIProcessor__m_setGeographicMapCellHistory_1__pO(this_v, p_geographicMa
         BasicAIProcessor__uset_geographicMapCellHistory(this_v, l_geographicMapCellHistory);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_66_97_115_105_99_65_73_80_114_111_99_101_115_115_111_114"] = [66, 97, 115, 105, 99, 65, 73, 80, 114, 111, 99, 101, 115, 115, 111, 114];
 

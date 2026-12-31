@@ -35,9 +35,20 @@ def PositionStrings__sset_instance(v) {
 }
 def PositionStrings__clinit() {
     if ((PositionStrings__sinit != 0ll)) {
+        if ((PositionStrings__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_111_115_105_116_105_111_110_83_116_114_105_110_103_115")));
+        }
         return 0ll;
     }
     PositionStrings__sinit = 1ll;
+    PositionStrings__clinitBody();
+    if ((jexc != 0ll)) {
+        PositionStrings__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def PositionStrings__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -92,6 +103,9 @@ def PositionStrings__init_0(this_v) {
 }
 def PositionStrings__new_0() {
     PositionStrings__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_PositionStrings, jsize_PositionStrings);
     PositionStrings__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -101,10 +115,14 @@ def PositionStrings__new_0() {
 }
 def PositionStrings__s_getInstance_0() {
     PositionStrings__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return PositionStrings__sget_instance();
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_80_111_115_105_116_105_111_110_83_116_114_105_110_103_115"] = [80, 111, 115, 105, 116, 105, 111, 110, 83, 116, 114, 105, 110, 103, 115];
 jlsc["jls_120"] = [120];
 jlsc["jls_121"] = [121];
 jlsc["jls_120_58_32"] = [120, 58, 32];

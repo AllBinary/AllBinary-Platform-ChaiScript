@@ -19,9 +19,20 @@
 global Log__sinit = 0ll;
 def Log__clinit() {
     if ((Log__sinit != 0ll)) {
+        if ((Log__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_76_111_103")));
+        }
         return 0ll;
     }
     Log__sinit = 1ll;
+    Log__clinitBody();
+    if ((jexc != 0ll)) {
+        Log__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def Log__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -53,6 +64,9 @@ def Log__init_4(this_v, p_specialMessage, p_anyType, p_functionName, p_exception
 }
 def Log__new_4(p_specialMessage, p_anyType, p_functionName, p_exception) {
     Log__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Log, jsize_Log);
     Log__init_4(this_v, p_specialMessage, p_anyType, p_functionName, p_exception);
     if ((jexc != 0ll)) {
@@ -96,4 +110,6 @@ def Log__m_toString_0(this_v) {
         return jm_get_4__hSSSO(Log__uget_logFormatUtil(this_v), l_className, Log__uget_functionName(this_v), Log__uget_specialMessage(this_v), Log__uget_exception(this_v));
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_76_111_103"] = [76, 111, 103];
 

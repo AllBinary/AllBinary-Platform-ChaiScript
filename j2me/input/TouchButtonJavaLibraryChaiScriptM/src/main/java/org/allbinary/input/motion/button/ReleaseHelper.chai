@@ -19,9 +19,20 @@
 global ReleaseHelper__sinit = 0ll;
 def ReleaseHelper__clinit() {
     if ((ReleaseHelper__sinit != 0ll)) {
+        if ((ReleaseHelper__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_82_101_108_101_97_115_101_72_101_108_112_101_114")));
+        }
         return 0ll;
     }
     ReleaseHelper__sinit = 1ll;
+    ReleaseHelper__clinitBody();
+    if ((jexc != 0ll)) {
+        ReleaseHelper__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ReleaseHelper__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -43,6 +54,9 @@ def ReleaseHelper__init_1(this_v, p_touchButtonRecognizer) {
 }
 def ReleaseHelper__new_1(p_touchButtonRecognizer) {
     ReleaseHelper__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ReleaseHelper, jsize_ReleaseHelper);
     ReleaseHelper__init_1(this_v, p_touchButtonRecognizer);
     if ((jexc != 0ll)) {
@@ -93,4 +107,6 @@ def ReleaseHelper__m_release_2__pOI(this_v, p_touchButtonInput, p_deviceId) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_82_101_108_101_97_115_101_72_101_108_112_101_114"] = [82, 101, 108, 101, 97, 115, 101, 72, 101, 108, 112, 101, 114];
 

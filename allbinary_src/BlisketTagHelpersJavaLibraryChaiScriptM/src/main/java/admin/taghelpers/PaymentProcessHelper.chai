@@ -19,9 +19,20 @@
 global PaymentProcessHelper__sinit = 0ll;
 def PaymentProcessHelper__clinit() {
     if ((PaymentProcessHelper__sinit != 0ll)) {
+        if ((PaymentProcessHelper__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_97_121_109_101_110_116_80_114_111_99_101_115_115_72_101_108_112_101_114")));
+        }
         return 0ll;
     }
     PaymentProcessHelper__sinit = 1ll;
+    PaymentProcessHelper__clinitBody();
+    if ((jexc != 0ll)) {
+        PaymentProcessHelper__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def PaymentProcessHelper__clinitBody() {
     TagHelper__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -51,6 +62,9 @@ def PaymentProcessHelper__init_2(this_v, p_propertiesHashMap, p_pageContext) {
 }
 def PaymentProcessHelper__new_2(p_propertiesHashMap, p_pageContext) {
     PaymentProcessHelper__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_PaymentProcessHelper, jsize_PaymentProcessHelper);
     PaymentProcessHelper__init_2(this_v, p_propertiesHashMap, p_pageContext);
     if ((jexc != 0ll)) {
@@ -62,4 +76,6 @@ def PaymentProcessHelper__m_process_0(this_v) {
         return jm_view_0(PaymentProcessHelper__uget_paymentProcessorComponent(this_v));
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_80_97_121_109_101_110_116_80_114_111_99_101_115_115_72_101_108_112_101_114"] = [80, 97, 121, 109, 101, 110, 116, 80, 114, 111, 99, 101, 115, 115, 72, 101, 108, 112, 101, 114];
 

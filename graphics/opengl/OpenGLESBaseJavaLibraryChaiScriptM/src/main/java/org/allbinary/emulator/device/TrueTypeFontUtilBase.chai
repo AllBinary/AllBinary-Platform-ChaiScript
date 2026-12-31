@@ -19,9 +19,20 @@
 global TrueTypeFontUtilBase__sinit = 0ll;
 def TrueTypeFontUtilBase__clinit() {
     if ((TrueTypeFontUtilBase__sinit != 0ll)) {
+        if ((TrueTypeFontUtilBase__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_84_114_117_101_84_121_112_101_70_111_110_116_85_116_105_108_66_97_115_101")));
+        }
         return 0ll;
     }
     TrueTypeFontUtilBase__sinit = 1ll;
+    TrueTypeFontUtilBase__clinitBody();
+    if ((jexc != 0ll)) {
+        TrueTypeFontUtilBase__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def TrueTypeFontUtilBase__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -104,6 +115,9 @@ def TrueTypeFontUtilBase__init_1(this_v, p_scale) {
 }
 def TrueTypeFontUtilBase__new_1(p_scale) {
     TrueTypeFontUtilBase__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_TrueTypeFontUtilBase, jsize_TrueTypeFontUtilBase);
     TrueTypeFontUtilBase__init_1(this_v, p_scale);
     if ((jexc != 0ll)) {
@@ -147,4 +161,6 @@ def TrueTypeFontUtilBase__m_getYOffset_0(this_v) {
         return (ji(((ji((TrueTypeFontUtilBase__uget_scale(this_v) - 1ll))) * TrueTypeFontUtilBase__uget_cellSize(this_v))));
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_84_114_117_101_84_121_112_101_70_111_110_116_85_116_105_108_66_97_115_101"] = [84, 114, 117, 101, 84, 121, 112, 101, 70, 111, 110, 116, 85, 116, 105, 108, 66, 97, 115, 101];
 

@@ -18,9 +18,20 @@
 global GameEventHandlerUtil__sinit = 0ll;
 def GameEventHandlerUtil__clinit() {
     if ((GameEventHandlerUtil__sinit != 0ll)) {
+        if ((GameEventHandlerUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_71_97_109_101_69_118_101_110_116_72_97_110_100_108_101_114_85_116_105_108")));
+        }
         return 0ll;
     }
     GameEventHandlerUtil__sinit = 1ll;
+    GameEventHandlerUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        GameEventHandlerUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def GameEventHandlerUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -39,6 +50,9 @@ def GameEventHandlerUtil__init_0(this_v) {
 }
 def GameEventHandlerUtil__new_0() {
     GameEventHandlerUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_GameEventHandlerUtil, jsize_GameEventHandlerUtil);
     GameEventHandlerUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -48,6 +62,9 @@ def GameEventHandlerUtil__new_0() {
 }
 def GameEventHandlerUtil__s_removeAllListeners_0() {
     GameEventHandlerUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         jm_removeAllListeners_0(BasicMotionGesturesHandler__s_getInstance_0());
         if ((jexc != 0ll)) {
             return 0ll;
@@ -62,4 +79,6 @@ def GameEventHandlerUtil__s_removeAllListeners_0() {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_71_97_109_101_69_118_101_110_116_72_97_110_100_108_101_114_85_116_105_108"] = [71, 97, 109, 101, 69, 118, 101, 110, 116, 72, 97, 110, 100, 108, 101, 114, 85, 116, 105, 108];
 

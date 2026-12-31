@@ -35,9 +35,20 @@ def ThirdPartyMessageFactory__sset_instance(v) {
 }
 def ThirdPartyMessageFactory__clinit() {
     if ((ThirdPartyMessageFactory__sinit != 0ll)) {
+        if ((ThirdPartyMessageFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_84_104_105_114_100_80_97_114_116_121_77_101_115_115_97_103_101_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     ThirdPartyMessageFactory__sinit = 1ll;
+    ThirdPartyMessageFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        ThirdPartyMessageFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ThirdPartyMessageFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -72,6 +83,9 @@ def ThirdPartyMessageFactory__init_0(this_v) {
 }
 def ThirdPartyMessageFactory__new_0() {
     ThirdPartyMessageFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ThirdPartyMessageFactory, jsize_ThirdPartyMessageFactory);
     ThirdPartyMessageFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -81,10 +95,14 @@ def ThirdPartyMessageFactory__new_0() {
 }
 def ThirdPartyMessageFactory__s_getInstance_0() {
     ThirdPartyMessageFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return ThirdPartyMessageFactory__sget_instance();
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_84_104_105_114_100_80_97_114_116_121_77_101_115_115_97_103_101_70_97_99_116_111_114_121"] = [84, 104, 105, 114, 100, 80, 97, 114, 116, 121, 77, 101, 115, 115, 97, 103, 101, 70, 97, 99, 116, 111, 114, 121];
 jlsc["jls_65_117_116_104_111_114_105_122_101_100"] = [65, 117, 116, 104, 111, 114, 105, 122, 101, 100];
 jlsc["jls_78_111_116_32_65_117_116_104_111_114_105_122_101_100"] = [78, 111, 116, 32, 65, 117, 116, 104, 111, 114, 105, 122, 101, 100];
 jlsc["jls_76_105_110_107_97_103_101_32_69_114_114_111_114"] = [76, 105, 110, 107, 97, 103, 101, 32, 69, 114, 114, 111, 114];

@@ -4,9 +4,20 @@
 global KotlinUtil__sinit = 0ll;
 def KotlinUtil__clinit() {
     if ((KotlinUtil__sinit != 0ll)) {
+        if ((KotlinUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_75_111_116_108_105_110_85_116_105_108")));
+        }
         return 0ll;
     }
     KotlinUtil__sinit = 1ll;
+    KotlinUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        KotlinUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def KotlinUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -25,6 +36,9 @@ def KotlinUtil__init_0(this_v) {
 }
 def KotlinUtil__new_0() {
     KotlinUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_KotlinUtil, jsize_KotlinUtil);
     KotlinUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -34,12 +48,20 @@ def KotlinUtil__new_0() {
 }
 def KotlinUtil__s_isKotlin_0() {
     KotlinUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return 0ll;
     0ll;
 }
 def KotlinUtil__s_getShortName_0() {
     KotlinUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_75_111_116_108_105_110_85_116_105_108"] = [75, 111, 116, 108, 105, 110, 85, 116, 105, 108];
 

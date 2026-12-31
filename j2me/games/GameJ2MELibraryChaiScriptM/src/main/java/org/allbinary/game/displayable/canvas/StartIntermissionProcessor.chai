@@ -19,9 +19,20 @@
 global StartIntermissionProcessor__sinit = 0ll;
 def StartIntermissionProcessor__clinit() {
     if ((StartIntermissionProcessor__sinit != 0ll)) {
+        if ((StartIntermissionProcessor__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_116_97_114_116_73_110_116_101_114_109_105_115_115_105_111_110_80_114_111_99_101_115_115_111_114")));
+        }
         return 0ll;
     }
     StartIntermissionProcessor__sinit = 1ll;
+    StartIntermissionProcessor__clinitBody();
+    if ((jexc != 0ll)) {
+        StartIntermissionProcessor__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def StartIntermissionProcessor__clinitBody() {
     Processor__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -55,6 +66,9 @@ def StartIntermissionProcessor__init_1(this_v, p_gameCanvas) {
 }
 def StartIntermissionProcessor__new_1(p_gameCanvas) {
     StartIntermissionProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_StartIntermissionProcessor, jsize_StartIntermissionProcessor);
     StartIntermissionProcessor__init_1(this_v, p_gameCanvas);
     if ((jexc != 0ll)) {
@@ -78,5 +92,6 @@ def StartIntermissionProcessor__m_process_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_83_116_97_114_116_73_110_116_101_114_109_105_115_115_105_111_110_80_114_111_99_101_115_115_111_114"] = [83, 116, 97, 114, 116, 73, 110, 116, 101, 114, 109, 105, 115, 115, 105, 111, 110, 80, 114, 111, 99, 101, 115, 115, 111, 114];
 jlsc["jls_73_110_116_101_114_109_105_115_115_105_111_110_32_69_110_100"] = [73, 110, 116, 101, 114, 109, 105, 115, 115, 105, 111, 110, 32, 69, 110, 100];
 

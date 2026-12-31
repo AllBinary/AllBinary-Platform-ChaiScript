@@ -19,9 +19,20 @@
 global SensorGameUpdateProcessor__sinit = 0ll;
 def SensorGameUpdateProcessor__clinit() {
     if ((SensorGameUpdateProcessor__sinit != 0ll)) {
+        if ((SensorGameUpdateProcessor__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_101_110_115_111_114_71_97_109_101_85_112_100_97_116_101_80_114_111_99_101_115_115_111_114")));
+        }
         return 0ll;
     }
     SensorGameUpdateProcessor__sinit = 1ll;
+    SensorGameUpdateProcessor__clinitBody();
+    if ((jexc != 0ll)) {
+        SensorGameUpdateProcessor__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def SensorGameUpdateProcessor__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -40,6 +51,9 @@ def SensorGameUpdateProcessor__init_0(this_v) {
 }
 def SensorGameUpdateProcessor__new_0() {
     SensorGameUpdateProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_SensorGameUpdateProcessor, jsize_SensorGameUpdateProcessor);
     SensorGameUpdateProcessor__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -89,4 +103,6 @@ def SensorGameUpdateProcessor__m_setNoSensors_0(this_v) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_83_101_110_115_111_114_71_97_109_101_85_112_100_97_116_101_80_114_111_99_101_115_115_111_114"] = [83, 101, 110, 115, 111, 114, 71, 97, 109, 101, 85, 112, 100, 97, 116, 101, 80, 114, 111, 99, 101, 115, 115, 111, 114];
 

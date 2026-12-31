@@ -83,9 +83,20 @@ def Initializer__sset_MINPASSWORD(v) {
 }
 def Initializer__clinit() {
     if ((Initializer__sinit != 0ll)) {
+        if ((Initializer__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_73_110_105_116_105_97_108_105_122_101_114")));
+        }
         return 0ll;
     }
     Initializer__sinit = 1ll;
+    Initializer__clinitBody();
+    if ((jexc != 0ll)) {
+        Initializer__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def Initializer__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -190,6 +201,9 @@ def Initializer__init_1(this_v, p_map) {
 }
 def Initializer__new_1(p_map) {
     Initializer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Initializer, jsize_Initializer);
     Initializer__init_1(this_v, p_map);
     if ((jexc != 0ll)) {
@@ -212,6 +226,9 @@ def Initializer__init_b_1(this_v, p_initHashMap) {
 }
 def Initializer__new_b_1(p_initHashMap) {
     Initializer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Initializer, jsize_Initializer);
     Initializer__init_b_1(this_v, p_initHashMap);
     if ((jexc != 0ll)) {
@@ -983,6 +1000,7 @@ def Initializer__m_set_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_73_110_105_116_105_97_108_105_122_101_114"] = [73, 110, 105, 116, 105, 97, 108, 105, 122, 101, 114];
 jlsc["jls_107_101_121_58_32"] = [107, 101, 121, 58, 32];
 jlsc["jls_32_86_97_108_117_101_58_32"] = [32, 86, 97, 108, 117, 101, 58, 32];
 jlsc["jls_103_101_116_70_111_114_109_68_97_116_97_40_41"] = [103, 101, 116, 70, 111, 114, 109, 68, 97, 116, 97, 40, 41];

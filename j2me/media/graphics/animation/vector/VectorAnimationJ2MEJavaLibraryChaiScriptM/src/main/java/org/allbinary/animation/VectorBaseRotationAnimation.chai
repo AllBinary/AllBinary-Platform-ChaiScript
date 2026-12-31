@@ -19,9 +19,20 @@
 global VectorBaseRotationAnimation__sinit = 0ll;
 def VectorBaseRotationAnimation__clinit() {
     if ((VectorBaseRotationAnimation__sinit != 0ll)) {
+        if ((VectorBaseRotationAnimation__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_86_101_99_116_111_114_66_97_115_101_82_111_116_97_116_105_111_110_65_110_105_109_97_116_105_111_110")));
+        }
         return 0ll;
     }
     VectorBaseRotationAnimation__sinit = 1ll;
+    VectorBaseRotationAnimation__clinitBody();
+    if ((jexc != 0ll)) {
+        VectorBaseRotationAnimation__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def VectorBaseRotationAnimation__clinitBody() {
     RotationAnimation__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -57,6 +68,9 @@ def VectorBaseRotationAnimation__init_4(this_v, p_angleInfo, p_currentPoints, p_
 }
 def VectorBaseRotationAnimation__new_4(p_angleInfo, p_currentPoints, p_basicColor, p_animationBehavior) {
     VectorBaseRotationAnimation__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_VectorBaseRotationAnimation, jsize_VectorBaseRotationAnimation);
     VectorBaseRotationAnimation__init_4(this_v, p_angleInfo, p_currentPoints, p_basicColor, p_animationBehavior);
     if ((jexc != 0ll)) {
@@ -199,5 +213,6 @@ def VectorBaseRotationAnimation__m_setBasicColorP_1__pO(this_v, p_basicColor) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_86_101_99_116_111_114_66_97_115_101_82_111_116_97_116_105_111_110_65_110_105_109_97_116_105_111_110"] = [86, 101, 99, 116, 111, 114, 66, 97, 115, 101, 82, 111, 116, 97, 116, 105, 111, 110, 65, 110, 105, 109, 97, 116, 105, 111, 110];
 jlsc["jls_112_97_105_110_116_86_101_99_116_111_114_115"] = [112, 97, 105, 110, 116, 86, 101, 99, 116, 111, 114, 115];
 

@@ -34,9 +34,20 @@ def ImageFactory__sset_instance(v) {
 }
 def ImageFactory__clinit() {
     if ((ImageFactory__sinit != 0ll)) {
+        if ((ImageFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_73_109_97_103_101_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     ImageFactory__sinit = 1ll;
+    ImageFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        ImageFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ImageFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def ImageFactory__init_0(this_v) {
 }
 def ImageFactory__new_0() {
     ImageFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ImageFactory, jsize_ImageFactory);
     ImageFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -68,6 +82,9 @@ def ImageFactory__new_0() {
 }
 def ImageFactory__s_getInstance_0() {
     ImageFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return ImageFactory__sget_instance();
     0ll;
 }
@@ -98,4 +115,6 @@ def ImageFactory__m_createImageFromInputStream_1__pO(this_v, p_inputStream) {
         return jm_createImageFromInputStream_1__hO(MIDPUtil__s_getInstance_0(), l_inputStream);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_73_109_97_103_101_70_97_99_116_111_114_121"] = [73, 109, 97, 103, 101, 70, 97, 99, 116, 111, 114, 121];
 

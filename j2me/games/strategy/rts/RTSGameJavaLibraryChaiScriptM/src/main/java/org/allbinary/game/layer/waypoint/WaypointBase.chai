@@ -35,9 +35,20 @@ def WaypointBase__sset_NULL_WAYPOINT_BASE(v) {
 }
 def WaypointBase__clinit() {
     if ((WaypointBase__sinit != 0ll)) {
+        if ((WaypointBase__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_87_97_121_112_111_105_110_116_66_97_115_101")));
+        }
         return 0ll;
     }
     WaypointBase__sinit = 1ll;
+    WaypointBase__clinitBody();
+    if ((jexc != 0ll)) {
+        WaypointBase__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def WaypointBase__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -71,6 +82,9 @@ def WaypointBase__init_1(this_v, p_sound) {
 }
 def WaypointBase__new_1(p_sound) {
     WaypointBase__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_WaypointBase, jsize_WaypointBase);
     WaypointBase__init_1(this_v, p_sound);
     if ((jexc != 0ll)) {
@@ -144,4 +158,6 @@ def WaypointBase__m_getType_0(this_v) {
         return 0ll;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_87_97_121_112_111_105_110_116_66_97_115_101"] = [87, 97, 121, 112, 111, 105, 110, 116, 66, 97, 115, 101];
 

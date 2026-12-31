@@ -51,9 +51,20 @@ def RemoteHighScores__sset_hashTable(v) {
 }
 def RemoteHighScores__clinit() {
     if ((RemoteHighScores__sinit != 0ll)) {
+        if ((RemoteHighScores__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_82_101_109_111_116_101_72_105_103_104_83_99_111_114_101_115")));
+        }
         return 0ll;
     }
     RemoteHighScores__sinit = 1ll;
+    RemoteHighScores__clinitBody();
+    if ((jexc != 0ll)) {
+        RemoteHighScores__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def RemoteHighScores__clinitBody() {
     HighScores__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -112,6 +123,9 @@ def RemoteHighScores__init_7(this_v, p_abeClientInformation, p_softwareInformati
 }
 def RemoteHighScores__new_7(p_abeClientInformation, p_softwareInformation, p_gameInfo, p_heading, p_columnTwoHeading, p_ascending, p_preload) {
     RemoteHighScores__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_RemoteHighScores, jsize_RemoteHighScores);
     RemoteHighScores__init_7(this_v, p_abeClientInformation, p_softwareInformation, p_gameInfo, p_heading, p_columnTwoHeading, p_ascending, p_preload);
     if ((jexc != 0ll)) {
@@ -121,6 +135,9 @@ def RemoteHighScores__new_7(p_abeClientInformation, p_softwareInformation, p_gam
 }
 def RemoteHighScores__s_getInstance_6__pOOOSSO(p_abeClientInformation, p_softwareInformation, p_gameInfo, p_heading, p_columnTwoHeading, p_isAscending) {
     RemoteHighScores__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_abeClientInformation = p_abeClientInformation;
     var l_softwareInformation = p_softwareInformation;
     var l_gameInfo = p_gameInfo;
@@ -134,6 +151,9 @@ def RemoteHighScores__s_getInstance_6__pOOOSSO(p_abeClientInformation, p_softwar
 }
 def RemoteHighScores__s_getInstancePreload_7__pOOOSSOZ(p_abeClientInformation, p_softwareInformation, p_gameInfo, p_heading, p_columnTwoHeading, p_isAscending, p_preload) {
     RemoteHighScores__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_abeClientInformation = p_abeClientInformation;
     var l_softwareInformation = p_softwareInformation;
     var l_gameInfo = p_gameInfo;
@@ -290,6 +310,7 @@ def RemoteHighScores__m_getSoftwareInformation_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_82_101_109_111_116_101_72_105_103_104_83_99_111_114_101_115"] = [82, 101, 109, 111, 116, 101, 72, 105, 103, 104, 83, 99, 111, 114, 101, 115];
 jlsc["jls_65_83_67_69_78_68_73_78_71"] = [65, 83, 67, 69, 78, 68, 73, 78, 71];
 jlsc["jls_69_108_101_109_101_110_116_58_32"] = [69, 108, 101, 109, 101, 110, 116, 58, 32];
 

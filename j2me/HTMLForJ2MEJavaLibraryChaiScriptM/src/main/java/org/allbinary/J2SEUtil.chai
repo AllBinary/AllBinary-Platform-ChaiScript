@@ -34,9 +34,20 @@ def J2SEUtil__sset_instance(v) {
 }
 def J2SEUtil__clinit() {
     if ((J2SEUtil__sinit != 0ll)) {
+        if ((J2SEUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_74_50_83_69_85_116_105_108")));
+        }
         return 0ll;
     }
     J2SEUtil__sinit = 1ll;
+    J2SEUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        J2SEUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def J2SEUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def J2SEUtil__init_0(this_v) {
 }
 def J2SEUtil__new_0() {
     J2SEUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_J2SEUtil, jsize_J2SEUtil);
     J2SEUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -68,6 +82,9 @@ def J2SEUtil__new_0() {
 }
 def J2SEUtil__s_getInstance_0() {
     J2SEUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return J2SEUtil__sget_instance();
     0ll;
 }
@@ -98,4 +115,6 @@ def J2SEUtil__m_getSetAsArray_1__pO(this_v, p_set) {
         return l_objectArray;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_74_50_83_69_85_116_105_108"] = [74, 50, 83, 69, 85, 116, 105, 108];
 

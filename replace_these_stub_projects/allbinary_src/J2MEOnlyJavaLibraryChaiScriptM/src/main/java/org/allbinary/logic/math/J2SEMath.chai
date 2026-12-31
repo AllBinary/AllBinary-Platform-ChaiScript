@@ -34,9 +34,20 @@ def J2SEMath__sset_instance(v) {
 }
 def J2SEMath__clinit() {
     if ((J2SEMath__sinit != 0ll)) {
+        if ((J2SEMath__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_74_50_83_69_77_97_116_104")));
+        }
         return 0ll;
     }
     J2SEMath__sinit = 1ll;
+    J2SEMath__clinitBody();
+    if ((jexc != 0ll)) {
+        J2SEMath__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def J2SEMath__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def J2SEMath__init_0(this_v) {
 }
 def J2SEMath__new_0() {
     J2SEMath__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_J2SEMath, jsize_J2SEMath);
     J2SEMath__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -68,6 +82,9 @@ def J2SEMath__new_0() {
 }
 def J2SEMath__s_getInstance_0() {
     J2SEMath__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return J2SEMath__sget_instance();
     0ll;
 }
@@ -86,4 +103,6 @@ def J2SEMath__m_absdouble_1__pD(this_v, p_value) {
         return (((((jx_real(l_value) < jx_real(0.0)) ? 1ll : 0ll)) != 0ll) ? (0.0 - jx_real(l_value)) : l_value);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_74_50_83_69_77_97_116_104"] = [74, 50, 83, 69, 77, 97, 116, 104];
 

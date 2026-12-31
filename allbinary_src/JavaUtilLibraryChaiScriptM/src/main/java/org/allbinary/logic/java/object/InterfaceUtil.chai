@@ -18,9 +18,20 @@
 global InterfaceUtil__sinit = 0ll;
 def InterfaceUtil__clinit() {
     if ((InterfaceUtil__sinit != 0ll)) {
+        if ((InterfaceUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_73_110_116_101_114_102_97_99_101_85_116_105_108")));
+        }
         return 0ll;
     }
     InterfaceUtil__sinit = 1ll;
+    InterfaceUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        InterfaceUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def InterfaceUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -40,6 +51,9 @@ def InterfaceUtil__init_0(this_v) {
 }
 def InterfaceUtil__new_0() {
     InterfaceUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_InterfaceUtil, jsize_InterfaceUtil);
     InterfaceUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -49,6 +63,9 @@ def InterfaceUtil__new_0() {
 }
 def InterfaceUtil__s_viewAll_2__pOS(p_myClass, p_lineBreak) {
     InterfaceUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_myClass = p_myClass;
     var l_lineBreak = p_lineBreak;
         var l_stringBuffer = StringMaker__new_0();
@@ -104,6 +121,9 @@ def InterfaceUtil__s_viewAll_2__pOS(p_myClass, p_lineBreak) {
 }
 def InterfaceUtil__s_getClass_2__pSA(p_interfaceName, p_interfaces) {
     InterfaceUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_interfaceName = p_interfaceName;
     var l_interfaces = p_interfaces;
         if ((((((((((((l_interfaceName != 0ll) ? 1ll : 0ll) != 0ll) && (((l_interfaces != 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((jr_alen(l_interfaces) > 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
@@ -136,6 +156,9 @@ def InterfaceUtil__s_getClass_2__pSA(p_interfaceName, p_interfaces) {
 }
 def InterfaceUtil__s_isImplemented_2__pOO(p_clazz, p_anyType) {
     InterfaceUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_clazz = p_clazz;
     var l_anyType = p_anyType;
         var l_classes = jm_getInterfaces_0(jr_classNameOf(l_anyType));
@@ -168,6 +191,9 @@ def InterfaceUtil__s_isImplemented_2__pOO(p_clazz, p_anyType) {
 }
 def InterfaceUtil__s_isImplemented_2__pSO(p_className, p_anyType) {
     InterfaceUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_className = p_className;
     var l_anyType = p_anyType;
         var l_classes = jm_getInterfaces_0(jr_classNameOf(l_anyType));
@@ -200,6 +226,9 @@ def InterfaceUtil__s_isImplemented_2__pSO(p_className, p_anyType) {
 }
 def InterfaceUtil__s_isImplementedView_2__pOO(p_clazz, p_anyType) {
     InterfaceUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_clazz = p_clazz;
     var l_anyType = p_anyType;
         var l_stringBuffer = StringMaker__new_0();
@@ -254,6 +283,7 @@ def InterfaceUtil__s_isImplementedView_2__pOO(p_clazz, p_anyType) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_73_110_116_101_114_102_97_99_101_85_116_105_108"] = [73, 110, 116, 101, 114, 102, 97, 99, 101, 85, 116, 105, 108];
 jlsc["jls_73_110_116_101_114_102_97_99_101_115_58_32"] = [73, 110, 116, 101, 114, 102, 97, 99, 101, 115, 58, 32];
 jlsc["jls_73_110_116_101_114_102_97_99_101_58_32"] = [73, 110, 116, 101, 114, 102, 97, 99, 101, 58, 32];
 jlsc["jls_105_115_73_109_112_108_101_109_101_110_116_101_100_86_105_101_119_58_32_10"] = [105, 115, 73, 109, 112, 108, 101, 109, 101, 110, 116, 101, 100, 86, 105, 101, 119, 58, 32, 10];

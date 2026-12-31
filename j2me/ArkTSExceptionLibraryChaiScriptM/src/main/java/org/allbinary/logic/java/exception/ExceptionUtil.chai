@@ -35,9 +35,20 @@ def ExceptionUtil__sset_instance(v) {
 }
 def ExceptionUtil__clinit() {
     if ((ExceptionUtil__sinit != 0ll)) {
+        if ((ExceptionUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_69_120_99_101_112_116_105_111_110_85_116_105_108")));
+        }
         return 0ll;
     }
     ExceptionUtil__sinit = 1ll;
+    ExceptionUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        ExceptionUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ExceptionUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -61,6 +72,9 @@ def ExceptionUtil__initFields(this_v) {
 }
 def ExceptionUtil__s_getInstance_0() {
     ExceptionUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return ExceptionUtil__sget_instance();
     0ll;
 }
@@ -74,6 +88,9 @@ def ExceptionUtil__init_0(this_v) {
 }
 def ExceptionUtil__new_0() {
     ExceptionUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ExceptionUtil, jsize_ExceptionUtil);
     ExceptionUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -95,6 +112,7 @@ def ExceptionUtil__m_getStackTrace_1__pO(this_v, p_e) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_69_120_99_101_112_116_105_111_110_85_116_105_108"] = [69, 120, 99, 101, 112, 116, 105, 111, 110, 85, 116, 105, 108];
 jlsc["jls_78_111_116_32_82_101_97_108_108_121_32_65_110_32_69_120_99_101_112_116_105_111_110"] = [78, 111, 116, 32, 82, 101, 97, 108, 108, 121, 32, 65, 110, 32, 69, 120, 99, 101, 112, 116, 105, 111, 110];
 jlsc["jls_78_111_32_83_116_97_99_107_32_84_114_97_99_101"] = [78, 111, 32, 83, 116, 97, 99, 107, 32, 84, 114, 97, 99, 101];
 

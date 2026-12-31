@@ -19,9 +19,20 @@
 global SimpleGeographicMap__sinit = 0ll;
 def SimpleGeographicMap__clinit() {
     if ((SimpleGeographicMap__sinit != 0ll)) {
+        if ((SimpleGeographicMap__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_105_109_112_108_101_71_101_111_103_114_97_112_104_105_99_77_97_112")));
+        }
         return 0ll;
     }
     SimpleGeographicMap__sinit = 1ll;
+    SimpleGeographicMap__clinitBody();
+    if ((jexc != 0ll)) {
+        SimpleGeographicMap__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def SimpleGeographicMap__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -75,6 +86,9 @@ def SimpleGeographicMap__init_6(this_v, p_id, p_name, p_cellTypeIdToGeographicMa
 }
 def SimpleGeographicMap__new_6(p_id, p_name, p_cellTypeIdToGeographicMapCellType, p_tiledLayer, p_foregroundBasicColor, p_backgroundBasicColor) {
     SimpleGeographicMap__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_SimpleGeographicMap, jsize_SimpleGeographicMap);
     SimpleGeographicMap__init_6(this_v, p_id, p_name, p_cellTypeIdToGeographicMapCellType, p_tiledLayer, p_foregroundBasicColor, p_backgroundBasicColor);
     if ((jexc != 0ll)) {
@@ -143,4 +157,6 @@ def SimpleGeographicMap__m_setBackgroundBasicColor_1__pO(this_v, p_backgroundBas
         SimpleGeographicMap__uset_backgroundBasicColor(this_v, l_backgroundBasicColor);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_83_105_109_112_108_101_71_101_111_103_114_97_112_104_105_99_77_97_112"] = [83, 105, 109, 112, 108, 101, 71, 101, 111, 103, 114, 97, 112, 104, 105, 99, 77, 97, 112];
 

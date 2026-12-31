@@ -35,9 +35,20 @@ def AbIOSystem__sset_instance(v) {
 }
 def AbIOSystem__clinit() {
     if ((AbIOSystem__sinit != 0ll)) {
+        if ((AbIOSystem__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_98_73_79_83_121_115_116_101_109")));
+        }
         return 0ll;
     }
     AbIOSystem__sinit = 1ll;
+    AbIOSystem__clinitBody();
+    if ((jexc != 0ll)) {
+        AbIOSystem__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def AbIOSystem__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -64,6 +75,9 @@ def AbIOSystem__init_0(this_v) {
 }
 def AbIOSystem__new_0() {
     AbIOSystem__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_AbIOSystem, jsize_AbIOSystem);
     AbIOSystem__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -73,6 +87,9 @@ def AbIOSystem__new_0() {
 }
 def AbIOSystem__s_getInstance_0() {
     AbIOSystem__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return AbIOSystem__sget_instance();
     0ll;
 }
@@ -92,5 +109,6 @@ def AbIOSystem__m_isType_1__pS(this_v, p_type) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_65_98_73_79_83_121_115_116_101_109"] = [65, 98, 73, 79, 83, 121, 115, 116, 101, 109];
 jlsc["jls_106_97_118_97_46_105_111"] = [106, 97, 118, 97, 46, 105, 111];
 

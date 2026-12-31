@@ -35,9 +35,20 @@ def ResourceLoadingLevelFactory__sset_instance(v) {
 }
 def ResourceLoadingLevelFactory__clinit() {
     if ((ResourceLoadingLevelFactory__sinit != 0ll)) {
+        if ((ResourceLoadingLevelFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_82_101_115_111_117_114_99_101_76_111_97_100_105_110_103_76_101_118_101_108_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     ResourceLoadingLevelFactory__sinit = 1ll;
+    ResourceLoadingLevelFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        ResourceLoadingLevelFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ResourceLoadingLevelFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -88,6 +99,9 @@ def ResourceLoadingLevelFactory__init_0(this_v) {
 }
 def ResourceLoadingLevelFactory__new_0() {
     ResourceLoadingLevelFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ResourceLoadingLevelFactory, jsize_ResourceLoadingLevelFactory);
     ResourceLoadingLevelFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -97,6 +111,9 @@ def ResourceLoadingLevelFactory__new_0() {
 }
 def ResourceLoadingLevelFactory__s_getInstance_0() {
     ResourceLoadingLevelFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return ResourceLoadingLevelFactory__sget_instance();
     0ll;
 }
@@ -127,6 +144,7 @@ def ResourceLoadingLevelFactory__m_getLevelString_1__pI(this_v, p_level) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_82_101_115_111_117_114_99_101_76_111_97_100_105_110_103_76_101_118_101_108_70_97_99_116_111_114_121"] = [82, 101, 115, 111, 117, 114, 99, 101, 76, 111, 97, 100, 105, 110, 103, 76, 101, 118, 101, 108, 70, 97, 99, 116, 111, 114, 121];
 jlsc["jls_76_111_97_100_32_69_97_114_108_121"] = [76, 111, 97, 100, 32, 69, 97, 114, 108, 121];
 jlsc["jls_76_111_97_100_32_84_111_117_99_104"] = [76, 111, 97, 100, 32, 84, 111, 117, 99, 104];
 jlsc["jls_76_111_97_100_32_71_97_109_101"] = [76, 111, 97, 100, 32, 71, 97, 109, 101];

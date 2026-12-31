@@ -35,9 +35,20 @@ def MediaData__sset_hashMap(v) {
 }
 def MediaData__clinit() {
     if ((MediaData__sinit != 0ll)) {
+        if ((MediaData__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_77_101_100_105_97_68_97_116_97")));
+        }
         return 0ll;
     }
     MediaData__sinit = 1ll;
+    MediaData__clinitBody();
+    if ((jexc != 0ll)) {
+        MediaData__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def MediaData__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -72,6 +83,9 @@ def MediaData__init_1(this_v, p_a_Name) {
 }
 def MediaData__new_1(p_a_Name) {
     MediaData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_MediaData, jsize_MediaData);
     MediaData__init_1(this_v, p_a_Name);
     if ((jexc != 0ll)) {
@@ -107,6 +121,9 @@ def MediaData__m_toString_0(this_v) {
 }
 def MediaData__s_get_1__pS(p_a_Name) {
     MediaData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_a_Name = p_a_Name;
         var l_mediaData = jm_get_1__hS__qString(MediaData__sget_hashMap(), l_a_Name);
         if ((jexc != 0ll)) {
@@ -124,15 +141,22 @@ def MediaData__s_get_1__pS(p_a_Name) {
 }
 def MediaData__s_getDefault_0() {
     MediaData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return jgetf_JPG(MediaDataFactory__s_getInstance_0());
     0ll;
 }
 def MediaData__s_toHashMap_0() {
     MediaData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return MediaData__sget_hashMap();
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_77_101_100_105_97_68_97_116_97"] = [77, 101, 100, 105, 97, 68, 97, 116, 97];
 jlsc["jls_46"] = [46];
 jlsc["jls_78_111_32_83_117_99_104_32_77_101_100_105_97_68_97_116_97"] = [78, 111, 32, 83, 117, 99, 104, 32, 77, 101, 100, 105, 97, 68, 97, 116, 97];
 

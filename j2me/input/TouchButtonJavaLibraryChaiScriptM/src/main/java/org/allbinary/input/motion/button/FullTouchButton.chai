@@ -18,9 +18,20 @@
 global FullTouchButton__sinit = 0ll;
 def FullTouchButton__clinit() {
     if ((FullTouchButton__sinit != 0ll)) {
+        if ((FullTouchButton__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_70_117_108_108_84_111_117_99_104_66_117_116_116_111_110")));
+        }
         return 0ll;
     }
     FullTouchButton__sinit = 1ll;
+    FullTouchButton__clinitBody();
+    if ((jexc != 0ll)) {
+        FullTouchButton__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def FullTouchButton__clinitBody() {
     TouchButton__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -32,6 +43,9 @@ def FullTouchButton__initFields(this_v) {
 }
 def FullTouchButton__s_createButton_6__pOOOOII(p_touchButtonInput, p_touchButtonResource, p_rawRectangle, p_cellPosition, p_xBorder, p_yBorder) {
     FullTouchButton__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_touchButtonInput = p_touchButtonInput;
     var l_touchButtonResource = p_touchButtonResource;
     var l_rawRectangle = p_rawRectangle;
@@ -58,6 +72,9 @@ def FullTouchButton__init_7(this_v, p_touchButtonInput, p_animationInterface, p_
 }
 def FullTouchButton__new_7(p_touchButtonInput, p_animationInterface, p_hintAnimationInterface, p_rawRectangle, p_cellPosition, p_xBorder, p_yBorder) {
     FullTouchButton__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_FullTouchButton, jsize_FullTouchButton);
     FullTouchButton__init_7(this_v, p_touchButtonInput, p_animationInterface, p_hintAnimationInterface, p_rawRectangle, p_cellPosition, p_xBorder, p_yBorder);
     if ((jexc != 0ll)) {
@@ -115,5 +132,6 @@ def FullTouchButton__m_updateRectangle_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_70_117_108_108_84_111_117_99_104_66_117_116_116_111_110"] = [70, 117, 108, 108, 84, 111, 117, 99, 104, 66, 117, 116, 116, 111, 110];
 jlsc["jls_117_112_100_97_116_101_82_101_99_116_97_110_103_108_101"] = [117, 112, 100, 97, 116, 101, 82, 101, 99, 116, 97, 110, 103, 108, 101];
 

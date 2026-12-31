@@ -5,9 +5,20 @@
 global ABTextFieldItem__sinit = 0ll;
 def ABTextFieldItem__clinit() {
     if ((ABTextFieldItem__sinit != 0ll)) {
+        if ((ABTextFieldItem__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_66_84_101_120_116_70_105_101_108_100_73_116_101_109")));
+        }
         return 0ll;
     }
     ABTextFieldItem__sinit = 1ll;
+    ABTextFieldItem__clinitBody();
+    if ((jexc != 0ll)) {
+        ABTextFieldItem__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ABTextFieldItem__clinitBody() {
     ABTextItem__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -38,6 +49,9 @@ def ABTextFieldItem__init_10(this_v, p_canvas, p_visitor, p_label, p_value, p_ma
 }
 def ABTextFieldItem__new_10(p_canvas, p_visitor, p_label, p_value, p_maxSize, p_layout, p_altText, p_font, p_backgroundBasicColor, p_foregroundBasicColor) {
     ABTextFieldItem__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ABTextFieldItem, jsize_ABTextFieldItem);
     ABTextFieldItem__init_10(this_v, p_canvas, p_visitor, p_label, p_value, p_maxSize, p_layout, p_altText, p_font, p_backgroundBasicColor, p_foregroundBasicColor);
     if ((jexc != 0ll)) {
@@ -77,4 +91,6 @@ def ABTextFieldItem__m_setForegroundBasicColorP_1__pO(this_v, p_basicColor) {
     var l_basicColor = p_basicColor;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_65_66_84_101_120_116_70_105_101_108_100_73_116_101_109"] = [65, 66, 84, 101, 120, 116, 70, 105, 101, 108, 100, 73, 116, 101, 109];
 

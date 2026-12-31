@@ -19,9 +19,20 @@
 global EndGameInfo__sinit = 0ll;
 def EndGameInfo__clinit() {
     if ((EndGameInfo__sinit != 0ll)) {
+        if ((EndGameInfo__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_69_110_100_71_97_109_101_73_110_102_111")));
+        }
         return 0ll;
     }
     EndGameInfo__sinit = 1ll;
+    EndGameInfo__clinitBody();
+    if ((jexc != 0ll)) {
+        EndGameInfo__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def EndGameInfo__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -60,6 +71,9 @@ def EndGameInfo__init_0(this_v) {
 }
 def EndGameInfo__new_0() {
     EndGameInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_EndGameInfo, jsize_EndGameInfo);
     EndGameInfo__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -112,6 +126,7 @@ def EndGameInfo__m_setWinStr_1__pS(this_v, p_winStr) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_69_110_100_71_97_109_101_73_110_102_111"] = [69, 110, 100, 71, 97, 109, 101, 73, 110, 102, 111];
 jlsc["jls_89_111_117_32_87_111_110"] = [89, 111, 117, 32, 87, 111, 110];
 jlsc["jls_69_110_100_32_111_102_32_68_101_109_111_46"] = [69, 110, 100, 32, 111, 102, 32, 68, 101, 109, 111, 46];
 jlsc["jls_68_101_109_111_32_71_97_109_101_32_79_118_101_114_46"] = [68, 101, 109, 111, 32, 71, 97, 109, 101, 32, 79, 118, 101, 114, 46];

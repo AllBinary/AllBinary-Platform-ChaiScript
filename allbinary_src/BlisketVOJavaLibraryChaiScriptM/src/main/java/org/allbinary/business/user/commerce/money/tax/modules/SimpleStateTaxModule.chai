@@ -19,9 +19,20 @@
 global SimpleStateTaxModule__sinit = 0ll;
 def SimpleStateTaxModule__clinit() {
     if ((SimpleStateTaxModule__sinit != 0ll)) {
+        if ((SimpleStateTaxModule__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_105_109_112_108_101_83_116_97_116_101_84_97_120_77_111_100_117_108_101")));
+        }
         return 0ll;
     }
     SimpleStateTaxModule__sinit = 1ll;
+    SimpleStateTaxModule__clinitBody();
+    if ((jexc != 0ll)) {
+        SimpleStateTaxModule__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def SimpleStateTaxModule__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -61,6 +72,9 @@ def SimpleStateTaxModule__init_0(this_v) {
 }
 def SimpleStateTaxModule__new_0() {
     SimpleStateTaxModule__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_SimpleStateTaxModule, jsize_SimpleStateTaxModule);
     SimpleStateTaxModule__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -319,6 +333,7 @@ def SimpleStateTaxModule__m_isValid_2__pOO(this_v, p_streetAddress, p_storeFront
 // The double literals of this file (exact IEEE bits)
 global jdl_3f847ae147ae147b = jx_bitsd(4576918229304087675ll);
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_83_105_109_112_108_101_83_116_97_116_101_84_97_120_77_111_100_117_108_101"] = [83, 105, 109, 112, 108, 101, 83, 116, 97, 116, 101, 84, 97, 120, 77, 111, 100, 117, 108, 101];
 jlsc["jls_47_103_101_110_101_114_105_99_47_116_97_120_101_115_47"] = [47, 103, 101, 110, 101, 114, 105, 99, 47, 116, 97, 120, 101, 115, 47];
 jlsc["jls_115_116_97_116_101_84_97_120_97_116_105_111_110_46_120_109_108"] = [115, 116, 97, 116, 101, 84, 97, 120, 97, 116, 105, 111, 110, 46, 120, 109, 108];
 jlsc["jls_84_97_120_32_68_111_99_58_32"] = [84, 97, 120, 32, 68, 111, 99, 58, 32];

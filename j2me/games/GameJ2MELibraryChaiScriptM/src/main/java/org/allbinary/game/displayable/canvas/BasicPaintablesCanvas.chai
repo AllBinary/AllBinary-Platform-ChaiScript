@@ -19,9 +19,20 @@
 global BasicPaintablesCanvas__sinit = 0ll;
 def BasicPaintablesCanvas__clinit() {
     if ((BasicPaintablesCanvas__sinit != 0ll)) {
+        if ((BasicPaintablesCanvas__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_66_97_115_105_99_80_97_105_110_116_97_98_108_101_115_67_97_110_118_97_115")));
+        }
         return 0ll;
     }
     BasicPaintablesCanvas__sinit = 1ll;
+    BasicPaintablesCanvas__clinitBody();
+    if ((jexc != 0ll)) {
+        BasicPaintablesCanvas__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def BasicPaintablesCanvas__clinitBody() {
     GameCommandCanvas__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -50,6 +61,9 @@ def BasicPaintablesCanvas__init_4(this_v, p_cmdListener, p_name, p_allBinaryGame
 }
 def BasicPaintablesCanvas__new_4(p_cmdListener, p_name, p_allBinaryGameLayerManager, p_paintableArray) {
     BasicPaintablesCanvas__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_BasicPaintablesCanvas, jsize_BasicPaintablesCanvas);
     BasicPaintablesCanvas__init_4(this_v, p_cmdListener, p_name, p_allBinaryGameLayerManager, p_paintableArray);
     if ((jexc != 0ll)) {
@@ -93,4 +107,6 @@ def BasicPaintablesCanvas__m_paint_1__pO(this_v, p_graphics) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_66_97_115_105_99_80_97_105_110_116_97_98_108_101_115_67_97_110_118_97_115"] = [66, 97, 115, 105, 99, 80, 97, 105, 110, 116, 97, 98, 108, 101, 115, 67, 97, 110, 118, 97, 115];
 

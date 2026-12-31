@@ -18,9 +18,20 @@
 global RandomTranslation__sinit = 0ll;
 def RandomTranslation__clinit() {
     if ((RandomTranslation__sinit != 0ll)) {
+        if ((RandomTranslation__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_82_97_110_100_111_109_84_114_97_110_115_108_97_116_105_111_110")));
+        }
         return 0ll;
     }
     RandomTranslation__sinit = 1ll;
+    RandomTranslation__clinitBody();
+    if ((jexc != 0ll)) {
+        RandomTranslation__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def RandomTranslation__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -39,6 +50,9 @@ def RandomTranslation__init_0(this_v) {
 }
 def RandomTranslation__new_0() {
     RandomTranslation__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_RandomTranslation, jsize_RandomTranslation);
     RandomTranslation__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -48,6 +62,9 @@ def RandomTranslation__new_0() {
 }
 def RandomTranslation__s_getInstance_2__pOI(p_vector, p_howMuch) {
     RandomTranslation__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_vector = p_vector;
     var l_howMuch = p_howMuch;
         var l_myRandomFactory = MyRandomFactory__s_getInstance_0();
@@ -77,4 +94,6 @@ def RandomTranslation__s_getInstance_2__pOI(p_vector, p_howMuch) {
         return jm_getMatrix_0(l_graphicsPipe);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_82_97_110_100_111_109_84_114_97_110_115_108_97_116_105_111_110"] = [82, 97, 110, 100, 111, 109, 84, 114, 97, 110, 115, 108, 97, 116, 105, 111, 110];
 

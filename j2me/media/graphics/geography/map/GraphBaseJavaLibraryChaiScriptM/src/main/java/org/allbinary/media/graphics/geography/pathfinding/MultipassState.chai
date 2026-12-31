@@ -19,9 +19,20 @@
 global MultipassState__sinit = 0ll;
 def MultipassState__clinit() {
     if ((MultipassState__sinit != 0ll)) {
+        if ((MultipassState__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_77_117_108_116_105_112_97_115_115_83_116_97_116_101")));
+        }
         return 0ll;
     }
     MultipassState__sinit = 1ll;
+    MultipassState__clinitBody();
+    if ((jexc != 0ll)) {
+        MultipassState__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def MultipassState__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -40,6 +51,9 @@ def MultipassState__init_0(this_v) {
 }
 def MultipassState__new_0() {
     MultipassState__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_MultipassState, jsize_MultipassState);
     MultipassState__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -47,4 +61,6 @@ def MultipassState__new_0() {
     }
     this_v;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_77_117_108_116_105_112_97_115_115_83_116_97_116_101"] = [77, 117, 108, 116, 105, 112, 97, 115, 115, 83, 116, 97, 116, 101];
 

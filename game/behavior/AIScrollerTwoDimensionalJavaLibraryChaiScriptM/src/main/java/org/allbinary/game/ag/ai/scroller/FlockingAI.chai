@@ -19,9 +19,20 @@
 global FlockingAI__sinit = 0ll;
 def FlockingAI__clinit() {
     if ((FlockingAI__sinit != 0ll)) {
+        if ((FlockingAI__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_70_108_111_99_107_105_110_103_65_73")));
+        }
         return 0ll;
     }
     FlockingAI__sinit = 1ll;
+    FlockingAI__clinitBody();
+    if ((jexc != 0ll)) {
+        FlockingAI__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def FlockingAI__clinitBody() {
     BasicAI__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -52,6 +63,9 @@ def FlockingAI__init_3(this_v, p_hashtable, p_ownerLayerInterface, p_gameInput) 
 }
 def FlockingAI__new_3(p_hashtable, p_ownerLayerInterface, p_gameInput) {
     FlockingAI__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_FlockingAI, jsize_FlockingAI);
     FlockingAI__init_3(this_v, p_hashtable, p_ownerLayerInterface, p_gameInput);
     if ((jexc != 0ll)) {
@@ -181,4 +195,6 @@ def FlockingAI__m_getXYDistance_1__pO(this_v, p_allBinaryLayer) {
         return l_totalDistance;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_70_108_111_99_107_105_110_103_65_73"] = [70, 108, 111, 99, 107, 105, 110, 103, 65, 73];
 

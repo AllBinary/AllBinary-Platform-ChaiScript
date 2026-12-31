@@ -19,9 +19,20 @@
 global PlayerGameInputGameLayer__sinit = 0ll;
 def PlayerGameInputGameLayer__clinit() {
     if ((PlayerGameInputGameLayer__sinit != 0ll)) {
+        if ((PlayerGameInputGameLayer__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_108_97_121_101_114_71_97_109_101_73_110_112_117_116_71_97_109_101_76_97_121_101_114")));
+        }
         return 0ll;
     }
     PlayerGameInputGameLayer__sinit = 1ll;
+    PlayerGameInputGameLayer__clinitBody();
+    if ((jexc != 0ll)) {
+        PlayerGameInputGameLayer__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def PlayerGameInputGameLayer__clinitBody() {
     AllBinaryGameLayer__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -54,6 +65,9 @@ def PlayerGameInputGameLayer__init_1(this_v, p_playerInputId) {
 }
 def PlayerGameInputGameLayer__new_1(p_playerInputId) {
     PlayerGameInputGameLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_PlayerGameInputGameLayer, jsize_PlayerGameInputGameLayer);
     PlayerGameInputGameLayer__init_1(this_v, p_playerInputId);
     if ((jexc != 0ll)) {
@@ -77,5 +91,6 @@ def PlayerGameInputGameLayer__m_paint_1__pO(this_v, p_graphics) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_80_108_97_121_101_114_71_97_109_101_73_110_112_117_116_71_97_109_101_76_97_121_101_114"] = [80, 108, 97, 121, 101, 114, 71, 97, 109, 101, 73, 110, 112, 117, 116, 71, 97, 109, 101, 76, 97, 121, 101, 114];
 jlsc["jls_68_97_110_103_101_114_32_68_97_110_103_101_114_32_68_97_110_103_101_114_58_32_83_104_111_117_108_100_32_78_111_116_32_66_101_32_67_97_108_108_101_100_32_69_120_99_101_112_116_32_70_111_114_32_84_101_115_116_105_110_103_32_73_110_112_117_116"] = [68, 97, 110, 103, 101, 114, 32, 68, 97, 110, 103, 101, 114, 32, 68, 97, 110, 103, 101, 114, 58, 32, 83, 104, 111, 117, 108, 100, 32, 78, 111, 116, 32, 66, 101, 32, 67, 97, 108, 108, 101, 100, 32, 69, 120, 99, 101, 112, 116, 32, 70, 111, 114, 32, 84, 101, 115, 116, 105, 110, 103, 32, 73, 110, 112, 117, 116];
 

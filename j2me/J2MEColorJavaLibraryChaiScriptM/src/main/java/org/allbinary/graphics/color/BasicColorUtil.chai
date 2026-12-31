@@ -35,9 +35,20 @@ def BasicColorUtil__sset_instance(v) {
 }
 def BasicColorUtil__clinit() {
     if ((BasicColorUtil__sinit != 0ll)) {
+        if ((BasicColorUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_66_97_115_105_99_67_111_108_111_114_85_116_105_108")));
+        }
         return 0ll;
     }
     BasicColorUtil__sinit = 1ll;
+    BasicColorUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        BasicColorUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def BasicColorUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -76,6 +87,9 @@ def BasicColorUtil__init_0(this_v) {
 }
 def BasicColorUtil__new_0() {
     BasicColorUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_BasicColorUtil, jsize_BasicColorUtil);
     BasicColorUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -85,6 +99,9 @@ def BasicColorUtil__new_0() {
 }
 def BasicColorUtil__s_getInstance_0() {
     BasicColorUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return BasicColorUtil__sget_instance();
     0ll;
 }
@@ -123,4 +140,6 @@ def BasicColorUtil__m_invert_1__pI(this_v, p_color) {
         return (((ji((16777215ll - l_color))) | BasicColorUtil__uget_ALPHA(this_v)));
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_66_97_115_105_99_67_111_108_111_114_85_116_105_108"] = [66, 97, 115, 105, 99, 67, 111, 108, 111, 114, 85, 116, 105, 108];
 

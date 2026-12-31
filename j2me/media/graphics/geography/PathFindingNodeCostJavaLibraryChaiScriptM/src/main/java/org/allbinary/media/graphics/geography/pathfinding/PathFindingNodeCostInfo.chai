@@ -19,9 +19,20 @@
 global PathFindingNodeCostInfo__sinit = 0ll;
 def PathFindingNodeCostInfo__clinit() {
     if ((PathFindingNodeCostInfo__sinit != 0ll)) {
+        if ((PathFindingNodeCostInfo__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_97_116_104_70_105_110_100_105_110_103_78_111_100_101_67_111_115_116_73_110_102_111")));
+        }
         return 0ll;
     }
     PathFindingNodeCostInfo__sinit = 1ll;
+    PathFindingNodeCostInfo__clinitBody();
+    if ((jexc != 0ll)) {
+        PathFindingNodeCostInfo__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def PathFindingNodeCostInfo__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -53,6 +64,9 @@ def PathFindingNodeCostInfo__init_2(this_v, p_costFromStart, p_costToGoal) {
 }
 def PathFindingNodeCostInfo__new_2(p_costFromStart, p_costToGoal) {
     PathFindingNodeCostInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_PathFindingNodeCostInfo, jsize_PathFindingNodeCostInfo);
     PathFindingNodeCostInfo__init_2(this_v, p_costFromStart, p_costToGoal);
     if ((jexc != 0ll)) {
@@ -147,6 +161,7 @@ def PathFindingNodeCostInfo__m_toString_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_80_97_116_104_70_105_110_100_105_110_103_78_111_100_101_67_111_115_116_73_110_102_111"] = [80, 97, 116, 104, 70, 105, 110, 100, 105, 110, 103, 78, 111, 100, 101, 67, 111, 115, 116, 73, 110, 102, 111];
 jlsc["jls_77_97_120_32_67_111_115_116_32_69_120_99_101_101_100_101_100"] = [77, 97, 120, 32, 67, 111, 115, 116, 32, 69, 120, 99, 101, 101, 100, 101, 100];
 jlsc["jls_67_111_115_116_70_114_111_109_83_116_97_114_116_58_32"] = [67, 111, 115, 116, 70, 114, 111, 109, 83, 116, 97, 114, 116, 58, 32];
 jlsc["jls_32_67_111_115_116_84_111_69_110_100_58_32"] = [32, 67, 111, 115, 116, 84, 111, 69, 110, 100, 58, 32];

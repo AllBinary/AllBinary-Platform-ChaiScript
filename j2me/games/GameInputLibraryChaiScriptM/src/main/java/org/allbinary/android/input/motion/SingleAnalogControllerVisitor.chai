@@ -19,9 +19,20 @@
 global SingleAnalogControllerVisitor__sinit = 0ll;
 def SingleAnalogControllerVisitor__clinit() {
     if ((SingleAnalogControllerVisitor__sinit != 0ll)) {
+        if ((SingleAnalogControllerVisitor__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_105_110_103_108_101_65_110_97_108_111_103_67_111_110_116_114_111_108_108_101_114_86_105_115_105_116_111_114")));
+        }
         return 0ll;
     }
     SingleAnalogControllerVisitor__sinit = 1ll;
+    SingleAnalogControllerVisitor__clinitBody();
+    if ((jexc != 0ll)) {
+        SingleAnalogControllerVisitor__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def SingleAnalogControllerVisitor__clinitBody() {
     AnalogControllerVisitor__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -43,6 +54,9 @@ def SingleAnalogControllerVisitor__init_1(this_v, p_playerInputId) {
 }
 def SingleAnalogControllerVisitor__new_1(p_playerInputId) {
     SingleAnalogControllerVisitor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_SingleAnalogControllerVisitor, jsize_SingleAnalogControllerVisitor);
     SingleAnalogControllerVisitor__init_1(this_v, p_playerInputId);
     if ((jexc != 0ll)) {
@@ -63,4 +77,6 @@ def SingleAnalogControllerVisitor__m_process_2__pOO(this_v, p_allbinaryLayerMana
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_83_105_110_103_108_101_65_110_97_108_111_103_67_111_110_116_114_111_108_108_101_114_86_105_115_105_116_111_114"] = [83, 105, 110, 103, 108, 101, 65, 110, 97, 108, 111, 103, 67, 111, 110, 116, 114, 111, 108, 108, 101, 114, 86, 105, 115, 105, 116, 111, 114];
 

@@ -19,9 +19,20 @@
 global TitleValidation__sinit = 0ll;
 def TitleValidation__clinit() {
     if ((TitleValidation__sinit != 0ll)) {
+        if ((TitleValidation__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_84_105_116_108_101_86_97_108_105_100_97_116_105_111_110")));
+        }
         return 0ll;
     }
     TitleValidation__sinit = 1ll;
+    TitleValidation__clinitBody();
+    if ((jexc != 0ll)) {
+        TitleValidation__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def TitleValidation__clinitBody() {
     TitleView__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -45,6 +56,9 @@ def TitleValidation__init_0(this_v) {
 }
 def TitleValidation__new_0() {
     TitleValidation__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_TitleValidation, jsize_TitleValidation);
     TitleValidation__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -63,6 +77,9 @@ def TitleValidation__init_1(this_v, p_node) {
 }
 def TitleValidation__new_1(p_node) {
     TitleValidation__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_TitleValidation, jsize_TitleValidation);
     TitleValidation__init_1(this_v, p_node);
     if ((jexc != 0ll)) {
@@ -81,6 +98,9 @@ def TitleValidation__init_b_1(this_v, p_hashMap) {
 }
 def TitleValidation__new_b_1(p_hashMap) {
     TitleValidation__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_TitleValidation, jsize_TitleValidation);
     TitleValidation__init_b_1(this_v, p_hashMap);
     if ((jexc != 0ll)) {

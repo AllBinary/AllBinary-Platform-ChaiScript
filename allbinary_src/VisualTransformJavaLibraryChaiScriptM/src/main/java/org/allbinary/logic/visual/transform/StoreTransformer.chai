@@ -18,9 +18,20 @@
 global StoreTransformer__sinit = 0ll;
 def StoreTransformer__clinit() {
     if ((StoreTransformer__sinit != 0ll)) {
+        if ((StoreTransformer__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_116_111_114_101_84_114_97_110_115_102_111_114_109_101_114")));
+        }
         return 0ll;
     }
     StoreTransformer__sinit = 1ll;
+    StoreTransformer__clinitBody();
+    if ((jexc != 0ll)) {
+        StoreTransformer__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def StoreTransformer__clinitBody() {
     BasicTransformer__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -46,6 +57,9 @@ def StoreTransformer__init_2(this_v, p_abeClientInformation, p_transformInfoInte
 }
 def StoreTransformer__new_2(p_abeClientInformation, p_transformInfoInterface) {
     StoreTransformer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_StoreTransformer, jsize_StoreTransformer);
     StoreTransformer__init_2(this_v, p_abeClientInformation, p_transformInfoInterface);
     if ((jexc != 0ll)) {
@@ -53,4 +67,6 @@ def StoreTransformer__new_2(p_abeClientInformation, p_transformInfoInterface) {
     }
     this_v;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_83_116_111_114_101_84_114_97_110_115_102_111_114_109_101_114"] = [83, 116, 111, 114, 101, 84, 114, 97, 110, 115, 102, 111, 114, 109, 101, 114];
 

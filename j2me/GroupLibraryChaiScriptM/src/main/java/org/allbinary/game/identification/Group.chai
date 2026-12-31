@@ -19,9 +19,20 @@
 global Group__sinit = 0ll;
 def Group__clinit() {
     if ((Group__sinit != 0ll)) {
+        if ((Group__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_71_114_111_117_112")));
+        }
         return 0ll;
     }
     Group__sinit = 1ll;
+    Group__clinitBody();
+    if ((jexc != 0ll)) {
+        Group__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def Group__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -56,6 +67,9 @@ def Group__init_2(this_v, p_teamName, p_teamId) {
 }
 def Group__new_2(p_teamName, p_teamId) {
     Group__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Group, jsize_Group);
     Group__init_2(this_v, p_teamName, p_teamId);
     if ((jexc != 0ll)) {
@@ -108,4 +122,6 @@ def Group__m_toString_0(this_v) {
         return Group__uget_string(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_71_114_111_117_112"] = [71, 114, 111, 117, 112];
 

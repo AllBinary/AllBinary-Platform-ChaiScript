@@ -19,9 +19,20 @@
 global UpdateMyFontProcessor__sinit = 0ll;
 def UpdateMyFontProcessor__clinit() {
     if ((UpdateMyFontProcessor__sinit != 0ll)) {
+        if ((UpdateMyFontProcessor__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_85_112_100_97_116_101_77_121_70_111_110_116_80_114_111_99_101_115_115_111_114")));
+        }
         return 0ll;
     }
     UpdateMyFontProcessor__sinit = 1ll;
+    UpdateMyFontProcessor__clinitBody();
+    if ((jexc != 0ll)) {
+        UpdateMyFontProcessor__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def UpdateMyFontProcessor__clinitBody() {
     MyFontProcessor__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -43,6 +54,9 @@ def UpdateMyFontProcessor__init_1(this_v, p_keyValueDrawCharArray) {
 }
 def UpdateMyFontProcessor__new_1(p_keyValueDrawCharArray) {
     UpdateMyFontProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_UpdateMyFontProcessor, jsize_UpdateMyFontProcessor);
     UpdateMyFontProcessor__init_1(this_v, p_keyValueDrawCharArray);
     if ((jexc != 0ll)) {
@@ -58,4 +72,6 @@ def UpdateMyFontProcessor__m_process_1__pO(this_v, p_graphics) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_85_112_100_97_116_101_77_121_70_111_110_116_80_114_111_99_101_115_115_111_114"] = [85, 112, 100, 97, 116, 101, 77, 121, 70, 111, 110, 116, 80, 114, 111, 99, 101, 115, 115, 111, 114];
 

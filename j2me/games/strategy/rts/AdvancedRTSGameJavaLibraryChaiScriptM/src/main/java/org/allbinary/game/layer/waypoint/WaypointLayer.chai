@@ -18,9 +18,20 @@
 global WaypointLayer__sinit = 0ll;
 def WaypointLayer__clinit() {
     if ((WaypointLayer__sinit != 0ll)) {
+        if ((WaypointLayer__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_87_97_121_112_111_105_110_116_76_97_121_101_114")));
+        }
         return 0ll;
     }
     WaypointLayer__sinit = 1ll;
+    WaypointLayer__clinitBody();
+    if ((jexc != 0ll)) {
+        WaypointLayer__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def WaypointLayer__clinitBody() {
     AdvancedRTSGameLayer__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -62,6 +73,9 @@ def WaypointLayer__init_10(this_v, p_remoteInfo, p_parentLayer, p_groupInterface
 }
 def WaypointLayer__new_10(p_remoteInfo, p_parentLayer, p_groupInterface, p_rootName, p_name, p_animationInterfaceFactoryInterface, p_proceduralAnimationInterfaceFactoryInterface, p_rectangle, p_x, p_y) {
     WaypointLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_WaypointLayer, jsize_WaypointLayer);
     WaypointLayer__init_10(this_v, p_remoteInfo, p_parentLayer, p_groupInterface, p_rootName, p_name, p_animationInterfaceFactoryInterface, p_proceduralAnimationInterfaceFactoryInterface, p_rectangle, p_x, p_y);
     if ((jexc != 0ll)) {
@@ -144,6 +158,9 @@ def WaypointLayer__m_getType_0(this_v) {
 }
 def WaypointLayer__s_getStaticType_0() {
     WaypointLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return 4ll;
     0ll;
 }
@@ -152,5 +169,6 @@ def WaypointLayer__m_isSelfUpgradeable_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_87_97_121_112_111_105_110_116_76_97_121_101_114"] = [87, 97, 121, 112, 111, 105, 110, 116, 76, 97, 121, 101, 114];
 jlsc["jls_112_114_111_99_101_115_115_84_105_99_107"] = [112, 114, 111, 99, 101, 115, 115, 84, 105, 99, 107];
 

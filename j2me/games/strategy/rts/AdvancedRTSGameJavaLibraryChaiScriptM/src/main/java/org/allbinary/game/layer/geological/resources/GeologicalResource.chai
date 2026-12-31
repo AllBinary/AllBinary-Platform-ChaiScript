@@ -19,9 +19,20 @@
 global GeologicalResource__sinit = 0ll;
 def GeologicalResource__clinit() {
     if ((GeologicalResource__sinit != 0ll)) {
+        if ((GeologicalResource__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_71_101_111_108_111_103_105_99_97_108_82_101_115_111_117_114_99_101")));
+        }
         return 0ll;
     }
     GeologicalResource__sinit = 1ll;
+    GeologicalResource__clinitBody();
+    if ((jexc != 0ll)) {
+        GeologicalResource__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def GeologicalResource__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -47,6 +58,9 @@ def GeologicalResource__init_1(this_v, p_initTotal) {
 }
 def GeologicalResource__new_1(p_initTotal) {
     GeologicalResource__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_GeologicalResource, jsize_GeologicalResource);
     GeologicalResource__init_1(this_v, p_initTotal);
     if ((jexc != 0ll)) {
@@ -108,4 +122,6 @@ def GeologicalResource__m_setTotal_1__pI(this_v, p_total) {
         GeologicalResource__uset_total(this_v, l_total);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_71_101_111_108_111_103_105_99_97_108_82_101_115_111_117_114_99_101"] = [71, 101, 111, 108, 111, 103, 105, 99, 97, 108, 82, 101, 115, 111, 117, 114, 99, 101];
 

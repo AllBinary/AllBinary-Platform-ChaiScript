@@ -34,9 +34,20 @@ def SecondaryThreadPool__sset_instance(v) {
 }
 def SecondaryThreadPool__clinit() {
     if ((SecondaryThreadPool__sinit != 0ll)) {
+        if ((SecondaryThreadPool__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_101_99_111_110_100_97_114_121_84_104_114_101_97_100_80_111_111_108")));
+        }
         return 0ll;
     }
     SecondaryThreadPool__sinit = 1ll;
+    SecondaryThreadPool__clinitBody();
+    if ((jexc != 0ll)) {
+        SecondaryThreadPool__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def SecondaryThreadPool__clinitBody() {
     ThreadPool__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -52,6 +63,9 @@ def SecondaryThreadPool__initFields(this_v) {
 }
 def SecondaryThreadPool__s_getInstance_0() {
     SecondaryThreadPool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return SecondaryThreadPool__sget_instance();
     0ll;
 }
@@ -68,6 +82,9 @@ def SecondaryThreadPool__init_3(this_v, p_poolName, p_numThreads, p_priority) {
 }
 def SecondaryThreadPool__new_3(p_poolName, p_numThreads, p_priority) {
     SecondaryThreadPool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_SecondaryThreadPool, jsize_SecondaryThreadPool);
     SecondaryThreadPool__init_3(this_v, p_poolName, p_numThreads, p_priority);
     if ((jexc != 0ll)) {
@@ -104,5 +121,6 @@ def SecondaryThreadPool__m_completedTask_1__pO(this_v, p_task) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_83_101_99_111_110_100_97_114_121_84_104_114_101_97_100_80_111_111_108"] = [83, 101, 99, 111, 110, 100, 97, 114, 121, 84, 104, 114, 101, 97, 100, 80, 111, 111, 108];
 jlsc["jls_83_101_99_111_110_100_97_114_121"] = [83, 101, 99, 111, 110, 100, 97, 114, 121];
 

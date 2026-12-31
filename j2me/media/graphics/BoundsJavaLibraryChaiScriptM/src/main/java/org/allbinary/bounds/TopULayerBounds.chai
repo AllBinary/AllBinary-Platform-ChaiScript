@@ -18,9 +18,20 @@
 global TopULayerBounds__sinit = 0ll;
 def TopULayerBounds__clinit() {
     if ((TopULayerBounds__sinit != 0ll)) {
+        if ((TopULayerBounds__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_84_111_112_85_76_97_121_101_114_66_111_117_110_100_115")));
+        }
         return 0ll;
     }
     TopULayerBounds__sinit = 1ll;
+    TopULayerBounds__clinitBody();
+    if ((jexc != 0ll)) {
+        TopULayerBounds__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def TopULayerBounds__clinitBody() {
     LayerBounds__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -41,6 +52,9 @@ def TopULayerBounds__init_1(this_v, p_rectangle) {
 }
 def TopULayerBounds__new_1(p_rectangle) {
     TopULayerBounds__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_TopULayerBounds, jsize_TopULayerBounds);
     TopULayerBounds__init_1(this_v, p_rectangle);
     if ((jexc != 0ll)) {
@@ -76,4 +90,6 @@ def TopULayerBounds__m_visit_1__pO(this_v, p_boundsVisitorInterface) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_84_111_112_85_76_97_121_101_114_66_111_117_110_100_115"] = [84, 111, 112, 85, 76, 97, 121, 101, 114, 66, 111, 117, 110, 100, 115];
 

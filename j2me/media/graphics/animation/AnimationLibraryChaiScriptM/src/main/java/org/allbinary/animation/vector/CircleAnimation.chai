@@ -19,9 +19,20 @@
 global CircleAnimation__sinit = 0ll;
 def CircleAnimation__clinit() {
     if ((CircleAnimation__sinit != 0ll)) {
+        if ((CircleAnimation__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_105_114_99_108_101_65_110_105_109_97_116_105_111_110")));
+        }
         return 0ll;
     }
     CircleAnimation__sinit = 1ll;
+    CircleAnimation__clinitBody();
+    if ((jexc != 0ll)) {
+        CircleAnimation__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def CircleAnimation__clinitBody() {
     Animation__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -54,6 +65,9 @@ def CircleAnimation__init_3(this_v, p_width, p_height, p_basicColor) {
 }
 def CircleAnimation__new_3(p_width, p_height, p_basicColor) {
     CircleAnimation__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_CircleAnimation, jsize_CircleAnimation);
     CircleAnimation__init_3(this_v, p_width, p_height, p_basicColor);
     if ((jexc != 0ll)) {
@@ -90,4 +104,6 @@ def CircleAnimation__m_setBasicColorP_1__pO(this_v, p_basicColor) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_67_105_114_99_108_101_65_110_105_109_97_116_105_111_110"] = [67, 105, 114, 99, 108, 101, 65, 110, 105, 109, 97, 116, 105, 111, 110];
 

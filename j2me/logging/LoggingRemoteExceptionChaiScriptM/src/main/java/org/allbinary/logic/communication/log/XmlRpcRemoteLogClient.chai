@@ -19,9 +19,20 @@
 global XmlRpcRemoteLogClient__sinit = 0ll;
 def XmlRpcRemoteLogClient__clinit() {
     if ((XmlRpcRemoteLogClient__sinit != 0ll)) {
+        if ((XmlRpcRemoteLogClient__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_88_109_108_82_112_99_82_101_109_111_116_101_76_111_103_67_108_105_101_110_116")));
+        }
         return 0ll;
     }
     XmlRpcRemoteLogClient__sinit = 1ll;
+    XmlRpcRemoteLogClient__clinitBody();
+    if ((jexc != 0ll)) {
+        XmlRpcRemoteLogClient__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def XmlRpcRemoteLogClient__clinitBody() {
     XmlRpcAbeClient__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -46,6 +57,9 @@ def XmlRpcRemoteLogClient__init_1(this_v, p_clientInfo) {
 }
 def XmlRpcRemoteLogClient__new_1(p_clientInfo) {
     XmlRpcRemoteLogClient__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_XmlRpcRemoteLogClient, jsize_XmlRpcRemoteLogClient);
     XmlRpcRemoteLogClient__init_1(this_v, p_clientInfo);
     if ((jexc != 0ll)) {
@@ -132,6 +146,7 @@ def XmlRpcRemoteLogClient__m_get_1__pO(this_v, p_anyType) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_88_109_108_82_112_99_82_101_109_111_116_101_76_111_103_67_108_105_101_110_116"] = [88, 109, 108, 82, 112, 99, 82, 101, 109, 111, 116, 101, 76, 111, 103, 67, 108, 105, 101, 110, 116];
 jlsc["jls_83_83_76_76_111_103_83_101_114_118_46_108_111_103_85_116_105_108"] = [83, 83, 76, 76, 111, 103, 83, 101, 114, 118, 46, 108, 111, 103, 85, 116, 105, 108];
 jlsc["jls_47"] = [47];
 jlsc["jls_108_111_103_115_101_114_118_115_115_108_46_112_104_112"] = [108, 111, 103, 115, 101, 114, 118, 115, 115, 108, 46, 112, 104, 112];

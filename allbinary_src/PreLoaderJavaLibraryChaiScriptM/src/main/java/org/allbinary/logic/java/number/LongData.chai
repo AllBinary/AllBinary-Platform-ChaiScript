@@ -34,9 +34,20 @@ def LongData__sset_MAX_LONG_LENGTH(v) {
 }
 def LongData__clinit() {
     if ((LongData__sinit != 0ll)) {
+        if ((LongData__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_76_111_110_103_68_97_116_97")));
+        }
         return 0ll;
     }
     LongData__sinit = 1ll;
+    LongData__clinitBody();
+    if ((jexc != 0ll)) {
+        LongData__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def LongData__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -60,6 +71,9 @@ def LongData__init_0(this_v) {
 }
 def LongData__new_0() {
     LongData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_LongData, jsize_LongData);
     LongData__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -67,4 +81,6 @@ def LongData__new_0() {
     }
     this_v;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_76_111_110_103_68_97_116_97"] = [76, 111, 110, 103, 68, 97, 116, 97];
 

@@ -35,9 +35,20 @@ def AbeFactory__sset_instance(v) {
 }
 def AbeFactory__clinit() {
     if ((AbeFactory__sinit != 0ll)) {
+        if ((AbeFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_98_101_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     AbeFactory__sinit = 1ll;
+    AbeFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        AbeFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def AbeFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -65,6 +76,9 @@ def AbeFactory__initFields(this_v) {
 }
 def AbeFactory__s_getInstance_0() {
     AbeFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return AbeFactory__sget_instance();
     0ll;
 }
@@ -78,6 +92,9 @@ def AbeFactory__init_0(this_v) {
 }
 def AbeFactory__new_0() {
     AbeFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_AbeFactory, jsize_AbeFactory);
     AbeFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -315,6 +332,7 @@ def AbeFactory__m_getClass_2__pOS(this_v, p_abeClientInformation, p_className) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_65_98_101_70_97_99_116_111_114_121"] = [65, 98, 101, 70, 97, 99, 116, 111, 114, 121];
 jlsc["jls_70_97_105_108_117_114_101_32_102_111_114_58_32"] = [70, 97, 105, 108, 117, 114, 101, 32, 102, 111, 114, 58, 32];
 jlsc["jls_103_101_116_73_110_115_116_97_110_99_101_40_99_108_97_115_115_110_97_109_101_41"] = [103, 101, 116, 73, 110, 115, 116, 97, 110, 99, 101, 40, 99, 108, 97, 115, 115, 110, 97, 109, 101, 41];
 jlsc["jls_103_101_116_73_110_115_116_97_110_99_101_40_99_108_97_115_115_78_97_109_101_44_112_97_114_97_109_115_41"] = [103, 101, 116, 73, 110, 115, 116, 97, 110, 99, 101, 40, 99, 108, 97, 115, 115, 78, 97, 109, 101, 44, 112, 97, 114, 97, 109, 115, 41];

@@ -19,9 +19,20 @@
 global ColorChangeEvent__sinit = 0ll;
 def ColorChangeEvent__clinit() {
     if ((ColorChangeEvent__sinit != 0ll)) {
+        if ((ColorChangeEvent__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_111_108_111_114_67_104_97_110_103_101_69_118_101_110_116")));
+        }
         return 0ll;
     }
     ColorChangeEvent__sinit = 1ll;
+    ColorChangeEvent__clinitBody();
+    if ((jexc != 0ll)) {
+        ColorChangeEvent__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ColorChangeEvent__clinitBody() {
     AllBinaryEventObject__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -46,6 +57,9 @@ def ColorChangeEvent__init_1(this_v, p_anyType) {
 }
 def ColorChangeEvent__new_1(p_anyType) {
     ColorChangeEvent__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ColorChangeEvent, jsize_ColorChangeEvent);
     ColorChangeEvent__init_1(this_v, p_anyType);
     if ((jexc != 0ll)) {
@@ -62,4 +76,6 @@ def ColorChangeEvent__m_getBasicColorP_0(this_v) {
         return ColorChangeEvent__uget_basicColor(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_67_111_108_111_114_67_104_97_110_103_101_69_118_101_110_116"] = [67, 111, 108, 111, 114, 67, 104, 97, 110, 103, 101, 69, 118, 101, 110, 116];
 

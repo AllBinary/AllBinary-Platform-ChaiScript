@@ -19,9 +19,20 @@
 global OpenGLBitmapConfig__sinit = 0ll;
 def OpenGLBitmapConfig__clinit() {
     if ((OpenGLBitmapConfig__sinit != 0ll)) {
+        if ((OpenGLBitmapConfig__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_79_112_101_110_71_76_66_105_116_109_97_112_67_111_110_102_105_103")));
+        }
         return 0ll;
     }
     OpenGLBitmapConfig__sinit = 1ll;
+    OpenGLBitmapConfig__clinitBody();
+    if ((jexc != 0ll)) {
+        OpenGLBitmapConfig__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def OpenGLBitmapConfig__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -43,6 +54,9 @@ def OpenGLBitmapConfig__init_1(this_v, p_bitmapConfig) {
 }
 def OpenGLBitmapConfig__new_1(p_bitmapConfig) {
     OpenGLBitmapConfig__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_OpenGLBitmapConfig, jsize_OpenGLBitmapConfig);
     OpenGLBitmapConfig__init_1(this_v, p_bitmapConfig);
     if ((jexc != 0ll)) {
@@ -50,4 +64,6 @@ def OpenGLBitmapConfig__new_1(p_bitmapConfig) {
     }
     this_v;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_79_112_101_110_71_76_66_105_116_109_97_112_67_111_110_102_105_103"] = [79, 112, 101, 110, 71, 76, 66, 105, 116, 109, 97, 112, 67, 111, 110, 102, 105, 103];
 

@@ -35,9 +35,20 @@ def PtsDamageFloaters__sset_basicColorArrayIndexer(v) {
 }
 def PtsDamageFloaters__clinit() {
     if ((PtsDamageFloaters__sinit != 0ll)) {
+        if ((PtsDamageFloaters__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_116_115_68_97_109_97_103_101_70_108_111_97_116_101_114_115")));
+        }
         return 0ll;
     }
     PtsDamageFloaters__sinit = 1ll;
+    PtsDamageFloaters__clinitBody();
+    if ((jexc != 0ll)) {
+        PtsDamageFloaters__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def PtsDamageFloaters__clinitBody() {
     DamageFloaters__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -115,6 +126,9 @@ def PtsDamageFloaters__init_1(this_v, p_layerInterface) {
 }
 def PtsDamageFloaters__new_1(p_layerInterface) {
     PtsDamageFloaters__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_PtsDamageFloaters, jsize_PtsDamageFloaters);
     PtsDamageFloaters__init_1(this_v, p_layerInterface);
     if ((jexc != 0ll)) {
@@ -199,4 +213,6 @@ def PtsDamageFloaters__m_paint_1__pO(this_v, p_graphics) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_80_116_115_68_97_109_97_103_101_70_108_111_97_116_101_114_115"] = [80, 116, 115, 68, 97, 109, 97, 103, 101, 70, 108, 111, 97, 116, 101, 114, 115];
 

@@ -18,9 +18,20 @@
 global StopAtEdgeAI__sinit = 0ll;
 def StopAtEdgeAI__clinit() {
     if ((StopAtEdgeAI__sinit != 0ll)) {
+        if ((StopAtEdgeAI__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_116_111_112_65_116_69_100_103_101_65_73")));
+        }
         return 0ll;
     }
     StopAtEdgeAI__sinit = 1ll;
+    StopAtEdgeAI__clinitBody();
+    if ((jexc != 0ll)) {
+        StopAtEdgeAI__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def StopAtEdgeAI__clinitBody() {
     BasicAI__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -42,6 +53,9 @@ def StopAtEdgeAI__init_2(this_v, p_ownerLayerInterface, p_gameInput) {
 }
 def StopAtEdgeAI__new_2(p_ownerLayerInterface, p_gameInput) {
     StopAtEdgeAI__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_StopAtEdgeAI, jsize_StopAtEdgeAI);
     StopAtEdgeAI__init_2(this_v, p_ownerLayerInterface, p_gameInput);
     if ((jexc != 0ll)) {
@@ -138,4 +152,6 @@ def StopAtEdgeAI__m_processAI_1__pO(this_v, p_allBinaryLayerManager) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_83_116_111_112_65_116_69_100_103_101_65_73"] = [83, 116, 111, 112, 65, 116, 69, 100, 103, 101, 65, 73];
 

@@ -18,9 +18,20 @@
 global GameInfoCopyFactory__sinit = 0ll;
 def GameInfoCopyFactory__clinit() {
     if ((GameInfoCopyFactory__sinit != 0ll)) {
+        if ((GameInfoCopyFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_71_97_109_101_73_110_102_111_67_111_112_121_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     GameInfoCopyFactory__sinit = 1ll;
+    GameInfoCopyFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        GameInfoCopyFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def GameInfoCopyFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -39,6 +50,9 @@ def GameInfoCopyFactory__init_0(this_v) {
 }
 def GameInfoCopyFactory__new_0() {
     GameInfoCopyFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_GameInfoCopyFactory, jsize_GameInfoCopyFactory);
     GameInfoCopyFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -48,6 +62,9 @@ def GameInfoCopyFactory__new_0() {
 }
 def GameInfoCopyFactory__s_getInstanceMaxLevel_2__pOI(p_gameInfo, p_maxLevel) {
     GameInfoCopyFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_gameInfo = p_gameInfo;
     var l_maxLevel = p_maxLevel;
         return GameInfo__new_5(jm_getGameType_0(l_gameInfo), jm_getGameMode_0(l_gameInfo), jm_getPlayerType_0(l_gameInfo), l_maxLevel, jm_getCurrentLevel_0(l_gameInfo));
@@ -55,8 +72,13 @@ def GameInfoCopyFactory__s_getInstanceMaxLevel_2__pOI(p_gameInfo, p_maxLevel) {
 }
 def GameInfoCopyFactory__s_getInstance_1__pO(p_gameInfo) {
     GameInfoCopyFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_gameInfo = p_gameInfo;
         return GameInfo__new_5(jm_getGameType_0(l_gameInfo), jm_getGameMode_0(l_gameInfo), jm_getPlayerType_0(l_gameInfo), jm_getHighestLevel_0(l_gameInfo), jm_getCurrentLevel_0(l_gameInfo));
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_71_97_109_101_73_110_102_111_67_111_112_121_70_97_99_116_111_114_121"] = [71, 97, 109, 101, 73, 110, 102, 111, 67, 111, 112, 121, 70, 97, 99, 116, 111, 114, 121];
 

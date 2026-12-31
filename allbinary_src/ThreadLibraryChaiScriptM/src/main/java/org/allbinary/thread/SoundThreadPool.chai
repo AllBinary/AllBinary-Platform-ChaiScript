@@ -34,9 +34,20 @@ def SoundThreadPool__sset_instance(v) {
 }
 def SoundThreadPool__clinit() {
     if ((SoundThreadPool__sinit != 0ll)) {
+        if ((SoundThreadPool__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_111_117_110_100_84_104_114_101_97_100_80_111_111_108")));
+        }
         return 0ll;
     }
     SoundThreadPool__sinit = 1ll;
+    SoundThreadPool__clinitBody();
+    if ((jexc != 0ll)) {
+        SoundThreadPool__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def SoundThreadPool__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def SoundThreadPool__init_0(this_v) {
 }
 def SoundThreadPool__new_0() {
     SoundThreadPool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_SoundThreadPool, jsize_SoundThreadPool);
     SoundThreadPool__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -68,9 +82,13 @@ def SoundThreadPool__new_0() {
 }
 def SoundThreadPool__s_getInstance_0() {
     SoundThreadPool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return SoundThreadPool__sget_instance();
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_83_111_117_110_100_84_104_114_101_97_100_80_111_111_108"] = [83, 111, 117, 110, 100, 84, 104, 114, 101, 97, 100, 80, 111, 111, 108];
 jlsc["jls_83_111_117_110_100"] = [83, 111, 117, 110, 100];
 

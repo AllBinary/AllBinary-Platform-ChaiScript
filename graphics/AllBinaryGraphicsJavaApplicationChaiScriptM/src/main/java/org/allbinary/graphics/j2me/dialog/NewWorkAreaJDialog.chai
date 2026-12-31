@@ -19,9 +19,20 @@
 global NewWorkAreaJDialog__sinit = 0ll;
 def NewWorkAreaJDialog__clinit() {
     if ((NewWorkAreaJDialog__sinit != 0ll)) {
+        if ((NewWorkAreaJDialog__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_78_101_119_87_111_114_107_65_114_101_97_74_68_105_97_108_111_103")));
+        }
         return 0ll;
     }
     NewWorkAreaJDialog__sinit = 1ll;
+    NewWorkAreaJDialog__clinitBody();
+    if ((jexc != 0ll)) {
+        NewWorkAreaJDialog__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def NewWorkAreaJDialog__clinitBody() {
     JDialog__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -133,6 +144,9 @@ def NewWorkAreaJDialog__init_4(this_v, p_parent, p_modal, p_dimension, p_newName
 }
 def NewWorkAreaJDialog__new_4(p_parent, p_modal, p_dimension, p_newName) {
     NewWorkAreaJDialog__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_NewWorkAreaJDialog, jsize_NewWorkAreaJDialog);
     NewWorkAreaJDialog__init_4(this_v, p_parent, p_modal, p_dimension, p_newName);
     if ((jexc != 0ll)) {
@@ -216,6 +230,9 @@ def NewWorkAreaJDialog__m_closeDialog_1__pO(this_v, p_evt) {
 }
 def NewWorkAreaJDialog__s_main_1__pA(p_args) {
     NewWorkAreaJDialog__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_args = p_args;
         while (true) {
             jm_show_0(NewWorkAreaJDialog__new_4(MyFrame__new_0(), 1ll, Dimension__new_2(100ll, 100ll), jr_str(jr_lit("jls_116_101_115_116_105_110_103"))));
@@ -304,6 +321,7 @@ def NewWorkAreaJDialog_2__m_windowClosing_1__pO(this_v, p_evt) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_78_101_119_87_111_114_107_65_114_101_97_74_68_105_97_108_111_103"] = [78, 101, 119, 87, 111, 114, 107, 65, 114, 101, 97, 74, 68, 105, 97, 108, 111, 103];
 jlsc["jls_49_50"] = [49, 50];
 jlsc["jls_79_107"] = [79, 107];
 jlsc["jls_80_108_101_97_115_101_32_101_110_116_101_114"] = [80, 108, 101, 97, 115, 101, 32, 101, 110, 116, 101, 114];

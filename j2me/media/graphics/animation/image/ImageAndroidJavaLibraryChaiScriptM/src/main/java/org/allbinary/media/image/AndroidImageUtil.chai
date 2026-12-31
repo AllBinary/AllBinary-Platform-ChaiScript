@@ -34,9 +34,20 @@ def AndroidImageUtil__sset_instance(v) {
 }
 def AndroidImageUtil__clinit() {
     if ((AndroidImageUtil__sinit != 0ll)) {
+        if ((AndroidImageUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_110_100_114_111_105_100_73_109_97_103_101_85_116_105_108")));
+        }
         return 0ll;
     }
     AndroidImageUtil__sinit = 1ll;
+    AndroidImageUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        AndroidImageUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def AndroidImageUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def AndroidImageUtil__init_0(this_v) {
 }
 def AndroidImageUtil__new_0() {
     AndroidImageUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_AndroidImageUtil, jsize_AndroidImageUtil);
     AndroidImageUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -68,6 +82,9 @@ def AndroidImageUtil__new_0() {
 }
 def AndroidImageUtil__s_getInstance_0() {
     AndroidImageUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return AndroidImageUtil__sget_instance();
     0ll;
 }
@@ -138,4 +155,6 @@ def AndroidImageUtil__m_rotate_4__pOOOO(this_v, p_image, p_originalImage, p_matr
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_65_110_100_114_111_105_100_73_109_97_103_101_85_116_105_108"] = [65, 110, 100, 114, 111, 105, 100, 73, 109, 97, 103, 101, 85, 116, 105, 108];
 

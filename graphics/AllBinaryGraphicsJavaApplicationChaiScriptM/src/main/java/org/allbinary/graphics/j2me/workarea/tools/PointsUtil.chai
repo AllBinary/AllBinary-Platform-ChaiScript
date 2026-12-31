@@ -34,9 +34,20 @@ def PointsUtil__sset_instance(v) {
 }
 def PointsUtil__clinit() {
     if ((PointsUtil__sinit != 0ll)) {
+        if ((PointsUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_111_105_110_116_115_85_116_105_108")));
+        }
         return 0ll;
     }
     PointsUtil__sinit = 1ll;
+    PointsUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        PointsUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def PointsUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def PointsUtil__init_0(this_v) {
 }
 def PointsUtil__new_0() {
     PointsUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_PointsUtil, jsize_PointsUtil);
     PointsUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -68,6 +82,9 @@ def PointsUtil__new_0() {
 }
 def PointsUtil__s_getInstance_0() {
     PointsUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return PointsUtil__sget_instance();
     0ll;
 }
@@ -78,4 +95,6 @@ def PointsUtil__m_doTransforms_3__pOOO(this_v, p_pointVector, p_angle, p_fulcrum
         return jm_getListAtAngle_4__hIIOU(VectorRotationGenerator__s_getInstance_0(), jm_getX_0(l_fulcrumPoint), jm_getY_0(l_fulcrumPoint), l_pointVector, jm_getAt_1__hI(AngleFactory__s_getInstance_0(), jm_intValue_0(l_angle)));
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_80_111_105_110_116_115_85_116_105_108"] = [80, 111, 105, 110, 116, 115, 85, 116, 105, 108];
 

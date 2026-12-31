@@ -19,9 +19,20 @@
 global CustomMapGenerator__sinit = 0ll;
 def CustomMapGenerator__clinit() {
     if ((CustomMapGenerator__sinit != 0ll)) {
+        if ((CustomMapGenerator__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_117_115_116_111_109_77_97_112_71_101_110_101_114_97_116_111_114")));
+        }
         return 0ll;
     }
     CustomMapGenerator__sinit = 1ll;
+    CustomMapGenerator__clinitBody();
+    if ((jexc != 0ll)) {
+        CustomMapGenerator__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def CustomMapGenerator__clinitBody() {
     CustomMapGeneratorBase__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -71,6 +82,9 @@ def CustomMapGenerator__init_1(this_v, p_raceTrackGeographicMap) {
 }
 def CustomMapGenerator__new_1(p_raceTrackGeographicMap) {
     CustomMapGenerator__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_CustomMapGenerator, jsize_CustomMapGenerator);
     CustomMapGenerator__init_1(this_v, p_raceTrackGeographicMap);
     if ((jexc != 0ll)) {
@@ -168,5 +182,6 @@ def CustomMapGenerator__m_getCustomMapArray_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_67_117_115_116_111_109_77_97_112_71_101_110_101_114_97_116_111_114"] = [67, 117, 115, 116, 111, 109, 77, 97, 112, 71, 101, 110, 101, 114, 97, 116, 111, 114];
 jlsc["jls_65_114_114_97_121_32_73_110_99_111_114_114_101_99_116"] = [65, 114, 114, 97, 121, 32, 73, 110, 99, 111, 114, 114, 101, 99, 116];
 

@@ -19,9 +19,20 @@
 global PathFindingNodeCostInfoFactory__sinit = 0ll;
 def PathFindingNodeCostInfoFactory__clinit() {
     if ((PathFindingNodeCostInfoFactory__sinit != 0ll)) {
+        if ((PathFindingNodeCostInfoFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_97_116_104_70_105_110_100_105_110_103_78_111_100_101_67_111_115_116_73_110_102_111_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     PathFindingNodeCostInfoFactory__sinit = 1ll;
+    PathFindingNodeCostInfoFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        PathFindingNodeCostInfoFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def PathFindingNodeCostInfoFactory__clinitBody() {
     PathFindingNodeCostInfoFactoryBase__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -46,6 +57,9 @@ def PathFindingNodeCostInfoFactory__init_1(this_v, p_max) {
 }
 def PathFindingNodeCostInfoFactory__new_1(p_max) {
     PathFindingNodeCostInfoFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_PathFindingNodeCostInfoFactory, jsize_PathFindingNodeCostInfoFactory);
     PathFindingNodeCostInfoFactory__init_1(this_v, p_max);
     if ((jexc != 0ll)) {
@@ -117,4 +131,6 @@ def PathFindingNodeCostInfoFactory__m_getTotalCost_3__pOOO(this_v, p_geographicM
         return jgetf_totalCostP(jm_getInstance_2__hOO(this_v, l_comingFromGeographicMapCellPosition, l_geographicMapCellPosition));
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_80_97_116_104_70_105_110_100_105_110_103_78_111_100_101_67_111_115_116_73_110_102_111_70_97_99_116_111_114_121"] = [80, 97, 116, 104, 70, 105, 110, 100, 105, 110, 103, 78, 111, 100, 101, 67, 111, 115, 116, 73, 110, 102, 111, 70, 97, 99, 116, 111, 114, 121];
 

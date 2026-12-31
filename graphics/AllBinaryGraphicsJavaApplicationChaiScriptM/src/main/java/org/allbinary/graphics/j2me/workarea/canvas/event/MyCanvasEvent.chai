@@ -18,9 +18,20 @@
 global MyCanvasEvent__sinit = 0ll;
 def MyCanvasEvent__clinit() {
     if ((MyCanvasEvent__sinit != 0ll)) {
+        if ((MyCanvasEvent__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_77_121_67_97_110_118_97_115_69_118_101_110_116")));
+        }
         return 0ll;
     }
     MyCanvasEvent__sinit = 1ll;
+    MyCanvasEvent__clinitBody();
+    if ((jexc != 0ll)) {
+        MyCanvasEvent__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def MyCanvasEvent__clinitBody() {
     EventObject__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -41,6 +52,9 @@ def MyCanvasEvent__init_1(this_v, p_source) {
 }
 def MyCanvasEvent__new_1(p_source) {
     MyCanvasEvent__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_MyCanvasEvent, jsize_MyCanvasEvent);
     MyCanvasEvent__init_1(this_v, p_source);
     if ((jexc != 0ll)) {
@@ -80,4 +94,6 @@ def MyCanvasEvent__m_getAngle_0(this_v) {
         return jm_getAngle_0(l_myEventSource);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_77_121_67_97_110_118_97_115_69_118_101_110_116"] = [77, 121, 67, 97, 110, 118, 97, 115, 69, 118, 101, 110, 116];
 

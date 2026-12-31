@@ -18,9 +18,20 @@
 global HealthBarFactory__sinit = 0ll;
 def HealthBarFactory__clinit() {
     if ((HealthBarFactory__sinit != 0ll)) {
+        if ((HealthBarFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_72_101_97_108_116_104_66_97_114_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     HealthBarFactory__sinit = 1ll;
+    HealthBarFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        HealthBarFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def HealthBarFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -39,6 +50,9 @@ def HealthBarFactory__init_0(this_v) {
 }
 def HealthBarFactory__new_0() {
     HealthBarFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_HealthBarFactory, jsize_HealthBarFactory);
     HealthBarFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -68,4 +82,6 @@ def HealthBarFactory__m_getInstance_4__pOOII(this_v, p_layerInterface, p_healthI
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_72_101_97_108_116_104_66_97_114_70_97_99_116_111_114_121"] = [72, 101, 97, 108, 116, 104, 66, 97, 114, 70, 97, 99, 116, 111, 114, 121];
 

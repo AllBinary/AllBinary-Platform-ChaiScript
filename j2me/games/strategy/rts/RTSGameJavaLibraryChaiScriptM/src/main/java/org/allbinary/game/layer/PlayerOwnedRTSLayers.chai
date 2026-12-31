@@ -19,9 +19,20 @@
 global PlayerOwnedRTSLayers__sinit = 0ll;
 def PlayerOwnedRTSLayers__clinit() {
     if ((PlayerOwnedRTSLayers__sinit != 0ll)) {
+        if ((PlayerOwnedRTSLayers__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_108_97_121_101_114_79_119_110_101_100_82_84_83_76_97_121_101_114_115")));
+        }
         return 0ll;
     }
     PlayerOwnedRTSLayers__sinit = 1ll;
+    PlayerOwnedRTSLayers__clinitBody();
+    if ((jexc != 0ll)) {
+        PlayerOwnedRTSLayers__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def PlayerOwnedRTSLayers__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -44,6 +55,9 @@ def PlayerOwnedRTSLayers__init_0(this_v) {
 }
 def PlayerOwnedRTSLayers__new_0() {
     PlayerOwnedRTSLayers__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_PlayerOwnedRTSLayers, jsize_PlayerOwnedRTSLayers);
     PlayerOwnedRTSLayers__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -68,5 +82,6 @@ def PlayerOwnedRTSLayers__m_toString_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_80_108_97_121_101_114_79_119_110_101_100_82_84_83_76_97_121_101_114_115"] = [80, 108, 97, 121, 101, 114, 79, 119, 110, 101, 100, 82, 84, 83, 76, 97, 121, 101, 114, 115];
 jlsc["jls_65_108_108_58_32"] = [65, 108, 108, 58, 32];
 

@@ -19,9 +19,20 @@
 global BasicLayerPlacement__sinit = 0ll;
 def BasicLayerPlacement__clinit() {
     if ((BasicLayerPlacement__sinit != 0ll)) {
+        if ((BasicLayerPlacement__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_66_97_115_105_99_76_97_121_101_114_80_108_97_99_101_109_101_110_116")));
+        }
         return 0ll;
     }
     BasicLayerPlacement__sinit = 1ll;
+    BasicLayerPlacement__clinitBody();
+    if ((jexc != 0ll)) {
+        BasicLayerPlacement__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def BasicLayerPlacement__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -47,6 +58,9 @@ def BasicLayerPlacement__init_3(this_v, p_layerType, p_width, p_height) {
 }
 def BasicLayerPlacement__new_3(p_layerType, p_width, p_height) {
     BasicLayerPlacement__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_BasicLayerPlacement, jsize_BasicLayerPlacement);
     BasicLayerPlacement__init_3(this_v, p_layerType, p_width, p_height);
     if ((jexc != 0ll)) {
@@ -71,4 +85,6 @@ def BasicLayerPlacement__m_setLayerType_1__pO(this_v, p_layerType) {
         BasicLayerPlacement__uset_layerType(this_v, l_layerType);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_66_97_115_105_99_76_97_121_101_114_80_108_97_99_101_109_101_110_116"] = [66, 97, 115, 105, 99, 76, 97, 121, 101, 114, 80, 108, 97, 99, 101, 109, 101, 110, 116];
 

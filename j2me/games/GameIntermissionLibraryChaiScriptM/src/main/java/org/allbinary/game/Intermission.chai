@@ -19,9 +19,20 @@
 global Intermission__sinit = 0ll;
 def Intermission__clinit() {
     if ((Intermission__sinit != 0ll)) {
+        if ((Intermission__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_73_110_116_101_114_109_105_115_115_105_111_110")));
+        }
         return 0ll;
     }
     Intermission__sinit = 1ll;
+    Intermission__clinitBody();
+    if ((jexc != 0ll)) {
+        Intermission__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def Intermission__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -49,6 +60,9 @@ def Intermission__init_0(this_v) {
 }
 def Intermission__new_0() {
     Intermission__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Intermission, jsize_Intermission);
     Intermission__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -86,4 +100,6 @@ def Intermission__m_isEnabled_0(this_v) {
         return Intermission__uget_enabled(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_73_110_116_101_114_109_105_115_115_105_111_110"] = [73, 110, 116, 101, 114, 109, 105, 115, 115, 105, 111, 110];
 

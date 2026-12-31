@@ -19,9 +19,20 @@
 global BasicPaymentType__sinit = 0ll;
 def BasicPaymentType__clinit() {
     if ((BasicPaymentType__sinit != 0ll)) {
+        if ((BasicPaymentType__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_66_97_115_105_99_80_97_121_109_101_110_116_84_121_112_101")));
+        }
         return 0ll;
     }
     BasicPaymentType__sinit = 1ll;
+    BasicPaymentType__clinitBody();
+    if ((jexc != 0ll)) {
+        BasicPaymentType__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def BasicPaymentType__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -46,6 +57,9 @@ def BasicPaymentType__init_1(this_v, p_paymentMethod) {
 }
 def BasicPaymentType__new_1(p_paymentMethod) {
     BasicPaymentType__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_BasicPaymentType, jsize_BasicPaymentType);
     BasicPaymentType__init_1(this_v, p_paymentMethod);
     if ((jexc != 0ll)) {
@@ -72,6 +86,9 @@ def BasicPaymentType__init_3(this_v, p_paymentMethod, p_paymentGatewayInterfaceF
 }
 def BasicPaymentType__new_3(p_paymentMethod, p_paymentGatewayInterfaceFactoryInterface, p_paymentGatewayDomNodeFactoryInterface) {
     BasicPaymentType__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_BasicPaymentType, jsize_BasicPaymentType);
     BasicPaymentType__init_3(this_v, p_paymentMethod, p_paymentGatewayInterfaceFactoryInterface, p_paymentGatewayDomNodeFactoryInterface);
     if ((jexc != 0ll)) {
@@ -182,6 +199,7 @@ def BasicPaymentType__m_toString_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_66_97_115_105_99_80_97_121_109_101_110_116_84_121_112_101"] = [66, 97, 115, 105, 99, 80, 97, 121, 109, 101, 110, 116, 84, 121, 112, 101];
 jlsc["jls_95"] = [95];
 jlsc["jls_45"] = [45];
 jlsc["jls_80_97_121_109_101_110_116_71_97_116_101_119_97_121_73_110_116_101_114_102_97_99_101_70_97_99_116_111_114_121_73_110_116_101_114_102_97_99_101_32_105_115_32_78_117_108_108"] = [80, 97, 121, 109, 101, 110, 116, 71, 97, 116, 101, 119, 97, 121, 73, 110, 116, 101, 114, 102, 97, 99, 101, 70, 97, 99, 116, 111, 114, 121, 73, 110, 116, 101, 114, 102, 97, 99, 101, 32, 105, 115, 32, 78, 117, 108, 108];

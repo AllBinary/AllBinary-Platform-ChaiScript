@@ -18,9 +18,20 @@
 global LinuxOS__sinit = 0ll;
 def LinuxOS__clinit() {
     if ((LinuxOS__sinit != 0ll)) {
+        if ((LinuxOS__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_76_105_110_117_120_79_83")));
+        }
         return 0ll;
     }
     LinuxOS__sinit = 1ll;
+    LinuxOS__clinitBody();
+    if ((jexc != 0ll)) {
+        LinuxOS__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def LinuxOS__clinitBody() {
     GenericOperatingSystem__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -41,6 +52,9 @@ def LinuxOS__init_0(this_v) {
 }
 def LinuxOS__new_0() {
     LinuxOS__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_LinuxOS, jsize_LinuxOS);
     LinuxOS__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -52,4 +66,6 @@ def LinuxOS__m_isAutoHide_0(this_v) {
         return 1ll;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_76_105_110_117_120_79_83"] = [76, 105, 110, 117, 120, 79, 83];
 

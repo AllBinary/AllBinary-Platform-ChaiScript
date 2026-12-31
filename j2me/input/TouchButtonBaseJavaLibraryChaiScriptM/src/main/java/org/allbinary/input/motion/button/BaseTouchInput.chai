@@ -19,9 +19,20 @@
 global BaseTouchInput__sinit = 0ll;
 def BaseTouchInput__clinit() {
     if ((BaseTouchInput__sinit != 0ll)) {
+        if ((BaseTouchInput__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_66_97_115_101_84_111_117_99_104_73_110_112_117_116")));
+        }
         return 0ll;
     }
     BaseTouchInput__sinit = 1ll;
+    BaseTouchInput__clinitBody();
+    if ((jexc != 0ll)) {
+        BaseTouchInput__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def BaseTouchInput__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -49,6 +60,9 @@ def BaseTouchInput__init_0(this_v) {
 }
 def BaseTouchInput__new_0() {
     BaseTouchInput__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_BaseTouchInput, jsize_BaseTouchInput);
     BaseTouchInput__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -64,4 +78,6 @@ def BaseTouchInput__m_toString_0(this_v) {
         return jr_classNameOf(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_66_97_115_101_84_111_117_99_104_73_110_112_117_116"] = [66, 97, 115, 101, 84, 111, 117, 99, 104, 73, 110, 112, 117, 116];
 

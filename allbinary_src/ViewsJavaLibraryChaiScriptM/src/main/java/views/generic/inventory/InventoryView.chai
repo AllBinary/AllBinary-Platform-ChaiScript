@@ -19,9 +19,20 @@
 global InventoryView__sinit = 0ll;
 def InventoryView__clinit() {
     if ((InventoryView__sinit != 0ll)) {
+        if ((InventoryView__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_73_110_118_101_110_116_111_114_121_86_105_101_119")));
+        }
         return 0ll;
     }
     InventoryView__sinit = 1ll;
+    InventoryView__clinitBody();
+    if ((jexc != 0ll)) {
+        InventoryView__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def InventoryView__clinitBody() {
     HttpStoreComponentView__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -46,6 +57,9 @@ def InventoryView__init_1(this_v, p_transformInfoInterface) {
 }
 def InventoryView__new_1(p_transformInfoInterface) {
     InventoryView__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_InventoryView, jsize_InventoryView);
     InventoryView__init_1(this_v, p_transformInfoInterface);
     if ((jexc != 0ll)) {
@@ -183,6 +197,7 @@ def InventoryView__m_view_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_73_110_118_101_110_116_111_114_121_86_105_101_119"] = [73, 110, 118, 101, 110, 116, 111, 114, 121, 86, 105, 101, 119];
 jlsc["jls_83_116_97_114_116_105_110_103"] = [83, 116, 97, 114, 116, 105, 110, 103];
 jlsc["jls_116_111_88_109_108_78_111_100_101"] = [116, 111, 88, 109, 108, 78, 111, 100, 101];
 jlsc["jls_73_110_118_101_110_116_111_114_121"] = [73, 110, 118, 101, 110, 116, 111, 114, 121];

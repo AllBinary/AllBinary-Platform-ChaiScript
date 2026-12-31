@@ -34,9 +34,20 @@ def ShaderManagerFactory__sset_instance(v) {
 }
 def ShaderManagerFactory__clinit() {
     if ((ShaderManagerFactory__sinit != 0ll)) {
+        if ((ShaderManagerFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_104_97_100_101_114_77_97_110_97_103_101_114_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     ShaderManagerFactory__sinit = 1ll;
+    ShaderManagerFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        ShaderManagerFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ShaderManagerFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def ShaderManagerFactory__init_0(this_v) {
 }
 def ShaderManagerFactory__new_0() {
     ShaderManagerFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ShaderManagerFactory, jsize_ShaderManagerFactory);
     ShaderManagerFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -68,6 +82,9 @@ def ShaderManagerFactory__new_0() {
 }
 def ShaderManagerFactory__s_getInstance_0() {
     ShaderManagerFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return ShaderManagerFactory__sget_instance();
     0ll;
 }
@@ -75,4 +92,6 @@ def ShaderManagerFactory__m_create_0(this_v) {
         return ShaderManager__s_getInstance_0();
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_83_104_97_100_101_114_77_97_110_97_103_101_114_70_97_99_116_111_114_121"] = [83, 104, 97, 100, 101, 114, 77, 97, 110, 97, 103, 101, 114, 70, 97, 99, 116, 111, 114, 121];
 

@@ -35,9 +35,20 @@ def MineLayer__sset_NAME(v) {
 }
 def MineLayer__clinit() {
     if ((MineLayer__sinit != 0ll)) {
+        if ((MineLayer__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_77_105_110_101_76_97_121_101_114")));
+        }
         return 0ll;
     }
     MineLayer__sinit = 1ll;
+    MineLayer__clinitBody();
+    if ((jexc != 0ll)) {
+        MineLayer__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def MineLayer__clinitBody() {
     SimpleWeaponLayer__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -66,6 +77,9 @@ def MineLayer__init_1(this_v, p_viewPosition) {
 }
 def MineLayer__new_1(p_viewPosition) {
     MineLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_MineLayer, jsize_MineLayer);
     MineLayer__init_1(this_v, p_viewPosition);
     if ((jexc != 0ll)) {

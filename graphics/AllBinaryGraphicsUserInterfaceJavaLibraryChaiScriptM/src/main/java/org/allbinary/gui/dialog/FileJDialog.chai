@@ -19,9 +19,20 @@
 global FileJDialog__sinit = 0ll;
 def FileJDialog__clinit() {
     if ((FileJDialog__sinit != 0ll)) {
+        if ((FileJDialog__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_70_105_108_101_74_68_105_97_108_111_103")));
+        }
         return 0ll;
     }
     FileJDialog__sinit = 1ll;
+    FileJDialog__clinitBody();
+    if ((jexc != 0ll)) {
+        FileJDialog__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def FileJDialog__clinitBody() {
     JDialog__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -53,6 +64,9 @@ def FileJDialog__init_0(this_v) {
 }
 def FileJDialog__new_0() {
     FileJDialog__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_FileJDialog, jsize_FileJDialog);
     FileJDialog__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -80,6 +94,9 @@ def FileJDialog__init_2(this_v, p_parent, p_modal) {
 }
 def FileJDialog__new_2(p_parent, p_modal) {
     FileJDialog__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_FileJDialog, jsize_FileJDialog);
     FileJDialog__init_2(this_v, p_parent, p_modal);
     if ((jexc != 0ll)) {
@@ -161,6 +178,9 @@ def FileJDialog__m_jFileChooser1ActionPerformed_1__pO(this_v, p_evt) {
 }
 def FileJDialog__s_main_1__pA(p_args) {
     FileJDialog__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_args = p_args;
         EventQueue__s_invokeLater_1__hO(FileJDialog_2__new_1(0ll));
         if ((jexc != 0ll)) {
@@ -237,6 +257,7 @@ def FileJDialog_2__m_run_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_70_105_108_101_74_68_105_97_108_111_103"] = [70, 105, 108, 101, 74, 68, 105, 97, 108, 111, 103];
 jlsc["jls_83_116_97_114_116_105_110_103_32_65_99_116_105_111_110_32_67_111_109_109_97_110_100_58_32"] = [83, 116, 97, 114, 116, 105, 110, 103, 32, 65, 99, 116, 105, 111, 110, 32, 67, 111, 109, 109, 97, 110, 100, 58, 32];
 jlsc["jls_65_99_116_105_111_110_80_101_114_102_111_114_109_101_100"] = [65, 99, 116, 105, 111, 110, 80, 101, 114, 102, 111, 114, 109, 101, 100];
 

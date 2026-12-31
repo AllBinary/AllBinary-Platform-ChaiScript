@@ -19,9 +19,20 @@
 global GLHolder__sinit = 0ll;
 def GLHolder__clinit() {
     if ((GLHolder__sinit != 0ll)) {
+        if ((GLHolder__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_71_76_72_111_108_100_101_114")));
+        }
         return 0ll;
     }
     GLHolder__sinit = 1ll;
+    GLHolder__clinitBody();
+    if ((jexc != 0ll)) {
+        GLHolder__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def GLHolder__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -45,6 +56,9 @@ def GLHolder__init_0(this_v) {
 }
 def GLHolder__new_0() {
     GLHolder__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_GLHolder, jsize_GLHolder);
     GLHolder__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -66,4 +80,6 @@ def GLHolder__m_run_1__pO(this_v, p_renderer) {
     var l_renderer = p_renderer;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_71_76_72_111_108_100_101_114"] = [71, 76, 72, 111, 108, 100, 101, 114];
 

@@ -34,9 +34,20 @@ def SecondaryPlayerQueueFactory__sset_SINGLETON(v) {
 }
 def SecondaryPlayerQueueFactory__clinit() {
     if ((SecondaryPlayerQueueFactory__sinit != 0ll)) {
+        if ((SecondaryPlayerQueueFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_101_99_111_110_100_97_114_121_80_108_97_121_101_114_81_117_101_117_101_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     SecondaryPlayerQueueFactory__sinit = 1ll;
+    SecondaryPlayerQueueFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        SecondaryPlayerQueueFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def SecondaryPlayerQueueFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def SecondaryPlayerQueueFactory__init_0(this_v) {
 }
 def SecondaryPlayerQueueFactory__new_0() {
     SecondaryPlayerQueueFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_SecondaryPlayerQueueFactory, jsize_SecondaryPlayerQueueFactory);
     SecondaryPlayerQueueFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -68,7 +82,12 @@ def SecondaryPlayerQueueFactory__new_0() {
 }
 def SecondaryPlayerQueueFactory__s_getInstance_0() {
     SecondaryPlayerQueueFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return SecondaryPlayerQueueFactory__sget_SINGLETON();
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_83_101_99_111_110_100_97_114_121_80_108_97_121_101_114_81_117_101_117_101_70_97_99_116_111_114_121"] = [83, 101, 99, 111, 110, 100, 97, 114, 121, 80, 108, 97, 121, 101, 114, 81, 117, 101, 117, 101, 70, 97, 99, 116, 111, 114, 121];
 

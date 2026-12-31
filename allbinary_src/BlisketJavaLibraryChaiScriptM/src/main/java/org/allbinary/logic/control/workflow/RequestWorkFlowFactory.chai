@@ -18,9 +18,20 @@
 global RequestWorkFlowFactory__sinit = 0ll;
 def RequestWorkFlowFactory__clinit() {
     if ((RequestWorkFlowFactory__sinit != 0ll)) {
+        if ((RequestWorkFlowFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_82_101_113_117_101_115_116_87_111_114_107_70_108_111_119_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     RequestWorkFlowFactory__sinit = 1ll;
+    RequestWorkFlowFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        RequestWorkFlowFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def RequestWorkFlowFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -40,6 +51,9 @@ def RequestWorkFlowFactory__init_0(this_v) {
 }
 def RequestWorkFlowFactory__new_0() {
     RequestWorkFlowFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_RequestWorkFlowFactory, jsize_RequestWorkFlowFactory);
     RequestWorkFlowFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -49,6 +63,9 @@ def RequestWorkFlowFactory__new_0() {
 }
 def RequestWorkFlowFactory__s_getInstance_4__pOOOO(p_request, p_response, p_servletConfig, p_servletContext) {
     RequestWorkFlowFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_request = p_request;
     var l_response = p_response;
     var l_servletConfig = p_servletConfig;
@@ -75,6 +92,9 @@ def RequestWorkFlowFactory__s_getInstance_4__pOOOO(p_request, p_response, p_serv
 }
 def RequestWorkFlowFactory__s_getInstance_2__pOO(p_hashMap, p_pageContext) {
     RequestWorkFlowFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_hashMap = p_hashMap;
     var l_pageContext = p_pageContext;
         var l_workFlowName = jm_getParameter_1__hS(jm_getRequest_0(l_pageContext), jgetf_NAME(WorkFlowData__s_getInstance_0()));
@@ -92,4 +112,6 @@ def RequestWorkFlowFactory__s_getInstance_2__pOO(p_hashMap, p_pageContext) {
         return jm_get_2__hSS(jm_create2_0(WorkFlowEntityFactory__s_getInstance_0()), l_workFlowName, l_storeName);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_82_101_113_117_101_115_116_87_111_114_107_70_108_111_119_70_97_99_116_111_114_121"] = [82, 101, 113, 117, 101, 115, 116, 87, 111, 114, 107, 70, 108, 111, 119, 70, 97, 99, 116, 111, 114, 121];
 

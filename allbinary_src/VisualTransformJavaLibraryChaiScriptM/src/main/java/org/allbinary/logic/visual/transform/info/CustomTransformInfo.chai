@@ -18,9 +18,20 @@
 global CustomTransformInfo__sinit = 0ll;
 def CustomTransformInfo__clinit() {
     if ((CustomTransformInfo__sinit != 0ll)) {
+        if ((CustomTransformInfo__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_117_115_116_111_109_84_114_97_110_115_102_111_114_109_73_110_102_111")));
+        }
         return 0ll;
     }
     CustomTransformInfo__sinit = 1ll;
+    CustomTransformInfo__clinitBody();
+    if ((jexc != 0ll)) {
+        CustomTransformInfo__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def CustomTransformInfo__clinitBody() {
     TransformInfo__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -48,6 +59,9 @@ def CustomTransformInfo__init_8(this_v, p_outputTypeName, p_inputOutputTypeName,
 }
 def CustomTransformInfo__new_8(p_outputTypeName, p_inputOutputTypeName, p_inputOutputTypeFile, p_name, p_objectFileName, p_objectConfigFileName, p_templateFileName, p_dataFileName) {
     CustomTransformInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_CustomTransformInfo, jsize_CustomTransformInfo);
     CustomTransformInfo__init_8(this_v, p_outputTypeName, p_inputOutputTypeName, p_inputOutputTypeFile, p_name, p_objectFileName, p_objectConfigFileName, p_templateFileName, p_dataFileName);
     if ((jexc != 0ll)) {
@@ -55,4 +69,6 @@ def CustomTransformInfo__new_8(p_outputTypeName, p_inputOutputTypeName, p_inputO
     }
     this_v;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_67_117_115_116_111_109_84_114_97_110_115_102_111_114_109_73_110_102_111"] = [67, 117, 115, 116, 111, 109, 84, 114, 97, 110, 115, 102, 111, 114, 109, 73, 110, 102, 111];
 

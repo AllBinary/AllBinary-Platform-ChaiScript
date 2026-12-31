@@ -19,9 +19,20 @@
 global CachePolicy__sinit = 0ll;
 def CachePolicy__clinit() {
     if ((CachePolicy__sinit != 0ll)) {
+        if ((CachePolicy__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_97_99_104_101_80_111_108_105_99_121")));
+        }
         return 0ll;
     }
     CachePolicy__sinit = 1ll;
+    CachePolicy__clinitBody();
+    if ((jexc != 0ll)) {
+        CachePolicy__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def CachePolicy__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -53,6 +64,9 @@ def CachePolicy__init_3(this_v, p_name, p_maxTime, p_maxSize) {
 }
 def CachePolicy__new_3(p_name, p_maxTime, p_maxSize) {
     CachePolicy__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_CachePolicy, jsize_CachePolicy);
     CachePolicy__init_3(this_v, p_name, p_maxTime, p_maxSize);
     if ((jexc != 0ll)) {
@@ -82,4 +96,6 @@ def CachePolicy__m_getName_0(this_v) {
         return CachePolicy__uget_name(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_67_97_99_104_101_80_111_108_105_99_121"] = [67, 97, 99, 104, 101, 80, 111, 108, 105, 99, 121];
 

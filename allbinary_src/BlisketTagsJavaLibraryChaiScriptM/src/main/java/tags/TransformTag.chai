@@ -19,9 +19,20 @@
 global TransformTag__sinit = 0ll;
 def TransformTag__clinit() {
     if ((TransformTag__sinit != 0ll)) {
+        if ((TransformTag__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_84_114_97_110_115_102_111_114_109_84_97_103")));
+        }
         return 0ll;
     }
     TransformTag__sinit = 1ll;
+    TransformTag__clinitBody();
+    if ((jexc != 0ll)) {
+        TransformTag__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def TransformTag__clinitBody() {
     TransformInfoTag__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -53,6 +64,9 @@ def TransformTag__init_0(this_v) {
 }
 def TransformTag__new_0() {
     TransformTag__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_TransformTag, jsize_TransformTag);
     TransformTag__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -79,6 +93,9 @@ def TransformTag__init_1(this_v, p_tagHelperFactoryInterface) {
 }
 def TransformTag__new_1(p_tagHelperFactoryInterface) {
     TransformTag__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_TransformTag, jsize_TransformTag);
     TransformTag__init_1(this_v, p_tagHelperFactoryInterface);
     if ((jexc != 0ll)) {
@@ -196,6 +213,7 @@ def TransformTag__m_doStartTag_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_84_114_97_110_115_102_111_114_109_84_97_103"] = [84, 114, 97, 110, 115, 102, 111, 114, 109, 84, 97, 103];
 jlsc["jls_118_105_101_119"] = [118, 105, 101, 119];
 jlsc["jls_118_105_101_119_40_41"] = [118, 105, 101, 119, 40, 41];
 jlsc["jls_67_114_101_97_116_105_110_103_32_119_105_116_104_58_32_10"] = [67, 114, 101, 97, 116, 105, 110, 103, 32, 119, 105, 116, 104, 58, 32, 10];

@@ -4,9 +4,20 @@
 global InvalidSyntaxException__sinit = 0ll;
 def InvalidSyntaxException__clinit() {
     if ((InvalidSyntaxException__sinit != 0ll)) {
+        if ((InvalidSyntaxException__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_73_110_118_97_108_105_100_83_121_110_116_97_120_69_120_99_101_112_116_105_111_110")));
+        }
         return 0ll;
     }
     InvalidSyntaxException__sinit = 1ll;
+    InvalidSyntaxException__clinitBody();
+    if ((jexc != 0ll)) {
+        InvalidSyntaxException__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def InvalidSyntaxException__clinitBody() {
     Exception__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -25,6 +36,9 @@ def InvalidSyntaxException__init_0(this_v) {
 }
 def InvalidSyntaxException__new_0() {
     InvalidSyntaxException__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_InvalidSyntaxException, jsize_InvalidSyntaxException);
     InvalidSyntaxException__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -32,4 +46,6 @@ def InvalidSyntaxException__new_0() {
     }
     this_v;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_73_110_118_97_108_105_100_83_121_110_116_97_120_69_120_99_101_112_116_105_111_110"] = [73, 110, 118, 97, 108, 105, 100, 83, 121, 110, 116, 97, 120, 69, 120, 99, 101, 112, 116, 105, 111, 110];
 

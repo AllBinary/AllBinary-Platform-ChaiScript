@@ -67,9 +67,20 @@ def BasicEmailQueue__sset_basicEmailQueue(v) {
 }
 def BasicEmailQueue__clinit() {
     if ((BasicEmailQueue__sinit != 0ll)) {
+        if ((BasicEmailQueue__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_66_97_115_105_99_69_109_97_105_108_81_117_101_117_101")));
+        }
         return 0ll;
     }
     BasicEmailQueue__sinit = 1ll;
+    BasicEmailQueue__clinitBody();
+    if ((jexc != 0ll)) {
+        BasicEmailQueue__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def BasicEmailQueue__clinitBody() {
     BasicQueue__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -101,6 +112,9 @@ def BasicEmailQueue__init_0(this_v) {
 }
 def BasicEmailQueue__new_0() {
     BasicEmailQueue__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_BasicEmailQueue, jsize_BasicEmailQueue);
     BasicEmailQueue__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -110,6 +124,9 @@ def BasicEmailQueue__new_0() {
 }
 def BasicEmailQueue__s_getInstance_0() {
     BasicEmailQueue__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         if (true) {
             if ((((((BasicEmailQueue__sget_basicEmailQueue() == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 BasicEmailQueue__sset_basicEmailQueue(BasicEmailQueue__new_0());
@@ -260,6 +277,7 @@ def BasicEmailQueue__m_send_1__pO(this_v, p_emailInterface) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_66_97_115_105_99_69_109_97_105_108_81_117_101_117_101"] = [66, 97, 115, 105, 99, 69, 109, 97, 105, 108, 81, 117, 101, 117, 101];
 jlsc["jls_83_101_110_100_105_110_103_58_32"] = [83, 101, 110, 100, 105, 110, 103, 58, 32];
 jlsc["jls_115_101_110_100"] = [115, 101, 110, 100];
 jlsc["jls_69_109_97_105_108_32_83_101_110_100_32_68_101_98_117_103_58_32"] = [69, 109, 97, 105, 108, 32, 83, 101, 110, 100, 32, 68, 101, 98, 117, 103, 58, 32];

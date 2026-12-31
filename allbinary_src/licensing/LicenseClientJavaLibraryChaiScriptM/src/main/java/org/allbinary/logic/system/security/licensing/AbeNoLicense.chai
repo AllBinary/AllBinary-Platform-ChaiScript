@@ -35,9 +35,20 @@ def AbeNoLicense__sset_abeNoLicense(v) {
 }
 def AbeNoLicense__clinit() {
     if ((AbeNoLicense__sinit != 0ll)) {
+        if ((AbeNoLicense__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_98_101_78_111_76_105_99_101_110_115_101")));
+        }
         return 0ll;
     }
     AbeNoLicense__sinit = 1ll;
+    AbeNoLicense__clinitBody();
+    if ((jexc != 0ll)) {
+        AbeNoLicense__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def AbeNoLicense__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -65,6 +76,9 @@ def AbeNoLicense__init_0(this_v) {
 }
 def AbeNoLicense__new_0() {
     AbeNoLicense__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_AbeNoLicense, jsize_AbeNoLicense);
     AbeNoLicense__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -74,6 +88,9 @@ def AbeNoLicense__new_0() {
 }
 def AbeNoLicense__s_getInstance_0() {
     AbeNoLicense__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return AbeNoLicense__sget_abeNoLicense();
     0ll;
 }
@@ -106,4 +123,6 @@ def AbeNoLicense__m_getLicenseType_0(this_v) {
         return jgetf_UNKNOWN(LicenseTypeFactory__s_getInstance_0());
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_65_98_101_78_111_76_105_99_101_110_115_101"] = [65, 98, 101, 78, 111, 76, 105, 99, 101, 110, 115, 101];
 

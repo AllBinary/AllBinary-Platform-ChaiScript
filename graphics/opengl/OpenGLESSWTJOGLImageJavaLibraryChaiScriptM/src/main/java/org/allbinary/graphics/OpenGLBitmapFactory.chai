@@ -21,9 +21,20 @@ def OpenGLBitmapFactory__sset_instance(v) {
 }
 def OpenGLBitmapFactory__clinit() {
     if ((OpenGLBitmapFactory__sinit != 0ll)) {
+        if ((OpenGLBitmapFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_79_112_101_110_71_76_66_105_116_109_97_112_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     OpenGLBitmapFactory__sinit = 1ll;
+    OpenGLBitmapFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        OpenGLBitmapFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def OpenGLBitmapFactory__clinitBody() {
     PlatformBitmapBaseFactory__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -50,6 +61,9 @@ def OpenGLBitmapFactory__init_0(this_v) {
 }
 def OpenGLBitmapFactory__new_0() {
     OpenGLBitmapFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_OpenGLBitmapFactory, jsize_OpenGLBitmapFactory);
     OpenGLBitmapFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -59,6 +73,9 @@ def OpenGLBitmapFactory__new_0() {
 }
 def OpenGLBitmapFactory__s_getInstance_0() {
     OpenGLBitmapFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return OpenGLBitmapFactory__sget_instance();
     0ll;
 }
@@ -79,4 +96,6 @@ def OpenGLBitmapFactory__m_createBitmap_1__pO(this_v, p_image) {
         return OpenGLBitmap__new_1(l_image);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_79_112_101_110_71_76_66_105_116_109_97_112_70_97_99_116_111_114_121"] = [79, 112, 101, 110, 71, 76, 66, 105, 116, 109, 97, 112, 70, 97, 99, 116, 111, 114, 121];
 

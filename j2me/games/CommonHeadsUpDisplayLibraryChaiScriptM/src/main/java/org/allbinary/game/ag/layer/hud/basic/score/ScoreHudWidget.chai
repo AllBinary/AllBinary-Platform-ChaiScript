@@ -18,9 +18,20 @@
 global ScoreHudWidget__sinit = 0ll;
 def ScoreHudWidget__clinit() {
     if ((ScoreHudWidget__sinit != 0ll)) {
+        if ((ScoreHudWidget__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_99_111_114_101_72_117_100_87_105_100_103_101_116")));
+        }
         return 0ll;
     }
     ScoreHudWidget__sinit = 1ll;
+    ScoreHudWidget__clinitBody();
+    if ((jexc != 0ll)) {
+        ScoreHudWidget__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ScoreHudWidget__clinitBody() {
     NumberStringHud__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -32,6 +43,9 @@ def ScoreHudWidget__initFields(this_v) {
 }
 def ScoreHudWidget__s_getInstance_3__pIII(p_maxscore, p_location, p_direction) {
     ScoreHudWidget__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_maxscore = p_maxscore;
     var l_location = p_location;
     var l_direction = p_direction;
@@ -54,6 +68,9 @@ def ScoreHudWidget__init_5(this_v, p_maxscore, p_location, p_direction, p_buffer
 }
 def ScoreHudWidget__new_5(p_maxscore, p_location, p_direction, p_bufferZone, p_basicColor) {
     ScoreHudWidget__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ScoreHudWidget, jsize_ScoreHudWidget);
     ScoreHudWidget__init_5(this_v, p_maxscore, p_location, p_direction, p_bufferZone, p_basicColor);
     if ((jexc != 0ll)) {
@@ -78,5 +95,6 @@ def ScoreHudWidget__m_updateMeasurement_1__pO(this_v, p_graphics) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_83_99_111_114_101_72_117_100_87_105_100_103_101_116"] = [83, 99, 111, 114, 101, 72, 117, 100, 87, 105, 100, 103, 101, 116];
 jlsc["jls_80_116_115_32"] = [80, 116, 115, 32];
 

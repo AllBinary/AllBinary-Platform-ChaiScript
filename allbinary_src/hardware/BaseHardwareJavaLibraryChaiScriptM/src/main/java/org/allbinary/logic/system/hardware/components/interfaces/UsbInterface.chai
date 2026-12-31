@@ -18,9 +18,22 @@
 global UsbInterface__sinit = 0ll;
 def UsbInterface__clinit() {
     if ((UsbInterface__sinit != 0ll)) {
+        if ((UsbInterface__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_85_115_98_73_110_116_101_114_102_97_99_101")));
+        }
         return 0ll;
     }
     UsbInterface__sinit = 1ll;
+    UsbInterface__clinitBody();
+    if ((jexc != 0ll)) {
+        UsbInterface__sinit = 2ll;
+        jr_initFailed();
+    }
     0ll;
 }
+def UsbInterface__clinitBody() {
+    0ll;
+}
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_85_115_98_73_110_116_101_114_102_97_99_101"] = [85, 115, 98, 73, 110, 116, 101, 114, 102, 97, 99, 101];
 

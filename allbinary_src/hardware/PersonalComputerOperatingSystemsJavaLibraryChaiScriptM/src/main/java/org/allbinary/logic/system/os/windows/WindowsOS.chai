@@ -18,9 +18,20 @@
 global WindowsOS__sinit = 0ll;
 def WindowsOS__clinit() {
     if ((WindowsOS__sinit != 0ll)) {
+        if ((WindowsOS__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_87_105_110_100_111_119_115_79_83")));
+        }
         return 0ll;
     }
     WindowsOS__sinit = 1ll;
+    WindowsOS__clinitBody();
+    if ((jexc != 0ll)) {
+        WindowsOS__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def WindowsOS__clinitBody() {
     GenericOperatingSystem__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -41,6 +52,9 @@ def WindowsOS__init_0(this_v) {
 }
 def WindowsOS__new_0() {
     WindowsOS__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_WindowsOS, jsize_WindowsOS);
     WindowsOS__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -52,4 +66,6 @@ def WindowsOS__m_isAutoHide_0(this_v) {
         return 1ll;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_87_105_110_100_111_119_115_79_83"] = [87, 105, 110, 100, 111, 119, 115, 79, 83];
 

@@ -35,9 +35,20 @@ def FormTypeFactory__sset_instance(v) {
 }
 def FormTypeFactory__clinit() {
     if ((FormTypeFactory__sinit != 0ll)) {
+        if ((FormTypeFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_70_111_114_109_84_121_112_101_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     FormTypeFactory__sinit = 1ll;
+    FormTypeFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        FormTypeFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def FormTypeFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -80,6 +91,9 @@ def FormTypeFactory__init_0(this_v) {
 }
 def FormTypeFactory__new_0() {
     FormTypeFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_FormTypeFactory, jsize_FormTypeFactory);
     FormTypeFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -89,6 +103,9 @@ def FormTypeFactory__new_0() {
 }
 def FormTypeFactory__s_getInstance_0() {
     FormTypeFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return FormTypeFactory__sget_instance();
     0ll;
 }
@@ -109,6 +126,7 @@ def FormTypeFactory__m_getFormType_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_70_111_114_109_84_121_112_101_70_97_99_116_111_114_121"] = [70, 111, 114, 109, 84, 121, 112, 101, 70, 97, 99, 116, 111, 114, 121];
 jlsc["jls_85_110_107_110_111_119_110_32_70_111_114_109_84_121_112_101"] = [85, 110, 107, 110, 111, 119, 110, 32, 70, 111, 114, 109, 84, 121, 112, 101];
 jlsc["jls_84_101_109_112_72_111_114_105_122_111_110_116_97_108"] = [84, 101, 109, 112, 72, 111, 114, 105, 122, 111, 110, 116, 97, 108];
 jlsc["jls_72_111_114_105_122_111_110_116_97_108"] = [72, 111, 114, 105, 122, 111, 110, 116, 97, 108];

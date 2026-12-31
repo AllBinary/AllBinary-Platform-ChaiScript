@@ -4,9 +4,20 @@
 global ImageIOUtil__sinit = 0ll;
 def ImageIOUtil__clinit() {
     if ((ImageIOUtil__sinit != 0ll)) {
+        if ((ImageIOUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_73_109_97_103_101_73_79_85_116_105_108")));
+        }
         return 0ll;
     }
     ImageIOUtil__sinit = 1ll;
+    ImageIOUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        ImageIOUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ImageIOUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -25,6 +36,9 @@ def ImageIOUtil__init_0(this_v) {
 }
 def ImageIOUtil__new_0() {
     ImageIOUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ImageIOUtil, jsize_ImageIOUtil);
     ImageIOUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -34,16 +48,24 @@ def ImageIOUtil__new_0() {
 }
 def ImageIOUtil__s_read_1__pO(p_file) {
     ImageIOUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_file = p_file;
         return ImageIO__s_read_1__hU(AbFileNativeUtil__s_get_1__hO__qAbFile(l_file));
     0ll;
 }
 def ImageIOUtil__s_write_3__pOSO(p_renderedImage, p_name, p_file) {
     ImageIOUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_renderedImage = p_renderedImage;
     var l_name = p_name;
     var l_file = p_file;
         return ImageIO__s_write_3__hOSU(l_renderedImage, l_name, AbFileNativeUtil__s_get_1__hO__qAbFile(l_file));
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_73_109_97_103_101_73_79_85_116_105_108"] = [73, 109, 97, 103, 101, 73, 79, 85, 116, 105, 108];
 

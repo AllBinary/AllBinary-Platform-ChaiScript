@@ -35,9 +35,20 @@ def HighScoresCanvas__sset_NAME(v) {
 }
 def HighScoresCanvas__clinit() {
     if ((HighScoresCanvas__sinit != 0ll)) {
+        if ((HighScoresCanvas__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_72_105_103_104_83_99_111_114_101_115_67_97_110_118_97_115")));
+        }
         return 0ll;
     }
     HighScoresCanvas__sinit = 1ll;
+    HighScoresCanvas__clinitBody();
+    if ((jexc != 0ll)) {
+        HighScoresCanvas__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def HighScoresCanvas__clinitBody() {
     GameCommandCanvas__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -139,6 +150,9 @@ def HighScoresCanvas__init_6(this_v, p_commandListener, p_allBinaryGameLayerMana
 }
 def HighScoresCanvas__new_6(p_commandListener, p_allBinaryGameLayerManager, p_gameInfo, p_paintable, p_highScoresFactoryInterface, p_highScoresCanvasInputProcessorFactoryInterface) {
     HighScoresCanvas__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_HighScoresCanvas, jsize_HighScoresCanvas);
     HighScoresCanvas__init_6(this_v, p_commandListener, p_allBinaryGameLayerManager, p_gameInfo, p_paintable, p_highScoresFactoryInterface, p_highScoresCanvasInputProcessorFactoryInterface);
     if ((jexc != 0ll)) {

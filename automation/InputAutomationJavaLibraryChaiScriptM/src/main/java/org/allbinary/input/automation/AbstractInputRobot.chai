@@ -19,9 +19,20 @@
 global AbstractInputRobot__sinit = 0ll;
 def AbstractInputRobot__clinit() {
     if ((AbstractInputRobot__sinit != 0ll)) {
+        if ((AbstractInputRobot__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_98_115_116_114_97_99_116_73_110_112_117_116_82_111_98_111_116")));
+        }
         return 0ll;
     }
     AbstractInputRobot__sinit = 1ll;
+    AbstractInputRobot__clinitBody();
+    if ((jexc != 0ll)) {
+        AbstractInputRobot__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def AbstractInputRobot__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -50,6 +61,9 @@ def AbstractInputRobot__init_1(this_v, p_helpSet) {
 }
 def AbstractInputRobot__new_1(p_helpSet) {
     AbstractInputRobot__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_AbstractInputRobot, jsize_AbstractInputRobot);
     AbstractInputRobot__init_1(this_v, p_helpSet);
     if ((jexc != 0ll)) {
@@ -114,6 +128,7 @@ def AbstractInputRobot__m_setHelpSet_1__pO(this_v, p_helpSet) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_65_98_115_116_114_97_99_116_73_110_112_117_116_82_111_98_111_116"] = [65, 98, 115, 116, 114, 97, 99, 116, 73, 110, 112, 117, 116, 82, 111, 98, 111, 116];
 jlsc["jls_77_111_118_101_100_32_77_111_117_115_101_32_84_111_58_32_120_58_32"] = [77, 111, 118, 101, 100, 32, 77, 111, 117, 115, 101, 32, 84, 111, 58, 32, 120, 58, 32];
 jlsc["jls_32_121_58_32"] = [32, 121, 58, 32];
 jlsc["jls_109_111_118_101_77_111_117_115_101"] = [109, 111, 118, 101, 77, 111, 117, 115, 101];

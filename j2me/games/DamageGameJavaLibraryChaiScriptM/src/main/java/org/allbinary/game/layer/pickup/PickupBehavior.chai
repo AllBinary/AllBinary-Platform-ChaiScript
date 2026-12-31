@@ -35,9 +35,20 @@ def PickupBehavior__sset_NULL_PICKUP_BEHAVIOR(v) {
 }
 def PickupBehavior__clinit() {
     if ((PickupBehavior__sinit != 0ll)) {
+        if ((PickupBehavior__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_105_99_107_117_112_66_101_104_97_118_105_111_114")));
+        }
         return 0ll;
     }
     PickupBehavior__sinit = 1ll;
+    PickupBehavior__clinitBody();
+    if ((jexc != 0ll)) {
+        PickupBehavior__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def PickupBehavior__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -57,6 +68,9 @@ def PickupBehavior__initFields(this_v) {
 }
 def PickupBehavior__s_getNullInstance_0() {
     PickupBehavior__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         if ((((((PickupBehavior__sget_NULL_PICKUP_BEHAVIOR() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             PickupBehavior__sset_NULL_PICKUP_BEHAVIOR(PickupBehavior__new_2(CollidableCompositeLayer__s_getNullInstance_0(), 0ll));
             if ((jexc != 0ll)) {
@@ -82,6 +96,9 @@ def PickupBehavior__init_2(this_v, p_ownerLayerInterface, p_countedIndex) {
 }
 def PickupBehavior__new_2(p_ownerLayerInterface, p_countedIndex) {
     PickupBehavior__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_PickupBehavior, jsize_PickupBehavior);
     PickupBehavior__init_2(this_v, p_ownerLayerInterface, p_countedIndex);
     if ((jexc != 0ll)) {
@@ -321,5 +338,6 @@ def PickupBehavior__m_getCountedIndex_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_80_105_99_107_117_112_66_101_104_97_118_105_111_114"] = [80, 105, 99, 107, 117, 112, 66, 101, 104, 97, 118, 105, 111, 114];
 jlsc["jls_100_111_80_105_99_107_117_112"] = [100, 111, 80, 105, 99, 107, 117, 112];
 

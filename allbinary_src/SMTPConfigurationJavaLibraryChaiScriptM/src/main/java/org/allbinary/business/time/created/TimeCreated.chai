@@ -18,9 +18,20 @@
 global TimeCreated__sinit = 0ll;
 def TimeCreated__clinit() {
     if ((TimeCreated__sinit != 0ll)) {
+        if ((TimeCreated__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_84_105_109_101_67_114_101_97_116_101_100")));
+        }
         return 0ll;
     }
     TimeCreated__sinit = 1ll;
+    TimeCreated__clinitBody();
+    if ((jexc != 0ll)) {
+        TimeCreated__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def TimeCreated__clinitBody() {
     Time__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -41,6 +52,9 @@ def TimeCreated__init_1(this_v, p_time) {
 }
 def TimeCreated__new_1(p_time) {
     TimeCreated__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_TimeCreated, jsize_TimeCreated);
     TimeCreated__init_1(this_v, p_time);
     if ((jexc != 0ll)) {
@@ -59,6 +73,9 @@ def TimeCreated__init_b_1(this_v, p_time) {
 }
 def TimeCreated__new_b_1(p_time) {
     TimeCreated__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_TimeCreated, jsize_TimeCreated);
     TimeCreated__init_b_1(this_v, p_time);
     if ((jexc != 0ll)) {
@@ -66,4 +83,6 @@ def TimeCreated__new_b_1(p_time) {
     }
     this_v;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_84_105_109_101_67_114_101_97_116_101_100"] = [84, 105, 109, 101, 67, 114, 101, 97, 116, 101, 100];
 

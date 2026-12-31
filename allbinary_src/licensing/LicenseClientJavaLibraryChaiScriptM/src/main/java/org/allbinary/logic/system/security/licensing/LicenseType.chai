@@ -19,9 +19,20 @@
 global LicenseType__sinit = 0ll;
 def LicenseType__clinit() {
     if ((LicenseType__sinit != 0ll)) {
+        if ((LicenseType__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_76_105_99_101_110_115_101_84_121_112_101")));
+        }
         return 0ll;
     }
     LicenseType__sinit = 1ll;
+    LicenseType__clinitBody();
+    if ((jexc != 0ll)) {
+        LicenseType__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def LicenseType__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -46,6 +57,9 @@ def LicenseType__init_1(this_v, p_name) {
 }
 def LicenseType__new_1(p_name) {
     LicenseType__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_LicenseType, jsize_LicenseType);
     LicenseType__init_1(this_v, p_name);
     if ((jexc != 0ll)) {
@@ -62,4 +76,6 @@ def LicenseType__m_getName_0(this_v) {
         return LicenseType__uget_name(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_76_105_99_101_110_115_101_84_121_112_101"] = [76, 105, 99, 101, 110, 115, 101, 84, 121, 112, 101];
 

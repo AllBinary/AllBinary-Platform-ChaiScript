@@ -19,9 +19,20 @@
 global GameCanvasPaintHelper__sinit = 0ll;
 def GameCanvasPaintHelper__clinit() {
     if ((GameCanvasPaintHelper__sinit != 0ll)) {
+        if ((GameCanvasPaintHelper__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_71_97_109_101_67_97_110_118_97_115_80_97_105_110_116_72_101_108_112_101_114")));
+        }
         return 0ll;
     }
     GameCanvasPaintHelper__sinit = 1ll;
+    GameCanvasPaintHelper__clinitBody();
+    if ((jexc != 0ll)) {
+        GameCanvasPaintHelper__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def GameCanvasPaintHelper__clinitBody() {
     ProcessPaintable__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -43,6 +54,9 @@ def GameCanvasPaintHelper__init_1(this_v, p_gameCanvas) {
 }
 def GameCanvasPaintHelper__new_1(p_gameCanvas) {
     GameCanvasPaintHelper__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_GameCanvasPaintHelper, jsize_GameCanvasPaintHelper);
     GameCanvasPaintHelper__init_1(this_v, p_gameCanvas);
     if ((jexc != 0ll)) {
@@ -61,4 +75,6 @@ def GameCanvasPaintHelper__m_paint_1__pO(this_v, p_graphics) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_71_97_109_101_67_97_110_118_97_115_80_97_105_110_116_72_101_108_112_101_114"] = [71, 97, 109, 101, 67, 97, 110, 118, 97, 115, 80, 97, 105, 110, 116, 72, 101, 108, 112, 101, 114];
 

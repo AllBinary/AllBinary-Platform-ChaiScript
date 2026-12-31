@@ -19,9 +19,20 @@
 global MidletExitProcessor__sinit = 0ll;
 def MidletExitProcessor__clinit() {
     if ((MidletExitProcessor__sinit != 0ll)) {
+        if ((MidletExitProcessor__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_77_105_100_108_101_116_69_120_105_116_80_114_111_99_101_115_115_111_114")));
+        }
         return 0ll;
     }
     MidletExitProcessor__sinit = 1ll;
+    MidletExitProcessor__clinitBody();
+    if ((jexc != 0ll)) {
+        MidletExitProcessor__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def MidletExitProcessor__clinitBody() {
     Processor__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -43,6 +54,9 @@ def MidletExitProcessor__init_1(this_v, p_midlet) {
 }
 def MidletExitProcessor__new_1(p_midlet) {
     MidletExitProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_MidletExitProcessor, jsize_MidletExitProcessor);
     MidletExitProcessor__init_1(this_v, p_midlet);
     if ((jexc != 0ll)) {
@@ -53,4 +67,6 @@ def MidletExitProcessor__new_1(p_midlet) {
 def MidletExitProcessor__m_process_0(this_v) {
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_77_105_100_108_101_116_69_120_105_116_80_114_111_99_101_115_115_111_114"] = [77, 105, 100, 108, 101, 116, 69, 120, 105, 116, 80, 114, 111, 99, 101, 115, 115, 111, 114];
 

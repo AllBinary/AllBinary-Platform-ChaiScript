@@ -35,9 +35,20 @@ def DomHelper__sset_instance(v) {
 }
 def DomHelper__clinit() {
     if ((DomHelper__sinit != 0ll)) {
+        if ((DomHelper__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_68_111_109_72_101_108_112_101_114")));
+        }
         return 0ll;
     }
     DomHelper__sinit = 1ll;
+    DomHelper__clinitBody();
+    if ((jexc != 0ll)) {
+        DomHelper__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def DomHelper__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -57,6 +68,9 @@ def DomHelper__initFields(this_v) {
 }
 def DomHelper__s_getInstance_0() {
     DomHelper__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return DomHelper__sget_instance();
     0ll;
 }
@@ -70,6 +84,9 @@ def DomHelper__init_0(this_v) {
 }
 def DomHelper__new_0() {
     DomHelper__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_DomHelper, jsize_DomHelper);
     DomHelper__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -435,6 +452,7 @@ def DomHelper__m_searchNodeList_2__pSO__qString_BasicArrayList(this_v, p_nodeNam
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_68_111_109_72_101_108_112_101_114"] = [68, 111, 109, 72, 101, 108, 112, 101, 114];
 jlsc["jls_32_78_111_100_101_32_78_111_116_32_70_111_117_110_100"] = [32, 78, 111, 100, 101, 32, 78, 111, 116, 32, 70, 111, 117, 110, 100];
 jlsc["jls_78_111_100_101_78_97_109_101_58_32"] = [78, 111, 100, 101, 78, 97, 109, 101, 58, 32];
 jlsc["jls_115_101_97_114_99_104_78_111_100_101_76_105_115_116"] = [115, 101, 97, 114, 99, 104, 78, 111, 100, 101, 76, 105, 115, 116];

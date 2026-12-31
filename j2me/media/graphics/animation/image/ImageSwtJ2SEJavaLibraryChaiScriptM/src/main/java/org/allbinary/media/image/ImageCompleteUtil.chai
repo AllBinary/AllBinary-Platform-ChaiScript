@@ -34,9 +34,20 @@ def ImageCompleteUtil__sset_instance(v) {
 }
 def ImageCompleteUtil__clinit() {
     if ((ImageCompleteUtil__sinit != 0ll)) {
+        if ((ImageCompleteUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_73_109_97_103_101_67_111_109_112_108_101_116_101_85_116_105_108")));
+        }
         return 0ll;
     }
     ImageCompleteUtil__sinit = 1ll;
+    ImageCompleteUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        ImageCompleteUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ImageCompleteUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def ImageCompleteUtil__init_0(this_v) {
 }
 def ImageCompleteUtil__new_0() {
     ImageCompleteUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ImageCompleteUtil, jsize_ImageCompleteUtil);
     ImageCompleteUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -68,6 +82,9 @@ def ImageCompleteUtil__new_0() {
 }
 def ImageCompleteUtil__s_getInstance_0() {
     ImageCompleteUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return ImageCompleteUtil__sget_instance();
     0ll;
 }
@@ -76,4 +93,6 @@ def ImageCompleteUtil__m_waitForImage_2__pOS(this_v, p_image, p_name) {
     var l_name = p_name;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_73_109_97_103_101_67_111_109_112_108_101_116_101_85_116_105_108"] = [73, 109, 97, 103, 101, 67, 111, 109, 112, 108, 101, 116, 101, 85, 116, 105, 108];
 

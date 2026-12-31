@@ -19,9 +19,20 @@
 global ColorRange__sinit = 0ll;
 def ColorRange__clinit() {
     if ((ColorRange__sinit != 0ll)) {
+        if ((ColorRange__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_111_108_111_114_82_97_110_103_101")));
+        }
         return 0ll;
     }
     ColorRange__sinit = 1ll;
+    ColorRange__clinitBody();
+    if ((jexc != 0ll)) {
+        ColorRange__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ColorRange__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -47,6 +58,9 @@ def ColorRange__init_0(this_v) {
 }
 def ColorRange__new_0() {
     ColorRange__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ColorRange, jsize_ColorRange);
     ColorRange__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -196,6 +210,7 @@ def ColorRange__m_toString_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_67_111_108_111_114_82_97_110_103_101"] = [67, 111, 108, 111, 114, 82, 97, 110, 103, 101];
 jlsc["jls_103_101_116_77_105_110_82_101_100_40_41_58_32"] = [103, 101, 116, 77, 105, 110, 82, 101, 100, 40, 41, 58, 32];
 jlsc["jls_103_101_116_77_97_120_82_101_100_40_41_58_32"] = [103, 101, 116, 77, 97, 120, 82, 101, 100, 40, 41, 58, 32];
 jlsc["jls_103_101_116_77_105_110_71_114_101_101_110_40_41_58_32"] = [103, 101, 116, 77, 105, 110, 71, 114, 101, 101, 110, 40, 41, 58, 32];

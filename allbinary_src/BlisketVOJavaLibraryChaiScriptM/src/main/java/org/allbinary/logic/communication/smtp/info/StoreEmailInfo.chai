@@ -19,9 +19,20 @@
 global StoreEmailInfo__sinit = 0ll;
 def StoreEmailInfo__clinit() {
     if ((StoreEmailInfo__sinit != 0ll)) {
+        if ((StoreEmailInfo__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_116_111_114_101_69_109_97_105_108_73_110_102_111")));
+        }
         return 0ll;
     }
     StoreEmailInfo__sinit = 1ll;
+    StoreEmailInfo__clinitBody();
+    if ((jexc != 0ll)) {
+        StoreEmailInfo__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def StoreEmailInfo__clinitBody() {
     BasicEmailInfo__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -65,6 +76,9 @@ def StoreEmailInfo__init_3(this_v, p_storeFrontInterface, p_subject, p_textBody)
 }
 def StoreEmailInfo__new_3(p_storeFrontInterface, p_subject, p_textBody) {
     StoreEmailInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_StoreEmailInfo, jsize_StoreEmailInfo);
     StoreEmailInfo__init_3(this_v, p_storeFrontInterface, p_subject, p_textBody);
     if ((jexc != 0ll)) {
@@ -87,4 +101,6 @@ def StoreEmailInfo__m_init_0(this_v) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_83_116_111_114_101_69_109_97_105_108_73_110_102_111"] = [83, 116, 111, 114, 101, 69, 109, 97, 105, 108, 73, 110, 102, 111];
 

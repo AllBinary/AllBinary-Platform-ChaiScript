@@ -51,9 +51,20 @@ def BasicAI__sset_ID(v) {
 }
 def BasicAI__clinit() {
     if ((BasicAI__sinit != 0ll)) {
+        if ((BasicAI__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_66_97_115_105_99_65_73")));
+        }
         return 0ll;
     }
     BasicAI__sinit = 1ll;
+    BasicAI__clinitBody();
+    if ((jexc != 0ll)) {
+        BasicAI__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def BasicAI__clinitBody() {
     ArtificialIntelligence__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -101,6 +112,9 @@ def BasicAI__init_2(this_v, p_ownerLayerInterface, p_gameInput) {
 }
 def BasicAI__new_2(p_ownerLayerInterface, p_gameInput) {
     BasicAI__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_BasicAI, jsize_BasicAI);
     BasicAI__init_2(this_v, p_ownerLayerInterface, p_gameInput);
     if ((jexc != 0ll)) {
@@ -176,5 +190,6 @@ def BasicAI__m_getSourceId_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_66_97_115_105_99_65_73"] = [66, 97, 115, 105, 99, 65, 73];
 jlsc["jls_32_76_97_115_116_75_101_121_58_32"] = [32, 76, 97, 115, 116, 75, 101, 121, 58, 32];
 

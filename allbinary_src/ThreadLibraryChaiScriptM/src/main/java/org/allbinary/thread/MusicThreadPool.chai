@@ -34,9 +34,20 @@ def MusicThreadPool__sset_THREAD_POOL(v) {
 }
 def MusicThreadPool__clinit() {
     if ((MusicThreadPool__sinit != 0ll)) {
+        if ((MusicThreadPool__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_77_117_115_105_99_84_104_114_101_97_100_80_111_111_108")));
+        }
         return 0ll;
     }
     MusicThreadPool__sinit = 1ll;
+    MusicThreadPool__clinitBody();
+    if ((jexc != 0ll)) {
+        MusicThreadPool__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def MusicThreadPool__clinitBody() {
     ThreadPool__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -52,6 +63,9 @@ def MusicThreadPool__initFields(this_v) {
 }
 def MusicThreadPool__s_getInstance_0() {
     MusicThreadPool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return MusicThreadPool__sget_THREAD_POOL();
     0ll;
 }
@@ -68,6 +82,9 @@ def MusicThreadPool__init_3(this_v, p_poolName, p_numThreads, p_priority) {
 }
 def MusicThreadPool__new_3(p_poolName, p_numThreads, p_priority) {
     MusicThreadPool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_MusicThreadPool, jsize_MusicThreadPool);
     MusicThreadPool__init_3(this_v, p_poolName, p_numThreads, p_priority);
     if ((jexc != 0ll)) {
@@ -104,5 +121,6 @@ def MusicThreadPool__m_completedTask_1__pO(this_v, p_task) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_77_117_115_105_99_84_104_114_101_97_100_80_111_111_108"] = [77, 117, 115, 105, 99, 84, 104, 114, 101, 97, 100, 80, 111, 111, 108];
 jlsc["jls_77_117_115_105_99"] = [77, 117, 115, 105, 99];
 

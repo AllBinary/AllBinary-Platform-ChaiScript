@@ -18,9 +18,20 @@
 global PCGameInputMapping__sinit = 0ll;
 def PCGameInputMapping__clinit() {
     if ((PCGameInputMapping__sinit != 0ll)) {
+        if ((PCGameInputMapping__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_67_71_97_109_101_73_110_112_117_116_77_97_112_112_105_110_103")));
+        }
         return 0ll;
     }
     PCGameInputMapping__sinit = 1ll;
+    PCGameInputMapping__clinitBody();
+    if ((jexc != 0ll)) {
+        PCGameInputMapping__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def PCGameInputMapping__clinitBody() {
     PersistentInputMapping__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -40,6 +51,9 @@ def PCGameInputMapping__init_0(this_v) {
 }
 def PCGameInputMapping__new_0() {
     PCGameInputMapping__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_PCGameInputMapping, jsize_PCGameInputMapping);
     PCGameInputMapping__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -91,4 +105,6 @@ def PCGameInputMapping__m_isSystemInput_1__pO(this_v, p_input) {
         return 0ll;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_80_67_71_97_109_101_73_110_112_117_116_77_97_112_112_105_110_103"] = [80, 67, 71, 97, 109, 101, 73, 110, 112, 117, 116, 77, 97, 112, 112, 105, 110, 103];
 

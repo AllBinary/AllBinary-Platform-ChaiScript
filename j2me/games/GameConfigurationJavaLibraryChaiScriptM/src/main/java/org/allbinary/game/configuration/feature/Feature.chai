@@ -35,9 +35,20 @@ def Feature__sset_hashtable(v) {
 }
 def Feature__clinit() {
     if ((Feature__sinit != 0ll)) {
+        if ((Feature__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_70_101_97_116_117_114_101")));
+        }
         return 0ll;
     }
     Feature__sinit = 1ll;
+    Feature__clinitBody();
+    if ((jexc != 0ll)) {
+        Feature__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def Feature__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -71,6 +82,9 @@ def Feature__init_1(this_v, p_name) {
 }
 def Feature__new_1(p_name) {
     Feature__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Feature, jsize_Feature);
     Feature__init_1(this_v, p_name);
     if ((jexc != 0ll)) {
@@ -80,12 +94,18 @@ def Feature__new_1(p_name) {
 }
 def Feature__s_getInstance_1__pS(p_name) {
     Feature__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_name = p_name;
         return jm_get_1__hS__qString(Feature__sget_hashtable(), l_name);
     0ll;
 }
 def Feature__s_add_2__pSO(p_name, p_gameFeature) {
     Feature__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_name = p_name;
     var l_gameFeature = p_gameFeature;
         jm_put_2__hSO__qString_Feature(Feature__sget_hashtable(), l_name, l_gameFeature);
@@ -102,4 +122,6 @@ def Feature__m_getName_0(this_v) {
         return Feature__uget_name(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_70_101_97_116_117_114_101"] = [70, 101, 97, 116, 117, 114, 101];
 

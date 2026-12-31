@@ -35,9 +35,20 @@ def AllBinaryVibration__sset_VIBRATION(v) {
 }
 def AllBinaryVibration__clinit() {
     if ((AllBinaryVibration__sinit != 0ll)) {
+        if ((AllBinaryVibration__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_108_108_66_105_110_97_114_121_86_105_98_114_97_116_105_111_110")));
+        }
         return 0ll;
     }
     AllBinaryVibration__sinit = 1ll;
+    AllBinaryVibration__clinitBody();
+    if ((jexc != 0ll)) {
+        AllBinaryVibration__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def AllBinaryVibration__clinitBody() {
     AllBinaryVibrationME__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -65,6 +76,9 @@ def AllBinaryVibration__init_0(this_v) {
 }
 def AllBinaryVibration__new_0() {
     AllBinaryVibration__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_AllBinaryVibration, jsize_AllBinaryVibration);
     AllBinaryVibration__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -74,11 +88,17 @@ def AllBinaryVibration__new_0() {
 }
 def AllBinaryVibration__s_getInstance_0() {
     AllBinaryVibration__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return AllBinaryVibration__sget_VIBRATION();
     0ll;
 }
 def AllBinaryVibration__s_init_0() {
     AllBinaryVibration__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         if ((((((jm_intValue_0(jm_getValue_0(jgetf_VIBRATION(GameConfigurationCentral__s_getInstance_0()))) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             AllBinaryVibration__sset_VIBRATION(AllBinaryNoVibration__sget_NO_VIBRATION());
             if ((jexc != 0ll)) {
@@ -104,4 +124,6 @@ def AllBinaryVibration__m_vibrate_3__pIII(this_v, p_duration, p_type, p_volume) 
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_65_108_108_66_105_110_97_114_121_86_105_98_114_97_116_105_111_110"] = [65, 108, 108, 66, 105, 110, 97, 114, 121, 86, 105, 98, 114, 97, 116, 105, 111, 110];
 

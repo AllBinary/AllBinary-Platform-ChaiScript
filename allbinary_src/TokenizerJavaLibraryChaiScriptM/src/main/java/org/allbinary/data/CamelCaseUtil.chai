@@ -35,9 +35,20 @@ def CamelCaseUtil__sset_instance(v) {
 }
 def CamelCaseUtil__clinit() {
     if ((CamelCaseUtil__sinit != 0ll)) {
+        if ((CamelCaseUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_97_109_101_108_67_97_115_101_85_116_105_108")));
+        }
         return 0ll;
     }
     CamelCaseUtil__sinit = 1ll;
+    CamelCaseUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        CamelCaseUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def CamelCaseUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -64,6 +75,9 @@ def CamelCaseUtil__init_0(this_v) {
 }
 def CamelCaseUtil__new_0() {
     CamelCaseUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_CamelCaseUtil, jsize_CamelCaseUtil);
     CamelCaseUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -73,6 +87,9 @@ def CamelCaseUtil__new_0() {
 }
 def CamelCaseUtil__s_getInstance_0() {
     CamelCaseUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return CamelCaseUtil__sget_instance();
     0ll;
 }
@@ -135,4 +152,6 @@ def CamelCaseUtil__m_getAsCamelCase_2__pSO(this_v, p_string, p_stringBuilder) {
         return jm_toString_0(l_stringBuilder);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_67_97_109_101_108_67_97_115_101_85_116_105_108"] = [67, 97, 109, 101, 108, 67, 97, 115, 101, 85, 116, 105, 108];
 

@@ -19,9 +19,20 @@
 global User__sinit = 0ll;
 def User__clinit() {
     if ((User__sinit != 0ll)) {
+        if ((User__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_85_115_101_114")));
+        }
         return 0ll;
     }
     User__sinit = 1ll;
+    User__clinitBody();
+    if ((jexc != 0ll)) {
+        User__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def User__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -53,6 +64,9 @@ def User__init_0(this_v) {
 }
 def User__new_0() {
     User__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_User, jsize_User);
     User__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -79,6 +93,9 @@ def User__init_1(this_v, p_request) {
 }
 def User__new_1(p_request) {
     User__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_User, jsize_User);
     User__init_1(this_v, p_request);
     if ((jexc != 0ll)) {
@@ -105,6 +122,9 @@ def User__init_b_1(this_v, p_userHashMap) {
 }
 def User__new_b_1(p_userHashMap) {
     User__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_User, jsize_User);
     User__init_b_1(this_v, p_userHashMap);
     if ((jexc != 0ll)) {
@@ -866,6 +886,7 @@ def User__m_setUserConfigurationInterface_1__pO(this_v, p_userConfigurationInter
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_85_115_101_114"] = [85, 115, 101, 114];
 jlsc["jls_78_111_32_80_101_114_109_105_115_115_105_111_110_115"] = [78, 111, 32, 80, 101, 114, 109, 105, 115, 115, 105, 111, 110, 115];
 jlsc["jls_64"] = [64];
 jlsc["jls_70_97_105_108_101_100_32_116_111_32_118_97_108_105_100_97_116_101_32_102_111_114_109"] = [70, 97, 105, 108, 101, 100, 32, 116, 111, 32, 118, 97, 108, 105, 100, 97, 116, 101, 32, 102, 111, 114, 109];

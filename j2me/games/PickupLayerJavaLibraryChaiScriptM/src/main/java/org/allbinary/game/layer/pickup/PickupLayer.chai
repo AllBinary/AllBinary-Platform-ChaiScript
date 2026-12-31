@@ -19,9 +19,20 @@
 global PickupLayer__sinit = 0ll;
 def PickupLayer__clinit() {
     if ((PickupLayer__sinit != 0ll)) {
+        if ((PickupLayer__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_105_99_107_117_112_76_97_121_101_114")));
+        }
         return 0ll;
     }
     PickupLayer__sinit = 1ll;
+    PickupLayer__clinitBody();
+    if ((jexc != 0ll)) {
+        PickupLayer__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def PickupLayer__clinitBody() {
     MultiPlayerGameLayer__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -72,6 +83,9 @@ def PickupLayer__init_7(this_v, p_name, p_remoteInfo, p_total, p_pickedUpLayerIn
 }
 def PickupLayer__new_7(p_name, p_remoteInfo, p_total, p_pickedUpLayerInterfaceFactoryInterface, p_animationInterface, p_rectangle, p_viewPosition) {
     PickupLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_PickupLayer, jsize_PickupLayer);
     PickupLayer__init_7(this_v, p_name, p_remoteInfo, p_total, p_pickedUpLayerInterfaceFactoryInterface, p_animationInterface, p_rectangle, p_viewPosition);
     if ((jexc != 0ll)) {
@@ -187,4 +201,6 @@ def PickupLayer__m_set_1__pO(this_v, p_gl) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_80_105_99_107_117_112_76_97_121_101_114"] = [80, 105, 99, 107, 117, 112, 76, 97, 121, 101, 114];
 

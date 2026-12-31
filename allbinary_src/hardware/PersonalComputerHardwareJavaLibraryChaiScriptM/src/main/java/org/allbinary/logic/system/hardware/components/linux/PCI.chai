@@ -19,9 +19,20 @@
 global PCI__sinit = 0ll;
 def PCI__clinit() {
     if ((PCI__sinit != 0ll)) {
+        if ((PCI__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_67_73")));
+        }
         return 0ll;
     }
     PCI__sinit = 1ll;
+    PCI__clinitBody();
+    if ((jexc != 0ll)) {
+        PCI__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def PCI__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -43,6 +54,9 @@ def PCI__init_1(this_v, p_data) {
 }
 def PCI__new_1(p_data) {
     PCI__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_PCI, jsize_PCI);
     PCI__init_1(this_v, p_data);
     if ((jexc != 0ll)) {
@@ -59,4 +73,6 @@ def PCI__m_toString_0(this_v) {
         return PCI__uget_data(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_80_67_73"] = [80, 67, 73];
 

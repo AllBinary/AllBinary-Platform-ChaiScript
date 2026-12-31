@@ -5,9 +5,20 @@
 global LayerManager__sinit = 0ll;
 def LayerManager__clinit() {
     if ((LayerManager__sinit != 0ll)) {
+        if ((LayerManager__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_76_97_121_101_114_77_97_110_97_103_101_114")));
+        }
         return 0ll;
     }
     LayerManager__sinit = 1ll;
+    LayerManager__clinitBody();
+    if ((jexc != 0ll)) {
+        LayerManager__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def LayerManager__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -57,6 +68,9 @@ def LayerManager__init_1(this_v, p_layerManagerLogging) {
 }
 def LayerManager__new_1(p_layerManagerLogging) {
     LayerManager__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_LayerManager, jsize_LayerManager);
     LayerManager__init_1(this_v, p_layerManagerLogging);
     if ((jexc != 0ll)) {
@@ -266,4 +280,6 @@ def LayerManager__m_paint_3__pOII(this_v, p_g, p_x, p_y) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_76_97_121_101_114_77_97_110_97_103_101_114"] = [76, 97, 121, 101, 114, 77, 97, 110, 97, 103, 101, 114];
 

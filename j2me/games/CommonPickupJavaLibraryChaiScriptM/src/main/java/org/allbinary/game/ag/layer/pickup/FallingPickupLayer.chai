@@ -34,9 +34,20 @@ def FallingPickupLayer__sset_NAME(v) {
 }
 def FallingPickupLayer__clinit() {
     if ((FallingPickupLayer__sinit != 0ll)) {
+        if ((FallingPickupLayer__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_70_97_108_108_105_110_103_80_105_99_107_117_112_76_97_121_101_114")));
+        }
         return 0ll;
     }
     FallingPickupLayer__sinit = 1ll;
+    FallingPickupLayer__clinitBody();
+    if ((jexc != 0ll)) {
+        FallingPickupLayer__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def FallingPickupLayer__clinitBody() {
     PickupLayer__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -61,6 +72,9 @@ def FallingPickupLayer__init_1(this_v, p_remoteInfo) {
 }
 def FallingPickupLayer__new_1(p_remoteInfo) {
     FallingPickupLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_FallingPickupLayer, jsize_FallingPickupLayer);
     FallingPickupLayer__init_1(this_v, p_remoteInfo);
     if ((jexc != 0ll)) {

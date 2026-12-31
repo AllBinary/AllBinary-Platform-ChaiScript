@@ -35,9 +35,20 @@ def CommonButtons__sset_instance(v) {
 }
 def CommonButtons__clinit() {
     if ((CommonButtons__sinit != 0ll)) {
+        if ((CommonButtons__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_111_109_109_111_110_66_117_116_116_111_110_115")));
+        }
         return 0ll;
     }
     CommonButtons__sinit = 1ll;
+    CommonButtons__clinitBody();
+    if ((jexc != 0ll)) {
+        CommonButtons__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def CommonButtons__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -53,6 +64,9 @@ def CommonButtons__initFields(this_v) {
 }
 def CommonButtons__s_getInstance_0() {
     CommonButtons__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return CommonButtons__sget_instance();
     0ll;
 }
@@ -101,6 +115,9 @@ def CommonButtons__init_0(this_v) {
 }
 def CommonButtons__new_0() {
     CommonButtons__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_CommonButtons, jsize_CommonButtons);
     CommonButtons__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -108,4 +125,6 @@ def CommonButtons__new_0() {
     }
     this_v;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_67_111_109_109_111_110_66_117_116_116_111_110_115"] = [67, 111, 109, 109, 111, 110, 66, 117, 116, 116, 111, 110, 115];
 

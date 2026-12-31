@@ -19,9 +19,20 @@
 global BasicUserRole__sinit = 0ll;
 def BasicUserRole__clinit() {
     if ((BasicUserRole__sinit != 0ll)) {
+        if ((BasicUserRole__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_66_97_115_105_99_85_115_101_114_82_111_108_101")));
+        }
         return 0ll;
     }
     BasicUserRole__sinit = 1ll;
+    BasicUserRole__clinitBody();
+    if ((jexc != 0ll)) {
+        BasicUserRole__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def BasicUserRole__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -41,6 +52,9 @@ def BasicUserRole__init_4(this_v, p_aRole, p_a_int_RoleId, p_aSessionTimeout, p_
 }
 def BasicUserRole__new_4(p_aRole, p_a_int_RoleId, p_aSessionTimeout, p_aSessionInactivityTimeout) {
     BasicUserRole__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_BasicUserRole, jsize_BasicUserRole);
     BasicUserRole__init_4(this_v, p_aRole, p_a_int_RoleId, p_aSessionTimeout, p_aSessionInactivityTimeout);
     if ((jexc != 0ll)) {
@@ -72,6 +86,9 @@ def BasicUserRole__init_5(this_v, p_aRole, p_aDisplayValue, p_a_int_RoleId, p_aS
 }
 def BasicUserRole__new_5(p_aRole, p_aDisplayValue, p_a_int_RoleId, p_aSessionTimeout, p_aSessionInactivityTimeout) {
     BasicUserRole__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_BasicUserRole, jsize_BasicUserRole);
     BasicUserRole__init_5(this_v, p_aRole, p_aDisplayValue, p_a_int_RoleId, p_aSessionTimeout, p_aSessionInactivityTimeout);
     if ((jexc != 0ll)) {
@@ -109,4 +126,6 @@ def BasicUserRole__m_toString_0(this_v) {
         return jm_getRole_0(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_66_97_115_105_99_85_115_101_114_82_111_108_101"] = [66, 97, 115, 105, 99, 85, 115, 101, 114, 82, 111, 108, 101];
 

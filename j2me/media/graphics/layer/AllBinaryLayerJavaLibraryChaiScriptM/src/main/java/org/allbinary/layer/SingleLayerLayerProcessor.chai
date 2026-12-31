@@ -18,9 +18,20 @@
 global SingleLayerLayerProcessor__sinit = 0ll;
 def SingleLayerLayerProcessor__clinit() {
     if ((SingleLayerLayerProcessor__sinit != 0ll)) {
+        if ((SingleLayerLayerProcessor__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_105_110_103_108_101_76_97_121_101_114_76_97_121_101_114_80_114_111_99_101_115_115_111_114")));
+        }
         return 0ll;
     }
     SingleLayerLayerProcessor__sinit = 1ll;
+    SingleLayerLayerProcessor__clinitBody();
+    if ((jexc != 0ll)) {
+        SingleLayerLayerProcessor__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def SingleLayerLayerProcessor__clinitBody() {
     LayerProcessor__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -40,6 +51,9 @@ def SingleLayerLayerProcessor__init_0(this_v) {
 }
 def SingleLayerLayerProcessor__new_0() {
     SingleLayerLayerProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_SingleLayerLayerProcessor, jsize_SingleLayerLayerProcessor);
     SingleLayerLayerProcessor__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -59,4 +73,6 @@ def SingleLayerLayerProcessor__m_process_1__pO(this_v, p_allBinaryLayerManager) 
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_83_105_110_103_108_101_76_97_121_101_114_76_97_121_101_114_80_114_111_99_101_115_115_111_114"] = [83, 105, 110, 103, 108, 101, 76, 97, 121, 101, 114, 76, 97, 121, 101, 114, 80, 114, 111, 99, 101, 115, 115, 111, 114];
 

@@ -50,9 +50,20 @@ def SWTUtil__sset_SWT(v) {
 }
 def SWTUtil__clinit() {
     if ((SWTUtil__sinit != 0ll)) {
+        if ((SWTUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_87_84_85_116_105_108")));
+        }
         return 0ll;
     }
     SWTUtil__sinit = 1ll;
+    SWTUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        SWTUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def SWTUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -76,6 +87,9 @@ def SWTUtil__init_0(this_v) {
 }
 def SWTUtil__new_0() {
     SWTUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_SWTUtil, jsize_SWTUtil);
     SWTUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -84,5 +98,6 @@ def SWTUtil__new_0() {
     this_v;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_83_87_84_85_116_105_108"] = [83, 87, 84, 85, 116, 105, 108];
 jlsc["jls_83_87_84"] = [83, 87, 84];
 

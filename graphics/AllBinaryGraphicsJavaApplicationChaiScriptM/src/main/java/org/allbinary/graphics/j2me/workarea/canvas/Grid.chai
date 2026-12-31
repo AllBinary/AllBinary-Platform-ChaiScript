@@ -19,9 +19,20 @@
 global Grid__sinit = 0ll;
 def Grid__clinit() {
     if ((Grid__sinit != 0ll)) {
+        if ((Grid__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_71_114_105_100")));
+        }
         return 0ll;
     }
     Grid__sinit = 1ll;
+    Grid__clinitBody();
+    if ((jexc != 0ll)) {
+        Grid__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def Grid__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -57,6 +68,9 @@ def Grid__init_0(this_v) {
 }
 def Grid__new_0() {
     Grid__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Grid, jsize_Grid);
     Grid__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -91,6 +105,9 @@ def Grid__init_1(this_v, p_grid) {
 }
 def Grid__new_1(p_grid) {
     Grid__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Grid, jsize_Grid);
     Grid__init_1(this_v, p_grid);
     if ((jexc != 0ll)) {
@@ -128,4 +145,6 @@ def Grid__m_setZoom_1__pI(this_v, p_zoom) {
         Grid__uset_isChanged(this_v, 1ll);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_71_114_105_100"] = [71, 114, 105, 100];
 

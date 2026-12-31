@@ -307,9 +307,20 @@ def CpuInfo__sset_BOGOMIPS(v) {
 }
 def CpuInfo__clinit() {
     if ((CpuInfo__sinit != 0ll)) {
+        if ((CpuInfo__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_112_117_73_110_102_111")));
+        }
         return 0ll;
     }
     CpuInfo__sinit = 1ll;
+    CpuInfo__clinitBody();
+    if ((jexc != 0ll)) {
+        CpuInfo__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def CpuInfo__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -403,6 +414,9 @@ def CpuInfo__init_1(this_v, p_name) {
 }
 def CpuInfo__new_1(p_name) {
     CpuInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_CpuInfo, jsize_CpuInfo);
     CpuInfo__init_1(this_v, p_name);
     if ((jexc != 0ll)) {
@@ -415,6 +429,7 @@ def CpuInfo__m_toString_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_67_112_117_73_110_102_111"] = [67, 112, 117, 73, 110, 102, 111];
 jlsc["jls_112_114_111_99_101_115_115_111_114"] = [112, 114, 111, 99, 101, 115, 115, 111, 114];
 jlsc["jls_118_101_110_100_111_114_95_105_100"] = [118, 101, 110, 100, 111, 114, 95, 105, 100];
 jlsc["jls_99_112_117_32_102_97_109_105_108_121"] = [99, 112, 117, 32, 102, 97, 109, 105, 108, 121];

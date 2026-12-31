@@ -19,9 +19,20 @@
 global OrderHistory__sinit = 0ll;
 def OrderHistory__clinit() {
     if ((OrderHistory__sinit != 0ll)) {
+        if ((OrderHistory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_79_114_100_101_114_72_105_115_116_111_114_121")));
+        }
         return 0ll;
     }
     OrderHistory__sinit = 1ll;
+    OrderHistory__clinitBody();
+    if ((jexc != 0ll)) {
+        OrderHistory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def OrderHistory__clinitBody() {
     Order__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -42,6 +53,9 @@ def OrderHistory__init_1(this_v, p_basketInterface) {
 }
 def OrderHistory__new_1(p_basketInterface) {
     OrderHistory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_OrderHistory, jsize_OrderHistory);
     OrderHistory__init_1(this_v, p_basketInterface);
     if ((jexc != 0ll)) {
@@ -129,6 +143,9 @@ def OrderHistory__init_2(this_v, p_basketInterface, p_orderHistory) {
 }
 def OrderHistory__new_2(p_basketInterface, p_orderHistory) {
     OrderHistory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_OrderHistory, jsize_OrderHistory);
     OrderHistory__init_2(this_v, p_basketInterface, p_orderHistory);
     if ((jexc != 0ll)) {
@@ -216,6 +233,9 @@ def OrderHistory__init_b_2(this_v, p_basketInterface, p_orderHistoryHashMap) {
 }
 def OrderHistory__new_b_2(p_basketInterface, p_orderHistoryHashMap) {
     OrderHistory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_OrderHistory, jsize_OrderHistory);
     OrderHistory__init_b_2(this_v, p_basketInterface, p_orderHistoryHashMap);
     if ((jexc != 0ll)) {
@@ -497,4 +517,6 @@ def OrderHistory__m_getPaymentMethod_0(this_v) {
         return Order__m_getPaymentMethod_0(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_79_114_100_101_114_72_105_115_116_111_114_121"] = [79, 114, 100, 101, 114, 72, 105, 115, 116, 111, 114, 121];
 

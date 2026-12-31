@@ -18,9 +18,20 @@
 global NullAI__sinit = 0ll;
 def NullAI__clinit() {
     if ((NullAI__sinit != 0ll)) {
+        if ((NullAI__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_78_117_108_108_65_73")));
+        }
         return 0ll;
     }
     NullAI__sinit = 1ll;
+    NullAI__clinitBody();
+    if ((jexc != 0ll)) {
+        NullAI__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def NullAI__clinitBody() {
     ArtificialIntelligence__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -40,6 +51,9 @@ def NullAI__init_0(this_v) {
 }
 def NullAI__new_0() {
     NullAI__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_NullAI, jsize_NullAI);
     NullAI__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -51,4 +65,6 @@ def NullAI__m_processAI_1__pO(this_v, p_allBinaryLayerManager) {
     var l_allBinaryLayerManager = p_allBinaryLayerManager;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_78_117_108_108_65_73"] = [78, 117, 108, 108, 65, 73];
 

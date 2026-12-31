@@ -50,9 +50,20 @@ def TimeUtil__sset_calendar(v) {
 }
 def TimeUtil__clinit() {
     if ((TimeUtil__sinit != 0ll)) {
+        if ((TimeUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_84_105_109_101_85_116_105_108")));
+        }
         return 0ll;
     }
     TimeUtil__sinit = 1ll;
+    TimeUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        TimeUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def TimeUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -79,6 +90,9 @@ def TimeUtil__init_0(this_v) {
 }
 def TimeUtil__new_0() {
     TimeUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_TimeUtil, jsize_TimeUtil);
     TimeUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -88,6 +102,9 @@ def TimeUtil__new_0() {
 }
 def TimeUtil__s_getInstance_0() {
     TimeUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return TimeUtil__sget_instance();
     0ll;
 }
@@ -217,4 +234,6 @@ def TimeUtil__m_getTotalTime_6__pSSSSSS(this_v, p_yearString, p_monthString, p_d
         return jlsub(l_timeDelta, l_time);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_84_105_109_101_85_116_105_108"] = [84, 105, 109, 101, 85, 116, 105, 108];
 

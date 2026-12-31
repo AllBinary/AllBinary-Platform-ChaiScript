@@ -34,9 +34,20 @@ def VectorUtil__sset_instance(v) {
 }
 def VectorUtil__clinit() {
     if ((VectorUtil__sinit != 0ll)) {
+        if ((VectorUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_86_101_99_116_111_114_85_116_105_108")));
+        }
         return 0ll;
     }
     VectorUtil__sinit = 1ll;
+    VectorUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        VectorUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def VectorUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def VectorUtil__init_0(this_v) {
 }
 def VectorUtil__new_0() {
     VectorUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_VectorUtil, jsize_VectorUtil);
     VectorUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -68,6 +82,9 @@ def VectorUtil__new_0() {
 }
 def VectorUtil__s_getInstance_0() {
     VectorUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return VectorUtil__sget_instance();
     0ll;
 }
@@ -84,4 +101,6 @@ def VectorUtil__m_elementAt_2__pOI(this_v, p_anyType, p_index) {
         return jm_elementAt_1__hI(l_vector, l_index);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_86_101_99_116_111_114_85_116_105_108"] = [86, 101, 99, 116, 111, 114, 85, 116, 105, 108];
 

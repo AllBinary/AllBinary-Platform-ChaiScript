@@ -21,9 +21,20 @@ def FixedPoint__sset_instance(v) {
 }
 def FixedPoint__clinit() {
     if ((FixedPoint__sinit != 0ll)) {
+        if ((FixedPoint__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_70_105_120_101_100_80_111_105_110_116")));
+        }
         return 0ll;
     }
     FixedPoint__sinit = 1ll;
+    FixedPoint__clinitBody();
+    if ((jexc != 0ll)) {
+        FixedPoint__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def FixedPoint__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -50,6 +61,9 @@ def FixedPoint__init_0(this_v) {
 }
 def FixedPoint__new_0() {
     FixedPoint__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_FixedPoint, jsize_FixedPoint);
     FixedPoint__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -59,6 +73,9 @@ def FixedPoint__new_0() {
 }
 def FixedPoint__s_getInstance_0() {
     FixedPoint__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return FixedPoint__sget_instance();
     0ll;
 }
@@ -89,4 +106,6 @@ def FixedPoint__m_toInt_1__pI(this_v, p_fixed) {
         return jishr(l_fixed, 16ll);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_70_105_120_101_100_80_111_105_110_116"] = [70, 105, 120, 101, 100, 80, 111, 105, 110, 116];
 

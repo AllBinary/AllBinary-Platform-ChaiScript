@@ -50,9 +50,20 @@ def AnimationEventHandler__sset_eventHandler(v) {
 }
 def AnimationEventHandler__clinit() {
     if ((AnimationEventHandler__sinit != 0ll)) {
+        if ((AnimationEventHandler__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_110_105_109_97_116_105_111_110_69_118_101_110_116_72_97_110_100_108_101_114")));
+        }
         return 0ll;
     }
     AnimationEventHandler__sinit = 1ll;
+    AnimationEventHandler__clinitBody();
+    if ((jexc != 0ll)) {
+        AnimationEventHandler__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def AnimationEventHandler__clinitBody() {
     BasicEventHandler__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -80,6 +91,9 @@ def AnimationEventHandler__init_0(this_v) {
 }
 def AnimationEventHandler__new_0() {
     AnimationEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_AnimationEventHandler, jsize_AnimationEventHandler);
     AnimationEventHandler__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -89,9 +103,14 @@ def AnimationEventHandler__new_0() {
 }
 def AnimationEventHandler__s_getInstance_0() {
     AnimationEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         if (true) {
             return AnimationEventHandler__sget_eventHandler();
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_65_110_105_109_97_116_105_111_110_69_118_101_110_116_72_97_110_100_108_101_114"] = [65, 110, 105, 109, 97, 116, 105, 111, 110, 69, 118, 101, 110, 116, 72, 97, 110, 100, 108, 101, 114];
 

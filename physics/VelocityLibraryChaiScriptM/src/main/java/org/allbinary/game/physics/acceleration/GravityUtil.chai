@@ -35,9 +35,20 @@ def GravityUtil__sset_instance(v) {
 }
 def GravityUtil__clinit() {
     if ((GravityUtil__sinit != 0ll)) {
+        if ((GravityUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_71_114_97_118_105_116_121_85_116_105_108")));
+        }
         return 0ll;
     }
     GravityUtil__sinit = 1ll;
+    GravityUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        GravityUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def GravityUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -68,6 +79,9 @@ def GravityUtil__init_0(this_v) {
 }
 def GravityUtil__new_0() {
     GravityUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_GravityUtil, jsize_GravityUtil);
     GravityUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -77,6 +91,9 @@ def GravityUtil__new_0() {
 }
 def GravityUtil__s_getInstance_0() {
     GravityUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return GravityUtil__sget_instance();
     0ll;
 }
@@ -89,4 +106,6 @@ def GravityUtil__m_process_2__pOI(this_v, p_velocityProperties, p_customGravity)
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_71_114_97_118_105_116_121_85_116_105_108"] = [71, 114, 97, 118, 105, 116, 121, 85, 116, 105, 108];
 

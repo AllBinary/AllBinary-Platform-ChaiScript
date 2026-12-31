@@ -35,9 +35,20 @@ def GameConfigurationSingleton__sset_SINGLETON(v) {
 }
 def GameConfigurationSingleton__clinit() {
     if ((GameConfigurationSingleton__sinit != 0ll)) {
+        if ((GameConfigurationSingleton__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_71_97_109_101_67_111_110_102_105_103_117_114_97_116_105_111_110_83_105_110_103_108_101_116_111_110")));
+        }
         return 0ll;
     }
     GameConfigurationSingleton__sinit = 1ll;
+    GameConfigurationSingleton__clinitBody();
+    if ((jexc != 0ll)) {
+        GameConfigurationSingleton__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def GameConfigurationSingleton__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -53,6 +64,9 @@ def GameConfigurationSingleton__initFields(this_v) {
 }
 def GameConfigurationSingleton__s_getInstance_0() {
     GameConfigurationSingleton__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return GameConfigurationSingleton__sget_SINGLETON();
     0ll;
 }
@@ -74,6 +88,9 @@ def GameConfigurationSingleton__init_0(this_v) {
 }
 def GameConfigurationSingleton__new_0() {
     GameConfigurationSingleton__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_GameConfigurationSingleton, jsize_GameConfigurationSingleton);
     GameConfigurationSingleton__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -102,4 +119,6 @@ def GameConfigurationSingleton__m_getHashtable_0(this_v) {
         return GameConfigurationSingleton__uget_hashtable(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_71_97_109_101_67_111_110_102_105_103_117_114_97_116_105_111_110_83_105_110_103_108_101_116_111_110"] = [71, 97, 109, 101, 67, 111, 110, 102, 105, 103, 117, 114, 97, 116, 105, 111, 110, 83, 105, 110, 103, 108, 101, 116, 111, 110];
 

@@ -35,9 +35,20 @@ def AngleFactory__sset_instance(v) {
 }
 def AngleFactory__clinit() {
     if ((AngleFactory__sinit != 0ll)) {
+        if ((AngleFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_110_103_108_101_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     AngleFactory__sinit = 1ll;
+    AngleFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        AngleFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def AngleFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -81,6 +92,9 @@ def AngleFactory__initFields(this_v) {
 }
 def AngleFactory__s_getInstance_0() {
     AngleFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return AngleFactory__sget_instance();
     0ll;
 }
@@ -214,6 +228,9 @@ def AngleFactory__init_0(this_v) {
 }
 def AngleFactory__new_0() {
     AngleFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_AngleFactory, jsize_AngleFactory);
     AngleFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -253,6 +270,9 @@ def AngleFactory__m_getGeneralDirection_0(this_v) {
 }
 def AngleFactory__s_main_1__pA(p_args) {
     AngleFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_args = p_args;
         var l_stringMaker = StringMaker__new_0();
         if ((jexc != 0ll)) {
@@ -289,5 +309,6 @@ def AngleFactory__s_main_1__pA(p_args) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_65_110_103_108_101_70_97_99_116_111_114_121"] = [65, 110, 103, 108, 101, 70, 97, 99, 116, 111, 114, 121];
 jlsc["jls_109_97_105_110"] = [109, 97, 105, 110];
 

@@ -34,9 +34,20 @@ def ModifierBaseProcessor__sset_instance(v) {
 }
 def ModifierBaseProcessor__clinit() {
     if ((ModifierBaseProcessor__sinit != 0ll)) {
+        if ((ModifierBaseProcessor__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_77_111_100_105_102_105_101_114_66_97_115_101_80_114_111_99_101_115_115_111_114")));
+        }
         return 0ll;
     }
     ModifierBaseProcessor__sinit = 1ll;
+    ModifierBaseProcessor__clinitBody();
+    if ((jexc != 0ll)) {
+        ModifierBaseProcessor__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ModifierBaseProcessor__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -59,6 +70,9 @@ def ModifierBaseProcessor__init_0(this_v) {
 }
 def ModifierBaseProcessor__new_0() {
     ModifierBaseProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ModifierBaseProcessor, jsize_ModifierBaseProcessor);
     ModifierBaseProcessor__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -68,6 +82,9 @@ def ModifierBaseProcessor__new_0() {
 }
 def ModifierBaseProcessor__s_getInstance_0() {
     ModifierBaseProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return ModifierBaseProcessor__sget_instance();
     0ll;
 }
@@ -87,4 +104,6 @@ def ModifierBaseProcessor__m_updateAlpha_5__pOOOII(this_v, p_imageModifierUtil, 
     var l_alpha = p_alpha;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_77_111_100_105_102_105_101_114_66_97_115_101_80_114_111_99_101_115_115_111_114"] = [77, 111, 100, 105, 102, 105, 101, 114, 66, 97, 115, 101, 80, 114, 111, 99, 101, 115, 115, 111, 114];
 

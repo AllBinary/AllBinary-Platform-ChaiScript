@@ -35,9 +35,20 @@ def TextAnimation__sset_fontTextureOffset(v) {
 }
 def TextAnimation__clinit() {
     if ((TextAnimation__sinit != 0ll)) {
+        if ((TextAnimation__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_84_101_120_116_65_110_105_109_97_116_105_111_110")));
+        }
         return 0ll;
     }
     TextAnimation__sinit = 1ll;
+    TextAnimation__clinitBody();
+    if ((jexc != 0ll)) {
+        TextAnimation__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def TextAnimation__clinitBody() {
     IndexedAnimation__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -78,11 +89,17 @@ def TextAnimation__initFields(this_v) {
 }
 def TextAnimation__s_isFontTextureOffset_0() {
     TextAnimation__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return TextAnimation__sget_fontTextureOffset();
     0ll;
 }
 def TextAnimation__s_setFontTextureOffset_1__pZ(p_fontTextureOffset) {
     TextAnimation__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_fontTextureOffset = p_fontTextureOffset;
         TextAnimation__sset_fontTextureOffset(l_fontTextureOffset);
         if ((jexc != 0ll)) {
@@ -106,6 +123,9 @@ def TextAnimation__init_2(this_v, p_text, p_animationBehavior) {
 }
 def TextAnimation__new_2(p_text, p_animationBehavior) {
     TextAnimation__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_TextAnimation, jsize_TextAnimation);
     TextAnimation__init_2(this_v, p_text, p_animationBehavior);
     if ((jexc != 0ll)) {
@@ -345,4 +365,6 @@ def TextAnimation__m_getFontHeight_0(this_v) {
         return TextAnimation__uget_fontHeight(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_84_101_120_116_65_110_105_109_97_116_105_111_110"] = [84, 101, 120, 116, 65, 110, 105, 109, 97, 116, 105, 111, 110];
 

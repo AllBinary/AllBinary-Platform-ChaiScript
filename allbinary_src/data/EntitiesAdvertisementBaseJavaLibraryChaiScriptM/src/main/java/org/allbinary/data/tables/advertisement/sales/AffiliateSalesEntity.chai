@@ -19,9 +19,20 @@
 global AffiliateSalesEntity__sinit = 0ll;
 def AffiliateSalesEntity__clinit() {
     if ((AffiliateSalesEntity__sinit != 0ll)) {
+        if ((AffiliateSalesEntity__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_102_102_105_108_105_97_116_101_83_97_108_101_115_69_110_116_105_116_121")));
+        }
         return 0ll;
     }
     AffiliateSalesEntity__sinit = 1ll;
+    AffiliateSalesEntity__clinitBody();
+    if ((jexc != 0ll)) {
+        AffiliateSalesEntity__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def AffiliateSalesEntity__clinitBody() {
     AbSqlBean__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -53,6 +64,9 @@ def AffiliateSalesEntity__init_0(this_v) {
 }
 def AffiliateSalesEntity__new_0() {
     AffiliateSalesEntity__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_AffiliateSalesEntity, jsize_AffiliateSalesEntity);
     AffiliateSalesEntity__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -151,5 +165,6 @@ def AffiliateSalesEntity__m_insert_1__pO(this_v, p_values) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_65_102_102_105_108_105_97_116_101_83_97_108_101_115_69_110_116_105_116_121"] = [65, 102, 102, 105, 108, 105, 97, 116, 101, 83, 97, 108, 101, 115, 69, 110, 116, 105, 116, 121];
 jlsc["jls_97_102_102_105_108_105_97_116_101"] = [97, 102, 102, 105, 108, 105, 97, 116, 101];
 

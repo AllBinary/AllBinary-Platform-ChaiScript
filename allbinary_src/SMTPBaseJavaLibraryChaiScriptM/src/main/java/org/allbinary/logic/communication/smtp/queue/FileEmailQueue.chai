@@ -19,9 +19,20 @@
 global FileEmailQueue__sinit = 0ll;
 def FileEmailQueue__clinit() {
     if ((FileEmailQueue__sinit != 0ll)) {
+        if ((FileEmailQueue__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_70_105_108_101_69_109_97_105_108_81_117_101_117_101")));
+        }
         return 0ll;
     }
     FileEmailQueue__sinit = 1ll;
+    FileEmailQueue__clinitBody();
+    if ((jexc != 0ll)) {
+        FileEmailQueue__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def FileEmailQueue__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -41,6 +52,9 @@ def FileEmailQueue__init_0(this_v) {
 }
 def FileEmailQueue__new_0() {
     FileEmailQueue__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_FileEmailQueue, jsize_FileEmailQueue);
     FileEmailQueue__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -48,4 +62,6 @@ def FileEmailQueue__new_0() {
     }
     this_v;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_70_105_108_101_69_109_97_105_108_81_117_101_117_101"] = [70, 105, 108, 101, 69, 109, 97, 105, 108, 81, 117, 101, 117, 101];
 

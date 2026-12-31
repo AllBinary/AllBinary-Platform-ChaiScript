@@ -19,9 +19,20 @@
 global HighScore__sinit = 0ll;
 def HighScore__clinit() {
     if ((HighScore__sinit != 0ll)) {
+        if ((HighScore__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_72_105_103_104_83_99_111_114_101")));
+        }
         return 0ll;
     }
     HighScore__sinit = 1ll;
+    HighScore__clinitBody();
+    if ((jexc != 0ll)) {
+        HighScore__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def HighScore__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -53,6 +64,9 @@ def HighScore__init_4(this_v, p_id, p_name, p_gameInfo, p_score) {
 }
 def HighScore__new_4(p_id, p_name, p_gameInfo, p_score) {
     HighScore__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_HighScore, jsize_HighScore);
     HighScore__init_4(this_v, p_id, p_name, p_gameInfo, p_score);
     if ((jexc != 0ll)) {
@@ -113,4 +127,6 @@ def HighScore__m_toString_0(this_v) {
         return jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendlong_1__hL(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), HighScore__uget_name(this_v)), jgetf_COLON(l_commonSeps)), HighScore__uget_score(this_v)), jgetf_FORWARD_SLASH(l_commonSeps)), HighScore__uget_scoreString(this_v)));
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_72_105_103_104_83_99_111_114_101"] = [72, 105, 103, 104, 83, 99, 111, 114, 101];
 

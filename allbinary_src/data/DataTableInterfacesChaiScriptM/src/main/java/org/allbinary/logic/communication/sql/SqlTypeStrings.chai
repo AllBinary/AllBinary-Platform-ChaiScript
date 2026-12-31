@@ -21,9 +21,20 @@ def SqlTypeStrings__sset_instance(v) {
 }
 def SqlTypeStrings__clinit() {
     if ((SqlTypeStrings__sinit != 0ll)) {
+        if ((SqlTypeStrings__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_113_108_84_121_112_101_83_116_114_105_110_103_115")));
+        }
         return 0ll;
     }
     SqlTypeStrings__sinit = 1ll;
+    SqlTypeStrings__clinitBody();
+    if ((jexc != 0ll)) {
+        SqlTypeStrings__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def SqlTypeStrings__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -170,6 +181,9 @@ def SqlTypeStrings__init_0(this_v) {
 }
 def SqlTypeStrings__new_0() {
     SqlTypeStrings__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_SqlTypeStrings, jsize_SqlTypeStrings);
     SqlTypeStrings__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -179,10 +193,14 @@ def SqlTypeStrings__new_0() {
 }
 def SqlTypeStrings__s_getInstance_0() {
     SqlTypeStrings__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return SqlTypeStrings__sget_instance();
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_83_113_108_84_121_112_101_83_116_114_105_110_103_115"] = [83, 113, 108, 84, 121, 112, 101, 83, 116, 114, 105, 110, 103, 115];
 jlsc["jls_86_65_82_67_72_65_82"] = [86, 65, 82, 67, 72, 65, 82];
 jlsc["jls_40_50_53_53_41"] = [40, 50, 53, 53, 41];
 jlsc["jls_40_54_48_41"] = [40, 54, 48, 41];

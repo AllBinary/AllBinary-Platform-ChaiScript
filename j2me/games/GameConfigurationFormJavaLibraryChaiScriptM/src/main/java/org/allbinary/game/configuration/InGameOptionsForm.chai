@@ -66,9 +66,20 @@ def InGameOptionsForm__sset_DEFAULT(v) {
 }
 def InGameOptionsForm__clinit() {
     if ((InGameOptionsForm__sinit != 0ll)) {
+        if ((InGameOptionsForm__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_73_110_71_97_109_101_79_112_116_105_111_110_115_70_111_114_109")));
+        }
         return 0ll;
     }
     InGameOptionsForm__sinit = 1ll;
+    InGameOptionsForm__clinitBody();
+    if ((jexc != 0ll)) {
+        InGameOptionsForm__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def InGameOptionsForm__clinitBody() {
     CommandForm__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -124,6 +135,9 @@ def InGameOptionsForm__init_4(this_v, p_commandListener, p_title, p_backgrounBas
 }
 def InGameOptionsForm__new_4(p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor) {
     InGameOptionsForm__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_InGameOptionsForm, jsize_InGameOptionsForm);
     InGameOptionsForm__init_4(this_v, p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor);
     if ((jexc != 0ll)) {
@@ -152,6 +166,7 @@ def InGameOptionsForm__m_initCommands_1__pO(this_v, p_cmdListener) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_73_110_71_97_109_101_79_112_116_105_111_110_115_70_111_114_109"] = [73, 110, 71, 97, 109, 101, 79, 112, 116, 105, 111, 110, 115, 70, 111, 114, 109];
 jlsc["jls_79_112_116_105_111_110_115_32_73_110_32_71_97_109_101"] = [79, 112, 116, 105, 111, 110, 115, 32, 73, 110, 32, 71, 97, 109, 101];
 jlsc["jls_83_97_118_101"] = [83, 97, 118, 101];
 jlsc["jls_68_101_102_97_117_108_116"] = [68, 101, 102, 97, 117, 108, 116];

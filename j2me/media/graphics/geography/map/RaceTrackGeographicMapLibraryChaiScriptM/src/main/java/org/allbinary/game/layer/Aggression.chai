@@ -19,9 +19,20 @@
 global Aggression__sinit = 0ll;
 def Aggression__clinit() {
     if ((Aggression__sinit != 0ll)) {
+        if ((Aggression__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_103_103_114_101_115_115_105_111_110")));
+        }
         return 0ll;
     }
     Aggression__sinit = 1ll;
+    Aggression__clinitBody();
+    if ((jexc != 0ll)) {
+        Aggression__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def Aggression__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -68,6 +79,9 @@ def Aggression__init_3(this_v, p_ram, p_projectile, p_drops) {
 }
 def Aggression__new_3(p_ram, p_projectile, p_drops) {
     Aggression__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Aggression, jsize_Aggression);
     Aggression__init_3(this_v, p_ram, p_projectile, p_drops);
     if ((jexc != 0ll)) {
@@ -102,4 +116,6 @@ def Aggression__m_setDrops_1__pO(this_v, p_drops) {
         Aggression__uset_drops(this_v, l_drops);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_65_103_103_114_101_115_115_105_111_110"] = [65, 103, 103, 114, 101, 115, 115, 105, 111, 110];
 

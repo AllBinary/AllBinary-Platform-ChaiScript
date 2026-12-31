@@ -34,9 +34,20 @@ def NoPlayerGameInput__sset_SINGLETON(v) {
 }
 def NoPlayerGameInput__clinit() {
     if ((NoPlayerGameInput__sinit != 0ll)) {
+        if ((NoPlayerGameInput__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_78_111_80_108_97_121_101_114_71_97_109_101_73_110_112_117_116")));
+        }
         return 0ll;
     }
     NoPlayerGameInput__sinit = 1ll;
+    NoPlayerGameInput__clinitBody();
+    if ((jexc != 0ll)) {
+        NoPlayerGameInput__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def NoPlayerGameInput__clinitBody() {
     PlayerGameInput__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -52,6 +63,9 @@ def NoPlayerGameInput__initFields(this_v) {
 }
 def NoPlayerGameInput__s_getInstance_0() {
     NoPlayerGameInput__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return NoPlayerGameInput__sget_SINGLETON();
     0ll;
 }
@@ -65,6 +79,9 @@ def NoPlayerGameInput__init_0(this_v) {
 }
 def NoPlayerGameInput__new_0() {
     NoPlayerGameInput__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_NoPlayerGameInput, jsize_NoPlayerGameInput);
     NoPlayerGameInput__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -84,4 +101,6 @@ def NoPlayerGameInput__m_onUpGameKeyEvent_1__pO(this_v, p_gameKeyEvent) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_78_111_80_108_97_121_101_114_71_97_109_101_73_110_112_117_116"] = [78, 111, 80, 108, 97, 121, 101, 114, 71, 97, 109, 101, 73, 110, 112, 117, 116];
 

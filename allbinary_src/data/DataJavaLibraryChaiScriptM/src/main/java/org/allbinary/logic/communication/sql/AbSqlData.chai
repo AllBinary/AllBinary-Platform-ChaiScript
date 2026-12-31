@@ -114,9 +114,20 @@ def AbSqlData__sset_MAXBLOB(v) {
 }
 def AbSqlData__clinit() {
     if ((AbSqlData__sinit != 0ll)) {
+        if ((AbSqlData__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_98_83_113_108_68_97_116_97")));
+        }
         return 0ll;
     }
     AbSqlData__sinit = 1ll;
+    AbSqlData__clinitBody();
+    if ((jexc != 0ll)) {
+        AbSqlData__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def AbSqlData__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -148,6 +159,9 @@ def AbSqlData__init_0(this_v) {
 }
 def AbSqlData__new_0() {
     AbSqlData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_AbSqlData, jsize_AbSqlData);
     AbSqlData__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -156,6 +170,7 @@ def AbSqlData__new_0() {
     this_v;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_65_98_83_113_108_68_97_116_97"] = [65, 98, 83, 113, 108, 68, 97, 116, 97];
 jlsc["jls_95"] = [95];
 jlsc["jls_37"] = [37];
 

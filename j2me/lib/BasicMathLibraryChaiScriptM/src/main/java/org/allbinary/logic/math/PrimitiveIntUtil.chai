@@ -18,9 +18,20 @@
 global PrimitiveIntUtil__sinit = 0ll;
 def PrimitiveIntUtil__clinit() {
     if ((PrimitiveIntUtil__sinit != 0ll)) {
+        if ((PrimitiveIntUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_114_105_109_105_116_105_118_101_73_110_116_85_116_105_108")));
+        }
         return 0ll;
     }
     PrimitiveIntUtil__sinit = 1ll;
+    PrimitiveIntUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        PrimitiveIntUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def PrimitiveIntUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -40,6 +51,9 @@ def PrimitiveIntUtil__init_0(this_v) {
 }
 def PrimitiveIntUtil__new_0() {
     PrimitiveIntUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_PrimitiveIntUtil, jsize_PrimitiveIntUtil);
     PrimitiveIntUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -49,12 +63,20 @@ def PrimitiveIntUtil__new_0() {
 }
 def PrimitiveIntUtil__s_getArrayInstance_0() {
     PrimitiveIntUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return jgetf_NULL_INT_ARRAY(NullUtil__s_getInstance_0());
     0ll;
 }
 def PrimitiveIntUtil__s_getTwoDimensionalArrayInstance_0() {
     PrimitiveIntUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return jgetf_NULL_INT_ARRAY_ARRAY(NullUtil__s_getInstance_0());
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_80_114_105_109_105_116_105_118_101_73_110_116_85_116_105_108"] = [80, 114, 105, 109, 105, 116, 105, 118, 101, 73, 110, 116, 85, 116, 105, 108];
 

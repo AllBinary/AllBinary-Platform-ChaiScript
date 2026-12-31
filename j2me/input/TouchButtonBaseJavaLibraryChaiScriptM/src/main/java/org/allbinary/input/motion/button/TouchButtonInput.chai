@@ -19,9 +19,20 @@
 global TouchButtonInput__sinit = 0ll;
 def TouchButtonInput__clinit() {
     if ((TouchButtonInput__sinit != 0ll)) {
+        if ((TouchButtonInput__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_84_111_117_99_104_66_117_116_116_111_110_73_110_112_117_116")));
+        }
         return 0ll;
     }
     TouchButtonInput__sinit = 1ll;
+    TouchButtonInput__clinitBody();
+    if ((jexc != 0ll)) {
+        TouchButtonInput__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def TouchButtonInput__clinitBody() {
     Input__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -67,6 +78,9 @@ def TouchButtonInput__init_2(this_v, p_id, p_name) {
 }
 def TouchButtonInput__new_2(p_id, p_name) {
     TouchButtonInput__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_TouchButtonInput, jsize_TouchButtonInput);
     TouchButtonInput__init_2(this_v, p_id, p_name);
     if ((jexc != 0ll)) {
@@ -112,4 +126,6 @@ def TouchButtonInput__m_getGameKeyEvent_0(this_v) {
         return TouchButtonInput__uget_gameKeyEvent(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_84_111_117_99_104_66_117_116_116_111_110_73_110_112_117_116"] = [84, 111, 117, 99, 104, 66, 117, 116, 116, 111, 110, 73, 110, 112, 117, 116];
 

@@ -35,9 +35,20 @@ def SubDirectory__sset_instance(v) {
 }
 def SubDirectory__clinit() {
     if ((SubDirectory__sinit != 0ll)) {
+        if ((SubDirectory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_117_98_68_105_114_101_99_116_111_114_121")));
+        }
         return 0ll;
     }
     SubDirectory__sinit = 1ll;
+    SubDirectory__clinitBody();
+    if ((jexc != 0ll)) {
+        SubDirectory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def SubDirectory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -57,6 +68,9 @@ def SubDirectory__initFields(this_v) {
 }
 def SubDirectory__s_getInstance_0() {
     SubDirectory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return SubDirectory__sget_instance();
     0ll;
 }
@@ -70,6 +84,9 @@ def SubDirectory__init_0(this_v) {
 }
 def SubDirectory__new_0() {
     SubDirectory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_SubDirectory, jsize_SubDirectory);
     SubDirectory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -102,6 +119,9 @@ def SubDirectory__m_search_2__pIO(this_v, p_level, p_file) {
 }
 def SubDirectory__s_toString_1__pO(p_files) {
     SubDirectory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_files = p_files;
         var l_stringBuffer = StringMaker__new_0();
         if ((jexc != 0ll)) {
@@ -146,4 +166,6 @@ def SubDirectory__s_toString_1__pO(p_files) {
         return jm_toString_0(l_stringBuffer);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_83_117_98_68_105_114_101_99_116_111_114_121"] = [83, 117, 98, 68, 105, 114, 101, 99, 116, 111, 114, 121];
 

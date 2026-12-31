@@ -19,9 +19,20 @@
 global WeaponLayer__sinit = 0ll;
 def WeaponLayer__clinit() {
     if ((WeaponLayer__sinit != 0ll)) {
+        if ((WeaponLayer__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_87_101_97_112_111_110_76_97_121_101_114")));
+        }
         return 0ll;
     }
     WeaponLayer__sinit = 1ll;
+    WeaponLayer__clinitBody();
+    if ((jexc != 0ll)) {
+        WeaponLayer__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def WeaponLayer__clinitBody() {
     MultiPlayerGameLayer__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -81,6 +92,9 @@ def WeaponLayer__init_8(this_v, p_name, p_remoteInfo, p_multiPlayerType, p_movem
 }
 def WeaponLayer__new_8(p_name, p_remoteInfo, p_multiPlayerType, p_movement, p_animationInterface, p_destroyedAnimationInterface, p_rectangle, p_viewPosition) {
     WeaponLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_WeaponLayer, jsize_WeaponLayer);
     WeaponLayer__init_8(this_v, p_name, p_remoteInfo, p_multiPlayerType, p_movement, p_animationInterface, p_destroyedAnimationInterface, p_rectangle, p_viewPosition);
     if ((jexc != 0ll)) {
@@ -381,6 +395,9 @@ def WeaponLayer__m_getType_0(this_v) {
 }
 def WeaponLayer__s_getStaticType_0() {
     WeaponLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return 0ll;
     0ll;
 }
@@ -409,4 +426,6 @@ def WeaponLayer__m_set_1__pO(this_v, p_gl) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_87_101_97_112_111_110_76_97_121_101_114"] = [87, 101, 97, 112, 111, 110, 76, 97, 121, 101, 114];
 

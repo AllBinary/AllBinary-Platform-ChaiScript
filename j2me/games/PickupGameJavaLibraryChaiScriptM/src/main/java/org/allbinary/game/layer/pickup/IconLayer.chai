@@ -35,9 +35,20 @@ def IconLayer__sset_NULL_ICON_LAYER(v) {
 }
 def IconLayer__clinit() {
     if ((IconLayer__sinit != 0ll)) {
+        if ((IconLayer__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_73_99_111_110_76_97_121_101_114")));
+        }
         return 0ll;
     }
     IconLayer__sinit = 1ll;
+    IconLayer__clinitBody();
+    if ((jexc != 0ll)) {
+        IconLayer__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def IconLayer__clinitBody() {
     AllBinaryLayer__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -65,6 +76,9 @@ def IconLayer__init_3(this_v, p_animationInterface, p_width, p_height) {
 }
 def IconLayer__new_3(p_animationInterface, p_width, p_height) {
     IconLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_IconLayer, jsize_IconLayer);
     IconLayer__init_3(this_v, p_animationInterface, p_width, p_height);
     if ((jexc != 0ll)) {
@@ -92,4 +106,6 @@ def IconLayer__m_getAnimationInterface_0(this_v) {
         return IconLayer__uget_animationInterface(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_73_99_111_110_76_97_121_101_114"] = [73, 99, 111, 110, 76, 97, 121, 101, 114];
 

@@ -35,9 +35,20 @@ def MusicStrings__sset_instance(v) {
 }
 def MusicStrings__clinit() {
     if ((MusicStrings__sinit != 0ll)) {
+        if ((MusicStrings__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_77_117_115_105_99_83_116_114_105_110_103_115")));
+        }
         return 0ll;
     }
     MusicStrings__sinit = 1ll;
+    MusicStrings__clinitBody();
+    if ((jexc != 0ll)) {
+        MusicStrings__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def MusicStrings__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -72,6 +83,9 @@ def MusicStrings__init_0(this_v) {
 }
 def MusicStrings__new_0() {
     MusicStrings__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_MusicStrings, jsize_MusicStrings);
     MusicStrings__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -81,10 +95,14 @@ def MusicStrings__new_0() {
 }
 def MusicStrings__s_getInstance_0() {
     MusicStrings__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return MusicStrings__sget_instance();
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_77_117_115_105_99_83_116_114_105_110_103_115"] = [77, 117, 115, 105, 99, 83, 116, 114, 105, 110, 103, 115];
 jlsc["jls_83_79_78_71"] = [83, 79, 78, 71];
 jlsc["jls_76_69_70_84_95_86_79_76_85_77_69"] = [76, 69, 70, 84, 95, 86, 79, 76, 85, 77, 69];
 jlsc["jls_82_73_71_72_84_95_86_79_76_85_77_69"] = [82, 73, 71, 72, 84, 95, 86, 79, 76, 85, 77, 69];

@@ -19,9 +19,20 @@
 global RealTimeStoreFrontStatistics__sinit = 0ll;
 def RealTimeStoreFrontStatistics__clinit() {
     if ((RealTimeStoreFrontStatistics__sinit != 0ll)) {
+        if ((RealTimeStoreFrontStatistics__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_82_101_97_108_84_105_109_101_83_116_111_114_101_70_114_111_110_116_83_116_97_116_105_115_116_105_99_115")));
+        }
         return 0ll;
     }
     RealTimeStoreFrontStatistics__sinit = 1ll;
+    RealTimeStoreFrontStatistics__clinitBody();
+    if ((jexc != 0ll)) {
+        RealTimeStoreFrontStatistics__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def RealTimeStoreFrontStatistics__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -58,6 +69,9 @@ def RealTimeStoreFrontStatistics__init_1(this_v, p_storeFrontInterface) {
 }
 def RealTimeStoreFrontStatistics__new_1(p_storeFrontInterface) {
     RealTimeStoreFrontStatistics__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_RealTimeStoreFrontStatistics, jsize_RealTimeStoreFrontStatistics);
     RealTimeStoreFrontStatistics__init_1(this_v, p_storeFrontInterface);
     if ((jexc != 0ll)) {
@@ -81,4 +95,6 @@ def RealTimeStoreFrontStatistics__m_getOrders_0(this_v) {
         return RealTimeStoreFrontStatistics__uget_storeFrontOrderHistoryStatisticsInterface(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_82_101_97_108_84_105_109_101_83_116_111_114_101_70_114_111_110_116_83_116_97_116_105_115_116_105_99_115"] = [82, 101, 97, 108, 84, 105, 109, 101, 83, 116, 111, 114, 101, 70, 114, 111, 110, 116, 83, 116, 97, 116, 105, 115, 116, 105, 99, 115];
 

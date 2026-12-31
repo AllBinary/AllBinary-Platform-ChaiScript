@@ -35,9 +35,20 @@ def OperatingSystemFactory__sset_instance(v) {
 }
 def OperatingSystemFactory__clinit() {
     if ((OperatingSystemFactory__sinit != 0ll)) {
+        if ((OperatingSystemFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_79_112_101_114_97_116_105_110_103_83_121_115_116_101_109_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     OperatingSystemFactory__sinit = 1ll;
+    OperatingSystemFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        OperatingSystemFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def OperatingSystemFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -73,6 +84,9 @@ def OperatingSystemFactory__initFields(this_v) {
 }
 def OperatingSystemFactory__s_getInstance_0() {
     OperatingSystemFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return OperatingSystemFactory__sget_instance();
     0ll;
 }
@@ -86,6 +100,9 @@ def OperatingSystemFactory__init_0(this_v) {
 }
 def OperatingSystemFactory__new_0() {
     OperatingSystemFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_OperatingSystemFactory, jsize_OperatingSystemFactory);
     OperatingSystemFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -209,6 +226,7 @@ def OperatingSystemFactory__m_getOperatingSystemInstance_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_79_112_101_114_97_116_105_110_103_83_121_115_116_101_109_70_97_99_116_111_114_121"] = [79, 112, 101, 114, 97, 116, 105, 110, 103, 83, 121, 115, 116, 101, 109, 70, 97, 99, 116, 111, 114, 121];
 jlsc["jls_111_115_78_97_109_101_58_32"] = [111, 115, 78, 97, 109, 101, 58, 32];
 jlsc["jls_70_111_117_110_100_32_97_32_76_105_110_117_120_32_79_83"] = [70, 111, 117, 110, 100, 32, 97, 32, 76, 105, 110, 117, 120, 32, 79, 83];
 jlsc["jls_70_111_117_110_100_32_97_32_87_105_110_100_111_119_115_32_79_83"] = [70, 111, 117, 110, 100, 32, 97, 32, 87, 105, 110, 100, 111, 119, 115, 32, 79, 83];

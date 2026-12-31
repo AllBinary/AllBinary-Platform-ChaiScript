@@ -35,9 +35,20 @@ def AbSqlTableUtil__sset_instance(v) {
 }
 def AbSqlTableUtil__clinit() {
     if ((AbSqlTableUtil__sinit != 0ll)) {
+        if ((AbSqlTableUtil__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_98_83_113_108_84_97_98_108_101_85_116_105_108")));
+        }
         return 0ll;
     }
     AbSqlTableUtil__sinit = 1ll;
+    AbSqlTableUtil__clinitBody();
+    if ((jexc != 0ll)) {
+        AbSqlTableUtil__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def AbSqlTableUtil__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -168,6 +179,9 @@ def AbSqlTableUtil__init_0(this_v) {
 }
 def AbSqlTableUtil__new_0() {
     AbSqlTableUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_AbSqlTableUtil, jsize_AbSqlTableUtil);
     AbSqlTableUtil__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -177,6 +191,9 @@ def AbSqlTableUtil__new_0() {
 }
 def AbSqlTableUtil__s_getInstance_0() {
     AbSqlTableUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return AbSqlTableUtil__sget_instance();
     0ll;
 }
@@ -714,6 +731,7 @@ def AbSqlTableUtil__m_restoreTable_2__pOO(this_v, p_abSqlTable, p_portion) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_65_98_83_113_108_84_97_98_108_101_85_116_105_108"] = [65, 98, 83, 113, 108, 84, 97, 98, 108, 101, 85, 116, 105, 108];
 jlsc["jls_46_97_100_98"] = [46, 97, 100, 98];
 jlsc["jls_39_41_10"] = [39, 41, 10];
 jlsc["jls_83_97_118_105_110_103_32_66_97_99_107_117_112_58_32_80_97_116_104_58_32"] = [83, 97, 118, 105, 110, 103, 32, 66, 97, 99, 107, 117, 112, 58, 32, 80, 97, 116, 104, 58, 32];

@@ -19,9 +19,20 @@
 global Capital__sinit = 0ll;
 def Capital__clinit() {
     if ((Capital__sinit != 0ll)) {
+        if ((Capital__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_97_112_105_116_97_108")));
+        }
         return 0ll;
     }
     Capital__sinit = 1ll;
+    Capital__clinitBody();
+    if ((jexc != 0ll)) {
+        Capital__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def Capital__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -41,6 +52,9 @@ def Capital__init_0(this_v) {
 }
 def Capital__new_0() {
     Capital__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Capital, jsize_Capital);
     Capital__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -62,4 +76,6 @@ def Capital__m_addMoney_1__pI(this_v, p_points) {
         Capital__uset_value(this_v, ji((Capital__uget_value(this_v) + l_points)));
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_67_97_112_105_116_97_108"] = [67, 97, 112, 105, 116, 97, 108];
 

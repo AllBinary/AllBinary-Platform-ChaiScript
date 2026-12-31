@@ -18,9 +18,20 @@
 global MultiPlayerGameLayer__sinit = 0ll;
 def MultiPlayerGameLayer__clinit() {
     if ((MultiPlayerGameLayer__sinit != 0ll)) {
+        if ((MultiPlayerGameLayer__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_77_117_108_116_105_80_108_97_121_101_114_71_97_109_101_76_97_121_101_114")));
+        }
         return 0ll;
     }
     MultiPlayerGameLayer__sinit = 1ll;
+    MultiPlayerGameLayer__clinitBody();
+    if ((jexc != 0ll)) {
+        MultiPlayerGameLayer__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def MultiPlayerGameLayer__clinitBody() {
     CollidableDestroyableDamageableLayer__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -45,6 +56,9 @@ def MultiPlayerGameLayer__init_5(this_v, p_remoteInfo, p_groupInterface, p_name,
 }
 def MultiPlayerGameLayer__new_5(p_remoteInfo, p_groupInterface, p_name, p_layerInfo, p_viewPosition) {
     MultiPlayerGameLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_MultiPlayerGameLayer, jsize_MultiPlayerGameLayer);
     MultiPlayerGameLayer__init_5(this_v, p_remoteInfo, p_groupInterface, p_name, p_layerInfo, p_viewPosition);
     if ((jexc != 0ll)) {
@@ -68,4 +82,6 @@ def MultiPlayerGameLayer__m_getFiring_0(this_v) {
         return 0ll;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_77_117_108_116_105_80_108_97_121_101_114_71_97_109_101_76_97_121_101_114"] = [77, 117, 108, 116, 105, 80, 108, 97, 121, 101, 114, 71, 97, 109, 101, 76, 97, 121, 101, 114];
 

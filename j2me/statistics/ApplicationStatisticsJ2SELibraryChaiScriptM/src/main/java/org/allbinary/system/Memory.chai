@@ -18,9 +18,20 @@
 global Memory__sinit = 0ll;
 def Memory__clinit() {
     if ((Memory__sinit != 0ll)) {
+        if ((Memory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_77_101_109_111_114_121")));
+        }
         return 0ll;
     }
     Memory__sinit = 1ll;
+    Memory__clinitBody();
+    if ((jexc != 0ll)) {
+        Memory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def Memory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -39,6 +50,9 @@ def Memory__init_0(this_v) {
 }
 def Memory__new_0() {
     Memory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Memory, jsize_Memory);
     Memory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -48,6 +62,9 @@ def Memory__new_0() {
 }
 def Memory__s_getInfo_0() {
     Memory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         var l_stringBuffer = StringMaker__new_0();
         if ((jexc != 0ll)) {
             return 0ll;
@@ -80,6 +97,7 @@ def Memory__s_getInfo_0() {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_77_101_109_111_114_121"] = [77, 101, 109, 111, 114, 121];
 jlsc["jls_77_101_109_111_114_121_58_32_70_114_101_101_58_32"] = [77, 101, 109, 111, 114, 121, 58, 32, 70, 114, 101, 101, 58, 32];
 jlsc["jls_32_77_97_120_58_32"] = [32, 77, 97, 120, 58, 32];
 jlsc["jls_32_84_111_116_97_108_58_32"] = [32, 84, 111, 116, 97, 108, 58, 32];

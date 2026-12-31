@@ -4,9 +4,20 @@
 global ABTextItem__sinit = 0ll;
 def ABTextItem__clinit() {
     if ((ABTextItem__sinit != 0ll)) {
+        if ((ABTextItem__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_65_66_84_101_120_116_73_116_101_109")));
+        }
         return 0ll;
     }
     ABTextItem__sinit = 1ll;
+    ABTextItem__clinitBody();
+    if ((jexc != 0ll)) {
+        ABTextItem__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ABTextItem__clinitBody() {
     CustomCustomItem__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -31,6 +42,9 @@ def ABTextItem__init_5(this_v, p_label, p_layout, p_altText, p_backgroundBasicCo
 }
 def ABTextItem__new_5(p_label, p_layout, p_altText, p_backgroundBasicColor, p_foregroundBasicColor) {
     ABTextItem__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ABTextItem, jsize_ABTextItem);
     ABTextItem__init_5(this_v, p_label, p_layout, p_altText, p_backgroundBasicColor, p_foregroundBasicColor);
     if ((jexc != 0ll)) {
@@ -74,4 +88,6 @@ def ABTextItem__m_paintXY_3__pOII(this_v, p_graphics, p_x, p_y) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_65_66_84_101_120_116_73_116_101_109"] = [65, 66, 84, 101, 120, 116, 73, 116, 101, 109];
 

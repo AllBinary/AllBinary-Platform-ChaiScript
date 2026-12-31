@@ -35,9 +35,20 @@ def VelocityProperties__sset_NULL_VELOCITY_PROPERTIES(v) {
 }
 def VelocityProperties__clinit() {
     if ((VelocityProperties__sinit != 0ll)) {
+        if ((VelocityProperties__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_86_101_108_111_99_105_116_121_80_114_111_112_101_114_116_105_101_115")));
+        }
         return 0ll;
     }
     VelocityProperties__sinit = 1ll;
+    VelocityProperties__clinitBody();
+    if ((jexc != 0ll)) {
+        VelocityProperties__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def VelocityProperties__clinitBody() {
     BasicVelocityProperties__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -71,6 +82,9 @@ def VelocityProperties__init_2(this_v, p_maxForwardVelocity, p_maxReverseVelocit
 }
 def VelocityProperties__new_2(p_maxForwardVelocity, p_maxReverseVelocity) {
     VelocityProperties__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_VelocityProperties, jsize_VelocityProperties);
     VelocityProperties__init_2(this_v, p_maxForwardVelocity, p_maxReverseVelocity);
     if ((jexc != 0ll)) {
@@ -278,4 +292,6 @@ def VelocityProperties__m_addVelocityi_3__pLII(this_v, p_magnitude, p_angle, p_o
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_86_101_108_111_99_105_116_121_80_114_111_112_101_114_116_105_101_115"] = [86, 101, 108, 111, 99, 105, 116, 121, 80, 114, 111, 112, 101, 114, 116, 105, 101, 115];
 

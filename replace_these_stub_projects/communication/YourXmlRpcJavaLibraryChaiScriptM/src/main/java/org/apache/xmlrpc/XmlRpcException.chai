@@ -4,9 +4,20 @@
 global XmlRpcException__sinit = 0ll;
 def XmlRpcException__clinit() {
     if ((XmlRpcException__sinit != 0ll)) {
+        if ((XmlRpcException__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_88_109_108_82_112_99_69_120_99_101_112_116_105_111_110")));
+        }
         return 0ll;
     }
     XmlRpcException__sinit = 1ll;
+    XmlRpcException__clinitBody();
+    if ((jexc != 0ll)) {
+        XmlRpcException__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def XmlRpcException__clinitBody() {
     Exception__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -28,6 +39,9 @@ def XmlRpcException__init_2(this_v, p_code, p_message) {
 }
 def XmlRpcException__new_2(p_code, p_message) {
     XmlRpcException__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_XmlRpcException, jsize_XmlRpcException);
     XmlRpcException__init_2(this_v, p_code, p_message);
     if ((jexc != 0ll)) {
@@ -35,4 +49,6 @@ def XmlRpcException__new_2(p_code, p_message) {
     }
     this_v;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_88_109_108_82_112_99_69_120_99_101_112_116_105_111_110"] = [88, 109, 108, 82, 112, 99, 69, 120, 99, 101, 112, 116, 105, 111, 110];
 

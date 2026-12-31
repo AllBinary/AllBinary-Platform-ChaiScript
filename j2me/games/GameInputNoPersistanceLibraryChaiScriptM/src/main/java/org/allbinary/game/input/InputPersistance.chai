@@ -19,9 +19,20 @@
 global InputPersistance__sinit = 0ll;
 def InputPersistance__clinit() {
     if ((InputPersistance__sinit != 0ll)) {
+        if ((InputPersistance__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_73_110_112_117_116_80_101_114_115_105_115_116_97_110_99_101")));
+        }
         return 0ll;
     }
     InputPersistance__sinit = 1ll;
+    InputPersistance__clinitBody();
+    if ((jexc != 0ll)) {
+        InputPersistance__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def InputPersistance__clinitBody() {
     BasicPersitance__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -46,6 +57,9 @@ def InputPersistance__init_1(this_v, p_name) {
 }
 def InputPersistance__new_1(p_name) {
     InputPersistance__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_InputPersistance, jsize_InputPersistance);
     InputPersistance__init_1(this_v, p_name);
     if ((jexc != 0ll)) {
@@ -180,4 +194,6 @@ def InputPersistance__m_save_2__pOO(this_v, p_abeClientInformation, p_hashtable)
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_73_110_112_117_116_80_101_114_115_105_115_116_97_110_99_101"] = [73, 110, 112, 117, 116, 80, 101, 114, 115, 105, 115, 116, 97, 110, 99, 101];
 

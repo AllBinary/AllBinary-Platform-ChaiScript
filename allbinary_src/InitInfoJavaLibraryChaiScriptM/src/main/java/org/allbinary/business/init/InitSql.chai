@@ -19,9 +19,20 @@
 global InitSql__sinit = 0ll;
 def InitSql__clinit() {
     if ((InitSql__sinit != 0ll)) {
+        if ((InitSql__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_73_110_105_116_83_113_108")));
+        }
         return 0ll;
     }
     InitSql__sinit = 1ll;
+    InitSql__clinitBody();
+    if ((jexc != 0ll)) {
+        InitSql__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def InitSql__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -118,6 +129,9 @@ def InitSql__init_1(this_v, p_databaseConnectionInfoInterface) {
 }
 def InitSql__new_1(p_databaseConnectionInfoInterface) {
     InitSql__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_InitSql, jsize_InitSql);
     InitSql__init_1(this_v, p_databaseConnectionInfoInterface);
     if ((jexc != 0ll)) {
@@ -808,11 +822,11 @@ def InitSql__m_getDatabaseConnectionInfoInterface_0(this_v) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_73_110_105_116_83_113_108"] = [73, 110, 105, 116, 83, 113, 108];
 jlsc["jls_105_110_115_101_114_116"] = [105, 110, 115, 101, 114, 116];
 jlsc["jls_117_112_100_97_116_101"] = [117, 112, 100, 97, 116, 101];
 jlsc["jls_83_117_99_99_101_115_115_10_83_81_76_32_83_116_97_116_101_109_101_110_116_58_32"] = [83, 117, 99, 99, 101, 115, 115, 10, 83, 81, 76, 32, 83, 116, 97, 116, 101, 109, 101, 110, 116, 58, 32];
 jlsc["jls_70_97_105_108_101_100_10_83_81_76_32_83_116_97_116_101_109_101_110_116_58_32"] = [70, 97, 105, 108, 101, 100, 10, 83, 81, 76, 32, 83, 116, 97, 116, 101, 109, 101, 110, 116, 58, 32];
-jlsc["jls_73_110_105_116_83_113_108"] = [73, 110, 105, 116, 83, 113, 108];
 jlsc["jls_61_34"] = [61, 34];
 jlsc["jls_103_101_116_82_111_119_40_41"] = [103, 101, 116, 82, 111, 119, 40, 41];
 jlsc["jls_117_112_100_97_116_101_87_104_101_114_101_40_41"] = [117, 112, 100, 97, 116, 101, 87, 104, 101, 114, 101, 40, 41];

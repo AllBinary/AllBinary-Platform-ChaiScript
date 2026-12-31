@@ -18,9 +18,20 @@
 global LogFactory__sinit = 0ll;
 def LogFactory__clinit() {
     if ((LogFactory__sinit != 0ll)) {
+        if ((LogFactory__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_76_111_103_70_97_99_116_111_114_121")));
+        }
         return 0ll;
     }
     LogFactory__sinit = 1ll;
+    LogFactory__clinitBody();
+    if ((jexc != 0ll)) {
+        LogFactory__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def LogFactory__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -39,6 +50,9 @@ def LogFactory__init_0(this_v) {
 }
 def LogFactory__new_0() {
     LogFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_LogFactory, jsize_LogFactory);
     LogFactory__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -48,6 +62,9 @@ def LogFactory__new_0() {
 }
 def LogFactory__s_getInstance_4__pSOSO(p_specialMessage, p_anyType, p_functionName, p_exception) {
     LogFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_specialMessage = p_specialMessage;
     var l_anyType = p_anyType;
     var l_functionName = p_functionName;
@@ -57,10 +74,15 @@ def LogFactory__s_getInstance_4__pSOSO(p_specialMessage, p_anyType, p_functionNa
 }
 def LogFactory__s_getInstanceF_3__pSOS(p_specialMessage, p_anyType, p_functionName) {
     LogFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_specialMessage = p_specialMessage;
     var l_anyType = p_anyType;
     var l_functionName = p_functionName;
         return 0ll;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_76_111_103_70_97_99_116_111_114_121"] = [76, 111, 103, 70, 97, 99, 116, 111, 114, 121];
 

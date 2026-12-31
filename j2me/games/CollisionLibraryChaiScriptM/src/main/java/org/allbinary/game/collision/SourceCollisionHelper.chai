@@ -18,9 +18,20 @@
 global SourceCollisionHelper__sinit = 0ll;
 def SourceCollisionHelper__clinit() {
     if ((SourceCollisionHelper__sinit != 0ll)) {
+        if ((SourceCollisionHelper__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_83_111_117_114_99_101_67_111_108_108_105_115_105_111_110_72_101_108_112_101_114")));
+        }
         return 0ll;
     }
     SourceCollisionHelper__sinit = 1ll;
+    SourceCollisionHelper__clinitBody();
+    if ((jexc != 0ll)) {
+        SourceCollisionHelper__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def SourceCollisionHelper__clinitBody() {
     CollisionHelper__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -41,6 +52,9 @@ def SourceCollisionHelper__init_1(this_v, p_layerInterface) {
 }
 def SourceCollisionHelper__new_1(p_layerInterface) {
     SourceCollisionHelper__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_SourceCollisionHelper, jsize_SourceCollisionHelper);
     SourceCollisionHelper__init_1(this_v, p_layerInterface);
     if ((jexc != 0ll)) {
@@ -56,4 +70,6 @@ def SourceCollisionHelper__m_isCollidable_1__pO(this_v, p_layerInterface) {
         return 0ll;
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_83_111_117_114_99_101_67_111_108_108_105_115_105_111_110_72_101_108_112_101_114"] = [83, 111, 117, 114, 99, 101, 67, 111, 108, 108, 105, 115, 105, 111, 110, 72, 101, 108, 112, 101, 114];
 

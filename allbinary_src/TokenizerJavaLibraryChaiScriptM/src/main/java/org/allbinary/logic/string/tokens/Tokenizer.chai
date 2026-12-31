@@ -19,9 +19,20 @@
 global Tokenizer__sinit = 0ll;
 def Tokenizer__clinit() {
     if ((Tokenizer__sinit != 0ll)) {
+        if ((Tokenizer__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_84_111_107_101_110_105_122_101_114")));
+        }
         return 0ll;
     }
     Tokenizer__sinit = 1ll;
+    Tokenizer__clinitBody();
+    if ((jexc != 0ll)) {
+        Tokenizer__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def Tokenizer__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -55,6 +66,9 @@ def Tokenizer__init_1(this_v, p_sep) {
 }
 def Tokenizer__new_1(p_sep) {
     Tokenizer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_Tokenizer, jsize_Tokenizer);
     Tokenizer__init_1(this_v, p_sep);
     if ((jexc != 0ll)) {
@@ -196,5 +210,6 @@ def Tokenizer__m_getTokens_1__pO(this_v, p_stringVector) {
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_84_111_107_101_110_105_122_101_114"] = [84, 111, 107, 101, 110, 105, 122, 101, 114];
 jlsc["jls_83_101_112_32_112_114_111_118_105_100_101_100_32_105_115_32_110_111_116_32_118_97_108_105_100"] = [83, 101, 112, 32, 112, 114, 111, 118, 105, 100, 101, 100, 32, 105, 115, 32, 110, 111, 116, 32, 118, 97, 108, 105, 100];
 

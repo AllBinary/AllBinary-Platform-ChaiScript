@@ -18,9 +18,20 @@
 global ProductStoreAdminUser__sinit = 0ll;
 def ProductStoreAdminUser__clinit() {
     if ((ProductStoreAdminUser__sinit != 0ll)) {
+        if ((ProductStoreAdminUser__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_80_114_111_100_117_99_116_83_116_111_114_101_65_100_109_105_110_85_115_101_114")));
+        }
         return 0ll;
     }
     ProductStoreAdminUser__sinit = 1ll;
+    ProductStoreAdminUser__clinitBody();
+    if ((jexc != 0ll)) {
+        ProductStoreAdminUser__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def ProductStoreAdminUser__clinitBody() {
     User__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -40,6 +51,9 @@ def ProductStoreAdminUser__init_0(this_v) {
 }
 def ProductStoreAdminUser__new_0() {
     ProductStoreAdminUser__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ProductStoreAdminUser, jsize_ProductStoreAdminUser);
     ProductStoreAdminUser__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -58,6 +72,9 @@ def ProductStoreAdminUser__init_1(this_v, p_userHashMap) {
 }
 def ProductStoreAdminUser__new_1(p_userHashMap) {
     ProductStoreAdminUser__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_ProductStoreAdminUser, jsize_ProductStoreAdminUser);
     ProductStoreAdminUser__init_1(this_v, p_userHashMap);
     if ((jexc != 0ll)) {
@@ -85,4 +102,6 @@ def ProductStoreAdminUser__m_updateSession_1__pO(this_v, p_weblisketSession) {
         }
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_80_114_111_100_117_99_116_83_116_111_114_101_65_100_109_105_110_85_115_101_114"] = [80, 114, 111, 100, 117, 99, 116, 83, 116, 111, 114, 101, 65, 100, 109, 105, 110, 85, 115, 101, 114];
 

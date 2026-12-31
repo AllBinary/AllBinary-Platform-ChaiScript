@@ -35,9 +35,20 @@ def GuiLog__sset_instance(v) {
 }
 def GuiLog__clinit() {
     if ((GuiLog__sinit != 0ll)) {
+        if ((GuiLog__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_71_117_105_76_111_103")));
+        }
         return 0ll;
     }
     GuiLog__sinit = 1ll;
+    GuiLog__clinitBody();
+    if ((jexc != 0ll)) {
+        GuiLog__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def GuiLog__clinitBody() {
     Object__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -65,6 +76,9 @@ def GuiLog__initFields(this_v) {
 }
 def GuiLog__s_getInstance_0() {
     GuiLog__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         return GuiLog__sget_instance();
     0ll;
 }
@@ -78,6 +92,9 @@ def GuiLog__init_0(this_v) {
 }
 def GuiLog__new_0() {
     GuiLog__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_GuiLog, jsize_GuiLog);
     GuiLog__init_0(this_v);
     if ((jexc != 0ll)) {
@@ -225,6 +242,7 @@ def GuiLog__m_put_4__pSSSO(this_v, p_specialMessage, p_className, p_functionName
     0ll;
 }
 // The String literals (UTF-16 code units) of this file
+jlsc["jls_71_117_105_76_111_103"] = [71, 117, 105, 76, 111, 103];
 jlsc["jls_112_117_116"] = [112, 117, 116];
 jlsc["jls_76_111_103_103_105_110_103_32_69_114_114_111_114"] = [76, 111, 103, 103, 105, 110, 103, 32, 69, 114, 114, 111, 114];
 

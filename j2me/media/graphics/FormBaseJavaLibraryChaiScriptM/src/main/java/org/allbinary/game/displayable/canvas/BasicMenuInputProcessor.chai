@@ -19,9 +19,20 @@
 global BasicMenuInputProcessor__sinit = 0ll;
 def BasicMenuInputProcessor__clinit() {
     if ((BasicMenuInputProcessor__sinit != 0ll)) {
+        if ((BasicMenuInputProcessor__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_66_97_115_105_99_77_101_110_117_73_110_112_117_116_80_114_111_99_101_115_115_111_114")));
+        }
         return 0ll;
     }
     BasicMenuInputProcessor__sinit = 1ll;
+    BasicMenuInputProcessor__clinitBody();
+    if ((jexc != 0ll)) {
+        BasicMenuInputProcessor__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def BasicMenuInputProcessor__clinitBody() {
     PlayerGameInput__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -53,6 +64,9 @@ def BasicMenuInputProcessor__init_3(this_v, p_gameKeyEventList, p_playerInputId,
 }
 def BasicMenuInputProcessor__new_3(p_gameKeyEventList, p_playerInputId, p_gameCanvas) {
     BasicMenuInputProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_BasicMenuInputProcessor, jsize_BasicMenuInputProcessor);
     BasicMenuInputProcessor__init_3(this_v, p_gameKeyEventList, p_playerInputId, p_gameCanvas);
     if ((jexc != 0ll)) {
@@ -85,4 +99,6 @@ def BasicMenuInputProcessor__m_processInputList_0(this_v) {
         return ((0ll - 1ll));
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_66_97_115_105_99_77_101_110_117_73_110_112_117_116_80_114_111_99_101_115_115_111_114"] = [66, 97, 115, 105, 99, 77, 101, 110, 117, 73, 110, 112, 117, 116, 80, 114, 111, 99, 101, 115, 115, 111, 114];
 

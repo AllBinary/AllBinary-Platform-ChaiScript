@@ -19,9 +19,20 @@
 global CellPosition__sinit = 0ll;
 def CellPosition__clinit() {
     if ((CellPosition__sinit != 0ll)) {
+        if ((CellPosition__sinit == 2ll)) {
+            return jr_noClassDef(jr_str(jr_lit("jls_67_101_108_108_80_111_115_105_116_105_111_110")));
+        }
         return 0ll;
     }
     CellPosition__sinit = 1ll;
+    CellPosition__clinitBody();
+    if ((jexc != 0ll)) {
+        CellPosition__sinit = 2ll;
+        jr_initFailed();
+    }
+    0ll;
+}
+def CellPosition__clinitBody() {
     V__clinit();
     if ((jexc != 0ll)) {
         return 0ll;
@@ -48,6 +59,9 @@ def CellPosition__init_4(this_v, p_column, p_row, p_columns, p_rows) {
 }
 def CellPosition__new_4(p_column, p_row, p_columns, p_rows) {
     CellPosition__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var this_v = jnew(jcid_CellPosition, jsize_CellPosition);
     CellPosition__init_4(this_v, p_column, p_row, p_columns, p_rows);
     if ((jexc != 0ll)) {
@@ -69,12 +83,18 @@ def CellPosition__m_toString_0(this_v) {
 }
 def CellPosition__s_toStringCellPosition_1__pO(p_basicGeographicMapCellPosition) {
     CellPosition__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_basicGeographicMapCellPosition = p_basicGeographicMapCellPosition;
         return CellPosition__s_toStringColRow_2__hII(jm_getColumn_0(l_basicGeographicMapCellPosition), jm_getRow_0(l_basicGeographicMapCellPosition));
     0ll;
 }
 def CellPosition__s_toStringColRow_2__pII(p_i_column, p_i_row) {
     CellPosition__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     var l_i_column = p_i_column;
     var l_i_row = p_i_row;
         var l_stringBuffer = StringMaker__new_0();
@@ -112,4 +132,6 @@ def CellPosition__m_getId_0(this_v) {
         return CellPosition__uget_id(this_v);
     0ll;
 }
+// The String literals (UTF-16 code units) of this file
+jlsc["jls_67_101_108_108_80_111_115_105_116_105_111_110"] = [67, 101, 108, 108, 80, 111, 115, 105, 116, 105, 111, 110];
 
