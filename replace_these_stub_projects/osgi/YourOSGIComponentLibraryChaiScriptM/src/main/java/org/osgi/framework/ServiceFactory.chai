@@ -3,6 +3,9 @@
 // jinterface ServiceFactory
 global ServiceFactory__sinit = 0ll;
 def ServiceFactory__clinit() {
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     if ((ServiceFactory__sinit != 0ll)) {
         if ((ServiceFactory__sinit == 2ll)) {
             return jr_noClassDef(jr_str(jr_lit("jls_83_101_114_118_105_99_101_70_97_99_116_111_114_121")));
