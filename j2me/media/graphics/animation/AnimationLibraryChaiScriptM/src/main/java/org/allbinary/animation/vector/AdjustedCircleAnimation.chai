@@ -23,6 +23,9 @@ def AdjustedCircleAnimation__clinit() {
     }
     AdjustedCircleAnimation__sinit = 1ll;
     CircleAnimation__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AdjustedCircleAnimation__initFields(this_v) {
@@ -92,10 +95,12 @@ def AdjustedCircleAnimation__m_initXY_2__pII(this_v, p_xAdjustment, p_yAdjustmen
 }
 def AdjustedCircleAnimation__m_init_1__pI(this_v, p_innerWidth) {
     var l_innerWidth = p_innerWidth;
-        if ((AndroidUtil__s_isAndroid_0() != 0ll)) {
+        if ((((AndroidUtil__s_isAndroid_0() != 0ll) && (jexc == 0ll)))) {
             var l_widthPortion = (jidiv((ji(((jidiv(l_innerWidth, 3ll)) * 10ll))), 7ll));
             AdjustedCircleAnimation__uset_xAdjustment(this_v, ji((0ll - (ji(((jishr(AdjustedCircleAnimation__uget_width(this_v), 1ll)) - l_widthPortion))))));
             AdjustedCircleAnimation__uset_yAdjustment(this_v, AdjustedCircleAnimation__uget_xAdjustment(this_v));
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             AdjustedCircleAnimation__uset_xAdjustment(this_v, ji((0ll - (ji(((jishr(AdjustedCircleAnimation__uget_width(this_v), 1ll)) - l_innerWidth))))));
             AdjustedCircleAnimation__uset_yAdjustment(this_v, AdjustedCircleAnimation__uget_xAdjustment(this_v));

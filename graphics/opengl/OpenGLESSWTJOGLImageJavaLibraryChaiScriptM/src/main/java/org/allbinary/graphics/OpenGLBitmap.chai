@@ -9,6 +9,9 @@ def OpenGLBitmap__clinit() {
     }
     OpenGLBitmap__sinit = 1ll;
     PlatformBitmapBase__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def OpenGLBitmap__initFields(this_v) {
@@ -38,9 +41,11 @@ def OpenGLBitmap__m_getImage_0(this_v) {
     0ll;
 }
 def OpenGLBitmap__m_getDepth_0(this_v) {
-        if ((jm_isMutable_0(OpenGLBitmap__uget_image(this_v)) != 0ll)) {
+        if ((((jm_isMutable_0(OpenGLBitmap__uget_image(this_v)) != 0ll) && (jexc == 0ll)))) {
             var l_mutableImage = OpenGLBitmap__uget_image(this_v);
             return jm_getDepth_0(l_mutableImage);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             var l_immutableImage = OpenGLBitmap__uget_image(this_v);
             return jm_getDepth_0(l_immutableImage);
@@ -55,12 +60,14 @@ def OpenGLBitmap__m_getPixels_7__pAIIIIII(this_v, p_pixels, p_offset, p_stride, 
     var l_y = p_y;
     var l_width = p_width;
     var l_height = p_height;
-        if ((jm_isMutable_0(OpenGLBitmap__uget_image(this_v)) != 0ll)) {
+        if ((((jm_isMutable_0(OpenGLBitmap__uget_image(this_v)) != 0ll) && (jexc == 0ll)))) {
             var l_mutableImage = OpenGLBitmap__uget_image(this_v);
             jm_getRGB_7__hAIIIIII(l_mutableImage, l_pixels, l_offset, l_stride, l_x, l_y, l_width, l_height);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             var l_immutableImage = OpenGLBitmap__uget_image(this_v);
             jm_getRGB_7__hAIIIIII(l_immutableImage, l_pixels, l_offset, l_stride, l_x, l_y, l_width, l_height);

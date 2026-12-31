@@ -19,10 +19,16 @@ global BuildingEventHandler__sinit = 0ll;
 global BuildingEventHandler__sv_eventHandler = 0ll;
 def BuildingEventHandler__sget_eventHandler() {
     BuildingEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BuildingEventHandler__sv_eventHandler;
 }
 def BuildingEventHandler__sset_eventHandler(v) {
     BuildingEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BuildingEventHandler__sv_eventHandler = v;
     v;
 }
@@ -32,7 +38,13 @@ def BuildingEventHandler__clinit() {
     }
     BuildingEventHandler__sinit = 1ll;
     BasicEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BuildingEventHandler__sv_eventHandler = BuildingEventHandler__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def BuildingEventHandler__initFields(this_v) {

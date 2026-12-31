@@ -19,10 +19,16 @@ global GameYouWinSound__sinit = 0ll;
 global GameYouWinSound__sv_soundInterface = 0ll;
 def GameYouWinSound__sget_soundInterface() {
     GameYouWinSound__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameYouWinSound__sv_soundInterface;
 }
 def GameYouWinSound__sset_soundInterface(v) {
     GameYouWinSound__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameYouWinSound__sv_soundInterface = v;
     v;
 }
@@ -32,7 +38,13 @@ def GameYouWinSound__clinit() {
     }
     GameYouWinSound__sinit = 1ll;
     CompositeSound__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameYouWinSound__sv_soundInterface = GameYouWinSound__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GameYouWinSound__initFields(this_v) {

@@ -22,6 +22,9 @@ def CreateUserFactory__clinit() {
     }
     CreateUserFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def CreateUserFactory__initFields(this_v) {
@@ -52,12 +55,14 @@ def CreateUserFactory__s_getInstance_1__pO(p_hashMap) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-            if ((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_roleString)) != 0ll)) {
+            if ((((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_roleString)) != 0ll) && (jexc == 0ll)))) {
                 var l_role = UserRoleB__s_getRole_1__hS(l_roleString);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
                 return jm_getInstance_1__hO__qHashMap(jm_getUserFactory_0(l_role), l_hashMap);
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             } else {
                 jthrow(Exception__new_1(jr_str(jr_lit("jls_78_111_32_82_111_108_101_32_83_112_101_99_105_102_105_101_100"))));
                 if ((jexc != 0ll)) {

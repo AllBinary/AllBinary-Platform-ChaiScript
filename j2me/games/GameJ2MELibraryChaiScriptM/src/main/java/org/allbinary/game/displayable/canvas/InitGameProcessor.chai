@@ -23,6 +23,9 @@ def InitGameProcessor__clinit() {
     }
     InitGameProcessor__sinit = 1ll;
     Processor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def InitGameProcessor__initFields(this_v) {
@@ -48,11 +51,13 @@ def InitGameProcessor__new_1(p_gameCanvas) {
     this_v;
 }
 def InitGameProcessor__m_process_0(this_v) {
-        if ((jm_isInGame_0(ProgressCanvasFactory__s_getInstance_0()) != 0ll)) {
+        if ((((jm_isInGame_0(ProgressCanvasFactory__s_getInstance_0()) != 0ll) && (jexc == 0ll)))) {
             jm_setProcessGameProcessorInit_0(InitGameProcessor__uget_gameCanvas(this_v));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }

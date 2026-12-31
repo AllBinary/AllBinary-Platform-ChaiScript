@@ -19,10 +19,16 @@ global GlobalsData__sinit = 0ll;
 global GlobalsData__sv_NAME = 0ll;
 def GlobalsData__sget_NAME() {
     GlobalsData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GlobalsData__sv_NAME;
 }
 def GlobalsData__sset_NAME(v) {
     GlobalsData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GlobalsData__sv_NAME = v;
     v;
 }
@@ -32,7 +38,13 @@ def GlobalsData__clinit() {
     }
     GlobalsData__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GlobalsData__sv_NAME = jr_str(jr_lit("jls_71_76_79_66_65_76_83_95_78_65_77_69"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GlobalsData__initFields(this_v) {

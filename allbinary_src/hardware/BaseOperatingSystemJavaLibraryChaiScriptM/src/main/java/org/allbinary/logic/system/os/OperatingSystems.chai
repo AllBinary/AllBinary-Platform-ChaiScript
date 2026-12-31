@@ -20,10 +20,16 @@ global OperatingSystems__sinit = 0ll;
 global OperatingSystems__sv_instance = 0ll;
 def OperatingSystems__sget_instance() {
     OperatingSystems__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OperatingSystems__sv_instance;
 }
 def OperatingSystems__sset_instance(v) {
     OperatingSystems__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OperatingSystems__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def OperatingSystems__clinit() {
     }
     OperatingSystems__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OperatingSystems__sv_instance = OperatingSystems__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def OperatingSystems__initFields(this_v) {

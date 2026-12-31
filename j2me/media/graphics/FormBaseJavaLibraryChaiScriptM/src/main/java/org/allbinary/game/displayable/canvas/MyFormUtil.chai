@@ -20,10 +20,16 @@ global MyFormUtil__sinit = 0ll;
 global MyFormUtil__sv_instance = 0ll;
 def MyFormUtil__sget_instance() {
     MyFormUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MyFormUtil__sv_instance;
 }
 def MyFormUtil__sset_instance(v) {
     MyFormUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MyFormUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def MyFormUtil__clinit() {
     }
     MyFormUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MyFormUtil__sv_instance = MyFormUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def MyFormUtil__initFields(this_v) {
@@ -90,7 +102,7 @@ def MyFormUtil__m_updateMeasurement_1__pO(this_v, p_graphics) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        var l_TOTAL_CHAR_WIDTH = (((((((((jm_isJOGL_0(SWTJOGLProcessor__s_getInstance_0()) != 0ll) && (l_isOpenGL != 0ll)) ? 1ll : 0ll)) != 0ll) || (jm_isFontLoaded_0(MyFontProcessor__s_getInstance_0()) != 0ll)) ? 1ll : 0ll) != 0ll) ? 2ll : 3ll);
+        var l_TOTAL_CHAR_WIDTH = ((((((((((jm_isJOGL_0(SWTJOGLProcessor__s_getInstance_0()) != 0ll) && (l_isOpenGL != 0ll)) ? 1ll : 0ll)) != 0ll) || ((jexc == 0ll) && (jm_isFontLoaded_0(MyFontProcessor__s_getInstance_0()) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)) ? 2ll : ((jexc != 0ll) ? 0ll : 3ll));
         if ((jexc != 0ll)) {
             return 0ll;
         }
@@ -102,11 +114,13 @@ def MyFormUtil__m_updateMeasurement_1__pO(this_v, p_graphics) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((jm_getLastHeight_0(l_displayInfo) < 320ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_getLastHeight_0(l_displayInfo) < 320ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             MyFormUtil__uset_popupMenuRectangle(this_v, Rectangle__new_3(jm_createXY_2__hII(l_pointFactory, 0ll, 25ll), l_width, ji(((ji((jm_getHeight_0(l_font) * 4ll))) + 2ll))));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             MyFormUtil__uset_popupMenuRectangle(this_v, Rectangle__new_3(jm_createXY_2__hII(l_pointFactory, 0ll, ji((jm_getLastHalfHeight_0(l_displayInfo) - 70ll))), l_width, (ji((jm_getHeight_0(l_font) * 5ll)))));
             if ((jexc != 0ll)) {

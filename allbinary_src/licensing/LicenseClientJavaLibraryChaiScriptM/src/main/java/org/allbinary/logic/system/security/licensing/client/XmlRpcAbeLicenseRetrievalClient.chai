@@ -23,6 +23,9 @@ def XmlRpcAbeLicenseRetrievalClient__clinit() {
     }
     XmlRpcAbeLicenseRetrievalClient__sinit = 1ll;
     XmlRpcAbeClient__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def XmlRpcAbeLicenseRetrievalClient__initFields(this_v) {
@@ -119,7 +122,7 @@ def XmlRpcAbeLicenseRetrievalClient__m_get_2__pOO(this_v, p_anyType, p_cryptInte
                 break;
             }
             var l_resultHashtable = l_result;
-            if ((jnot(AbeClientLicense__s_hasRequiredKeys_1__hO(l_resultHashtable)) != 0ll)) {
+            if ((((jnot(AbeClientLicense__s_hasRequiredKeys_1__hO(l_resultHashtable)) != 0ll) && (jexc == 0ll)))) {
                 jm_putF_3__hUOS(XmlRpcAbeLicenseRetrievalClient__uget_logUtil(this_v), XmlRpcAbeLicenseRetrievalClient__uget_INVALID(this_v), this_v, jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings(this_v)));
                 if ((jexc != 0ll)) {
                     break;
@@ -129,6 +132,8 @@ def XmlRpcAbeLicenseRetrievalClient__m_get_2__pOO(this_v, p_anyType, p_cryptInte
                     break;
                 }
                 return jret_N71985;
+            } else if ((jexc != 0ll)) {
+                break;
             }
             var l_abeLicenseInterface = AbeClientLicense__new_1(l_resultHashtable);
             if ((jexc != 0ll)) {
@@ -153,8 +158,10 @@ def XmlRpcAbeLicenseRetrievalClient__m_get_2__pOO(this_v, p_anyType, p_cryptInte
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-            if ((jnot(jm_startsWith_1__hU(jm_getMessage_0(l_e), XmlRpcAbeLicenseRetrievalClient__uget_HOST_NOT_RESOLVED(this_v))) != 0ll)) {
+            if ((((jnot(jm_startsWith_1__hU(jm_getMessage_0(l_e), XmlRpcAbeLicenseRetrievalClient__uget_HOST_NOT_RESOLVED(this_v))) != 0ll) && (jexc == 0ll)))) {
                 return jm_tryAnother_1__hO(this_v, l_anyType);
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             } else {
                 XmlRpcAbeLicenseRetrievalClient__uset_isOnline(this_v, 0ll);
                 jthrow(Exception__new_1(XmlRpcAbeLicenseRetrievalClient__uget_HOST_NOT_RESOLVED_MSG(this_v)));

@@ -20,60 +20,96 @@ global Email__sinit = 0ll;
 global Email__sv_DEBUG = 0ll;
 def Email__sget_DEBUG() {
     Email__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Email__sv_DEBUG;
 }
 def Email__sset_DEBUG(v) {
     Email__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Email__sv_DEBUG = v;
     v;
 }
 global Email__sv_SMTP_HOST = 0ll;
 def Email__sget_SMTP_HOST() {
     Email__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Email__sv_SMTP_HOST;
 }
 def Email__sset_SMTP_HOST(v) {
     Email__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Email__sv_SMTP_HOST = v;
     v;
 }
 global Email__sv_SMTP_PORT = 0ll;
 def Email__sget_SMTP_PORT() {
     Email__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Email__sv_SMTP_PORT;
 }
 def Email__sset_SMTP_PORT(v) {
     Email__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Email__sv_SMTP_PORT = v;
     v;
 }
 global Email__sv_SMTP_USER = 0ll;
 def Email__sget_SMTP_USER() {
     Email__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Email__sv_SMTP_USER;
 }
 def Email__sset_SMTP_USER(v) {
     Email__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Email__sv_SMTP_USER = v;
     v;
 }
 global Email__sv_SMTP_RETURN_ADDRESS = 0ll;
 def Email__sget_SMTP_RETURN_ADDRESS() {
     Email__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Email__sv_SMTP_RETURN_ADDRESS;
 }
 def Email__sset_SMTP_RETURN_ADDRESS(v) {
     Email__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Email__sv_SMTP_RETURN_ADDRESS = v;
     v;
 }
 global Email__sv_SMTP_LOCAL_HOST = 0ll;
 def Email__sget_SMTP_LOCAL_HOST() {
     Email__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Email__sv_SMTP_LOCAL_HOST;
 }
 def Email__sset_SMTP_LOCAL_HOST(v) {
     Email__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Email__sv_SMTP_LOCAL_HOST = v;
     v;
 }
@@ -83,12 +119,33 @@ def Email__clinit() {
     }
     Email__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Email__sv_DEBUG = jr_str(jr_lit("jls_109_97_105_108_46_100_101_98_117_103"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Email__sv_SMTP_HOST = jr_str(jr_lit("jls_109_97_105_108_46_115_109_116_112_46_104_111_115_116"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Email__sv_SMTP_PORT = jr_str(jr_lit("jls_109_97_105_108_46_115_109_116_112_46_112_111_114_116"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Email__sv_SMTP_USER = jr_str(jr_lit("jls_109_97_105_108_46_115_109_116_112_46_117_115_101_114"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Email__sv_SMTP_RETURN_ADDRESS = jr_str(jr_lit("jls_109_97_105_108_46_102_114_111_109"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Email__sv_SMTP_LOCAL_HOST = jr_str(jr_lit("jls_109_97_105_108_46_115_109_116_112_46_108_111_99_97_108_104_111_115_116"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def Email__initFields(this_v) {
@@ -174,7 +231,7 @@ def Email__m_init_7__pSSSSSSS(this_v, p_from, p_to, p_subject, p_server, p_textB
             if ((jexc != 0ll)) {
                 break;
             }
-            var l_mimeBodyParts = jr_newArray(((jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_htmlAttachment)) != 0ll) ? 2ll : 1ll));
+            var l_mimeBodyParts = jr_newArray((((jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_htmlAttachment)) != 0ll) && (jexc == 0ll)) ? 2ll : ((jexc != 0ll) ? 0ll : 1ll)));
             if ((jexc != 0ll)) {
                 break;
             }
@@ -186,7 +243,7 @@ def Email__m_init_7__pSSSSSSS(this_v, p_from, p_to, p_subject, p_server, p_textB
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_htmlAttachment)) != 0ll)) {
+            if ((((jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_htmlAttachment)) != 0ll) && (jexc == 0ll)))) {
                 var l_internetHeaders = InternetHeaders__new_0();
                 if ((jexc != 0ll)) {
                     break;
@@ -195,16 +252,20 @@ def Email__m_init_7__pSSSSSSS(this_v, p_from, p_to, p_subject, p_server, p_textB
                 if ((jexc != 0ll)) {
                     break;
                 }
-                if ((jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_contentBase)) != 0ll)) {
+                if ((((jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_contentBase)) != 0ll) && (jexc == 0ll)))) {
                     jm_addHeader_2__hSS(l_internetHeaders, jr_str(jr_lit("jls_67_111_110_116_101_110_116_45_66_97_115_101")), l_contentBase);
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
                 jr_aset(l_mimeBodyParts, 1ll, MimeBodyPart__new_2(l_internetHeaders, jm_getBytes_0(l_htmlAttachment)));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             jm_init_8__hSOAAAASA(this_v, l_server, 0ll, jr_arrayOfL([InternetAddress__new_1(l_from)]), jr_arrayOfL([InternetAddress__new_1(l_to)]), 0ll, 0ll, l_subject, l_mimeBodyParts);
             if ((jexc != 0ll)) {
@@ -215,7 +276,7 @@ def Email__m_init_7__pSSSSSSS(this_v, p_from, p_to, p_subject, p_server, p_textB
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 var l_commonStrings = CommonStrings__s_getInstance_0();
                 if ((jexc != 0ll)) {
                     return 0ll;
@@ -224,6 +285,8 @@ def Email__m_init_7__pSSSSSSS(this_v, p_from, p_to, p_subject, p_server, p_textB
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             jthrow(l_e);
             if ((jexc != 0ll)) {
@@ -257,28 +320,34 @@ def Email__m_init_8__pSOAAAASA(this_v, p_server, p_authenticator, p_addresses_fr
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_hostName) != 0ll)) {
-                if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_hostName) != 0ll) && (jexc == 0ll)))) {
+                if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                     jm_putF_3__hSOS(Email__uget_logUtil(this_v), jr_str(jr_lit("jls_85_110_97_98_108_101_32_116_111_32_103_101_116_32_72_111_115_116_78_97_109_101_32_115_111_32_117_115_105_110_103_32_102_97_107_101")), this_v, jr_str(jr_lit("jls_105_110_105_116_40_41")));
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
                 jm_put_2__hSS(Email__uget_properties(this_v), Email__sget_SMTP_LOCAL_HOST(), jr_str(jr_lit("jls_70_97_107_101_72_111_115_116_78_97_109_101")));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             break;
         }
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(Email__uget_logUtil(this_v), jr_str(jr_lit("jls_67_111_110_116_105_110_117_105_110_103_32_111_110_32_69_120_99_101_112_116_105_111_110_58_32_85_110_97_98_108_101_32_116_111_32_103_101_116_32_72_111_115_116_78_97_109_101")), this_v, jr_str(jr_lit("jls_105_110_105_116_40_41")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             jm_put_2__hSS(Email__uget_properties(this_v), Email__sget_SMTP_LOCAL_HOST(), jr_str(jr_lit("jls_70_97_107_101_72_111_115_116_78_97_109_101")));
             if ((jexc != 0ll)) {
@@ -346,13 +415,13 @@ def Email__m_init_8__pSOAAAASA(this_v, p_server, p_authenticator, p_addresses_fr
         }
         if (true) {
             var l_i = 0ll;
-            var jfirst_N76177 = 1ll;
+            var jfirst_N76237 = 1ll;
             while (true) {
-                if ((!(jfirst_N76177 != 0ll))) {
+                if ((!(jfirst_N76237 != 0ll))) {
                     l_i = ji((l_i + 1ll));
                 }
-                jfirst_N76177 = 0ll;
-                if ((!(((l_i < jr_alen(l_mimeBodyParts)) ? 1ll : 0ll) != 0ll))) {
+                jfirst_N76237 = 0ll;
+                if ((!((((l_i < jr_alen(l_mimeBodyParts)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             jm_addBodyPart_1__hO(l_mimeMultipart, jr_aget(l_mimeBodyParts, l_i));
@@ -403,13 +472,13 @@ def Email__m_toHashMap_0(this_v) {
             if ((((l_addresses != 0ll) ? 1ll : 0ll) != 0ll)) {
                 if (true) {
                     var l_index = 0ll;
-                    var jfirst_N76995 = 1ll;
+                    var jfirst_N77055 = 1ll;
                     while (true) {
-                        if ((!(jfirst_N76995 != 0ll))) {
+                        if ((!(jfirst_N77055 != 0ll))) {
                             l_index = ji((l_index + 1ll));
                         }
-                        jfirst_N76995 = 0ll;
-                        if ((!(((l_index < jr_alen(l_addresses)) ? 1ll : 0ll) != 0ll))) {
+                        jfirst_N77055 = 0ll;
+                        if ((!((((l_index < jr_alen(l_addresses)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                             break;
                         }
                     jm_put_2__hSS(l_hashMap, EmailData__sget_FROM(), jm_toString_0(jr_aget(l_addresses, l_index)));
@@ -429,13 +498,13 @@ def Email__m_toHashMap_0(this_v) {
             if ((((l_addresses != 0ll) ? 1ll : 0ll) != 0ll)) {
                 if (true) {
                     var l_index = 0ll;
-                    var jfirst_N77234 = 1ll;
+                    var jfirst_N77294 = 1ll;
                     while (true) {
-                        if ((!(jfirst_N77234 != 0ll))) {
+                        if ((!(jfirst_N77294 != 0ll))) {
                             l_index = ji((l_index + 1ll));
                         }
-                        jfirst_N77234 = 0ll;
-                        if ((!(((l_index < jr_alen(l_addresses)) ? 1ll : 0ll) != 0ll))) {
+                        jfirst_N77294 = 0ll;
+                        if ((!((((l_index < jr_alen(l_addresses)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                             break;
                         }
                     jm_put_2__hSS(l_hashMap, EmailData__sget_TO(), jm_toString_0(jr_aget(l_addresses, l_index)));
@@ -455,13 +524,13 @@ def Email__m_toHashMap_0(this_v) {
             if ((((l_addresses != 0ll) ? 1ll : 0ll) != 0ll)) {
                 if (true) {
                     var l_index = 0ll;
-                    var jfirst_N77473 = 1ll;
+                    var jfirst_N77533 = 1ll;
                     while (true) {
-                        if ((!(jfirst_N77473 != 0ll))) {
+                        if ((!(jfirst_N77533 != 0ll))) {
                             l_index = ji((l_index + 1ll));
                         }
-                        jfirst_N77473 = 0ll;
-                        if ((!(((l_index < jr_alen(l_addresses)) ? 1ll : 0ll) != 0ll))) {
+                        jfirst_N77533 = 0ll;
+                        if ((!((((l_index < jr_alen(l_addresses)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                             break;
                         }
                     jm_put_2__hSS(l_hashMap, EmailData__sget_CC(), jm_toString_0(jr_aget(l_addresses, l_index)));
@@ -481,13 +550,13 @@ def Email__m_toHashMap_0(this_v) {
             if ((((l_addresses != 0ll) ? 1ll : 0ll) != 0ll)) {
                 if (true) {
                     var l_index = 0ll;
-                    var jfirst_N77712 = 1ll;
+                    var jfirst_N77772 = 1ll;
                     while (true) {
-                        if ((!(jfirst_N77712 != 0ll))) {
+                        if ((!(jfirst_N77772 != 0ll))) {
                             l_index = ji((l_index + 1ll));
                         }
-                        jfirst_N77712 = 0ll;
-                        if ((!(((l_index < jr_alen(l_addresses)) ? 1ll : 0ll) != 0ll))) {
+                        jfirst_N77772 = 0ll;
+                        if ((!((((l_index < jr_alen(l_addresses)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                             break;
                         }
                     jm_put_2__hSS(l_hashMap, EmailData__sget_BCC(), jm_toString_0(jr_aget(l_addresses, l_index)));
@@ -511,13 +580,13 @@ def Email__m_toHashMap_0(this_v) {
             if ((((l_mimeMultipart != 0ll) ? 1ll : 0ll) != 0ll)) {
                 if (true) {
                     var l_index = 0ll;
-                    var jfirst_N78001 = 1ll;
+                    var jfirst_N78061 = 1ll;
                     while (true) {
-                        if ((!(jfirst_N78001 != 0ll))) {
+                        if ((!(jfirst_N78061 != 0ll))) {
                             l_index = ji((l_index + 1ll));
                         }
-                        jfirst_N78001 = 0ll;
-                        if ((!(((l_index < jm_getCount_0(l_mimeMultipart)) ? 1ll : 0ll) != 0ll))) {
+                        jfirst_N78061 = 0ll;
+                        if ((!((((l_index < jm_getCount_0(l_mimeMultipart)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                             break;
                         }
                     var l_content = jm_getContent_0(jm_getBodyPart_1__hI(l_mimeMultipart, l_index));
@@ -540,11 +609,13 @@ def Email__m_toHashMap_0(this_v) {
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(Email__uget_logUtil(this_v), jgetf_EXCEPTION(Email__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_116_111_72_97_115_104_77_97_112_40_41")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             jthrow(l_e);
             if ((jexc != 0ll)) {

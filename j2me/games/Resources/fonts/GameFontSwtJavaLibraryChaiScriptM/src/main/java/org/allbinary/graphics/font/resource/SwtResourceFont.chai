@@ -20,10 +20,16 @@ global SwtResourceFont__sinit = 0ll;
 global SwtResourceFont__sv_instance = 0ll;
 def SwtResourceFont__sget_instance() {
     SwtResourceFont__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SwtResourceFont__sv_instance;
 }
 def SwtResourceFont__sset_instance(v) {
     SwtResourceFont__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SwtResourceFont__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def SwtResourceFont__clinit() {
     }
     SwtResourceFont__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SwtResourceFont__sv_instance = SwtResourceFont__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def SwtResourceFont__initFields(this_v) {
@@ -82,11 +94,13 @@ def SwtResourceFont__m_install_2__pSS(this_v, p_name, p_resource) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jnot(jr_aget(l_loaded, 0ll)) != 0ll)) {
+            if ((((jnot(jr_aget(l_loaded, 0ll)) != 0ll) && (jexc == 0ll)))) {
                 jthrow(Exception__new_1(l_path));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             SwtFontManager__s_setFaceName_1__hS(l_name);
             if ((jexc != 0ll)) {
@@ -150,14 +164,14 @@ def SwtResourceFont__m_getFile_1__pS(this_v, p_resource) {
             break;
         }
         if (true) {
-            var jsave_N92562 = jexc;
+            var jsave_N92808 = jexc;
             jexc = 0ll;
             jm_close_0(l_inputStream);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
             if ((jexc == 0ll)) {
-                jexc = jsave_N92562;
+                jexc = jsave_N92808;
             }
         }
         if ((jexc != 0ll)) {
@@ -171,7 +185,7 @@ def SwtResourceFont__m_getFile_1__pS(this_v, p_resource) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((jm_length_0(l_file) != jr_alen(l_fontAsBytes)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_length_0(l_file) != jr_alen(l_fontAsBytes)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             var l_fileOutputStream = FileOutputStream__new_1(l_file);
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -184,19 +198,21 @@ def SwtResourceFont__m_getFile_1__pS(this_v, p_resource) {
                 break;
             }
             if (true) {
-                var jsave_N93085 = jexc;
+                var jsave_N93331 = jexc;
                 jexc = 0ll;
                 jm_close_0(l_fileOutputStream);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
                 if ((jexc == 0ll)) {
-                    jexc = jsave_N93085;
+                    jexc = jsave_N93331;
                 }
             }
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return l_file;
     0ll;

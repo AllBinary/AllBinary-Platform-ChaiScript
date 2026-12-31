@@ -23,6 +23,9 @@ def UniqueTokens__clinit() {
     }
     UniqueTokens__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def UniqueTokens__initFields(this_v) {
@@ -157,7 +160,7 @@ def UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO(this_v, p_str
             if ((jexc != 0ll)) {
                 break;
             }
-            while ((((l_index < jm_size_0(l_stringVector)) ? 1ll : 0ll) != 0ll)) {
+            while ((((((l_index < jm_size_0(l_stringVector)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 var l_keywords = jm_get_1__hI(l_stringVector, l_index);
                 if ((jexc != 0ll)) {
                     break;
@@ -178,7 +181,7 @@ def UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO(this_v, p_str
                             l_forIndex = ji((l_forIndex + 1ll));
                         }
                         jfirst_N69998 = 0ll;
-                        if ((!(((l_forIndex < jm_size_0(l_keywordVector)) ? 1ll : 0ll) != 0ll))) {
+                        if ((!((((l_forIndex < jm_size_0(l_keywordVector)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                             break;
                         }
                     var l_cleanString = jm_get_1__hI(l_keywordVector, l_forIndex);
@@ -189,17 +192,19 @@ def UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO(this_v, p_str
                     if ((jexc != 0ll)) {
                         break;
                     }
-                    if ((((String__m_indexOfChar_1(l_cleanString, 45ll) != ((0ll - 1ll))) ? 1ll : 0ll) != 0ll)) {
+                    if ((((((String__m_indexOfChar_1(l_cleanString, 45ll) != ((0ll - 1ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         l_cleanString = jm_all_1__hS(Replace__new_2(jr_str(jr_lit("jls_45")), jgetf_SPACE(l_commonSeps)), l_cleanString);
                     if ((jexc != 0ll)) {
                         break;
                     }
+                    } else if ((jexc != 0ll)) {
+                        break;
                     }
                     jm_add_1__hS(l_hashSet, l_cleanString);
                     if ((jexc != 0ll)) {
                         break;
                     }
-                    if ((((String__m_indexOfChar_1(l_cleanString, 32ll) != ((0ll - 1ll))) ? 1ll : 0ll) != 0ll)) {
+                    if ((((((String__m_indexOfChar_1(l_cleanString, 32ll) != ((0ll - 1ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         var l_spaceTokenizer = Tokenizer__new_1(jgetf_SPACE(l_commonSeps));
                         if ((jexc != 0ll)) {
                             break;
@@ -216,24 +221,28 @@ def UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO(this_v, p_str
                                     l_spaceIndex = ji((l_spaceIndex + 1ll));
                                 }
                                 jfirst_N70417 = 0ll;
-                                if ((!(((l_spaceIndex < jm_size_0(l_subKeywordVector)) ? 1ll : 0ll) != 0ll))) {
+                                if ((!((((l_spaceIndex < jm_size_0(l_subKeywordVector)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                                     break;
                                 }
                             var l_subCleanString = jm_get_1__hI(l_subKeywordVector, l_spaceIndex);
                             if ((jexc != 0ll)) {
                                 break;
                             }
-                            if (((((jnot(UniqueTokens__u_isSpecialCharacter_1__hS(this_v, l_subCleanString)) != 0ll) && (jnot(UniqueTokens__u_numberOnly_1__hS(this_v, l_subCleanString)) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+                            if (((((((jnot(UniqueTokens__u_isSpecialCharacter_1__hS(this_v, l_subCleanString)) != 0ll) && (jnot(UniqueTokens__u_numberOnly_1__hS(this_v, l_subCleanString)) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                                 jm_add_1__hS(l_hashSet, l_subCleanString);
                                 if ((jexc != 0ll)) {
                                     break;
                                 }
+                            } else if ((jexc != 0ll)) {
+                                break;
                             }
                             }
                         }
                         if ((jexc != 0ll)) {
                             break;
                         }
+                    } else if ((jexc != 0ll)) {
+                        break;
                     }
                     }
                 }
@@ -291,11 +300,13 @@ def UniqueTokens__m_isSpecialCharacter_1__pS(this_v, p_subCleaningString) {
                     l_index = ji((l_index + 1ll));
                 }
                 jfirst_N71047 = 0ll;
-                if ((!(((l_index < jm_size_0(UniqueTokens__uget_specialCharacters(this_v))) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((l_index < jm_size_0(UniqueTokens__uget_specialCharacters(this_v))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
-            if ((((jm_compareTo_1__hO(l_subCleaningString, jm_get_1__hI(UniqueTokens__uget_specialCharacters(this_v), l_index)) == 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_compareTo_1__hO(l_subCleaningString, jm_get_1__hI(UniqueTokens__uget_specialCharacters(this_v), l_index)) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 return 1ll;
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }

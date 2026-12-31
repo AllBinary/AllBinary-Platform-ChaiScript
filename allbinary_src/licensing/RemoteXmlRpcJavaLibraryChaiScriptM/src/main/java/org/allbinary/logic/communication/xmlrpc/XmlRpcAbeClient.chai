@@ -20,10 +20,16 @@ global XmlRpcAbeClient__sinit = 0ll;
 global XmlRpcAbeClient__sv_isOnline = 0ll;
 def XmlRpcAbeClient__sget_isOnline() {
     XmlRpcAbeClient__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     XmlRpcAbeClient__sv_isOnline;
 }
 def XmlRpcAbeClient__sset_isOnline(v) {
     XmlRpcAbeClient__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     XmlRpcAbeClient__sv_isOnline = v;
     v;
 }
@@ -33,6 +39,9 @@ def XmlRpcAbeClient__clinit() {
     }
     XmlRpcAbeClient__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     XmlRpcAbeClient__sv_isOnline = 1ll;
     0ll;
 }
@@ -113,7 +122,7 @@ def XmlRpcAbeClient__init_2(this_v, p_clientInfo, p_remoteMethod) {
     XmlRpcAbeClient__initFields(this_v);
         XmlRpcAbeClient__uset_remoteMethod(this_v, l_remoteMethod);
         XmlRpcAbeClient__uset_clientInfo(this_v, l_clientInfo);
-        if ((((jm_getNumberOfLicenseServers_0(l_clientInfo) > 1ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_getNumberOfLicenseServers_0(l_clientInfo) > 1ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             XmlRpcAbeClient__uset_maxServers(this_v, ji((jm_getNumberOfLicenseServers_0(l_clientInfo) - 2ll)));
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -122,9 +131,13 @@ def XmlRpcAbeClient__init_2(this_v, p_clientInfo, p_remoteMethod) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-        } else if ((((jm_getNumberOfLicenseServers_0(l_clientInfo) == 1ll) ? 1ll : 0ll) != 0ll)) {
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        } else if ((((((jm_getNumberOfLicenseServers_0(l_clientInfo) == 1ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             XmlRpcAbeClient__uset_maxServers(this_v, 0ll);
             XmlRpcAbeClient__uset_start(this_v, 0ll);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         XmlRpcAbeClient__uset_isDone(this_v, 0ll);
         XmlRpcAbeClient__uset_server(this_v, XmlRpcAbeClient__uget_start(this_v));
@@ -174,19 +187,23 @@ def XmlRpcAbeClient__m_get_1__pO(this_v, p_anyType) {
 }
 def XmlRpcAbeClient__m_tryAnother_1__pO(this_v, p_anyType) {
     var l_anyType = p_anyType;
-        if ((((XmlRpcAbeClient__u_getServer_0(this_v) < XmlRpcAbeClient__u_getMaxServers_0(this_v)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((XmlRpcAbeClient__u_getServer_0(this_v) < XmlRpcAbeClient__u_getMaxServers_0(this_v)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jm_setServer_1__hI(this_v, ji((XmlRpcAbeClient__u_getServer_0(this_v) + 1ll)));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             jm_setServer_1__hI(this_v, 0ll);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
         }
-        if (((((((XmlRpcAbeClient__u_getServer_0(this_v) != XmlRpcAbeClient__u_getStart_0(this_v)) ? 1ll : 0ll) != 0ll) && (jnot(XmlRpcAbeClient__u_isIsDone_0(this_v)) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((((XmlRpcAbeClient__u_getServer_0(this_v) != XmlRpcAbeClient__u_getStart_0(this_v)) ? 1ll : 0ll) != 0ll) && (jnot(XmlRpcAbeClient__u_isIsDone_0(this_v)) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return jm_get_1__hO(this_v, l_anyType);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             jm_setIsDone_1__hZ(this_v, 1ll);
             if ((jexc != 0ll)) {

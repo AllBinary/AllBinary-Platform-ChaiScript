@@ -5,10 +5,16 @@ global SuperCrypt__sinit = 0ll;
 global SuperCrypt__sv_KEYMAX = 0ll;
 def SuperCrypt__sget_KEYMAX() {
     SuperCrypt__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SuperCrypt__sv_KEYMAX;
 }
 def SuperCrypt__sset_KEYMAX(v) {
     SuperCrypt__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SuperCrypt__sv_KEYMAX = v;
     v;
 }
@@ -18,6 +24,9 @@ def SuperCrypt__clinit() {
     }
     SuperCrypt__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SuperCrypt__sv_KEYMAX = 0ll;
     0ll;
 }

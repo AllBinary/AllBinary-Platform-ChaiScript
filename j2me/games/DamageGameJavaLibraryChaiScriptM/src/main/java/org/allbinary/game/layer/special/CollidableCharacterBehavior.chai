@@ -22,6 +22,9 @@ def CollidableCharacterBehavior__clinit() {
     }
     CollidableCharacterBehavior__sinit = 1ll;
     CollidableDestroyableDamageableBehavior__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def CollidableCharacterBehavior__initFields(this_v) {
@@ -56,12 +59,14 @@ def CollidableCharacterBehavior__m_collide_2__pOO(this_v, p_ownerLayer, p_collid
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((l_collisionType == jgetf_PICKUP(l_collisionTypeFactory)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((l_collisionType == jgetf_PICKUP(l_collisionTypeFactory)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             var l_collidableDestroyableDamageableLayer = l_ownerLayer;
             jm_doPickupLayer_1__hO(jm_getPickupBehavior_0(l_collidableDestroyableDamageableLayer), l_collidableInterfaceCompositeInterface);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             CollidableDestroyableDamageableBehavior__m_collide_2__hOO(this_v, l_ownerLayer, l_collidableInterfaceCompositeInterface);
             if ((jexc != 0ll)) {

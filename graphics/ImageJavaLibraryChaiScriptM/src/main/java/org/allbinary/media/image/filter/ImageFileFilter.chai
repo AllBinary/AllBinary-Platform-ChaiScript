@@ -22,6 +22,9 @@ def ImageFileFilter__clinit() {
     }
     ImageFileFilter__sinit = 1ll;
     FileFilter__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ImageFileFilter__initFields(this_v) {
@@ -45,8 +48,10 @@ def ImageFileFilter__new_0() {
 }
 def ImageFileFilter__m_accept_1__pO(this_v, p_f) {
     var l_f = p_f;
-        if ((jm_isDirectory_0(l_f) != 0ll)) {
+        if ((((jm_isDirectory_0(l_f) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         var l_s = jm_getName_0(l_f);
         if ((jexc != 0ll)) {
@@ -56,14 +61,18 @@ def ImageFileFilter__m_accept_1__pO(this_v, p_f) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if (((((((l_i > 0ll) ? 1ll : 0ll) != 0ll) && (((l_i < ji((jm_length_0(l_s) - 1ll))) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((((l_i > 0ll) ? 1ll : 0ll) != 0ll) && (((l_i < ji((jm_length_0(l_s) - 1ll))) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             var l_ext = jm_toLowerCase_0(jm_substring_1__hI(l_s, ji((l_i + 1ll))));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-            if (((((jm_equals_1__hS(l_ext, jr_str(jr_lit("jls_106_112_103"))) != 0ll) || (jm_equals_1__hS(l_ext, jr_str(jr_lit("jls_106_112_101_103"))) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            if (((((((jm_equals_1__hS(l_ext, jr_str(jr_lit("jls_106_112_103"))) != 0ll) || ((jexc == 0ll) && (jm_equals_1__hS(l_ext, jr_str(jr_lit("jls_106_112_101_103"))) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 return 1ll;
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return 0ll;
     0ll;

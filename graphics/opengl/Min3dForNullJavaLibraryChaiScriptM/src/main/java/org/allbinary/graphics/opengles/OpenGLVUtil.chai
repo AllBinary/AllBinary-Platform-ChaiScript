@@ -19,10 +19,16 @@ global OpenGLVUtil__sinit = 0ll;
 global OpenGLVUtil__sv_instance = 0ll;
 def OpenGLVUtil__sget_instance() {
     OpenGLVUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLVUtil__sv_instance;
 }
 def OpenGLVUtil__sset_instance(v) {
     OpenGLVUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLVUtil__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def OpenGLVUtil__clinit() {
     }
     OpenGLVUtil__sinit = 1ll;
     OpenGLVUtilBase__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLVUtil__sv_instance = OpenGLVUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def OpenGLVUtil__initFields(this_v) {

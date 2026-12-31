@@ -23,6 +23,9 @@ def FormInputProcessor__clinit() {
     }
     FormInputProcessor__sinit = 1ll;
     InputProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def FormInputProcessor__initFields(this_v) {
@@ -119,7 +122,7 @@ def FormInputProcessor__m_keyReleasedByDevice_3__pOII(this_v, p_canvas, p_keyCod
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jm_isEnter_1__hO(FormInputProcessor__uget_platformKeyFactory(this_v), l_input) != 0ll)) {
+            if ((((jm_isEnter_1__hO(FormInputProcessor__uget_platformKeyFactory(this_v), l_input) != 0ll) && (jexc == 0ll)))) {
                 PreLogUtil__s_put_3__hSOU(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jgetf_KEY_CODE_LABEL(FormInputProcessor__uget_inputFactory(this_v))), l_keyCode), jgetf_SPACE(CommonSeps__s_getInstance_0())), jgetf_DEVICE_ID_LABEL(FormInputProcessor__uget_inputFactory(this_v))), l_deviceId)), this_v, jgetf_KEY_RELEASED(FormInputProcessor__uget_gameInputStrings(this_v)));
                 if ((jexc != 0ll)) {
                     break;
@@ -141,6 +144,8 @@ def FormInputProcessor__m_keyReleasedByDevice_3__pOII(this_v, p_canvas, p_keyCod
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             break;
         }

@@ -20,10 +20,16 @@ global ScreenListenerHandler__sinit = 0ll;
 global ScreenListenerHandler__sv_instance = 0ll;
 def ScreenListenerHandler__sget_instance() {
     ScreenListenerHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ScreenListenerHandler__sv_instance;
 }
 def ScreenListenerHandler__sset_instance(v) {
     ScreenListenerHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ScreenListenerHandler__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def ScreenListenerHandler__clinit() {
     }
     ScreenListenerHandler__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ScreenListenerHandler__sv_instance = ScreenListenerHandler__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ScreenListenerHandler__initFields(this_v) {

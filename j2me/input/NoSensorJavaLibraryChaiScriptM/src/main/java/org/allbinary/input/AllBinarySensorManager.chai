@@ -20,10 +20,16 @@ global AllBinarySensorManager__sinit = 0ll;
 global AllBinarySensorManager__sv_instance = 0ll;
 def AllBinarySensorManager__sget_instance() {
     AllBinarySensorManager__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AllBinarySensorManager__sv_instance;
 }
 def AllBinarySensorManager__sset_instance(v) {
     AllBinarySensorManager__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AllBinarySensorManager__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def AllBinarySensorManager__clinit() {
     }
     AllBinarySensorManager__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AllBinarySensorManager__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AllBinarySensorManager__initFields(this_v) {
@@ -61,11 +73,13 @@ def AllBinarySensorManager__initFields(this_v) {
 }
 def AllBinarySensorManager__s_getInstance_0() {
     AllBinarySensorManager__clinit();
-        if ((((AllBinarySensorManager__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) {
+        if ((((((AllBinarySensorManager__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             AllBinarySensorManager__sset_instance(AllBinarySensorManager__new_0());
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return AllBinarySensorManager__sget_instance();
     0ll;

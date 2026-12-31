@@ -23,6 +23,9 @@ def SelectNewView__clinit() {
     }
     SelectNewView__sinit = 1ll;
     PaymentGatewayViewAbstract__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def SelectNewView__initFields(this_v) {
@@ -64,21 +67,23 @@ def SelectNewView__m_view_0(this_v) {
             if ((jexc != 0ll)) {
                 break;
             }
-            var jret_N71472 = jm_view_0(PaymentGatewaysView__new_2(jm_getTransformInfoInterface_0(this_v), l_allGatewaysLessExisting));
+            var jret_N71532 = jm_view_0(PaymentGatewaysView__new_2(jm_getTransformInfoInterface_0(this_v), l_allGatewaysLessExisting));
             if ((jexc != 0ll)) {
                 break;
             }
-            return jret_N71472;
+            return jret_N71532;
             break;
         }
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(SelectNewView__uget_logUtil(this_v), jgetf_EXCEPTION(SelectNewView__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_118_105_101_119")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             jthrow(l_e);
             if ((jexc != 0ll)) {

@@ -23,6 +23,9 @@ def AbstractInputAutomationWorker__clinit() {
     }
     AbstractInputAutomationWorker__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AbstractInputAutomationWorker__initFields(this_v) {
@@ -77,8 +80,10 @@ def AbstractInputAutomationWorker__m_setRunning_1__pZ(this_v, p_running) {
 }
 def AbstractInputAutomationWorker__m_isAnyDataWorkerRunning_0(this_v) {
         if (true) {
-            if (((((((AbstractInputAutomationWorker__uget_captureThread(this_v) != 0ll) ? 1ll : 0ll) != 0ll) && (((((((((((jm_isAlive_0(AbstractInputAutomationWorker__uget_captureThread(this_v)) != 0ll) || (jm_isRunning_0(jm_getCaptureWorker_0(this_v)) != 0ll)) ? 1ll : 0ll) != 0ll) || (jm_isRunning_0(jm_getMotionRectanglesWorker_0(this_v)) != 0ll)) ? 1ll : 0ll) != 0ll) || (jm_isRunning_0(jm_getImageComparisonWorker_0(this_v)) != 0ll)) ? 1ll : 0ll)) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            if (((((((((AbstractInputAutomationWorker__uget_captureThread(this_v) != 0ll) ? 1ll : 0ll) != 0ll) && (((((((((((jm_isAlive_0(AbstractInputAutomationWorker__uget_captureThread(this_v)) != 0ll) || ((jexc == 0ll) && (jm_isRunning_0(jm_getCaptureWorker_0(this_v)) != 0ll))) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (jm_isRunning_0(jm_getMotionRectanglesWorker_0(this_v)) != 0ll))) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (jm_isRunning_0(jm_getImageComparisonWorker_0(this_v)) != 0ll))) ? 1ll : 0ll)) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 return 1ll;
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             return 0ll;
         }
@@ -86,7 +91,7 @@ def AbstractInputAutomationWorker__m_isAnyDataWorkerRunning_0(this_v) {
 }
 def AbstractInputAutomationWorker__m_startDataWorkers_0(this_v) {
         if (true) {
-            if ((jnot(AbstractInputAutomationWorker__u_isAnyDataWorkerRunning_0(this_v)) != 0ll)) {
+            if ((((jnot(AbstractInputAutomationWorker__u_isAnyDataWorkerRunning_0(this_v)) != 0ll) && (jexc == 0ll)))) {
                 AbstractInputAutomationWorker__uset_captureThread(this_v, Thread__new_1(jm_getCaptureWorker_0(this_v)));
                 if ((jexc != 0ll)) {
                     return 0ll;
@@ -99,13 +104,15 @@ def AbstractInputAutomationWorker__m_startDataWorkers_0(this_v) {
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
         }
     0ll;
 }
 def AbstractInputAutomationWorker__m_waitForDataWorkers_0(this_v) {
         if (true) {
-            while ((AbstractInputAutomationWorker__u_isAnyDataWorkerRunning_0(this_v) != 0ll)) {
+            while ((((AbstractInputAutomationWorker__u_isAnyDataWorkerRunning_0(this_v) != 0ll) && (jexc == 0ll)))) {
                 jm_putF_3__hSOS(AbstractInputAutomationWorker__uget_logUtil(this_v), jr_str(jr_lit("jls_87_97_105_116_105_110_103")), this_v, jgetf_RUN(AbstractInputAutomationWorker__uget_commonStrings(this_v)));
                 if ((jexc != 0ll)) {
                     break;
@@ -149,7 +156,7 @@ def AbstractInputAutomationWorker__m_run_0(this_v) {
             if ((jexc != 0ll)) {
                 break;
             }
-            while ((jm_isRunning_0(this_v) != 0ll)) {
+            while ((((jm_isRunning_0(this_v) != 0ll) && (jexc == 0ll)))) {
                 jm_setStartTimeTNT_0(l_timeHelper);
                 if ((jexc != 0ll)) {
                     break;

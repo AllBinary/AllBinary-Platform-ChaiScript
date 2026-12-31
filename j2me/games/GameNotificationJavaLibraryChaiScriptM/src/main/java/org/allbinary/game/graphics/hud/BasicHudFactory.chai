@@ -20,10 +20,16 @@ global BasicHudFactory__sinit = 0ll;
 global BasicHudFactory__sv_instance = 0ll;
 def BasicHudFactory__sget_instance() {
     BasicHudFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicHudFactory__sv_instance;
 }
 def BasicHudFactory__sset_instance(v) {
     BasicHudFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicHudFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def BasicHudFactory__clinit() {
     }
     BasicHudFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicHudFactory__sv_instance = BasicHudFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def BasicHudFactory__initFields(this_v) {

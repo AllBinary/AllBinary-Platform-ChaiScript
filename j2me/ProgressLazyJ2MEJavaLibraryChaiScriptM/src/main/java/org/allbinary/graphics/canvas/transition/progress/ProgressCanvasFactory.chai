@@ -19,10 +19,16 @@ global ProgressCanvasFactory__sinit = 0ll;
 global ProgressCanvasFactory__sv_PROGRESS_FORM_SCREEN = 0ll;
 def ProgressCanvasFactory__sget_PROGRESS_FORM_SCREEN() {
     ProgressCanvasFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ProgressCanvasFactory__sv_PROGRESS_FORM_SCREEN;
 }
 def ProgressCanvasFactory__sset_PROGRESS_FORM_SCREEN(v) {
     ProgressCanvasFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ProgressCanvasFactory__sv_PROGRESS_FORM_SCREEN = v;
     v;
 }
@@ -32,7 +38,13 @@ def ProgressCanvasFactory__clinit() {
     }
     ProgressCanvasFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ProgressCanvasFactory__sv_PROGRESS_FORM_SCREEN = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ProgressCanvasFactory__initFields(this_v) {
@@ -56,11 +68,13 @@ def ProgressCanvasFactory__new_0() {
 }
 def ProgressCanvasFactory__s_getInstance_0() {
     ProgressCanvasFactory__clinit();
-        if ((((ProgressCanvasFactory__sget_PROGRESS_FORM_SCREEN() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) {
+        if ((((((ProgressCanvasFactory__sget_PROGRESS_FORM_SCREEN() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             ProgressCanvasFactory__sset_PROGRESS_FORM_SCREEN(LazyProgressCanvas__new_3(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_BLACK(BasicColorFactory__s_getInstance_0()), jgetf_WHITE(BasicColorFactory__s_getInstance_0())));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return ProgressCanvasFactory__sget_PROGRESS_FORM_SCREEN();
     0ll;

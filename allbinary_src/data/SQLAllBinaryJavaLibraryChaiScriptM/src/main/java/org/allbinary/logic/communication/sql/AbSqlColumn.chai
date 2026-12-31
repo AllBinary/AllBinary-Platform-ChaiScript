@@ -23,6 +23,9 @@ def AbSqlColumn__clinit() {
     }
     AbSqlColumn__sinit = 1ll;
     AbSqlTable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AbSqlColumn__initFields(this_v) {
@@ -124,7 +127,7 @@ def AbSqlColumn__m_getLargestIntegerInColumnWhere_3__pSSS(this_v, p_columnName, 
             if ((jexc != 0ll)) {
                 break;
             }
-            while ((jm_next_0(l_rset) != 0ll)) {
+            while ((((jm_next_0(l_rset) != 0ll) && (jexc == 0ll)))) {
                 var l_intValue = jm_getInt_1__hS(l_rset, l_columnName);
                 if ((jexc != 0ll)) {
                     break;
@@ -140,7 +143,7 @@ def AbSqlColumn__m_getLargestIntegerInColumnWhere_3__pSSS(this_v, p_columnName, 
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_delete_2__hII(l_stringBuffer, 0ll, jm_length_0(l_stringBuffer));
                 if ((jexc != 0ll)) {
                     break;
@@ -165,6 +168,8 @@ def AbSqlColumn__m_getLargestIntegerInColumnWhere_3__pSSS(this_v, p_columnName, 
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             return l_largestAsString;
             break;
@@ -172,11 +177,13 @@ def AbSqlColumn__m_getLargestIntegerInColumnWhere_3__pSSS(this_v, p_columnName, 
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(AbSqlColumn__uget_logUtil(this_v), jr_concat(jr_strOf(AbSqlColumn__uget_FAILED_SQL_STATEMENT(this_v)), l_sqlStatement), this_v, AbSqlColumn__uget_METHOD_GET_LARGETS_INTEGER_IN_COLUMN(this_v), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             return AbSqlColumn__uget_INVALID_RESULT(this_v);
         }
@@ -220,7 +227,7 @@ def AbSqlColumn__m_getColumn_1__pS(this_v, p_columnName) {
             if ((jexc != 0ll)) {
                 break;
             }
-            while ((jm_next_0(l_rset) != 0ll)) {
+            while ((((jm_next_0(l_rset) != 0ll) && (jexc == 0ll)))) {
                 var l_field = jm_toString_0(jm_getObject_1__hS(l_rset, l_columnName));
                 if ((jexc != 0ll)) {
                     break;
@@ -233,7 +240,7 @@ def AbSqlColumn__m_getColumn_1__pS(this_v, p_columnName) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_delete_2__hII(l_stringBuffer, 0ll, jm_length_0(l_stringBuffer));
                 if ((jexc != 0ll)) {
                     break;
@@ -258,6 +265,8 @@ def AbSqlColumn__m_getColumn_1__pS(this_v, p_columnName) {
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             return l_column;
             break;
@@ -265,11 +274,13 @@ def AbSqlColumn__m_getColumn_1__pS(this_v, p_columnName) {
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(AbSqlColumn__uget_logUtil(this_v), jr_concat(jr_strOf(AbSqlColumn__uget_FAILED_SQL_STATEMENT(this_v)), l_sqlStatement), this_v, AbSqlColumn__uget_METHOD_GET_COLUMN(this_v), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             return l_column;
         }
@@ -337,7 +348,7 @@ def AbSqlColumn__m_getColumnWhere_3__pSSS(this_v, p_columnName, p_key, p_value) 
             if ((jexc != 0ll)) {
                 break;
             }
-            while ((jm_next_0(l_rset) != 0ll)) {
+            while ((((jm_next_0(l_rset) != 0ll) && (jexc == 0ll)))) {
                 l_field = jm_toString_0(jm_getObject_1__hS(l_rset, l_columnName));
                 if ((jexc != 0ll)) {
                     break;
@@ -350,7 +361,7 @@ def AbSqlColumn__m_getColumnWhere_3__pSSS(this_v, p_columnName, p_key, p_value) 
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_delete_2__hII(l_stringBuffer, 0ll, jm_length_0(l_stringBuffer));
                 if ((jexc != 0ll)) {
                     break;
@@ -375,6 +386,8 @@ def AbSqlColumn__m_getColumnWhere_3__pSSS(this_v, p_columnName, p_key, p_value) 
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             return l_column;
             break;
@@ -382,11 +395,13 @@ def AbSqlColumn__m_getColumnWhere_3__pSSS(this_v, p_columnName, p_key, p_value) 
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(AbSqlColumn__uget_logUtil(this_v), jr_concat(jr_strOf(AbSqlColumn__uget_FAILED_SQL_STATEMENT(this_v)), l_sqlStatement), this_v, AbSqlColumn__uget_METHOD_GET_COLUMN_WHERE(this_v), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             return l_column;
         }

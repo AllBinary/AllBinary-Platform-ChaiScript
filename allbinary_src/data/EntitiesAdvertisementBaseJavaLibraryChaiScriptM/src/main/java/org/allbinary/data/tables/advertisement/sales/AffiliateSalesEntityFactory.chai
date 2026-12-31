@@ -19,10 +19,16 @@ global AffiliateSalesEntityFactory__sinit = 0ll;
 global AffiliateSalesEntityFactory__sv_CLASSNAME = 0ll;
 def AffiliateSalesEntityFactory__sget_CLASSNAME() {
     AffiliateSalesEntityFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AffiliateSalesEntityFactory__sv_CLASSNAME;
 }
 def AffiliateSalesEntityFactory__sset_CLASSNAME(v) {
     AffiliateSalesEntityFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AffiliateSalesEntityFactory__sv_CLASSNAME = v;
     v;
 }
@@ -32,7 +38,13 @@ def AffiliateSalesEntityFactory__clinit() {
     }
     AffiliateSalesEntityFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AffiliateSalesEntityFactory__sv_CLASSNAME = jr_str(jr_lit("jls_111_114_103_46_97_108_108_98_105_110_97_114_121_46_100_97_116_97_46_116_97_98_108_101_115_46_65_102_102_105_108_105_97_116_101_115_83_97_108_101_115_69_110_116_105_116_121"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AffiliateSalesEntityFactory__initFields(this_v) {
@@ -72,7 +84,7 @@ def AffiliateSalesEntityFactory__s_getInstance_0() {
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 var l_commonStrings = CommonStrings__s_getInstance_0();
                 if ((jexc != 0ll)) {
                     return 0ll;
@@ -81,6 +93,8 @@ def AffiliateSalesEntityFactory__s_getInstance_0() {
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             return 0ll;
         }

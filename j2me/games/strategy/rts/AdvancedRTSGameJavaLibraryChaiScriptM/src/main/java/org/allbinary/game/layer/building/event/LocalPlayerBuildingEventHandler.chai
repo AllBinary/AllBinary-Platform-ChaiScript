@@ -18,10 +18,16 @@ global LocalPlayerBuildingEventHandler__sinit = 0ll;
 global LocalPlayerBuildingEventHandler__sv_eventHandler = 0ll;
 def LocalPlayerBuildingEventHandler__sget_eventHandler() {
     LocalPlayerBuildingEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LocalPlayerBuildingEventHandler__sv_eventHandler;
 }
 def LocalPlayerBuildingEventHandler__sset_eventHandler(v) {
     LocalPlayerBuildingEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LocalPlayerBuildingEventHandler__sv_eventHandler = v;
     v;
 }
@@ -31,7 +37,13 @@ def LocalPlayerBuildingEventHandler__clinit() {
     }
     LocalPlayerBuildingEventHandler__sinit = 1ll;
     BasicEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LocalPlayerBuildingEventHandler__sv_eventHandler = LocalPlayerBuildingEventHandler__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def LocalPlayerBuildingEventHandler__initFields(this_v) {

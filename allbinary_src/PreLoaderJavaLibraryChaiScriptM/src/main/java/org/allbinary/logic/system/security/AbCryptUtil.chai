@@ -20,10 +20,16 @@ global AbCryptUtil__sinit = 0ll;
 global AbCryptUtil__sv_instance = 0ll;
 def AbCryptUtil__sget_instance() {
     AbCryptUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AbCryptUtil__sv_instance;
 }
 def AbCryptUtil__sset_instance(v) {
     AbCryptUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AbCryptUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def AbCryptUtil__clinit() {
     }
     AbCryptUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AbCryptUtil__sv_instance = AbCryptUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AbCryptUtil__initFields(this_v) {

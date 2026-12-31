@@ -23,6 +23,9 @@ def AbTransformer__clinit() {
     }
     AbTransformer__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AbTransformer__initFields(this_v) {
@@ -84,47 +87,55 @@ def AbTransformer__m_getStreamSource_0(this_v) {
 def AbTransformer__m_translate_1__pS(this_v, p_xmlDocumentStr) {
     var l_xmlDocumentStr = p_xmlDocumentStr;
         while (true) {
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XMLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XMLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_putF_3__hSOS(AbTransformer__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_120_109_108_58_32_10")), l_xmlDocumentStr), this_v, jr_str(jr_lit("jls_116_114_97_110_115_108_97_116_101_40_83_116_114_105_110_103_32_120_109_108_68_111_99_117_109_101_110_116_83_116_114_41")));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
-            if ((((jm_getURIResolver_0(this_v) == 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_getURIResolver_0(this_v) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jthrow(Exception__new_1(jr_str(jr_lit("jls_78_111_32_85_82_73_82_101_115_111_108_118_101_114"))));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             var l_result = jm_translate_3__hOOO__qURIResolver_StreamSource_StreamSource(XslHelper__s_getInstance_0(), jm_getURIResolver_0(this_v), StreamSource__new_1(jm_getInputStream_0(this_v)), StreamSource__new_1(StringBufferInputStream__new_1(l_xmlDocumentStr)));
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XSLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XSLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_putF_3__hSOS(AbTransformer__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_116_114_97_110_115_108_97_116_101_100_32_120_109_108_58_32")), l_result), this_v, jr_str(jr_lit("jls_116_114_97_110_115_108_97_116_101_40_83_116_114_105_110_103_32_120_109_108_68_111_99_117_109_101_110_116_83_116_114_41")));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             var l_transformInfoObjectConfigGeneratorInterface = jm_getInstance_1__hO(TransformInfoObjectConfigGeneratorFactory__s_getInstance_0(), jm_getTransformInfoInterface_0(this_v));
             if ((jexc != 0ll)) {
                 break;
             }
-            var jret_N71933 = jm_process_1__hS(l_transformInfoObjectConfigGeneratorInterface, l_result);
+            var jret_N71993 = jm_process_1__hS(l_transformInfoObjectConfigGeneratorInterface, l_result);
             if ((jexc != 0ll)) {
                 break;
             }
-            return jret_N71933;
+            return jret_N71993;
             break;
         }
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(AbTransformer__uget_logUtil(this_v), jm_log_0(AbTransformer__uget_transformInfoInterface(this_v)), this_v, jr_str(jr_lit("jls_116_114_97_110_115_108_97_116_101_40_100_111_99_117_109_101_110_116_41")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             jthrow(l_e);
             if ((jexc != 0ll)) {

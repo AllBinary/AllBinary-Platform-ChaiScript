@@ -22,6 +22,9 @@ def CollidableHelperFactory__clinit() {
     }
     CollidableHelperFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def CollidableHelperFactory__initFields(this_v) {
@@ -45,8 +48,10 @@ def CollidableHelperFactory__new_0() {
 }
 def CollidableHelperFactory__s_getInstance_0() {
     CollidableHelperFactory__clinit();
-        if ((jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_COLLISIONS_WITH_SOURCE(GameFeatureFactory__s_getInstance_0())) != 0ll)) {
+        if ((((jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_COLLISIONS_WITH_SOURCE(GameFeatureFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
             return CollisionHelper__new_1(AllBinaryLayer__sget_NULL_ALLBINARY_LAYER());
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return SourceCollisionHelper__new_1(AllBinaryLayer__sget_NULL_ALLBINARY_LAYER());
         }

@@ -6,10 +6,16 @@ global OpenGLLogUtil__sinit = 0ll;
 global OpenGLLogUtil__sv_instance = 0ll;
 def OpenGLLogUtil__sget_instance() {
     OpenGLLogUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLLogUtil__sv_instance;
 }
 def OpenGLLogUtil__sset_instance(v) {
     OpenGLLogUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLLogUtil__sv_instance = v;
     v;
 }
@@ -19,7 +25,13 @@ def OpenGLLogUtil__clinit() {
     }
     OpenGLLogUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLLogUtil__sv_instance = OpenGLLogUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def OpenGLLogUtil__initFields(this_v) {
@@ -64,7 +76,7 @@ def OpenGLLogUtil__m_logError_1__pO(this_v, p_gl) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((l_error != GL10__sget_GL_NO_ERROR()) ? 1ll : 0ll) != 0ll)) {
+        if ((((((l_error != GL10__sget_GL_NO_ERROR()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             var l_stringBuffer = StringMaker__new_0();
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -106,6 +118,8 @@ def OpenGLLogUtil__m_logError_1__pO(this_v, p_gl) {
                     return 0ll;
                 }
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
@@ -116,7 +130,7 @@ def OpenGLLogUtil__m_logError_2__pOO(this_v, p_gl, p_image) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((l_error != GL10__sget_GL_NO_ERROR()) ? 1ll : 0ll) != 0ll)) {
+        if ((((((l_error != GL10__sget_GL_NO_ERROR()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             var l_stringBuffer = StringMaker__new_0();
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -159,6 +173,8 @@ def OpenGLLogUtil__m_logError_2__pOO(this_v, p_gl, p_image) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }

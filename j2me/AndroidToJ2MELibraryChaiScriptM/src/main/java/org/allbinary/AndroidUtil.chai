@@ -19,20 +19,32 @@ global AndroidUtil__sinit = 0ll;
 global AndroidUtil__sv_NULL_ACTIVITY = 0ll;
 def AndroidUtil__sget_NULL_ACTIVITY() {
     AndroidUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AndroidUtil__sv_NULL_ACTIVITY;
 }
 def AndroidUtil__sset_NULL_ACTIVITY(v) {
     AndroidUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AndroidUtil__sv_NULL_ACTIVITY = v;
     v;
 }
 global AndroidUtil__sv_version = 0ll;
 def AndroidUtil__sget_version() {
     AndroidUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AndroidUtil__sv_version;
 }
 def AndroidUtil__sset_version(v) {
     AndroidUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AndroidUtil__sv_version = v;
     v;
 }
@@ -42,8 +54,17 @@ def AndroidUtil__clinit() {
     }
     AndroidUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AndroidUtil__sv_NULL_ACTIVITY = Activity__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AndroidUtil__sv_version = Integer__s_parseInt_1__hU(jgetf_SDK(Build__sget_VERSION()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AndroidUtil__initFields(this_v) {
@@ -67,8 +88,10 @@ def AndroidUtil__new_0() {
 }
 def AndroidUtil__s_isMemoryRestrictive_0() {
     AndroidUtil__clinit();
-        if ((((AndroidUtil__sget_version() < 30ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((AndroidUtil__sget_version() < 30ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return 0ll;
     0ll;

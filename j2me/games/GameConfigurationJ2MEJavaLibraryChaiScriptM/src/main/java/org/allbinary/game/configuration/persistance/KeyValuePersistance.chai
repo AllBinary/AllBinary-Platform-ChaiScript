@@ -23,6 +23,9 @@ def KeyValuePersistance__clinit() {
     }
     KeyValuePersistance__sinit = 1ll;
     BasicPersitance__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def KeyValuePersistance__initFields(this_v) {
@@ -62,6 +65,9 @@ def KeyValuePersistance__m_loadAllSize_2__pOI(this_v, p_abeClientInformation, p_
     var l_abeClientInformation = p_abeClientInformation;
     var l_size = p_size;
         var l_recordStore = NullRecordStore__sget_NULL_RECORD_STORE();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         while (true) {
             l_recordStore = RecordStore__s_openRecordStore_2__hUZ(jm_getRecordId_1__hO(this_v, l_abeClientInformation), 1ll);
             if ((jexc != 0ll)) {
@@ -85,7 +91,7 @@ def KeyValuePersistance__m_loadAllSize_2__pOI(this_v, p_abeClientInformation, p_
             var l_recordAsBytes = 0ll;
             var l_byteArrayInputStream = 0ll;
             var l_inputStream = 0ll;
-            while ((jm_hasNextElement_0(l_recordEnum) != 0ll)) {
+            while ((((jm_hasNextElement_0(l_recordEnum) != 0ll) && (jexc == 0ll)))) {
                 var l_id = jm_nextRecordId_0(l_recordEnum);
                 if ((jexc != 0ll)) {
                     break;
@@ -199,6 +205,9 @@ def KeyValuePersistance__m_save_2__pOO(this_v, p_abeClientInformation, p_hashtab
     var l_abeClientInformation = p_abeClientInformation;
     var l_hashtable = p_hashtable;
         var l_recordStore = NullRecordStore__sget_NULL_RECORD_STORE();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         while (true) {
             jm_putF_3__hSOS(KeyValuePersistance__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_SAVING(KeyValuePersistance__uget_persistanceStrings(this_v))), jm_toString_1__hO(StringUtil__s_getInstance_0(), l_hashtable))), this_v, jgetf_SAVE(KeyValuePersistance__uget_commonStrings(this_v)));
             if ((jexc != 0ll)) {
@@ -227,6 +236,9 @@ def KeyValuePersistance__m_save_2__pOO(this_v, p_abeClientInformation, p_hashtab
             }
             var l_anyType = 0ll;
             var l_size = jr_alen(l_objectArray);
+            if ((jexc != 0ll)) {
+                break;
+            }
             if (true) {
                 var l_index = 0ll;
                 var jfirst_N74004 = 1ll;

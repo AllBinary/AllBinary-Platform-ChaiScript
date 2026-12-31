@@ -20,10 +20,16 @@ global StringValidationUtil__sinit = 0ll;
 global StringValidationUtil__sv_instance = 0ll;
 def StringValidationUtil__sget_instance() {
     StringValidationUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     StringValidationUtil__sv_instance;
 }
 def StringValidationUtil__sset_instance(v) {
     StringValidationUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     StringValidationUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def StringValidationUtil__clinit() {
     }
     StringValidationUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     StringValidationUtil__sv_instance = StringValidationUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def StringValidationUtil__initFields(this_v) {
@@ -71,8 +83,10 @@ def StringValidationUtil__new_0() {
 }
 def StringValidationUtil__m_containsSpaces_1__pS(this_v, p_value) {
     var l_value = p_value;
-        if ((((String__m_indexOfChar_1(l_value, 32ll) >= 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((String__m_indexOfChar_1(l_value, 32ll) >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return 0ll;
     0ll;
@@ -88,15 +102,17 @@ def StringValidationUtil__m_isNumber_1__pS(this_v, p_value) {
                     l_index = ji((l_index + 1ll));
                 }
                 jfirst_N66526 = 0ll;
-                if ((!(((l_index < jm_length_0(l_value)) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((l_index < jm_length_0(l_value)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             var l_digit = jm_charAt_1__hI(l_value, l_index);
             if ((jexc != 0ll)) {
                 break;
             }
-            if (((((jnot(jm_isNumberFromChar_1__hC(this_v, l_digit)) != 0ll) && (((l_digit != 46ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            if (((((((jnot(jm_isNumberFromChar_1__hC(this_v, l_digit)) != 0ll) && (((l_digit != 46ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 return 0ll;
+            } else if ((jexc != 0ll)) {
+                break;
             }
             if ((((l_digit == 46ll) ? 1ll : 0ll) != 0ll)) {
                 l_numberOfDecimalPoints = ji((l_numberOfDecimalPoints + 1ll));
@@ -124,7 +140,9 @@ def StringValidationUtil__m_isValidRequired_3__pSII(this_v, p_value, p_min, p_ma
     var l_value = p_value;
     var l_min = p_min;
     var l_max = p_max;
-        if (((((((jm_length_0(l_value) < l_min) ? 1ll : 0ll) != 0ll) || (((jm_length_0(l_value) > l_max) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((((jm_length_0(l_value) < l_min) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((jm_length_0(l_value) > l_max) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+            return 0ll;
+        } else if ((jexc != 0ll)) {
             return 0ll;
         }
         return 1ll;
@@ -134,10 +152,14 @@ def StringValidationUtil__m_isValidRequiredNumber_3__pSII(this_v, p_value, p_min
     var l_value = p_value;
     var l_min = p_min;
     var l_max = p_max;
-        if ((((((((jm_isEmpty_1__hS(this_v, l_value) != 0ll) || (((jm_length_0(l_value) < l_min) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) || (((jm_length_0(l_value) > l_max) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((((((jm_isEmpty_1__hS(this_v, l_value) != 0ll) || ((jexc == 0ll) && (((jm_length_0(l_value) < l_min) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((jm_length_0(l_value) > l_max) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+            return 0ll;
+        } else if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jnot(jm_isNumber_1__hS(this_v, l_value)) != 0ll)) {
+        if ((((jnot(jm_isNumber_1__hS(this_v, l_value)) != 0ll) && (jexc == 0ll)))) {
+            return 0ll;
+        } else if ((jexc != 0ll)) {
             return 0ll;
         }
         return 1ll;
@@ -147,10 +169,14 @@ def StringValidationUtil__m_isValidNotRequired_3__pSII(this_v, p_value, p_min, p
     var l_value = p_value;
     var l_min = p_min;
     var l_max = p_max;
-        if ((((jm_length_0(l_value) > 0ll) ? 1ll : 0ll) != 0ll)) {
-            if (((((((jm_length_0(l_value) < l_min) ? 1ll : 0ll) != 0ll) || (((jm_length_0(l_value) > l_max) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_length_0(l_value) > 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+            if (((((((((jm_length_0(l_value) < l_min) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((jm_length_0(l_value) > l_max) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+                return 0ll;
+            } else if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return 1ll;
     0ll;
@@ -159,20 +185,28 @@ def StringValidationUtil__m_isValidNotRequiredNumber_3__pSII(this_v, p_value, p_
     var l_value = p_value;
     var l_min = p_min;
     var l_max = p_max;
-        if ((((jm_length_0(l_value) > 0ll) ? 1ll : 0ll) != 0ll)) {
-            if ((((((((((jm_compareTo_2__hSS(StringValidationUtil__uget_tsUtil(this_v), l_value, jgetf_NULL_STRING(StringValidationUtil__uget_stringUtil(this_v))) == 0ll) ? 1ll : 0ll) != 0ll) || (((jm_length_0(l_value) < l_min) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) || (((jm_length_0(l_value) > l_max) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_length_0(l_value) > 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+            if ((((((((((((jm_compareTo_2__hSS(StringValidationUtil__uget_tsUtil(this_v), l_value, jgetf_NULL_STRING(StringValidationUtil__uget_stringUtil(this_v))) == 0ll) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((jm_length_0(l_value) < l_min) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((jm_length_0(l_value) > l_max) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+                return 0ll;
+            } else if ((jexc != 0ll)) {
                 return 0ll;
             }
-            if ((jnot(jm_isNumber_1__hS(this_v, l_value)) != 0ll)) {
+            if ((((jnot(jm_isNumber_1__hS(this_v, l_value)) != 0ll) && (jexc == 0ll)))) {
+                return 0ll;
+            } else if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return 1ll;
     0ll;
 }
 def StringValidationUtil__m_isEmpty_1__pS(this_v, p_string) {
     var l_string = p_string;
-        if (((((((jm_compareTo_2__hSS(StringValidationUtil__uget_tsUtil(this_v), l_string, jgetf_NULL_STRING(StringValidationUtil__uget_stringUtil(this_v))) != 0ll) ? 1ll : 0ll) != 0ll) && (((jm_compareTo_2__hSS(StringValidationUtil__uget_tsUtil(this_v), l_string, jgetf_EMPTY_STRING(StringValidationUtil__uget_stringUtil(this_v))) != 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((((jm_compareTo_2__hSS(StringValidationUtil__uget_tsUtil(this_v), l_string, jgetf_NULL_STRING(StringValidationUtil__uget_stringUtil(this_v))) != 0ll) ? 1ll : 0ll) != 0ll) && (((jm_compareTo_2__hSS(StringValidationUtil__uget_tsUtil(this_v), l_string, jgetf_EMPTY_STRING(StringValidationUtil__uget_stringUtil(this_v))) != 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+            return 0ll;
+        } else if ((jexc != 0ll)) {
             return 0ll;
         } else {
             return 1ll;

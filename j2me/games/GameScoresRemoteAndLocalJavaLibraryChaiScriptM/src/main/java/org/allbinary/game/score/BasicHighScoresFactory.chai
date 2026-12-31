@@ -23,6 +23,9 @@ def BasicHighScoresFactory__clinit() {
     }
     BasicHighScoresFactory__sinit = 1ll;
     HighScoresBase__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def BasicHighScoresFactory__initFields(this_v) {
@@ -161,16 +164,20 @@ def BasicHighScoresFactory_1__m_run_0(this_v) {
                         break;
                     }
                     var l_gameInfo2 = BasicHighScoresFactory_1__uget_c_gameInfo(this_v);
-                    if (((((((l_gameType == jgetf_SINGLE_PLAYER(l_gameTypeFactory)) ? 1ll : 0ll) != 0ll) || (((l_gameType == jgetf_BOT(l_gameTypeFactory)) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+                    if (((((((((l_gameType == jgetf_SINGLE_PLAYER(l_gameTypeFactory)) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((l_gameType == jgetf_BOT(l_gameTypeFactory)) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         l_gameInfo2 = jgetf_SINGLE_PLAYER_SERVER(BasicHighScoresGameInfoFactory__s_getInstance_0());
                         if ((jexc != 0ll)) {
                             break;
                         }
-                    } else if ((((l_gameType == jgetf_MULTI_PLAYER(l_gameTypeFactory)) ? 1ll : 0ll) != 0ll)) {
+                    } else if ((jexc != 0ll)) {
+                        break;
+                    } else if ((((((l_gameType == jgetf_MULTI_PLAYER(l_gameTypeFactory)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         l_gameInfo2 = jgetf_MULTI_PLAYER_SERVER(BasicHighScoresGameInfoFactory__s_getInstance_0());
                         if ((jexc != 0ll)) {
                             break;
                         }
+                    } else if ((jexc != 0ll)) {
+                        break;
                     }
                     jr_aset(BasicHighScoresFactory_1__uget_highScoresArray(this_v), 1ll, RemoteHighScores__s_getInstancePreload_7__hOOOSSUZ(BasicHighScoresFactory_1__uget_abeClientInformation(this_v), BasicHighScoresFactory_1__uget_softwareInformation(this_v), l_gameInfo2, BasicHighScoresFactory_1__uget_WORLD_TOP_SCORES(this_v), BasicHighScoresFactory_1__uget_SCORES(this_v), jgetf_FALSE(BooleanFactory__s_getInstance_0()), BasicHighScoresFactory_1__uget_c_preload(this_v)));
                     if ((jexc != 0ll)) {

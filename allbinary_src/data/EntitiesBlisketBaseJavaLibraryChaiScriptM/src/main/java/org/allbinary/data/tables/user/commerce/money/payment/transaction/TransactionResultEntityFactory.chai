@@ -20,10 +20,16 @@ global TransactionResultEntityFactory__sinit = 0ll;
 global TransactionResultEntityFactory__sv_instance = 0ll;
 def TransactionResultEntityFactory__sget_instance() {
     TransactionResultEntityFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TransactionResultEntityFactory__sv_instance;
 }
 def TransactionResultEntityFactory__sset_instance(v) {
     TransactionResultEntityFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TransactionResultEntityFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def TransactionResultEntityFactory__clinit() {
     }
     TransactionResultEntityFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TransactionResultEntityFactory__sv_instance = TransactionResultEntityFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def TransactionResultEntityFactory__initFields(this_v) {
@@ -81,11 +93,13 @@ def TransactionResultEntityFactory__m_getTransactionResultEntityInstance_0(this_
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(TransactionResultEntityFactory__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_GET_INSTANCE(l_commonStrings), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             return 0ll;
         }

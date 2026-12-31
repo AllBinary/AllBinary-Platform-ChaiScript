@@ -23,6 +23,9 @@ def ShippingMethods__clinit() {
     }
     ShippingMethods__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ShippingMethods__initFields(this_v) {
@@ -76,12 +79,12 @@ def ShippingMethods__m_getShippingInterface_1__pS(this_v, p_name) {
         }
         if (true) {
             var l_index = 0ll;
-            var jfirst_N70491 = 1ll;
+            var jfirst_N70551 = 1ll;
             while (true) {
-                if ((!(jfirst_N70491 != 0ll))) {
+                if ((!(jfirst_N70551 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N70491 = 0ll;
+                jfirst_N70551 = 0ll;
                 if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
@@ -89,8 +92,10 @@ def ShippingMethods__m_getShippingInterface_1__pS(this_v, p_name) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jm_compareTo_1__hS(l_name, jm_getName_0(l_shipping)) == 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_compareTo_1__hS(l_name, jm_getName_0(l_shipping)) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 return l_shipping;
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }
@@ -98,11 +103,13 @@ def ShippingMethods__m_getShippingInterface_1__pS(this_v, p_name) {
             return 0ll;
         }
         var l_error = jr_concat(jr_str(jr_lit("jls_69_114_114_111_114_32_70_105_110_100_105_110_103_32_83_104_105_112_112_105_110_103_58_32")), l_name);
-        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SHIPPINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+        if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SHIPPINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
             jm_putF_3__hSOS(ShippingMethods__uget_logUtil(this_v), jgetf_EXCEPTION(ShippingMethods__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_103_101_116_83_104_105_112_112_105_110_103_73_110_116_101_114_102_97_99_101_40_83_116_114_105_110_103_32_110_97_109_101_41")));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         jthrow(Exception__new_1(l_error));
         if ((jexc != 0ll)) {

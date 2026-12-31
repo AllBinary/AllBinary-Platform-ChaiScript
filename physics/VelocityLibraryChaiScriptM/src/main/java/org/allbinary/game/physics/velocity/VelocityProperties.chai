@@ -20,10 +20,16 @@ global VelocityProperties__sinit = 0ll;
 global VelocityProperties__sv_NULL_VELOCITY_PROPERTIES = 0ll;
 def VelocityProperties__sget_NULL_VELOCITY_PROPERTIES() {
     VelocityProperties__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     VelocityProperties__sv_NULL_VELOCITY_PROPERTIES;
 }
 def VelocityProperties__sset_NULL_VELOCITY_PROPERTIES(v) {
     VelocityProperties__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     VelocityProperties__sv_NULL_VELOCITY_PROPERTIES = v;
     v;
 }
@@ -33,7 +39,13 @@ def VelocityProperties__clinit() {
     }
     VelocityProperties__sinit = 1ll;
     BasicVelocityProperties__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     VelocityProperties__sv_NULL_VELOCITY_PROPERTIES = VelocityProperties__new_2(0ll, 0ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def VelocityProperties__initFields(this_v) {
@@ -159,21 +171,25 @@ def VelocityProperties__m_limitMaxXYVelocity_1__pI(this_v, p_maxVelocity) {
 }
 def VelocityProperties__m_limitMaxPositiveYVelocity_1__pI(this_v, p_maxVelocity) {
     var l_maxVelocity = p_maxVelocity;
-        if ((((jm_getUnscaled_0(VelocityProperties__uget_velocityYBasicDecimal(this_v)) > l_maxVelocity) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_getUnscaled_0(VelocityProperties__uget_velocityYBasicDecimal(this_v)) > l_maxVelocity) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jm_setint_1__hI(VelocityProperties__uget_velocityYBasicDecimal(this_v), l_maxVelocity);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
 def VelocityProperties__m_limitMaxNegativeYVelocity_1__pI(this_v, p_maxVelocity) {
     var l_maxVelocity = p_maxVelocity;
-        if ((((jm_getUnscaled_0(VelocityProperties__uget_velocityYBasicDecimal(this_v)) < ji((0ll - l_maxVelocity))) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_getUnscaled_0(VelocityProperties__uget_velocityYBasicDecimal(this_v)) < ji((0ll - l_maxVelocity))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jm_setint_1__hI(VelocityProperties__uget_velocityYBasicDecimal(this_v), ji((0ll - l_maxVelocity)));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
@@ -191,33 +207,45 @@ def VelocityProperties__m_limitMaxYVelocity_1__pI(this_v, p_maxVelocity) {
 }
 def VelocityProperties__m_limitMaxXVelocity_1__pI(this_v, p_maxVelocity) {
     var l_maxVelocity = p_maxVelocity;
-        if ((((jm_getUnscaled_0(VelocityProperties__uget_velocityXBasicDecimal(this_v)) > l_maxVelocity) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_getUnscaled_0(VelocityProperties__uget_velocityXBasicDecimal(this_v)) > l_maxVelocity) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jm_setint_1__hI(VelocityProperties__uget_velocityXBasicDecimal(this_v), l_maxVelocity);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((((jm_getUnscaled_0(VelocityProperties__uget_velocityXBasicDecimal(this_v)) < ji((0ll - l_maxVelocity))) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_getUnscaled_0(VelocityProperties__uget_velocityXBasicDecimal(this_v)) < ji((0ll - l_maxVelocity))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jm_setint_1__hI(VelocityProperties__uget_velocityXBasicDecimal(this_v), ji((0ll - l_maxVelocity)));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
 def VelocityProperties__m_isOverXYMaxVelocity_1__pI(this_v, p_maxVelocity) {
     var l_maxVelocity = p_maxVelocity;
-        if ((((jm_getUnscaled_0(VelocityProperties__uget_velocityXBasicDecimal(this_v)) > l_maxVelocity) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_getUnscaled_0(VelocityProperties__uget_velocityXBasicDecimal(this_v)) > l_maxVelocity) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((((jm_getUnscaled_0(VelocityProperties__uget_velocityXBasicDecimal(this_v)) < ji((0ll - l_maxVelocity))) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_getUnscaled_0(VelocityProperties__uget_velocityXBasicDecimal(this_v)) < ji((0ll - l_maxVelocity))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((((jm_getUnscaled_0(VelocityProperties__uget_velocityYBasicDecimal(this_v)) > l_maxVelocity) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_getUnscaled_0(VelocityProperties__uget_velocityYBasicDecimal(this_v)) > l_maxVelocity) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((((jm_getUnscaled_0(VelocityProperties__uget_velocityYBasicDecimal(this_v)) < ji((0ll - l_maxVelocity))) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_getUnscaled_0(VelocityProperties__uget_velocityYBasicDecimal(this_v)) < ji((0ll - l_maxVelocity))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return 0ll;
     0ll;

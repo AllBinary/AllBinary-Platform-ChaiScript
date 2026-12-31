@@ -18,10 +18,16 @@ global WorkSound__sinit = 0ll;
 global WorkSound__sv_soundInterface = 0ll;
 def WorkSound__sget_soundInterface() {
     WorkSound__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     WorkSound__sv_soundInterface;
 }
 def WorkSound__sset_soundInterface(v) {
     WorkSound__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     WorkSound__sv_soundInterface = v;
     v;
 }
@@ -31,7 +37,13 @@ def WorkSound__clinit() {
     }
     WorkSound__sinit = 1ll;
     CompositeSound__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     WorkSound__sv_soundInterface = WorkSound__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def WorkSound__initFields(this_v) {

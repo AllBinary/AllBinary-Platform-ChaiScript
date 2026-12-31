@@ -19,10 +19,16 @@ global ShaderManagerFactory__sinit = 0ll;
 global ShaderManagerFactory__sv_instance = 0ll;
 def ShaderManagerFactory__sget_instance() {
     ShaderManagerFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ShaderManagerFactory__sv_instance;
 }
 def ShaderManagerFactory__sset_instance(v) {
     ShaderManagerFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ShaderManagerFactory__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def ShaderManagerFactory__clinit() {
     }
     ShaderManagerFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ShaderManagerFactory__sv_instance = ShaderManagerFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ShaderManagerFactory__initFields(this_v) {

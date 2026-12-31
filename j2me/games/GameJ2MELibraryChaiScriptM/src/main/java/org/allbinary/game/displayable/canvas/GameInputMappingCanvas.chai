@@ -20,30 +20,48 @@ global GameInputMappingCanvas__sinit = 0ll;
 global GameInputMappingCanvas__sv_NAME = 0ll;
 def GameInputMappingCanvas__sget_NAME() {
     GameInputMappingCanvas__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameInputMappingCanvas__sv_NAME;
 }
 def GameInputMappingCanvas__sset_NAME(v) {
     GameInputMappingCanvas__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameInputMappingCanvas__sv_NAME = v;
     v;
 }
 global GameInputMappingCanvas__sv_DISPLAY = 0ll;
 def GameInputMappingCanvas__sget_DISPLAY() {
     GameInputMappingCanvas__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameInputMappingCanvas__sv_DISPLAY;
 }
 def GameInputMappingCanvas__sset_DISPLAY(v) {
     GameInputMappingCanvas__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameInputMappingCanvas__sv_DISPLAY = v;
     v;
 }
 global GameInputMappingCanvas__sv_DEFAULT = 0ll;
 def GameInputMappingCanvas__sget_DEFAULT() {
     GameInputMappingCanvas__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameInputMappingCanvas__sv_DEFAULT;
 }
 def GameInputMappingCanvas__sset_DEFAULT(v) {
     GameInputMappingCanvas__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameInputMappingCanvas__sv_DEFAULT = v;
     v;
 }
@@ -53,9 +71,21 @@ def GameInputMappingCanvas__clinit() {
     }
     GameInputMappingCanvas__sinit = 1ll;
     GameCommandCanvas__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameInputMappingCanvas__sv_NAME = jr_str(jr_lit("jls_71_97_109_101_73_110_112_117_116_77_97_112_112_105_110_103_67_97_110_118_97_115"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameInputMappingCanvas__sv_DISPLAY = Command__new_4(jr_str(jr_lit("jls_67_111_110_116_114_111_108_115")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 2ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameInputMappingCanvas__sv_DEFAULT = Command__new_4(jr_str(jr_lit("jls_68_101_102_97_117_108_116")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 2ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GameInputMappingCanvas__initFields(this_v) {
@@ -349,11 +379,13 @@ def GameInputMappingCanvas__m_gameActionCrud_2__pOO(this_v, p_gameKey, p_input) 
                     return 0ll;
                 }
             }
-        } else if ((jm_isDelete_1__hO(GameInputMappingCanvas__uget_inputMapping(this_v), l_input) != 0ll)) {
+        } else if ((((jm_isDelete_1__hO(GameInputMappingCanvas__uget_inputMapping(this_v), l_input) != 0ll) && (jexc == 0ll)))) {
             jm_deleteCurrentMapping_0(this_v);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             jm_setSelectedAction_1__hO(this_v, l_gameKey);
             if ((jexc != 0ll)) {
@@ -374,7 +406,7 @@ def GameInputMappingCanvas__m_addNewMapping_2__pOO(this_v, p_gameKey, p_input) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if (((((jnot(l_isInputAlreadyMapped) != 0ll) && (jnot(jm_isSystemInput_1__hO(GameInputMappingCanvas__uget_inputMapping(this_v), l_input)) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((jnot(l_isInputAlreadyMapped) != 0ll) && (jnot(jm_isSystemInput_1__hO(GameInputMappingCanvas__uget_inputMapping(this_v), l_input)) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             var l_stringBuffer = StringMaker__new_0();
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -408,6 +440,8 @@ def GameInputMappingCanvas__m_addNewMapping_2__pOO(this_v, p_gameKey, p_input) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             jm_putF_3__hSOS(GameInputMappingCanvas__uget_logUtil(this_v), jr_str(jr_lit("jls_85_110_97_98_108_101_32_116_111_32_97_100_100_32_77_97_112_112_105_110_103_32_115_105_110_99_101_32_111_110_101_32_97_108_114_101_97_100_121_32_101_120_105_115_116_115_32_111_114_32_105_115_32_77_69_78_85_44_32_72_79_77_69_44_32_111_114_32_66_65_67_75_32_107_101_121_32_97_110_100_32_115_101_116_116_105_110_103_32_115_101_108_101_99_116_101_100_32_97_99_116_105_111_110_32_116_111_32_119_104_97_116_32_105_116_32_105_115_32_97_108_114_101_97_100_121_32_109_97_112_112_101_100_32_116_111")), this_v, l_METHOD_NAME);
             if ((jexc != 0ll)) {
@@ -426,7 +460,7 @@ def GameInputMappingCanvas__m_deleteCurrentMapping_0(this_v) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((jm_size_0(l_list) > 1ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_size_0(l_list) > 1ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             var l_stringBuffer = StringMaker__new_0();
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -464,6 +498,8 @@ def GameInputMappingCanvas__m_deleteCurrentMapping_0(this_v) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             jm_putF_3__hSOS(GameInputMappingCanvas__uget_logUtil(this_v), jr_str(jr_lit("jls_67_97_110_39_116_32_82_101_109_111_118_101_32_76_97_115_116_32_75_101_121_32_77_97_112_112_105_110_103")), this_v, l_METHOD_NAME);
             if ((jexc != 0ll)) {

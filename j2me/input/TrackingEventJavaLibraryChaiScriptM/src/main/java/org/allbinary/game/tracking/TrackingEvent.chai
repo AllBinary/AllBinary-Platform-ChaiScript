@@ -23,6 +23,9 @@ def TrackingEvent__clinit() {
     }
     TrackingEvent__sinit = 1ll;
     AllBinaryEventObject__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def TrackingEvent__initFields(this_v) {
@@ -39,11 +42,13 @@ def TrackingEvent__init_1(this_v, p_allBinaryLayerInterface) {
             return 0ll;
         }
         TrackingEvent__initFields(this_v);
-        if ((((l_allBinaryLayerInterface != TrackingEventHandler__s_getInstance_0()) ? 1ll : 0ll) != 0ll)) {
+        if ((((((l_allBinaryLayerInterface != TrackingEventHandler__s_getInstance_0()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jm_setLayerInterface_1__hO(this_v, l_allBinaryLayerInterface);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }

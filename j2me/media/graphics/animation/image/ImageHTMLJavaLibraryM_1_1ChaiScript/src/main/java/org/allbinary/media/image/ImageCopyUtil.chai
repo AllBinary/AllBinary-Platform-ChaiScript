@@ -20,10 +20,16 @@ global ImageCopyUtil__sinit = 0ll;
 global ImageCopyUtil__sv_instance = 0ll;
 def ImageCopyUtil__sget_instance() {
     ImageCopyUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageCopyUtil__sv_instance;
 }
 def ImageCopyUtil__sset_instance(v) {
     ImageCopyUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageCopyUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def ImageCopyUtil__clinit() {
     }
     ImageCopyUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageCopyUtil__sv_instance = ImageCopyUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ImageCopyUtil__initFields(this_v) {
@@ -84,12 +96,14 @@ def ImageCopyUtil__m_createImage_1__pO(this_v, p_originalImage) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isMutable_0(l_image) != 0ll)) {
+        if ((((jm_isMutable_0(l_image) != 0ll) && (jexc == 0ll)))) {
             jm_drawImage_4__hOIII(jm_getGraphics_0(l_image), l_originalImage, 0ll, 0ll, ImageCopyUtil__uget_anchor(this_v));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
             return l_image;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             jthrow(Exception__new_1(jr_str(jr_lit("jls_78_111_116_32_77_117_116_97_98_108_101"))));
             if ((jexc != 0ll)) {
@@ -122,7 +136,7 @@ def ImageCopyUtil__m_createImageScale_3__pODZ(this_v, p_originalImage, p_canvasS
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isMutable_0(l_image) != 0ll)) {
+        if ((((jm_isMutable_0(l_image) != 0ll) && (jexc == 0ll)))) {
             var l_halfWidthDelta = jidiv((ji((l_newWidth - jm_getWidth_0(l_originalImage)))), 2ll);
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -140,6 +154,8 @@ def ImageCopyUtil__m_createImageScale_3__pODZ(this_v, p_originalImage, p_canvasS
                 return 0ll;
             }
             return l_image;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             jthrow(Exception__new_1(jr_str(jr_lit("jls_78_111_116_32_77_117_116_97_98_108_101"))));
             if ((jexc != 0ll)) {

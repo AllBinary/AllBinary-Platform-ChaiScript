@@ -20,10 +20,16 @@ global AcceptableResponseGenerator__sinit = 0ll;
 global AcceptableResponseGenerator__sv_instance = 0ll;
 def AcceptableResponseGenerator__sget_instance() {
     AcceptableResponseGenerator__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AcceptableResponseGenerator__sv_instance;
 }
 def AcceptableResponseGenerator__sset_instance(v) {
     AcceptableResponseGenerator__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AcceptableResponseGenerator__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def AcceptableResponseGenerator__clinit() {
     }
     AcceptableResponseGenerator__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AcceptableResponseGenerator__sv_instance = AcceptableResponseGenerator__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AcceptableResponseGenerator__initFields(this_v) {
@@ -84,11 +96,13 @@ def AcceptableResponseGenerator__m_get_1__pO(this_v, p_httpServletRequest) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTP(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTP(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_putF_3__hSOS(AcceptableResponseGenerator__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_82_101_113_117_101_115_116_32_84_121_112_101_58_32")), l_acceptable), this_v, jgetf_GET(l_commonStrings));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             if ((((l_acceptable != 0ll) ? 1ll : 0ll) != 0ll)) {
                 var l_size = jm_size_0(l_acceptableResponseUtil);
@@ -106,11 +120,13 @@ def AcceptableResponseGenerator__m_get_1__pO(this_v, p_httpServletRequest) {
                         if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                             break;
                         }
-                    if ((((jm_compareTo_1__hU(l_acceptable, jm_get_1__hI(l_acceptableResponseUtil, l_index)) == 0ll) ? 1ll : 0ll) != 0ll)) {
+                    if ((((((jm_compareTo_1__hU(l_acceptable, jm_get_1__hI(l_acceptableResponseUtil, l_index)) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         l_result = jm_getTagName_1__hI(l_acceptableResponseUtil, l_index);
                         if ((jexc != 0ll)) {
                             break;
                         }
+                    } else if ((jexc != 0ll)) {
+                        break;
                     }
                     }
                 }
@@ -118,11 +134,13 @@ def AcceptableResponseGenerator__m_get_1__pO(this_v, p_httpServletRequest) {
                     break;
                 }
             }
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTP(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTP(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_putF_3__hSOS(AcceptableResponseGenerator__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_82_101_115_112_111_110_115_101_32_84_121_112_101_58_32")), l_result), this_v, jgetf_GET(l_commonStrings));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             return l_result;
             break;
@@ -130,11 +148,13 @@ def AcceptableResponseGenerator__m_get_1__pO(this_v, p_httpServletRequest) {
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTPERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTPERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(AcceptableResponseGenerator__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_GET(l_commonStrings), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             jthrow(l_e);
             if ((jexc != 0ll)) {

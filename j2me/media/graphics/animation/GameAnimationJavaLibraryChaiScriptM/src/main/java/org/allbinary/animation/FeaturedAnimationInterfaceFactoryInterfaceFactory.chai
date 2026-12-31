@@ -19,10 +19,16 @@ global FeaturedAnimationInterfaceFactoryInterfaceFactory__sinit = 0ll;
 global FeaturedAnimationInterfaceFactoryInterfaceFactory__sv_INSTANCE = 0ll;
 def FeaturedAnimationInterfaceFactoryInterfaceFactory__sget_INSTANCE() {
     FeaturedAnimationInterfaceFactoryInterfaceFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FeaturedAnimationInterfaceFactoryInterfaceFactory__sv_INSTANCE;
 }
 def FeaturedAnimationInterfaceFactoryInterfaceFactory__sset_INSTANCE(v) {
     FeaturedAnimationInterfaceFactoryInterfaceFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FeaturedAnimationInterfaceFactoryInterfaceFactory__sv_INSTANCE = v;
     v;
 }
@@ -32,7 +38,13 @@ def FeaturedAnimationInterfaceFactoryInterfaceFactory__clinit() {
     }
     FeaturedAnimationInterfaceFactoryInterfaceFactory__sinit = 1ll;
     FeaturedResourceFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FeaturedAnimationInterfaceFactoryInterfaceFactory__sv_INSTANCE = FeaturedAnimationInterfaceFactoryInterfaceFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def FeaturedAnimationInterfaceFactoryInterfaceFactory__initFields(this_v) {
@@ -87,12 +99,12 @@ def FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getRectangleXY_3__pSII(
         }
         if (true) {
             var l_index = 0ll;
-            var jfirst_N69194 = 1ll;
+            var jfirst_N70037 = 1ll;
             while (true) {
-                if ((!(jfirst_N69194 != 0ll))) {
+                if ((!(jfirst_N70037 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N69194 = 0ll;
+                jfirst_N70037 = 0ll;
                 if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
@@ -100,14 +112,18 @@ def FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getRectangleXY_3__pSII(
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jm_isFeature_0(l_featureInterface) != 0ll)) {
+            if ((((jm_isFeature_0(l_featureInterface) != 0ll) && (jexc == 0ll)))) {
                 var l_rectangle = jm_getRectangle_1__hS(l_featureInterface, l_resource);
                 if ((jexc != 0ll)) {
                     break;
                 }
-                if ((((l_rectangle != RectangleFactory__sget_SINGLETON()) ? 1ll : 0ll) != 0ll)) {
+                if ((((((l_rectangle != RectangleFactory__sget_SINGLETON()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     return Rectangle__new_3(jm_createXY_2__hII(l_pointFactory, l_x, l_y), (jishr((ji((jm_getWidth_0(l_rectangle) * l_scale))), 1ll)), (jishr((ji((jm_getHeight_0(l_rectangle) * l_scale))), 1ll)));
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }
@@ -148,12 +164,12 @@ def FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getBasicAnimationInterf
         var l_animationInterfaceFactoryInterface = 0ll;
         if (true) {
             var l_index = 0ll;
-            var jfirst_N70186 = 1ll;
+            var jfirst_N71029 = 1ll;
             while (true) {
-                if ((!(jfirst_N70186 != 0ll))) {
+                if ((!(jfirst_N71029 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N70186 = 0ll;
+                jfirst_N71029 = 0ll;
                 if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
@@ -161,7 +177,7 @@ def FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getBasicAnimationInterf
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jm_isFeature_0(l_featureInterface) != 0ll)) {
+            if ((((jm_isFeature_0(l_featureInterface) != 0ll) && (jexc == 0ll)))) {
                 jm_add_1__hO(l_resourceTypeAvailableList, l_featureInterface);
                 if ((jexc != 0ll)) {
                     break;
@@ -170,16 +186,20 @@ def FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getBasicAnimationInterf
                 if ((jexc != 0ll)) {
                     break;
                 }
-                if ((((l_animationInterfaceFactoryInterface != NullAnimationFactory__sget_NULL_NOT_FOR_USE_ANIMATION_FACTORY()) ? 1ll : 0ll) != 0ll)) {
+                if ((((((l_animationInterfaceFactoryInterface != NullAnimationFactory__sget_NULL_NOT_FOR_USE_ANIMATION_FACTORY()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     return l_animationInterfaceFactoryInterface;
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((jm_size_0(l_resourceTypeAvailableList) > 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_size_0(l_resourceTypeAvailableList) > 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             var l_NO_ANIMATION_AVAILABLE_FROM = jr_str(jr_lit("jls_78_111_32_97_110_105_109_97_116_105_111_110_32_97_118_97_105_108_97_98_108_101_32_102_114_111_109_58_32"));
             var l_FOR_FACTORIES = jr_str(jr_lit("jls_32_102_97_99_116_111_114_105_101_115_58_32"));
             var l_FOR_RESOURCE = jr_str(jr_lit("jls_32_102_111_114_32_82_101_115_111_117_114_99_101_58_32"));
@@ -215,12 +235,12 @@ def FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getBasicAnimationInterf
             }
             if (true) {
                 var l_index = 0ll;
-                var jfirst_N71431 = 1ll;
+                var jfirst_N72274 = 1ll;
                 while (true) {
-                    if ((!(jfirst_N71431 != 0ll))) {
+                    if ((!(jfirst_N72274 != 0ll))) {
                         l_index = ji((l_index + 1ll));
                     }
-                    jfirst_N71431 = 0ll;
+                    jfirst_N72274 = 0ll;
                     if ((!(((l_index < l_size2) ? 1ll : 0ll) != 0ll))) {
                         break;
                     }
@@ -247,12 +267,12 @@ def FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getBasicAnimationInterf
             }
             if (true) {
                 var l_index = 0ll;
-                var jfirst_N71672 = 1ll;
+                var jfirst_N72515 = 1ll;
                 while (true) {
-                    if ((!(jfirst_N71672 != 0ll))) {
+                    if ((!(jfirst_N72515 != 0ll))) {
                         l_index = ji((l_index + 1ll));
                     }
-                    jfirst_N71672 = 0ll;
+                    jfirst_N72515 = 0ll;
                     if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                         break;
                     }
@@ -264,7 +284,7 @@ def FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getBasicAnimationInterf
                 if ((jexc != 0ll)) {
                     break;
                 }
-                if ((jm_isFeature_0(l_featureInterface) != 0ll)) {
+                if ((((jm_isFeature_0(l_featureInterface) != 0ll) && (jexc == 0ll)))) {
                     jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(StringUtil__s_getInstance_0(), l_featureInterface));
                     if ((jexc != 0ll)) {
                         break;
@@ -281,6 +301,8 @@ def FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getBasicAnimationInterf
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
                 }
             }
@@ -291,6 +313,8 @@ def FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getBasicAnimationInterf
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             var l_stringBuffer = StringMaker__new_0();
             if ((jexc != 0ll)) {
@@ -298,12 +322,12 @@ def FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getBasicAnimationInterf
             }
             if (true) {
                 var l_index = 0ll;
-                var jfirst_N70550 = 1ll;
+                var jfirst_N71393 = 1ll;
                 while (true) {
-                    if ((!(jfirst_N70550 != 0ll))) {
+                    if ((!(jfirst_N71393 != 0ll))) {
                         l_index = ji((l_index + 1ll));
                     }
-                    jfirst_N70550 = 0ll;
+                    jfirst_N71393 = 0ll;
                     if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                         break;
                     }

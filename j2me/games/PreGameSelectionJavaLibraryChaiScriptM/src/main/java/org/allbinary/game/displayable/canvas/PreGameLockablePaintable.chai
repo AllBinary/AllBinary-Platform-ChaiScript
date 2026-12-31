@@ -23,6 +23,9 @@ def PreGameLockablePaintable__clinit() {
     }
     PreGameLockablePaintable__sinit = 1ll;
     LockablePaintable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PreGameLockablePaintable__initFields(this_v) {
@@ -57,11 +60,13 @@ def PreGameLockablePaintable__m_paint_4__pOIII(this_v, p_graphics, p_currentInde
     var l_currentIndex = p_currentIndex;
     var l_x = p_x;
     var l_y = p_y;
-        if (((((jm_isLocked_0(LockedUtil__s_getInstance_0()) != 0ll) && (((jm_getSelectedIndex_0(jm_getPaintableForm_0(this_v)) >= jm_getLockedIndex_0(this_v)) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((jm_isLocked_0(LockedUtil__s_getInstance_0()) != 0ll) && (((jm_getSelectedIndex_0(jm_getPaintableForm_0(this_v)) >= jm_getLockedIndex_0(this_v)) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jm_paintXY_3__hOII(jm_getAnimation_0(this_v), l_graphics, ji((jm_getDx_0(jm_getPaintableForm_0(this_v)) - PreGameLockablePaintable__uget_halfWidth(this_v))), ji((jm_getDy_0(jm_getPaintableForm_0(this_v)) + 34ll)));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }

@@ -6,10 +6,16 @@ global FileItemUtil__sinit = 0ll;
 global FileItemUtil__sv_instance = 0ll;
 def FileItemUtil__sget_instance() {
     FileItemUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FileItemUtil__sv_instance;
 }
 def FileItemUtil__sset_instance(v) {
     FileItemUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FileItemUtil__sv_instance = v;
     v;
 }
@@ -19,7 +25,13 @@ def FileItemUtil__clinit() {
     }
     FileItemUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FileItemUtil__sv_instance = FileItemUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def FileItemUtil__initFields(this_v) {
@@ -83,11 +95,13 @@ def FileItemUtil__m_getBytes_1__pO(this_v, p_fileItem) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jm_isFormField_0(l_fileItem) != 0ll)) {
+            if ((((jm_isFormField_0(l_fileItem) != 0ll) && (jexc == 0ll)))) {
                 jm_putF_3__hSOS(FileItemUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_70_105_108_101_73_116_101_109_83_116_114_101_97_109_32_70_105_101_108_100_78_97_109_101_58_32")), jr_strOf(jm_getFieldName_0(l_fileItem))), this_v, jr_str(jr_lit("jls_119_114_105_116_101_40_41")));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             } else {
                 var l_stringBuffer = StringMaker__new_0();
                 if ((jexc != 0ll)) {

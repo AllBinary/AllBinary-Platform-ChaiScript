@@ -20,10 +20,16 @@ global BasicPopupMenuPaintable__sinit = 0ll;
 global BasicPopupMenuPaintable__sv_NAME = 0ll;
 def BasicPopupMenuPaintable__sget_NAME() {
     BasicPopupMenuPaintable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicPopupMenuPaintable__sv_NAME;
 }
 def BasicPopupMenuPaintable__sset_NAME(v) {
     BasicPopupMenuPaintable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicPopupMenuPaintable__sv_NAME = v;
     v;
 }
@@ -33,7 +39,13 @@ def BasicPopupMenuPaintable__clinit() {
     }
     BasicPopupMenuPaintable__sinit = 1ll;
     Paintable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicPopupMenuPaintable__sv_NAME = jr_str(jr_lit("jls_77_69_78_85"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def BasicPopupMenuPaintable__initFields(this_v) {
@@ -62,12 +74,17 @@ def BasicPopupMenuPaintable__init_3(this_v, p_rectangle, p_backgroundBasicColor,
     BasicPopupMenuPaintable__initFields(this_v);
         BasicPopupMenuPaintable__uset_foregroundBasicColor(this_v, l_foregroundBasicColor);
         BasicPopupMenuPaintable__uset_label(this_v, BasicPopupMenuPaintable__sget_NAME());
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         BasicPopupMenuPaintable__uset_rectangle(this_v, l_rectangle);
-        if (((((J2MEUtil__s_isJ2ME_0() != 0ll) || (J2MEUtil__s_isHTML_0() != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((J2MEUtil__s_isJ2ME_0() != 0ll) || ((jexc == 0ll) && (J2MEUtil__s_isHTML_0() != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             BasicPopupMenuPaintable__uset_animationInterface(this_v, jm_getInstance_1__hI__qI(NullAnimationFactory__s_getFactoryInstance_0(), 0ll));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             BasicPopupMenuPaintable__uset_animationInterface(this_v, RectangleFilledAnimation__new_3(jm_getWidth_0(BasicPopupMenuPaintable__uget_rectangle(this_v)), jm_getHeight_0(BasicPopupMenuPaintable__uget_rectangle(this_v)), jgetf_TRANSPARENT_GREY(BasicColorFactory__s_getInstance_0())));
             if ((jexc != 0ll)) {
@@ -108,16 +125,20 @@ def BasicPopupMenuPaintable__m_updateMeasurement_1__pO(this_v, p_graphics) {
             return 0ll;
         }
         var l_BORDER = 0ll;
-        if ((((((((J2MEUtil__s_isHTML_0() != 0ll) || (l_isOpenGL != 0ll)) ? 1ll : 0ll) != 0ll) || (jm_isFontLoaded_0(MyFontProcessor__s_getInstance_0()) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((((((J2MEUtil__s_isHTML_0() != 0ll) || ((jexc == 0ll) && (l_isOpenGL != 0ll))) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (jm_isFontLoaded_0(MyFontProcessor__s_getInstance_0()) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             l_BORDER = jidiv(MyFontProcessor__s_defaultCharWidth_1__hO(l_font), 2ll);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-        } else if ((((((((AndroidUtil__s_isAndroid_0() != 0ll) || (J2MEUtil__s_isJ2SE_0() != 0ll)) ? 1ll : 0ll) != 0ll) || (SWTUtil__sget_isSWT() != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        } else if ((((((((((AndroidUtil__s_isAndroid_0() != 0ll) || ((jexc == 0ll) && (J2MEUtil__s_isJ2SE_0() != 0ll))) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (SWTUtil__sget_isSWT() != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             l_BORDER = MyFontProcessor__s_defaultCharWidth_1__hO(l_font);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             l_BORDER = ji((MyFontProcessor__s_defaultCharWidth_1__hO(l_font) * 2ll));
             if ((jexc != 0ll)) {
@@ -129,28 +150,32 @@ def BasicPopupMenuPaintable__m_updateMeasurement_1__pO(this_v, p_graphics) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0()) != 0ll)) {
+        if ((((jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0()) != 0ll) && (jexc == 0ll)))) {
             BasicPopupMenuPaintable__uset_heightOffset(this_v, ji((BasicPopupMenuPaintable__uget_heightOffset(this_v) - ji((jm_getHeight_0(l_font) + 2ll)))));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-            if ((AndroidUtil__s_isAndroid_0() != 0ll)) {
+            if ((((AndroidUtil__s_isAndroid_0() != 0ll) && (jexc == 0ll)))) {
                 BasicPopupMenuPaintable__uset_heightOffset(this_v, jm_getHeight_0(l_font));
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             } else {
                 BasicPopupMenuPaintable__uset_heightOffset(this_v, ji((BasicPopupMenuPaintable__uget_heightOffset(this_v) - ji((jm_getHeight_0(l_font) + 2ll)))));
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        BasicPopupMenuPaintable__uset_offset(this_v, ji(((jishr(BasicPopupMenuPaintable__uget_heightOffset(this_v), 1ll)) + (((jm_isJOGL_0(SWTJOGLProcessor__s_getInstance_0()) != 0ll) ? 4ll : 0ll)))));
+        BasicPopupMenuPaintable__uset_offset(this_v, ji(((jishr(BasicPopupMenuPaintable__uget_heightOffset(this_v), 1ll)) + ((((jm_isJOGL_0(SWTJOGLProcessor__s_getInstance_0()) != 0ll) && (jexc == 0ll)) ? 4ll : ((jexc != 0ll) ? 0ll : 0ll))))));
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jnot(TextAnimation__s_isFontTextureOffset_0()) != 0ll)) {
+        if ((((jnot(TextAnimation__s_isFontTextureOffset_0()) != 0ll) && (jexc == 0ll)))) {
             BasicPopupMenuPaintable__uset_BORDER(this_v, jishr(jm_getWidth_0(BasicPopupMenuPaintable__uget_rectangle(this_v)), 1ll));
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -159,6 +184,8 @@ def BasicPopupMenuPaintable__m_updateMeasurement_1__pO(this_v, p_graphics) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         BasicPopupMenuPaintable__uset_myFontProcessor(this_v, MyFontProcessor__s_getInstance_0());
         if ((jexc != 0ll)) {
@@ -177,7 +204,9 @@ def BasicPopupMenuPaintable__m_init_1__pO(this_v, p_rectangle) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if (((((J2MEUtil__s_isJ2ME_0() != 0ll) || (J2MEUtil__s_isHTML_0() != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((J2MEUtil__s_isJ2ME_0() != 0ll) || ((jexc == 0ll) && (J2MEUtil__s_isHTML_0() != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             var l_rectangleFilledAnimation = BasicPopupMenuPaintable__uget_animationInterface(this_v);
             jm_setWidth_1__hI(l_rectangleFilledAnimation, l_width);

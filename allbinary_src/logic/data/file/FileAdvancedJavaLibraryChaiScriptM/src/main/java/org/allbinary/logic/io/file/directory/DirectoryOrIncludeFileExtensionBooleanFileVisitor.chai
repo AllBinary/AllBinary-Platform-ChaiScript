@@ -23,6 +23,9 @@ def DirectoryOrIncludeFileExtensionBooleanFileVisitor__clinit() {
     }
     DirectoryOrIncludeFileExtensionBooleanFileVisitor__sinit = 1ll;
     IncludeFileExtensionsBooleanFileVisitor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def DirectoryOrIncludeFileExtensionBooleanFileVisitor__initFields(this_v) {
@@ -69,11 +72,15 @@ def DirectoryOrIncludeFileExtensionBooleanFileVisitor__new_2(p_filterStringBasic
 }
 def DirectoryOrIncludeFileExtensionBooleanFileVisitor__m_visit_1__pO(this_v, p_file) {
     var l_file = p_file;
-        if ((jm_isDirectory_0(l_file) != 0ll)) {
+        if ((((jm_isDirectory_0(l_file) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if (((((((DirectoryOrIncludeFileExtensionBooleanFileVisitor__uget_includesString(this_v) == 0ll) ? 1ll : 0ll) != 0ll) || (((jm_indexOf_1__hS__qString(jm_getAbsolutePath_0(l_file), DirectoryOrIncludeFileExtensionBooleanFileVisitor__uget_includesString(this_v)) >= 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((((DirectoryOrIncludeFileExtensionBooleanFileVisitor__uget_includesString(this_v) == 0ll) ? 1ll : 0ll) != 0ll) || (((jm_indexOf_1__hS__qString(jm_getAbsolutePath_0(l_file), DirectoryOrIncludeFileExtensionBooleanFileVisitor__uget_includesString(this_v)) >= 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return IncludeFileExtensionsBooleanFileVisitor__m_visit_1__hO__qAbFile(this_v, l_file);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return 0ll;
         }

@@ -19,10 +19,16 @@ global PartInterfaceUtil__sinit = 0ll;
 global PartInterfaceUtil__sv_SINGLETON = 0ll;
 def PartInterfaceUtil__sget_SINGLETON() {
     PartInterfaceUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PartInterfaceUtil__sv_SINGLETON;
 }
 def PartInterfaceUtil__sset_SINGLETON(v) {
     PartInterfaceUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PartInterfaceUtil__sv_SINGLETON = v;
     v;
 }
@@ -32,7 +38,13 @@ def PartInterfaceUtil__clinit() {
     }
     PartInterfaceUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PartInterfaceUtil__sv_SINGLETON = jr_newArray(0ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PartInterfaceUtil__initFields(this_v) {

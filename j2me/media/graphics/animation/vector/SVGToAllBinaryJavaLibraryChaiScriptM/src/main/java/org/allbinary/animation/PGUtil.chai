@@ -5,10 +5,16 @@ global PGUtil__sinit = 0ll;
 global PGUtil__sv_instance = 0ll;
 def PGUtil__sget_instance() {
     PGUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PGUtil__sv_instance;
 }
 def PGUtil__sset_instance(v) {
     PGUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PGUtil__sv_instance = v;
     v;
 }
@@ -18,7 +24,13 @@ def PGUtil__clinit() {
     }
     PGUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PGUtil__sv_instance = PGUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PGUtil__initFields(this_v) {
@@ -79,6 +91,9 @@ def PGUtil__m_flattenCubicBezier_12__pIIIIIIIIAAAI(this_v, p_x0, p_y0, p_x1, p_y
                 break;
             }
             var l_mt = ji((jgetf_ONE(l_fixedPoint) - l_t));
+            if ((jexc != 0ll)) {
+                break;
+            }
             var l_mt3 = jm_mul_2__hII(l_fixedPoint, jm_mul_2__hII(l_fixedPoint, l_mt, l_mt), l_mt);
             if ((jexc != 0ll)) {
                 break;
@@ -103,7 +118,7 @@ def PGUtil__m_flattenCubicBezier_12__pIIIIIIIIAAAI(this_v, p_x0, p_y0, p_x1, p_y
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jr_aget(l_count, 0ll) < l_maxPoints) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jr_aget(l_count, 0ll) < l_maxPoints) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jr_aset(l_outX, jr_aget(l_count, 0ll), l_x);
                 if ((jexc != 0ll)) {
                     break;
@@ -116,6 +131,8 @@ def PGUtil__m_flattenCubicBezier_12__pIIIIIIIIAAAI(this_v, p_x0, p_y0, p_x1, p_y
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }

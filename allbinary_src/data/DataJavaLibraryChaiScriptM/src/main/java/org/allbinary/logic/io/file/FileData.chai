@@ -20,10 +20,16 @@ global FileData__sinit = 0ll;
 global FileData__sv_instance = 0ll;
 def FileData__sget_instance() {
     FileData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FileData__sv_instance;
 }
 def FileData__sset_instance(v) {
     FileData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FileData__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def FileData__clinit() {
     }
     FileData__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FileData__sv_instance = FileData__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def FileData__initFields(this_v) {

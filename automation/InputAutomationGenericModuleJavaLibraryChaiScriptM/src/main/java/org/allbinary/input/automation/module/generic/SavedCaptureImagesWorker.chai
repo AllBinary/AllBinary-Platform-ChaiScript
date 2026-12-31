@@ -20,10 +20,16 @@ global SavedCaptureImagesWorker__sinit = 0ll;
 global SavedCaptureImagesWorker__sv_index = 0ll;
 def SavedCaptureImagesWorker__sget_index() {
     SavedCaptureImagesWorker__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SavedCaptureImagesWorker__sv_index;
 }
 def SavedCaptureImagesWorker__sset_index(v) {
     SavedCaptureImagesWorker__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SavedCaptureImagesWorker__sv_index = v;
     v;
 }
@@ -33,6 +39,9 @@ def SavedCaptureImagesWorker__clinit() {
     }
     SavedCaptureImagesWorker__sinit = 1ll;
     BasicEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def SavedCaptureImagesWorker__initFields(this_v) {
@@ -104,7 +113,7 @@ def SavedCaptureImagesWorker__m_run_0(this_v) {
             if ((jexc != 0ll)) {
                 break;
             }
-            while ((jm_isRunning_0(this_v) != 0ll)) {
+            while ((((jm_isRunning_0(this_v) != 0ll) && (jexc == 0ll)))) {
                 jm_setStartTimeTNT_0(l_timeHelper);
                 if ((jexc != 0ll)) {
                     break;
@@ -141,12 +150,15 @@ def SavedCaptureImagesWorker__m_run_0(this_v) {
                 if ((jexc != 0ll)) {
                     break;
                 }
-                if ((jm_isFile_0(l_file) != 0ll)) {
+                if ((((jm_isFile_0(l_file) != 0ll) && (jexc == 0ll)))) {
                     var l_bufferedImage = ImageIO__s_read_1__hO(l_file);
                     if ((jexc != 0ll)) {
                         break;
                     }
                     SavedCaptureImagesWorker__sset_index(jladd(SavedCaptureImagesWorker__sget_index(), 1ll));
+                    if ((jexc != 0ll)) {
+                        break;
+                    }
                     jm_add_1__hO(CapturedBufferedImagesCacheSingleton__s_getInstance_0(), BufferedImageFrameCacheable__new_2(l_bufferedImage, l_frame));
                     if ((jexc != 0ll)) {
                         break;
@@ -159,6 +171,8 @@ def SavedCaptureImagesWorker__m_run_0(this_v) {
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 } else {
                     jm_putF_3__hSOS(SavedCaptureImagesWorker__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_67_111_117_108_100_32_78_111_116_32_76_111_97_100_32_70_105_108_101_58_32")), l_filePath), this_v, jgetf_RUN(SavedCaptureImagesWorker__uget_commonStrings(this_v)));
                     if ((jexc != 0ll)) {

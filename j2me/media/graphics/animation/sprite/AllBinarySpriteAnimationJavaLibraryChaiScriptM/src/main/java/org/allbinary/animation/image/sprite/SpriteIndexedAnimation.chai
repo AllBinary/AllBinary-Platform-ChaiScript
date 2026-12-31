@@ -23,6 +23,9 @@ def SpriteIndexedAnimation__clinit() {
     }
     SpriteIndexedAnimation__sinit = 1ll;
     IndexedAnimation__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def SpriteIndexedAnimation__initFields(this_v) {
@@ -41,11 +44,13 @@ def SpriteIndexedAnimation__init_4(this_v, p_sprite, p_image, p_basicColorArray,
         SpriteIndexedAnimation__uset_sprite(this_v, l_sprite);
         SpriteIndexedAnimation__uset_image(this_v, l_image);
         SpriteIndexedAnimation__uset_basicColorArray(this_v, l_basicColorArray);
-        if (((((((jr_alen(SpriteIndexedAnimation__uget_basicColorArray(this_v)) != 0ll) ? 1ll : 0ll) != 0ll) && (((jm_getSize_0(this_v) != jr_alen(SpriteIndexedAnimation__uget_basicColorArray(this_v))) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((((jr_alen(SpriteIndexedAnimation__uget_basicColorArray(this_v)) != 0ll) ? 1ll : 0ll) != 0ll) && (((jm_getSize_0(this_v) != jr_alen(SpriteIndexedAnimation__uget_basicColorArray(this_v))) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jthrow(Exception__new_1(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jgetf_TOTAL_LABEL(CommonLabels__s_getInstance_0())), jm_getSize_0(this_v)), jr_str(jr_lit("jls_33_61"))), jr_alen(SpriteIndexedAnimation__uget_basicColorArray(this_v))))));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
@@ -66,20 +71,22 @@ def SpriteIndexedAnimation__m_setBasicColorP_1__pO(this_v, p_basicColor) {
     var l_basicColor = p_basicColor;
         if (true) {
             var l_index = 0ll;
-            var jfirst_N73929 = 1ll;
+            var jfirst_N74141 = 1ll;
             while (true) {
-                if ((!(jfirst_N73929 != 0ll))) {
+                if ((!(jfirst_N74141 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N73929 = 0ll;
-                if ((!(((l_index < jr_alen(SpriteIndexedAnimation__uget_basicColorArray(this_v))) ? 1ll : 0ll) != 0ll))) {
+                jfirst_N74141 = 0ll;
+                if ((!((((l_index < jr_alen(SpriteIndexedAnimation__uget_basicColorArray(this_v))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
-            if ((((l_basicColor == jr_aget(SpriteIndexedAnimation__uget_basicColorArray(this_v), l_index)) ? 1ll : 0ll) != 0ll)) {
+            if ((((((l_basicColor == jr_aget(SpriteIndexedAnimation__uget_basicColorArray(this_v), l_index)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jm_setFrame_1__hI(this_v, l_index);
                 if ((jexc != 0ll)) {
                     break;
                 }
+                break;
+            } else if ((jexc != 0ll)) {
                 break;
             }
             }
@@ -90,8 +97,10 @@ def SpriteIndexedAnimation__m_setBasicColorP_1__pO(this_v, p_basicColor) {
     0ll;
 }
 def SpriteIndexedAnimation__m_getBasicColorP_0(this_v) {
-        if ((((jr_alen(SpriteIndexedAnimation__uget_basicColorArray(this_v)) < jm_getFrame_0(this_v)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jr_alen(SpriteIndexedAnimation__uget_basicColorArray(this_v)) < jm_getFrame_0(this_v)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return jr_aget(SpriteIndexedAnimation__uget_basicColorArray(this_v), jm_getFrame_0(this_v));
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return jgetf_WHITE(BasicColorFactory__s_getInstance_0());
         }
@@ -169,8 +178,10 @@ def SpriteIndexedAnimation__m_getFrame_0(this_v) {
     0ll;
 }
 def SpriteIndexedAnimation__m_isLastFrame_0(this_v) {
-        if ((((jm_getFrame_0(SpriteIndexedAnimation__uget_sprite(this_v)) == ji((jm_getSize_0(this_v) - 1ll))) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_getFrame_0(SpriteIndexedAnimation__uget_sprite(this_v)) == ji((jm_getSize_0(this_v) - 1ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return 0ll;
         }

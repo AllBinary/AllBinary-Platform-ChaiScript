@@ -20,10 +20,16 @@ global LogConfigTypeFactory__sinit = 0ll;
 global LogConfigTypeFactory__sv_instance = 0ll;
 def LogConfigTypeFactory__sget_instance() {
     LogConfigTypeFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LogConfigTypeFactory__sv_instance;
 }
 def LogConfigTypeFactory__sset_instance(v) {
     LogConfigTypeFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LogConfigTypeFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def LogConfigTypeFactory__clinit() {
     }
     LogConfigTypeFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LogConfigTypeFactory__sv_instance = LogConfigTypeFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def LogConfigTypeFactory__initFields(this_v) {

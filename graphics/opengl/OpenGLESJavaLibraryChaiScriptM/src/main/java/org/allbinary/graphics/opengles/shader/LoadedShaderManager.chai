@@ -19,10 +19,16 @@ global LoadedShaderManager__sinit = 0ll;
 global LoadedShaderManager__sv_instance = 0ll;
 def LoadedShaderManager__sget_instance() {
     LoadedShaderManager__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LoadedShaderManager__sv_instance;
 }
 def LoadedShaderManager__sset_instance(v) {
     LoadedShaderManager__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LoadedShaderManager__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def LoadedShaderManager__clinit() {
     }
     LoadedShaderManager__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LoadedShaderManager__sv_instance = ShaderManager__new_2(((0ll - 1ll)), ((0ll - 1ll)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def LoadedShaderManager__initFields(this_v) {

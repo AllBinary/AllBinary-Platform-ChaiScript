@@ -20,10 +20,16 @@ global TitleView__sinit = 0ll;
 global TitleView__sv_NAME = 0ll;
 def TitleView__sget_NAME() {
     TitleView__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TitleView__sv_NAME;
 }
 def TitleView__sset_NAME(v) {
     TitleView__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TitleView__sv_NAME = v;
     v;
 }
@@ -33,7 +39,13 @@ def TitleView__clinit() {
     }
     TitleView__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TitleView__sv_NAME = jr_str(jr_lit("jls_78_111_110_101"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def TitleView__initFields(this_v) {
@@ -54,6 +66,9 @@ def TitleView__init_0(this_v) {
     }
     TitleView__initFields(this_v);
         TitleView__uset_title(this_v, TitleView__sget_NAME());
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
     0ll;
 }
 def TitleView__new_0() {
@@ -84,14 +99,21 @@ def TitleView__init_1(this_v, p_node) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), TitleView__uget_title(this_v)) != 0ll)) {
+        if ((((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), TitleView__uget_title(this_v)) != 0ll) && (jexc == 0ll)))) {
             TitleView__uset_title(this_v, TitleView__sget_NAME());
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+        if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
             jm_putF_3__hSOS(TitleView__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_84_105_116_108_101_58_32")), jm_getTitle_0(this_v)), this_v, jr_str(jr_lit("jls_67_111_110_115_114_117_99_116_111_114_40_41")));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
@@ -111,11 +133,13 @@ def TitleView__init_b_1(this_v, p_hashMap) {
         return 0ll;
     }
     TitleView__initFields(this_v);
-        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+        if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
             jm_putF_3__hSOS(TitleView__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_72_97_115_104_77_97_112_58_32")), jm_toString_0(l_hashMap)), this_v, jgetf_CONSTRUCTOR(TitleView__uget_commonStrings(this_v)));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         jm_getFormData_1__hO(this_v, l_hashMap);
         if ((jexc != 0ll)) {
@@ -142,8 +166,13 @@ def TitleView__m_getFormData_1__pO(this_v, p_hashMap) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), TitleView__uget_title(this_v)) != 0ll)) {
+        if ((((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), TitleView__uget_title(this_v)) != 0ll) && (jexc == 0ll)))) {
             TitleView__uset_title(this_v, TitleView__sget_NAME());
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
@@ -165,11 +194,13 @@ def TitleView__m_toXmlNode_1__pO(this_v, p_document) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+        if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
             jm_putF_3__hSOS(TitleView__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_84_105_116_108_101_86_105_101_119_32_72_97_115_104_77_97_112_58_32")), jm_toString_0(l_hashMap)), this_v, jr_str(jr_lit("jls_116_111_88_109_108_78_111_100_101_40_41")));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return ModDomHelper__s_createNameValueNodes_3__hOSO(l_document, jgetf_NAME(TitleData__s_getInstance_0()), l_hashMap);
     0ll;

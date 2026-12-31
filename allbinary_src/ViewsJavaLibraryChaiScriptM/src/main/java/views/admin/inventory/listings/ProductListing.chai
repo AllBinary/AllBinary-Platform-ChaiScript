@@ -23,6 +23,9 @@ def ProductListing__clinit() {
     }
     ProductListing__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ProductListing__initFields(this_v) {
@@ -95,12 +98,12 @@ def ProductListing__m_getHashSet_1__pO(this_v, p_storeFront) {
         }
         if (true) {
             var l_index = 0ll;
-            var jfirst_N79529 = 1ll;
+            var jfirst_N79589 = 1ll;
             while (true) {
-                if ((!(jfirst_N79529 != 0ll))) {
+                if ((!(jfirst_N79589 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N79529 = 0ll;
+                jfirst_N79589 = 0ll;
                 if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
@@ -135,27 +138,31 @@ def ProductListing__m_getHashSet_1__pO(this_v, p_storeFront) {
 def ProductListing__m_savePage_2__pSS(this_v, p_file, p_data) {
     var l_file = p_file;
     var l_data = p_data;
-        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_STATICPAGEGENERATIONLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+        if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_STATICPAGEGENERATIONLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
             jm_putF_3__hSOS(ProductListing__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_67_114_101_97_116_105_110_103_32_70_105_108_101_58_32")), l_file), this_v, jr_str(jr_lit("jls_103_101_110_101_114_97_116_101_65_108_108_40_41")));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         var l_newFile = AbFile__s_createAbFile_1__hS(l_file);
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_exists_0(l_newFile) != 0ll)) {
+        if ((((jm_exists_0(l_newFile) != 0ll) && (jexc == 0ll)))) {
             jm_delete_0(l_newFile);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         jm_createNewFile_0(l_newFile);
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_exists_0(l_newFile) != 0ll)) {
+        if ((((jm_exists_0(l_newFile) != 0ll) && (jexc == 0ll)))) {
             var l_idOutData = jm_getInstanceForAbFile_1__hO(DataOutputStreamFactory__s_getInstance_0(), l_newFile);
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -172,12 +179,16 @@ def ProductListing__m_savePage_2__pSS(this_v, p_file, p_data) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_STATICPAGEGENERATIONLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_STATICPAGEGENERATIONLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_putF_3__hSOS(ProductListing__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_87_114_111_116_101_32_84_111_116_97_108_32_66_121_116_101_115_58_32")), jr_strOfLong(jm_length_0(l_newFile))), this_v, jr_str(jr_lit("jls_103_101_110_101_114_97_116_101_65_108_108_40_41")));
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_67_111_117_108_100_32_78_111_116_32_67_114_101_97_116_101_58_32")), l_file)));
             if ((jexc != 0ll)) {
@@ -241,23 +252,27 @@ def ProductListing__m_create_4__pSOOO(this_v, p_keywordData, p_keywordFilenameHa
         }
         if (true) {
             var l_index = 0ll;
-            var jfirst_N81257 = 1ll;
+            var jfirst_N81317 = 1ll;
             while (true) {
-                if ((!(jfirst_N81257 != 0ll))) {
+                if ((!(jfirst_N81317 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N81257 = 0ll;
-                if ((!(((l_index < jr_alen(l_productListingPages)) ? 1ll : 0ll) != 0ll))) {
+                jfirst_N81317 = 0ll;
+                if ((!((((l_index < jr_alen(l_productListingPages)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
-            if ((((jr_aget(l_productListingPages, l_index) == 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jr_aget(l_productListingPages, l_index) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+                break;
+            } else if ((jexc != 0ll)) {
                 break;
             }
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_STATICPAGEGENERATIONLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_STATICPAGEGENERATIONLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_putF_3__hSOS(ProductListing__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_83_97_118_105_110_103_32_76_105_115_116_105_110_103_58_32")), jr_strOfLong(l_index)), this_v, jr_str(jr_lit("jls_103_101_110_101_114_97_116_101_65_108_108_40_41")));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             var l_indexStr = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
             if ((jexc != 0ll)) {
@@ -301,11 +316,13 @@ def ProductListing__m_create_4__pSOOO(this_v, p_keywordData, p_keywordFilenameHa
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jnot(jm_create_1__hO(ProductListing__uget_directory(this_v), l_staticPath)) != 0ll)) {
+            if ((((jnot(jm_create_1__hO(ProductListing__uget_directory(this_v), l_staticPath)) != 0ll) && (jexc == 0ll)))) {
                 jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_67_111_117_108_100_32_78_111_116_32_67_114_101_97_116_101_32_68_105_114_101_99_116_111_114_121_58_32")), jr_strOf(l_staticPath))));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             jm_savePage_2__hSS(this_v, l_file, jr_aget(l_productListingPages, l_index));
             if ((jexc != 0ll)) {
@@ -330,14 +347,17 @@ def ProductListing__m_addStaticPageInfoToDatabase_2__pOO(this_v, p_storeFront, p
             return 0ll;
         }
         var l_size = jr_alen(l_keywordArray);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         if (true) {
             var l_index = 0ll;
-            var jfirst_N82340 = 1ll;
+            var jfirst_N82400 = 1ll;
             while (true) {
-                if ((!(jfirst_N82340 != 0ll))) {
+                if ((!(jfirst_N82400 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N82340 = 0ll;
+                jfirst_N82400 = 0ll;
                 if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
@@ -406,11 +426,13 @@ def ProductListing__m_generateAll_0(this_v) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_STATICPAGEGENERATIONLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_STATICPAGEGENERATIONLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_putF_3__hSOS(ProductListing__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_83_116_111_114_101_32_83_116_97_116_105_99_32_80_97_103_101_115_32_80_97_116_104_58_32")), jr_strOf(l_staticPath)), this_v, jr_str(jr_lit("jls_103_101_110_101_114_97_116_101_65_108_108_40_41")));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             var l_keywordHashSet = jm_getHashSet_1__hO(this_v, l_storeFront);
             if ((jexc != 0ll)) {
@@ -421,6 +443,9 @@ def ProductListing__m_generateAll_0(this_v) {
                 break;
             }
             var l_size = jr_alen(l_keywordArray);
+            if ((jexc != 0ll)) {
+                break;
+            }
             var l_keywordFilenameHashMap = jm_createHashMap_0(StdUtil__s_getInstance_0());
             if ((jexc != 0ll)) {
                 break;
@@ -442,11 +467,11 @@ def ProductListing__m_generateAll_0(this_v) {
                 if ((jexc != 0ll)) {
                     break;
                 }
-                var jret_N83628 = jm_toString_0(l_stringBuffer);
+                var jret_N83688 = jm_toString_0(l_stringBuffer);
                 if ((jexc != 0ll)) {
                     break;
                 }
-                return jret_N83628;
+                return jret_N83688;
             }
             var l_inventorySearchUtil = InventorySearchUtil__s_getInstance_0();
             if ((jexc != 0ll)) {
@@ -458,12 +483,12 @@ def ProductListing__m_generateAll_0(this_v) {
             }
             if (true) {
                 var l_index = 0ll;
-                var jfirst_N83765 = 1ll;
+                var jfirst_N83825 = 1ll;
                 while (true) {
-                    if ((!(jfirst_N83765 != 0ll))) {
+                    if ((!(jfirst_N83825 != 0ll))) {
                         l_index = ji((l_index + 1ll));
                     }
-                    jfirst_N83765 = 0ll;
+                    jfirst_N83825 = 0ll;
                     if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                         break;
                     }
@@ -471,11 +496,13 @@ def ProductListing__m_generateAll_0(this_v) {
                 if ((jexc != 0ll)) {
                     break;
                 }
-                if ((((jm_length_0(l_keywordData) > 1ll) ? 1ll : 0ll) != 0ll)) {
+                if ((((((jm_length_0(l_keywordData) > 1ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     jm_create_4__hSOOO(this_v, l_keywordData, l_keywordFilenameHashMap, l_vector, l_staticPath);
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
                 }
             }
@@ -510,11 +537,11 @@ def ProductListing__m_generateAll_0(this_v) {
             if ((jexc != 0ll)) {
                 break;
             }
-            var jret_N84227 = jm_toString_0(l_stringBuffer);
+            var jret_N84287 = jm_toString_0(l_stringBuffer);
             if ((jexc != 0ll)) {
                 break;
             }
-            return jret_N84227;
+            return jret_N84287;
             break;
         }
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
@@ -538,7 +565,7 @@ def ProductListing__m_generateAll_1__pS(this_v, p_storeName) {
                 break;
             }
             if ((((l_storeName != 0ll) ? 1ll : 0ll) != 0ll)) {
-                if ((((jm_compareTo_1__hS(l_storeName, GLOBALS2__sget_GENERATEALLSTORES()) != 0ll) ? 1ll : 0ll) != 0ll)) {
+                if ((((((jm_compareTo_1__hS(l_storeName, GLOBALS2__sget_GENERATEALLSTORES()) != 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     jm_setStoreFront_1__hU(ProductListing__uget_searchRequest(this_v), jm_getStoreFrontInterface_1__hS(ProductListing__uget_storeFronts(this_v), l_storeName));
                     if ((jexc != 0ll)) {
                         break;
@@ -551,6 +578,8 @@ def ProductListing__m_generateAll_1__pS(this_v, p_storeName) {
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 } else {
                     var l_storeFrontVector = jm_getStoreFrontNames_0(ProductListing__uget_storeFronts(this_v));
                     if ((jexc != 0ll)) {
@@ -562,12 +591,12 @@ def ProductListing__m_generateAll_1__pS(this_v, p_storeName) {
                     }
                     if (true) {
                         var l_index = 0ll;
-                        var jfirst_N84564 = 1ll;
+                        var jfirst_N84624 = 1ll;
                         while (true) {
-                            if ((!(jfirst_N84564 != 0ll))) {
+                            if ((!(jfirst_N84624 != 0ll))) {
                                 l_index = ji((l_index + 1ll));
                             }
-                            jfirst_N84564 = 0ll;
+                            jfirst_N84624 = 0ll;
                             if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                                 break;
                             }
@@ -600,11 +629,11 @@ def ProductListing__m_generateAll_1__pS(this_v, p_storeName) {
             if ((jexc != 0ll)) {
                 break;
             }
-            var jret_N84976 = jm_toString_0(l_stringBuffer);
+            var jret_N85036 = jm_toString_0(l_stringBuffer);
             if ((jexc != 0ll)) {
                 break;
             }
-            return jret_N84976;
+            return jret_N85036;
             break;
         }
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {

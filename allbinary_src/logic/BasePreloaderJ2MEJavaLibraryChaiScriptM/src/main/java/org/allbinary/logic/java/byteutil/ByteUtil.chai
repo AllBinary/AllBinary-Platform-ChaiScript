@@ -19,10 +19,16 @@ global ByteUtil__sinit = 0ll;
 global ByteUtil__sv_instance = 0ll;
 def ByteUtil__sget_instance() {
     ByteUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ByteUtil__sv_instance;
 }
 def ByteUtil__sset_instance(v) {
     ByteUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ByteUtil__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def ByteUtil__clinit() {
     }
     ByteUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ByteUtil__sv_instance = ByteUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ByteUtil__initFields(this_v) {
@@ -68,6 +80,9 @@ def ByteUtil__m_xor_2__pAI(this_v, p_array, p_mask) {
             return 0ll;
         }
         var l_size = jr_alen(l_array);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         var l_index = 0ll;
         var l_currentByte = 0ll;
         while ((((l_index < l_size) ? 1ll : 0ll) != 0ll)) {
@@ -94,6 +109,9 @@ def ByteUtil__m_not_1__pA(this_v, p_array) {
             return 0ll;
         }
         var l_size = jr_alen(l_array);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         var l_index = 0ll;
         while ((((l_index < l_size) ? 1ll : 0ll) != 0ll)) {
             jr_aset(l_bytes, l_index, jr_i8(((-1ll - jr_aget(l_array, l_index)))));
@@ -142,11 +160,16 @@ def ByteUtil__m_xorByte_2__pAI(this_v, p_array, p_index) {
 def ByteUtil__m_compare_2__pAA(this_v, p_newByteArray, p_oldByteArray) {
     var l_newByteArray = p_newByteArray;
     var l_oldByteArray = p_oldByteArray;
-        if ((((jr_alen(l_newByteArray) != jr_alen(l_oldByteArray)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jr_alen(l_newByteArray) != jr_alen(l_oldByteArray)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+            return 0ll;
+        } else if ((jexc != 0ll)) {
             return 0ll;
         } else {
         }
         var l_size = jr_alen(l_newByteArray);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         if (true) {
             var l_index = 0ll;
             var jfirst_N67088 = 1ll;
@@ -158,8 +181,10 @@ def ByteUtil__m_compare_2__pAA(this_v, p_newByteArray, p_oldByteArray) {
                 if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
-            if ((((jr_aget(l_newByteArray, l_index) != jr_aget(l_oldByteArray, l_index)) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jr_aget(l_newByteArray, l_index) != jr_aget(l_oldByteArray, l_index)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 return 0ll;
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }
@@ -174,7 +199,7 @@ def ByteUtil__m_compareWithStats_4__pAIAA(this_v, p_newByteArray, p_newSize, p_o
     var l_newSize = p_newSize;
     var l_oldByteArray = p_oldByteArray;
     var l_stats = p_stats;
-        if ((((l_newSize != jr_alen(l_oldByteArray)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((l_newSize != jr_alen(l_oldByteArray)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jr_aset(l_stats, 0ll, ((0ll - 1ll)));
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -187,6 +212,8 @@ def ByteUtil__m_compareWithStats_4__pAIAA(this_v, p_newByteArray, p_newSize, p_o
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+            return 0ll;
+        } else if ((jexc != 0ll)) {
             return 0ll;
         } else {
             jr_aset(l_stats, 0ll, l_newSize);
@@ -210,8 +237,10 @@ def ByteUtil__m_compareWithStats_4__pAIAA(this_v, p_newByteArray, p_newSize, p_o
                 if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
-            if ((((jr_aget(l_newByteArray, l_index) != jr_aget(l_oldByteArray, l_index)) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jr_aget(l_newByteArray, l_index) != jr_aget(l_oldByteArray, l_index)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 return 0ll;
+            } else if ((jexc != 0ll)) {
+                break;
             }
             jr_aset(l_stats, 1ll, ji((jr_aget(l_stats, 1ll) + 1ll)));
             if ((jexc != 0ll)) {

@@ -20,10 +20,16 @@ global GameInputMotionEventProcessorAPI1__sinit = 0ll;
 global GameInputMotionEventProcessorAPI1__sv_instance = 0ll;
 def GameInputMotionEventProcessorAPI1__sget_instance() {
     GameInputMotionEventProcessorAPI1__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameInputMotionEventProcessorAPI1__sv_instance;
 }
 def GameInputMotionEventProcessorAPI1__sset_instance(v) {
     GameInputMotionEventProcessorAPI1__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameInputMotionEventProcessorAPI1__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def GameInputMotionEventProcessorAPI1__clinit() {
     }
     GameInputMotionEventProcessorAPI1__sinit = 1ll;
     BaseGameInputMotionEventProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameInputMotionEventProcessorAPI1__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GameInputMotionEventProcessorAPI1__initFields(this_v) {
@@ -49,11 +61,13 @@ def GameInputMotionEventProcessorAPI1__initFields(this_v) {
 }
 def GameInputMotionEventProcessorAPI1__s_getInstance_0() {
     GameInputMotionEventProcessorAPI1__clinit();
-        if ((((GameInputMotionEventProcessorAPI1__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) {
+        if ((((((GameInputMotionEventProcessorAPI1__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             GameInputMotionEventProcessorAPI1__sset_instance(GameInputMotionEventProcessorAPI1__new_0());
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return GameInputMotionEventProcessorAPI1__sget_instance();
     0ll;
@@ -90,21 +104,27 @@ def GameInputMotionEventProcessorAPI1__m_process_1__pO(this_v, p_motionEvent) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((l_action == MotionEvent__sget_ACTION_DOWN()) ? 1ll : 0ll) != 0ll)) {
+            if ((((((l_action == MotionEvent__sget_ACTION_DOWN()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jm_processStartMotionEvent_4__hIIUI(GameInputMotionEventProcessorAPI1__uget_motionRecognizer(this_v), l_x, l_y, jm_getDeviceId_0(l_motionEvent), 0ll);
                 if ((jexc != 0ll)) {
                     break;
                 }
-            } else if (((((((l_action == MotionEvent__sget_ACTION_UP()) ? 1ll : 0ll) != 0ll) || (((l_action == MotionEvent__sget_ACTION_CANCEL()) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            } else if ((jexc != 0ll)) {
+                break;
+            } else if (((((((((l_action == MotionEvent__sget_ACTION_UP()) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((l_action == MotionEvent__sget_ACTION_CANCEL()) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jm_processEndMotionEvent_4__hIIUI(GameInputMotionEventProcessorAPI1__uget_motionRecognizer(this_v), l_x, l_y, jm_getDeviceId_0(l_motionEvent), 0ll);
                 if ((jexc != 0ll)) {
                     break;
                 }
-            } else if ((((l_action == MotionEvent__sget_ACTION_MOVE()) ? 1ll : 0ll) != 0ll)) {
+            } else if ((jexc != 0ll)) {
+                break;
+            } else if ((((((l_action == MotionEvent__sget_ACTION_MOVE()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jm_processDraggedMotionEvent_4__hIIUI(GameInputMotionEventProcessorAPI1__uget_motionRecognizer(this_v), l_x, l_y, jm_getDeviceId_0(l_motionEvent), 0ll);
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             break;
         }

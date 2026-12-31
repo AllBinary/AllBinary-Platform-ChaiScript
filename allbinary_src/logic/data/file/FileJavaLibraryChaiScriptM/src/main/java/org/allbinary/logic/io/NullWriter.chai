@@ -19,10 +19,16 @@ global NullWriter__sinit = 0ll;
 global NullWriter__sv_NULL_WRITER = 0ll;
 def NullWriter__sget_NULL_WRITER() {
     NullWriter__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullWriter__sv_NULL_WRITER;
 }
 def NullWriter__sset_NULL_WRITER(v) {
     NullWriter__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullWriter__sv_NULL_WRITER = v;
     v;
 }
@@ -32,7 +38,13 @@ def NullWriter__clinit() {
     }
     NullWriter__sinit = 1ll;
     Writer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullWriter__sv_NULL_WRITER = NullWriter__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def NullWriter__initFields(this_v) {

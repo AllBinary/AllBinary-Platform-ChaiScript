@@ -20,10 +20,16 @@ global PersistanceStrings__sinit = 0ll;
 global PersistanceStrings__sv_instance = 0ll;
 def PersistanceStrings__sget_instance() {
     PersistanceStrings__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PersistanceStrings__sv_instance;
 }
 def PersistanceStrings__sset_instance(v) {
     PersistanceStrings__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PersistanceStrings__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def PersistanceStrings__clinit() {
     }
     PersistanceStrings__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PersistanceStrings__sv_instance = PersistanceStrings__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PersistanceStrings__initFields(this_v) {

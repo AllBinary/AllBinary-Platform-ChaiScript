@@ -20,10 +20,16 @@ global ImageRotationUtil__sinit = 0ll;
 global ImageRotationUtil__sv_instance = 0ll;
 def ImageRotationUtil__sget_instance() {
     ImageRotationUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageRotationUtil__sv_instance;
 }
 def ImageRotationUtil__sset_instance(v) {
     ImageRotationUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageRotationUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def ImageRotationUtil__clinit() {
     }
     ImageRotationUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageRotationUtil__sv_instance = ImageRotationUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ImageRotationUtil__initFields(this_v) {
@@ -69,7 +81,7 @@ def ImageRotationUtil__m_rotateImage_3__pOOI(this_v, p_originalImage, p_image, p
     var l_originalImage = p_originalImage;
     var l_image = p_image;
     var l_totalAngle = p_totalAngle;
-        if ((jm_isMutable_0(l_image) != 0ll)) {
+        if ((((jm_isMutable_0(l_image) != 0ll) && (jexc == 0ll)))) {
             var l_htmlImage = l_image;
             var l_canvasImage = jm_getImage_0(l_htmlImage);
             if ((jexc != 0ll)) {
@@ -104,6 +116,8 @@ def ImageRotationUtil__m_rotateImage_3__pOOI(this_v, p_originalImage, p_image, p
                 return 0ll;
             }
             return l_image2;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return 0ll;
         }
@@ -114,7 +128,7 @@ def ImageRotationUtil__m_rotateImageCanvasSurfaceClear_4__pOOOI(this_v, p_origin
     var l_image = p_image;
     var l_canvasSurface = p_canvasSurface;
     var l_totalAngle = p_totalAngle;
-        if ((jm_isMutable_0(l_image) != 0ll)) {
+        if ((((jm_isMutable_0(l_image) != 0ll) && (jexc == 0ll)))) {
             jm_translate_2__hII(l_canvasSurface, jidiv(ji((0ll - jm_getWidth_0(l_originalImage))), 2ll), jidiv(ji((0ll - jm_getHeight_0(l_originalImage))), 2ll));
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -128,6 +142,8 @@ def ImageRotationUtil__m_rotateImageCanvasSurfaceClear_4__pOOOI(this_v, p_origin
                 return 0ll;
             }
             return jm_rotateImageCanvasSurface_4__hOOOI(this_v, l_originalImage, l_image, l_canvasSurface, l_totalAngle);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return 0ll;
         }
@@ -138,12 +154,14 @@ def ImageRotationUtil__m_rotateImageCanvasSurface_4__pOOOI(this_v, p_originalIma
     var l_image = p_image;
     var l_canvasSurface = p_canvasSurface;
     var l_totalAngle = p_totalAngle;
-        if ((jm_isMutable_0(l_image) != 0ll)) {
+        if ((((jm_isMutable_0(l_image) != 0ll) && (jexc == 0ll)))) {
             jm_rotate_1__hD(l_canvasSurface, jr_f32(Math__s_toRadians_1(l_totalAngle)));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
             return l_image;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return 0ll;
         }
@@ -154,12 +172,14 @@ def ImageRotationUtil__m_drawImage_3__pOOO(this_v, p_originalImage, p_image, p_c
     var l_image = p_image;
     var l_canvasSurface = p_canvasSurface;
         var l_originalPlayNImage = 0ll;
-        if ((jm_isMutable_0(l_originalImage) != 0ll)) {
+        if ((((jm_isMutable_0(l_originalImage) != 0ll) && (jexc == 0ll)))) {
             var l_originalHTMLImage = l_originalImage;
             l_originalPlayNImage = jm_getImage_0(l_originalHTMLImage);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             var l_originalHTMLImage = l_originalImage;
             l_originalPlayNImage = jm_getImage_0(l_originalHTMLImage);

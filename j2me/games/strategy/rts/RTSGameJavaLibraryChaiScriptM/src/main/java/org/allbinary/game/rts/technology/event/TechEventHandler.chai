@@ -18,10 +18,16 @@ global TechEventHandler__sinit = 0ll;
 global TechEventHandler__sv_eventHandler = 0ll;
 def TechEventHandler__sget_eventHandler() {
     TechEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TechEventHandler__sv_eventHandler;
 }
 def TechEventHandler__sset_eventHandler(v) {
     TechEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TechEventHandler__sv_eventHandler = v;
     v;
 }
@@ -31,7 +37,13 @@ def TechEventHandler__clinit() {
     }
     TechEventHandler__sinit = 1ll;
     BasicEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TechEventHandler__sv_eventHandler = TechEventHandler__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def TechEventHandler__initFields(this_v) {

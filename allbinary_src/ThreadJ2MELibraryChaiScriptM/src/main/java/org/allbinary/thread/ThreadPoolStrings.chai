@@ -20,10 +20,16 @@ global ThreadPoolStrings__sinit = 0ll;
 global ThreadPoolStrings__sv_instance = 0ll;
 def ThreadPoolStrings__sget_instance() {
     ThreadPoolStrings__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ThreadPoolStrings__sv_instance;
 }
 def ThreadPoolStrings__sset_instance(v) {
     ThreadPoolStrings__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ThreadPoolStrings__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def ThreadPoolStrings__clinit() {
     }
     ThreadPoolStrings__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ThreadPoolStrings__sv_instance = ThreadPoolStrings__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ThreadPoolStrings__initFields(this_v) {

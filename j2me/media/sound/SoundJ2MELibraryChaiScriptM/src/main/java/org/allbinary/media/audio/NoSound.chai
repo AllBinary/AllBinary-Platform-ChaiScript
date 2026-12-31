@@ -19,10 +19,16 @@ global NoSound__sinit = 0ll;
 global NoSound__sv_instance = 0ll;
 def NoSound__sget_instance() {
     NoSound__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NoSound__sv_instance;
 }
 def NoSound__sset_instance(v) {
     NoSound__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NoSound__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def NoSound__clinit() {
     }
     NoSound__sinit = 1ll;
     Sound__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NoSound__sv_instance = NoSound__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def NoSound__initFields(this_v) {

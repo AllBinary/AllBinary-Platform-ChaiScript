@@ -8,6 +8,9 @@ def PathParser__clinit() {
     }
     PathParser__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PathParser__initFields(this_v) {
@@ -48,7 +51,7 @@ def PathParser__s_tokenize_1__pS(p_d) {
                     l_i = ji((l_i + 1ll));
                 }
                 jfirst_N67771 = 0ll;
-                if ((!(((l_i < jm_length_0(l_d)) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((l_i < jm_length_0(l_d)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             var l_c = jm_charAt_1__hI(l_d, l_i);
@@ -56,7 +59,7 @@ def PathParser__s_tokenize_1__pS(p_d) {
                 break;
             }
             if ((((((((((((((((l_c == 32ll) ? 1ll : 0ll) != 0ll) || (((l_c == 44ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) || (((l_c == 9ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) || (((l_c == 10ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) || (((l_c == 13ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
-                if ((((jm_length_0(l_sb) > 0ll) ? 1ll : 0ll) != 0ll)) {
+                if ((((((jm_length_0(l_sb) > 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     jm_add_1__hS(l_tokens, jm_toString_0(l_sb));
                     if ((jexc != 0ll)) {
                         break;
@@ -65,9 +68,11 @@ def PathParser__s_tokenize_1__pS(p_d) {
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
             } else if (((((((((((((((((((((((((((((((l_c == 77ll) ? 1ll : 0ll) != 0ll) || (((l_c == 109ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) || (((l_c == 76ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) || (((l_c == 108ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) || (((l_c == 86ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) || (((l_c == 118ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) || (((l_c == 67ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) || (((l_c == 99ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) || (((l_c == 90ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) || (((l_c == 122ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
-                if ((((jm_length_0(l_sb) > 0ll) ? 1ll : 0ll) != 0ll)) {
+                if ((((((jm_length_0(l_sb) > 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     jm_add_1__hS(l_tokens, jm_toString_0(l_sb));
                     if ((jexc != 0ll)) {
                         break;
@@ -76,6 +81,8 @@ def PathParser__s_tokenize_1__pS(p_d) {
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
                 jm_add_1__hS(l_tokens, jr_strOfChar(l_c));
                 if ((jexc != 0ll)) {
@@ -92,11 +99,13 @@ def PathParser__s_tokenize_1__pS(p_d) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((jm_length_0(l_sb) > 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_length_0(l_sb) > 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jm_add_1__hS(l_tokens, jm_toString_0(l_sb));
         if ((jexc != 0ll)) {
             return 0ll;
         }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         var l_res = jr_newArray(jm_size_0(l_tokens));
         if ((jexc != 0ll)) {
@@ -132,7 +141,7 @@ def PathParser__s_parsePath_4__pSAAI(p_d, p_outX, p_outY, p_maxPoints) {
         var l_startX = 0ll;
         var l_startY = 0ll;
         var l_idx = [0ll];
-        while ((((l_idx[0] < jr_alen(l_tokens)) ? 1ll : 0ll) != 0ll)) {
+        while ((((((l_idx[0] < jr_alen(l_tokens)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             var l_tok = jr_aget(l_tokens, jr_postinc(l_idx));
             if ((jexc != 0ll)) {
                 break;
@@ -273,7 +282,7 @@ def PathParser__s_parsePath_4__pSAAI(p_d, p_outX, p_outY, p_maxPoints) {
                     break;
                 }
             }
-            while (((((((l_idx[0] < jr_alen(l_tokens)) ? 1ll : 0ll) != 0ll) && (jnot(PathParser__s_isCommand_1__hS(jr_aget(l_tokens, l_idx[0]))) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            while (((((((((l_idx[0] < jr_alen(l_tokens)) ? 1ll : 0ll) != 0ll) && (jnot(PathParser__s_isCommand_1__hS(jr_aget(l_tokens, l_idx[0]))) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 if (((((((((((((l_cmd == 77ll) ? 1ll : 0ll) != 0ll) || (((l_cmd == 109ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) || (((l_cmd == 76ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) || (((l_cmd == 108ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
                     var l_x = jm_toFixed_1__hD__qdouble(l_fixedPoint, Double__s_parseDouble_1__hS(jr_aget(l_tokens, jr_postinc(l_idx))));
                     if ((jexc != 0ll)) {

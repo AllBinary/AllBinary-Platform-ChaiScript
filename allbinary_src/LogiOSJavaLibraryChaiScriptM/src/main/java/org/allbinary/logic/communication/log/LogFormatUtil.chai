@@ -20,10 +20,16 @@ global LogFormatUtil__sinit = 0ll;
 global LogFormatUtil__sv_instance = 0ll;
 def LogFormatUtil__sget_instance() {
     LogFormatUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LogFormatUtil__sv_instance;
 }
 def LogFormatUtil__sset_instance(v) {
     LogFormatUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LogFormatUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def LogFormatUtil__clinit() {
     }
     LogFormatUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LogFormatUtil__sv_instance = LogFormatUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def LogFormatUtil__initFields(this_v) {
@@ -203,7 +215,7 @@ def LogFormatUtil__m_getF_2__pSS(this_v, p_className, p_functionName) {
 }
 def LogFormatUtil__m_getO_1__pO(this_v, p_exception) {
     var l_exception = p_exception;
-        if ((((l_exception != jgetf_NULL_OBJECT(LogFormatUtil__uget_nullUtil(this_v))) ? 1ll : 0ll) != 0ll)) {
+        if ((((((l_exception != jgetf_NULL_OBJECT(LogFormatUtil__uget_nullUtil(this_v))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             var l_stringBuffer = StringMaker__new_0();
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -231,11 +243,13 @@ def LogFormatUtil__m_getO_1__pO(this_v, p_exception) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-            if ((((l_exception != jgetf_NULL_OBJECT(LogFormatUtil__uget_nullUtil(this_v))) ? 1ll : 0ll) != 0ll)) {
+            if ((((((l_exception != jgetf_NULL_OBJECT(LogFormatUtil__uget_nullUtil(this_v))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jm_append_1__hS(l_stringBuffer, jm_getStackTrace_1__hO(LogFormatUtil__uget_exceptionUtil(this_v), l_exception));
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             } else {
                 jm_append_1__hS(l_stringBuffer, jgetf_NULL_STRING(LogFormatUtil__uget_stringUtil(this_v)));
                 if ((jexc != 0ll)) {
@@ -243,6 +257,8 @@ def LogFormatUtil__m_getO_1__pO(this_v, p_exception) {
                 }
             }
             return jm_toString_0(l_stringBuffer);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
         }

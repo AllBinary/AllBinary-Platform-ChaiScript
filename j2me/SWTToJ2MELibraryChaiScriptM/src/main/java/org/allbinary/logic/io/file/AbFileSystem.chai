@@ -20,10 +20,16 @@ global AbFileSystem__sinit = 0ll;
 global AbFileSystem__sv_instance = 0ll;
 def AbFileSystem__sget_instance() {
     AbFileSystem__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AbFileSystem__sv_instance;
 }
 def AbFileSystem__sset_instance(v) {
     AbFileSystem__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AbFileSystem__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def AbFileSystem__clinit() {
     }
     AbFileSystem__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AbFileSystem__sv_instance = AbFileSystem__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AbFileSystem__initFields(this_v) {
@@ -74,7 +86,7 @@ def AbFileSystem__m_isDirectoryOrFile_1__pS(this_v, p_path) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        return (((jm_isDirectory_0(l_file) != 0ll) || (jm_isFile_0(l_file) != 0ll)) ? 1ll : 0ll);
+        return (((jm_isDirectory_0(l_file) != 0ll) || ((jexc == 0ll) && (jm_isFile_0(l_file) != 0ll))) ? 1ll : 0ll);
     0ll;
 }
 def AbFileSystem__m_isDirectory_1__pS(this_v, p_path) {
@@ -88,8 +100,10 @@ def AbFileSystem__m_getFilesAsStringArrayForPath_1__pS(this_v, p_currentDirPath)
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_exists_0(l_file) != 0ll)) {
+        if ((((jm_exists_0(l_file) != 0ll) && (jexc == 0ll)))) {
             return jm_list_0(l_file);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return jm_getArrayInstance_0(StringUtil__s_getInstance_0());
         }

@@ -19,10 +19,16 @@ global NullLayer__sinit = 0ll;
 global NullLayer__sv_instance = 0ll;
 def NullLayer__sget_instance() {
     NullLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullLayer__sv_instance;
 }
 def NullLayer__sset_instance(v) {
     NullLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullLayer__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def NullLayer__clinit() {
     }
     NullLayer__sinit = 1ll;
     Layer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullLayer__sv_instance = NullLayer__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def NullLayer__initFields(this_v) {

@@ -23,6 +23,9 @@ def HtmlInput__clinit() {
     }
     HtmlInput__sinit = 1ll;
     HtmlTag__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def HtmlInput__initFields(this_v) {
@@ -79,11 +82,17 @@ def HtmlInput__m_toString_0(this_v) {
             return 0ll;
         }
         var l_result = jgetf_EMPTY_STRING(l_stringUtil);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         var l_attributeKeys = jm_toArray_0(jm_keySet_0(HtmlInput__uget_otherAttributes(this_v)));
         if ((jexc != 0ll)) {
             return 0ll;
         }
         var l_attributeSize = jr_alen(l_attributeKeys);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         l_result = HtmlInput__uget_before(this_v);
         l_result = jr_concat(l_result, HtmlInput__uget_STARTINPUT(this_v));
         l_result = jr_concat(l_result, HtmlInput__uget_TYPE(this_v));
@@ -111,11 +120,13 @@ def HtmlInput__m_toString_0(this_v) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if (((((((l_value != 0ll) ? 1ll : 0ll) != 0ll) && (((jm_compareTo_1__hS(l_value, jgetf_EMPTY_STRING(l_stringUtil)) != 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            if (((((((((l_value != 0ll) ? 1ll : 0ll) != 0ll) && (((jm_compareTo_1__hS(l_value, jgetf_EMPTY_STRING(l_stringUtil)) != 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 l_result = jr_concat(l_result, l_key);
                 l_result = jr_concat(l_result, jr_str(jr_lit("jls_61_34")));
                 l_result = jr_concat(l_result, l_value);
                 l_result = jr_concat(l_result, jr_str(jr_lit("jls_34_32")));
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }

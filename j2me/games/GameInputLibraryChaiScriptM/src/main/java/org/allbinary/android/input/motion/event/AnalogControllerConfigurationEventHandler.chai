@@ -20,10 +20,16 @@ global AnalogControllerConfigurationEventHandler__sinit = 0ll;
 global AnalogControllerConfigurationEventHandler__sv_instance = 0ll;
 def AnalogControllerConfigurationEventHandler__sget_instance() {
     AnalogControllerConfigurationEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AnalogControllerConfigurationEventHandler__sv_instance;
 }
 def AnalogControllerConfigurationEventHandler__sset_instance(v) {
     AnalogControllerConfigurationEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AnalogControllerConfigurationEventHandler__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def AnalogControllerConfigurationEventHandler__clinit() {
     }
     AnalogControllerConfigurationEventHandler__sinit = 1ll;
     BasicEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AnalogControllerConfigurationEventHandler__sv_instance = AnalogControllerConfigurationEventHandler__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AnalogControllerConfigurationEventHandler__initFields(this_v) {
@@ -67,11 +79,13 @@ def AnalogControllerConfigurationEventHandler__new_0() {
 }
 def AnalogControllerConfigurationEventHandler__m_addListener_1__pO(this_v, p_analogControllerConfigurationEventListenerInterface) {
     var l_analogControllerConfigurationEventListenerInterface = p_analogControllerConfigurationEventListenerInterface;
-        if ((jnot(jm_contains_1__hO(AnalogControllerConfigurationEventHandler__uget_list(this_v), l_analogControllerConfigurationEventListenerInterface)) != 0ll)) {
+        if ((((jnot(jm_contains_1__hO(AnalogControllerConfigurationEventHandler__uget_list(this_v), l_analogControllerConfigurationEventListenerInterface)) != 0ll) && (jexc == 0ll)))) {
             jm_add_1__hO(AnalogControllerConfigurationEventHandler__uget_list(this_v), l_analogControllerConfigurationEventListenerInterface);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
@@ -105,7 +119,7 @@ def AnalogControllerConfigurationEventHandler__m_fireEvent_1__pO(this_v, p_event
             var jfirst_N67673 = 1ll;
             while (true) {
                 jfirst_N67673 = 0ll;
-                if ((!(((jr_predec(l_index) >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((jr_predec(l_index) >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             while (true) {

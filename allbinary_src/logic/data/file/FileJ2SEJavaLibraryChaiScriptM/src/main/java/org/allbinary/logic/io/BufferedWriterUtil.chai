@@ -20,10 +20,16 @@ global BufferedWriterUtil__sinit = 0ll;
 global BufferedWriterUtil__sv_instance = 0ll;
 def BufferedWriterUtil__sget_instance() {
     BufferedWriterUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BufferedWriterUtil__sv_instance;
 }
 def BufferedWriterUtil__sset_instance(v) {
     BufferedWriterUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BufferedWriterUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def BufferedWriterUtil__clinit() {
     }
     BufferedWriterUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BufferedWriterUtil__sv_instance = BufferedWriterUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def BufferedWriterUtil__initFields(this_v) {
@@ -83,7 +95,7 @@ def BufferedWriterUtil__m_overwrite_2__pSS(this_v, p_path, p_data) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_exists_0(l_abFile) != 0ll)) {
+        if ((((jm_exists_0(l_abFile) != 0ll) && (jexc == 0ll)))) {
             jm_putF_3__hSOS(BufferedWriterUtil__uget_logUtil(this_v), jr_concat(BufferedWriterUtil__uget_REMOVING_OLD(this_v), l_path), this_v, jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(this_v)));
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -92,6 +104,8 @@ def BufferedWriterUtil__m_overwrite_2__pSS(this_v, p_path, p_data) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             var l_name = jm_removeNameFromPath_1__hS(AbPathData__s_getInstance_0(), l_path);
             if ((jexc != 0ll)) {
@@ -101,7 +115,9 @@ def BufferedWriterUtil__m_overwrite_2__pSS(this_v, p_path, p_data) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-            if ((jm_exists_0(l_abFileDirectory) != 0ll)) {
+            if ((((jm_exists_0(l_abFileDirectory) != 0ll) && (jexc == 0ll)))) {
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             } else {
                 var l_stringBuilder = StringMaker__new_0();
                 if ((jexc != 0ll)) {
@@ -134,7 +150,7 @@ def BufferedWriterUtil__m_overwrite_2__pSS(this_v, p_path, p_data) {
 def BufferedWriterUtil__m_overwrite_2__pOS(this_v, p_abFile, p_data) {
     var l_abFile = p_abFile;
     var l_data = p_data;
-        if ((jm_exists_0(l_abFile) != 0ll)) {
+        if ((((jm_exists_0(l_abFile) != 0ll) && (jexc == 0ll)))) {
             jm_putF_3__hSOS(BufferedWriterUtil__uget_logUtil(this_v), jr_concat(BufferedWriterUtil__uget_REMOVING_OLD(this_v), jm_getPath_0(l_abFile)), this_v, jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(this_v)));
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -143,6 +159,8 @@ def BufferedWriterUtil__m_overwrite_2__pOS(this_v, p_abFile, p_data) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             var l_name = jm_removeNameFromPath_1__hS(AbPathData__s_getInstance_0(), jm_getAbsolutePath_0(l_abFile));
             if ((jexc != 0ll)) {
@@ -152,7 +170,9 @@ def BufferedWriterUtil__m_overwrite_2__pOS(this_v, p_abFile, p_data) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-            if ((jm_exists_0(l_abFileDirectory) != 0ll)) {
+            if ((((jm_exists_0(l_abFileDirectory) != 0ll) && (jexc == 0ll)))) {
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             } else {
                 var l_stringBuilder = StringMaker__new_0();
                 if ((jexc != 0ll)) {

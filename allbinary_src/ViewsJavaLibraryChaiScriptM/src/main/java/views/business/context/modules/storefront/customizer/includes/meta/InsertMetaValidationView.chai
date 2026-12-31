@@ -23,6 +23,9 @@ def InsertMetaValidationView__clinit() {
     }
     InsertMetaValidationView__sinit = 1ll;
     MetaView__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def InsertMetaValidationView__initFields(this_v) {
@@ -57,6 +60,9 @@ def InsertMetaValidationView__m_toXmlDoc_0(this_v) {
 def InsertMetaValidationView__m_isValid_0(this_v) {
         while (true) {
             var l_isValid = 1ll;
+            if ((jexc != 0ll)) {
+                break;
+            }
             jm_insert_2(CustomizerUtil__s_getInstance_0(), jm_getTransformInfoInterface_0(this_v), jr_strOf(this_v));
             if ((jexc != 0ll)) {
                 break;
@@ -67,11 +73,13 @@ def InsertMetaValidationView__m_isValid_0(this_v) {
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(InsertMetaValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_70_97_105_108_101_100_32_116_111_32_118_97_108_105_100_97_116_101")), this_v, jgetf_IS_VALID(InsertMetaValidationView__uget_commonStrings(this_v)), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             return 0ll;
         }
@@ -86,21 +94,23 @@ def InsertMetaValidationView__m_validationInfo_0(this_v) {
             if ((jexc != 0ll)) {
                 break;
             }
-            var jret_N71966 = jm_toString_0(l_stringBuffer);
+            var jret_N72026 = jm_toString_0(l_stringBuffer);
             if ((jexc != 0ll)) {
                 break;
             }
-            return jret_N71966;
+            return jret_N72026;
             break;
         }
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(InsertMetaValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_70_97_105_108_101_100_32_116_111_32_103_101_110_101_114_97_116_101_32_118_97_108_105_100_97_116_105_111_110_32_101_114_114_111_114_32_105_110_102_111")), this_v, jr_str(jr_lit("jls_118_97_108_105_100_97_116_105_111_110_73_110_102_111_40_41")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             return jr_str(jr_lit("jls_69_114_114_111_114_32_71_101_116_116_105_110_103_32_86_97_108_105_100_97_116_105_111_110_32_73_110_102_111"));
         }

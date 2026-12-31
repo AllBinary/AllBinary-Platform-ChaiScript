@@ -19,50 +19,80 @@ global ChangedPixelsUtil__sinit = 0ll;
 global ChangedPixelsUtil__sv_START_X = 0ll;
 def ChangedPixelsUtil__sget_START_X() {
     ChangedPixelsUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ChangedPixelsUtil__sv_START_X;
 }
 def ChangedPixelsUtil__sset_START_X(v) {
     ChangedPixelsUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ChangedPixelsUtil__sv_START_X = v;
     v;
 }
 global ChangedPixelsUtil__sv_START_Y = 0ll;
 def ChangedPixelsUtil__sget_START_Y() {
     ChangedPixelsUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ChangedPixelsUtil__sv_START_Y;
 }
 def ChangedPixelsUtil__sset_START_Y(v) {
     ChangedPixelsUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ChangedPixelsUtil__sv_START_Y = v;
     v;
 }
 global ChangedPixelsUtil__sv_OFFSET = 0ll;
 def ChangedPixelsUtil__sget_OFFSET() {
     ChangedPixelsUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ChangedPixelsUtil__sv_OFFSET;
 }
 def ChangedPixelsUtil__sset_OFFSET(v) {
     ChangedPixelsUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ChangedPixelsUtil__sv_OFFSET = v;
     v;
 }
 global ChangedPixelsUtil__sv_SCAN_SIZE = 0ll;
 def ChangedPixelsUtil__sget_SCAN_SIZE() {
     ChangedPixelsUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ChangedPixelsUtil__sv_SCAN_SIZE;
 }
 def ChangedPixelsUtil__sset_SCAN_SIZE(v) {
     ChangedPixelsUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ChangedPixelsUtil__sv_SCAN_SIZE = v;
     v;
 }
 global ChangedPixelsUtil__sv_CLEAR_INT_ARRAY = 0ll;
 def ChangedPixelsUtil__sget_CLEAR_INT_ARRAY() {
     ChangedPixelsUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ChangedPixelsUtil__sv_CLEAR_INT_ARRAY;
 }
 def ChangedPixelsUtil__sset_CLEAR_INT_ARRAY(v) {
     ChangedPixelsUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ChangedPixelsUtil__sv_CLEAR_INT_ARRAY = v;
     v;
 }
@@ -72,11 +102,17 @@ def ChangedPixelsUtil__clinit() {
     }
     ChangedPixelsUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ChangedPixelsUtil__sv_START_X = 0ll;
     ChangedPixelsUtil__sv_START_Y = 0ll;
     ChangedPixelsUtil__sv_OFFSET = 0ll;
     ChangedPixelsUtil__sv_SCAN_SIZE = 0ll;
     ChangedPixelsUtil__sv_CLEAR_INT_ARRAY = jr_newArray(ji((1800ll * 1600ll)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ChangedPixelsUtil__initFields(this_v) {
@@ -127,7 +163,7 @@ def ChangedPixelsUtil__s_generateBufferedImageChacheables_1__pO(p_imageCompariso
                     l_index = ji((l_index + 1ll));
                 }
                 jfirst_N68472 = 0ll;
-                if ((!(((l_index < jr_alen(l_bufferedImageCacheables)) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((l_index < jr_alen(l_bufferedImageCacheables)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             var l_bufferedImageCacheable = jm_remove_1__hO(l_poolInterface, l_bufferedImageInfo);
@@ -170,7 +206,7 @@ def ChangedPixelsUtil__s_generateBufferedImageChacheables_1__pO(p_imageCompariso
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jm_getColorDelta_0(l_pixelDelta) == 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_getColorDelta_0(l_pixelDelta) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jr_print(jr_str(jr_lit("jls_67_111_108_111_114_68_101_108_116_97")));
                 if ((jexc != 0ll)) {
                     break;
@@ -179,6 +215,8 @@ def ChangedPixelsUtil__s_generateBufferedImageChacheables_1__pO(p_imageCompariso
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             jm_setRGB_3__hIII(jm_getBufferedImage_0(jr_aget(l_bufferedImageCacheables, 0ll)), jm_getX_0(jm_getPoint_0(l_pixelDelta)), jm_getY_0(jm_getPoint_0(l_pixelDelta)), jm_getRgb1_0(jm_getColorDelta_0(l_pixelDelta)));
             if ((jexc != 0ll)) {

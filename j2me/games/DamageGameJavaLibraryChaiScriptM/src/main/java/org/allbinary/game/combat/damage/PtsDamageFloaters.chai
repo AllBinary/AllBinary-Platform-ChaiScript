@@ -20,10 +20,16 @@ global PtsDamageFloaters__sinit = 0ll;
 global PtsDamageFloaters__sv_basicColorArrayIndexer = 0ll;
 def PtsDamageFloaters__sget_basicColorArrayIndexer() {
     PtsDamageFloaters__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PtsDamageFloaters__sv_basicColorArrayIndexer;
 }
 def PtsDamageFloaters__sset_basicColorArrayIndexer(v) {
     PtsDamageFloaters__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PtsDamageFloaters__sv_basicColorArrayIndexer = v;
     v;
 }
@@ -33,7 +39,13 @@ def PtsDamageFloaters__clinit() {
     }
     PtsDamageFloaters__sinit = 1ll;
     DamageFloaters__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PtsDamageFloaters__sv_basicColorArrayIndexer = BasicColorArrayIndexer__new_1(jr_arrayOfL([jgetf_WHITE(BasicColorFactory__s_getInstance_0()), jgetf_RED(BasicColorFactory__s_getInstance_0()), jgetf_YELLOW(BasicColorFactory__s_getInstance_0()), jgetf_BLUE(BasicColorFactory__s_getInstance_0())]));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PtsDamageFloaters__initFields(this_v) {
@@ -87,7 +99,7 @@ def PtsDamageFloaters__init_1(this_v, p_layerInterface) {
                     l_index = ji((l_index - 1ll));
                 }
                 jfirst_N70755 = 0ll;
-                if ((!(((l_index >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((l_index >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             jr_aset(PtsDamageFloaters__uget_lastDamageString(this_v), l_index, l_CHAR_ARRAY);
@@ -156,10 +168,10 @@ def PtsDamageFloaters__m_paint_1__pO(this_v, p_graphics) {
                     l_index = ji((l_index - 1ll));
                 }
                 jfirst_N71415 = 0ll;
-                if ((!(((l_index >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((l_index >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
-            if ((((jr_aget(PtsDamageFloaters__uget_lastDamage(this_v), l_index) != 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jr_aget(PtsDamageFloaters__uget_lastDamage(this_v), l_index) != 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 var l_delta = ji((10ll * (ji((l_index + 2ll)))));
                 jm_setBasicColorP_2__hOU(PtsDamageFloaters__uget_basicSetColorUtil(this_v), l_graphics, jm_get_0(PtsDamageFloaters__sget_basicColorArrayIndexer()));
                 if ((jexc != 0ll)) {
@@ -173,6 +185,8 @@ def PtsDamageFloaters__m_paint_1__pO(this_v, p_graphics) {
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             jr_aset(PtsDamageFloaters__uget_lastDamage(this_v), l_index, 0ll);
             if ((jexc != 0ll)) {

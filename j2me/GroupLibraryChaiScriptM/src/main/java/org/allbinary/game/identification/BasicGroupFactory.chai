@@ -20,10 +20,16 @@ global BasicGroupFactory__sinit = 0ll;
 global BasicGroupFactory__sv_instance = 0ll;
 def BasicGroupFactory__sget_instance() {
     BasicGroupFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicGroupFactory__sv_instance;
 }
 def BasicGroupFactory__sset_instance(v) {
     BasicGroupFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicGroupFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def BasicGroupFactory__clinit() {
     }
     BasicGroupFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicGroupFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def BasicGroupFactory__initFields(this_v) {
@@ -97,11 +109,13 @@ def BasicGroupFactory__new_0() {
 }
 def BasicGroupFactory__s_getInstance_0() {
     BasicGroupFactory__clinit();
-        if ((((BasicGroupFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) {
+        if ((((((BasicGroupFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             BasicGroupFactory__sset_instance(BasicGroupFactory__new_0());
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return BasicGroupFactory__sget_instance();
     0ll;

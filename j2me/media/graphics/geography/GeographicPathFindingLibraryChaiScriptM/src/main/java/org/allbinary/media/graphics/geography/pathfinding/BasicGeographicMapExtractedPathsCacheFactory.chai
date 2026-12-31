@@ -6,10 +6,16 @@ global BasicGeographicMapExtractedPathsCacheFactory__sinit = 0ll;
 global BasicGeographicMapExtractedPathsCacheFactory__sv_instance = 0ll;
 def BasicGeographicMapExtractedPathsCacheFactory__sget_instance() {
     BasicGeographicMapExtractedPathsCacheFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicGeographicMapExtractedPathsCacheFactory__sv_instance;
 }
 def BasicGeographicMapExtractedPathsCacheFactory__sset_instance(v) {
     BasicGeographicMapExtractedPathsCacheFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicGeographicMapExtractedPathsCacheFactory__sv_instance = v;
     v;
 }
@@ -19,7 +25,13 @@ def BasicGeographicMapExtractedPathsCacheFactory__clinit() {
     }
     BasicGeographicMapExtractedPathsCacheFactory__sinit = 1ll;
     BaseBasicArrayListCache__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicGeographicMapExtractedPathsCacheFactory__sv_instance = BasicGeographicMapExtractedPathsCacheFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def BasicGeographicMapExtractedPathsCacheFactory__initFields(this_v) {
@@ -77,8 +89,10 @@ def BasicGeographicMapExtractedPathsCacheFactory__m_init_2__pII(this_v, p_maxCon
     0ll;
 }
 def BasicGeographicMapExtractedPathsCacheFactory__m_getPaths_0(this_v) {
-        if ((((jm_size_0(BasicGeographicMapExtractedPathsCacheFactory__uget_list(this_v)) > 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_size_0(BasicGeographicMapExtractedPathsCacheFactory__uget_list(this_v)) > 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return jm_removeAt_1__hI(BasicGeographicMapExtractedPathsCacheFactory__uget_list(this_v), 0ll);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return BasicArrayListS__new_1(BasicGeographicMapExtractedPathsCacheFactory__uget_maxPaths(this_v));
         }
@@ -94,7 +108,7 @@ def BasicGeographicMapExtractedPathsCacheFactory__m_release_1__pO(this_v, p_list
                     l_index = ji((l_index - 1ll));
                 }
                 jfirst_N67035 = 0ll;
-                if ((!(((l_index >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((l_index >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             jm_release_1__hO(BasicGeographicMapExtractedPathCacheFactory__s_getInstance_0(), jm_get_1__hI(l_list, l_index));

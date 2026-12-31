@@ -19,10 +19,16 @@ global InventoryData__sinit = 0ll;
 global InventoryData__sv_INVENTORY = 0ll;
 def InventoryData__sget_INVENTORY() {
     InventoryData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InventoryData__sv_INVENTORY;
 }
 def InventoryData__sset_INVENTORY(v) {
     InventoryData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InventoryData__sv_INVENTORY = v;
     v;
 }
@@ -32,7 +38,13 @@ def InventoryData__clinit() {
     }
     InventoryData__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InventoryData__sv_INVENTORY = jr_str(jr_lit("jls_73_78_86_69_78_84_79_82_89"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def InventoryData__initFields(this_v) {

@@ -20,10 +20,16 @@ global GameStateFactory__sinit = 0ll;
 global GameStateFactory__sv_instance = 0ll;
 def GameStateFactory__sget_instance() {
     GameStateFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameStateFactory__sv_instance;
 }
 def GameStateFactory__sset_instance(v) {
     GameStateFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameStateFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def GameStateFactory__clinit() {
     }
     GameStateFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameStateFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GameStateFactory__initFields(this_v) {
@@ -61,11 +73,13 @@ def GameStateFactory__initFields(this_v) {
 }
 def GameStateFactory__s_getInstance_0() {
     GameStateFactory__clinit();
-        if ((((GameStateFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) {
+        if ((((((GameStateFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             GameStateFactory__sset_instance(GameStateFactory__new_0());
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return GameStateFactory__sget_instance();
     0ll;

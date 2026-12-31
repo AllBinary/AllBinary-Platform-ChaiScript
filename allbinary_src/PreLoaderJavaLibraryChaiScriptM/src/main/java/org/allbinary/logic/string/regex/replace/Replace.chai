@@ -23,6 +23,9 @@ def Replace__clinit() {
     }
     Replace__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def Replace__initFields(this_v) {
@@ -141,6 +144,9 @@ def Replace__m_upTo_2__pSI(this_v, p_replace, p_total) {
             return 0ll;
         }
         var l_size = jr_alen(l_keyArray);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         if (true) {
             var l_index2 = 0ll;
             var jfirst_N70862 = 1ll;
@@ -166,7 +172,7 @@ def Replace__m_upTo_2__pSI(this_v, p_replace, p_total) {
             var l_end = 0ll;
             var l_nextSecondKey = 0ll;
             var l_begin2 = 0ll;
-            while ((((l_index < jm_length_0(l_replace)) ? 1ll : 0ll) != 0ll)) {
+            while ((((((l_index < jm_length_0(l_replace)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 var l_begin = jm_indexOf_2__hSI(l_replace, jr_aget(l_keys, 0ll), l_index);
                 if ((jexc != 0ll)) {
                     break;
@@ -211,7 +217,7 @@ def Replace__m_upTo_2__pSI(this_v, p_replace, p_total) {
                     if ((jexc != 0ll)) {
                         break;
                     }
-                    if ((((jr_alen(l_keys) > 1ll) ? 1ll : 0ll) != 0ll)) {
+                    if ((((((jr_alen(l_keys) > 1ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         l_nextSecondKey = jr_aget(l_keys, 1ll);
                         if ((jexc != 0ll)) {
                             break;
@@ -250,9 +256,13 @@ def Replace__m_upTo_2__pSI(this_v, p_replace, p_total) {
                                 break;
                             }
                         }
+                    } else if ((jexc != 0ll)) {
+                        break;
                     }
                     l_totalNumberOfReplaces = ji((l_totalNumberOfReplaces + 1ll));
-                    if (((((((l_total != Integer__sget_MIN_VALUE()) ? 1ll : 0ll) != 0ll) && (((l_totalNumberOfReplaces >= l_total) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+                    if (((((((((l_total != Integer__sget_MIN_VALUE()) ? 1ll : 0ll) != 0ll) && (((l_totalNumberOfReplaces >= l_total) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+                        break;
+                    } else if ((jexc != 0ll)) {
                         break;
                     }
                 } else {
@@ -268,11 +278,13 @@ def Replace__m_upTo_2__pSI(this_v, p_replace, p_total) {
             return 0ll;
         }
         if ((((l_totalNumberOfReplaces > 0ll) ? 1ll : 0ll) != 0ll)) {
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_REPLACE(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_REPLACE(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_putF_3__hSOS(Replace__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_84_111_116_97_108_32_78_117_109_98_101_114_32_79_102_32_82_101_112_108_97_99_101_115_58_32")), jr_strOfLong(l_totalNumberOfReplaces)), this_v, Replace__uget_ALL(this_v));
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
         }
         return l_replace;
@@ -292,6 +304,9 @@ def Replace__m_line_1__pS(this_v, p_replace) {
             return 0ll;
         }
         var l_size = jr_alen(l_keyArray);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         if (true) {
             var l_index2 = 0ll;
             var jfirst_N72870 = 1ll;
@@ -312,7 +327,7 @@ def Replace__m_line_1__pS(this_v, p_replace) {
                 break;
             }
             var l_index = 0ll;
-            while ((((l_index < jm_length_0(l_replace)) ? 1ll : 0ll) != 0ll)) {
+            while ((((((l_index < jm_length_0(l_replace)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jm_delete_2__hII(l_newStringBuffer, 0ll, jm_length_0(l_newStringBuffer));
                 if ((jexc != 0ll)) {
                     break;
@@ -361,11 +376,13 @@ def Replace__m_line_1__pS(this_v, p_replace) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_REPLACE(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+        if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_REPLACE(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
             jm_putF_3__hSOS(Replace__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_84_111_116_97_108_32_78_117_109_98_101_114_32_79_102_32_82_101_112_108_97_99_101_115_58_32")), jr_strOfLong(l_totalNumberOfReplaces)), this_v, Replace__uget_ALL(this_v));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return l_replace;
     0ll;

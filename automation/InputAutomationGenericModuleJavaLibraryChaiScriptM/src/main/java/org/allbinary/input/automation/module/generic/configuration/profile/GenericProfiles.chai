@@ -20,30 +20,48 @@ global GenericProfiles__sinit = 0ll;
 global GenericProfiles__sv_DEFAULT_PROFILES_PATH = 0ll;
 def GenericProfiles__sget_DEFAULT_PROFILES_PATH() {
     GenericProfiles__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GenericProfiles__sv_DEFAULT_PROFILES_PATH;
 }
 def GenericProfiles__sset_DEFAULT_PROFILES_PATH(v) {
     GenericProfiles__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GenericProfiles__sv_DEFAULT_PROFILES_PATH = v;
     v;
 }
 global GenericProfiles__sv_DEFAULT_PROFILE_ACTIONS_PATH = 0ll;
 def GenericProfiles__sget_DEFAULT_PROFILE_ACTIONS_PATH() {
     GenericProfiles__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GenericProfiles__sv_DEFAULT_PROFILE_ACTIONS_PATH;
 }
 def GenericProfiles__sset_DEFAULT_PROFILE_ACTIONS_PATH(v) {
     GenericProfiles__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GenericProfiles__sv_DEFAULT_PROFILE_ACTIONS_PATH = v;
     v;
 }
 global GenericProfiles__sv_DEFAULT_FILE = 0ll;
 def GenericProfiles__sget_DEFAULT_FILE() {
     GenericProfiles__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GenericProfiles__sv_DEFAULT_FILE;
 }
 def GenericProfiles__sset_DEFAULT_FILE(v) {
     GenericProfiles__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GenericProfiles__sv_DEFAULT_FILE = v;
     v;
 }
@@ -53,9 +71,21 @@ def GenericProfiles__clinit() {
     }
     GenericProfiles__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GenericProfiles__sv_DEFAULT_PROFILES_PATH = jr_str(jr_lit("jls_46_47_109_111_100_117_108_101_115_47_99_111_110_102_105_103_115_47_112_114_111_102_105_108_101_115_47"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GenericProfiles__sv_DEFAULT_PROFILE_ACTIONS_PATH = jr_concat(GenericProfiles__sget_DEFAULT_PROFILES_PATH(), jr_str(jr_lit("jls_97_99_116_105_111_110_115_47")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GenericProfiles__sv_DEFAULT_FILE = jr_concat(GenericProfiles__sget_DEFAULT_PROFILES_PATH(), jr_str(jr_lit("jls_112_114_111_102_105_108_101_115_46_120_109_108")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GenericProfiles__initFields(this_v) {
@@ -81,7 +111,7 @@ def GenericProfiles__init_1(this_v, p_fileName) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isFile_0(File__new_1(l_fileName)) != 0ll)) {
+        if ((((jm_isFile_0(File__new_1(l_fileName)) != 0ll) && (jexc == 0ll)))) {
             var l_bytes = jr_newArray(100000ll);
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -129,6 +159,8 @@ def GenericProfiles__init_1(this_v, p_fileName) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             jm_putF_3__hSOS(GenericProfiles__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_78_111_32_71_101_110_101_114_105_99_32_80_114_111_102_105_108_101_58_32")), l_fileName), this_v, jr_str(jr_lit("jls_67_111_110_116_114_117_99_116_111_114")));
             if ((jexc != 0ll)) {
@@ -158,20 +190,20 @@ def GenericProfiles__m_initProfiles_1__pO(this_v, p_node) {
         }
         if (true) {
             var l_index = 0ll;
-            var jfirst_N73087 = 1ll;
+            var jfirst_N73147 = 1ll;
             while (true) {
-                if ((!(jfirst_N73087 != 0ll))) {
+                if ((!(jfirst_N73147 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N73087 = 0ll;
-                if ((!(((l_index < jm_getLength_0(l_nodeList)) ? 1ll : 0ll) != 0ll))) {
+                jfirst_N73147 = 0ll;
+                if ((!((((l_index < jm_getLength_0(l_nodeList)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             var l_profileNameNode = jm_item_1__hI(l_nodeList, l_index);
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jm_compareTo_1__hS__qString(jm_getNodeName_0(l_profileNameNode), GenericProfileData__sget_NAME()) == 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_compareTo_1__hS__qString(jm_getNodeName_0(l_profileNameNode), GenericProfileData__sget_NAME()) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 var l_genericProfile = GenericProfile__new_1(l_profileNameNode);
                 if ((jexc != 0ll)) {
                     break;
@@ -184,6 +216,8 @@ def GenericProfiles__m_initProfiles_1__pO(this_v, p_node) {
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }
@@ -270,14 +304,17 @@ def GenericProfiles__m_toXmlNode_1__pO(this_v, p_document) {
             return 0ll;
         }
         var l_size = jr_alen(l_nameArray);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         if (true) {
             var l_index = 0ll;
-            var jfirst_N74391 = 1ll;
+            var jfirst_N74451 = 1ll;
             while (true) {
-                if ((!(jfirst_N74391 != 0ll))) {
+                if ((!(jfirst_N74451 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N74391 = 0ll;
+                jfirst_N74451 = 0ll;
                 if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }

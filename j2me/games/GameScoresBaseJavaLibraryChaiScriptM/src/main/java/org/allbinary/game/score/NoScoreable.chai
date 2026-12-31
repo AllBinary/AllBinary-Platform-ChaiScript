@@ -19,10 +19,16 @@ global NoScoreable__sinit = 0ll;
 global NoScoreable__sv_SINGLETON = 0ll;
 def NoScoreable__sget_SINGLETON() {
     NoScoreable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NoScoreable__sv_SINGLETON;
 }
 def NoScoreable__sset_SINGLETON(v) {
     NoScoreable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NoScoreable__sv_SINGLETON = v;
     v;
 }
@@ -32,7 +38,13 @@ def NoScoreable__clinit() {
     }
     NoScoreable__sinit = 1ll;
     Scoreable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NoScoreable__sv_SINGLETON = NoScoreable__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def NoScoreable__initFields(this_v) {

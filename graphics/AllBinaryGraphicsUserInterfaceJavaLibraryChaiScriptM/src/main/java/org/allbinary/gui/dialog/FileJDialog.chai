@@ -23,6 +23,9 @@ def FileJDialog__clinit() {
     }
     FileJDialog__sinit = 1ll;
     JDialog__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def FileJDialog__initFields(this_v) {
@@ -134,19 +137,25 @@ def FileJDialog__m_jFileChooser1ActionPerformed_1__pO(this_v, p_evt) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((jm_getActionCommand_0(l_evt) == jgetf_CANCEL_SELECTION(jm_getJFileChooser1_0(this_v))) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_getActionCommand_0(l_evt) == jgetf_CANCEL_SELECTION(jm_getJFileChooser1_0(this_v))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jm_setVisible_1__hZ(this_v, 0ll);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((((jm_getActionCommand_0(l_evt) == jgetf_APPROVE_SELECTION(jm_getJFileChooser1_0(this_v))) ? 1ll : 0ll) != 0ll)) {
-            if (((((((l_files != 0ll) ? 1ll : 0ll) != 0ll) && (((jr_alen(l_files) > 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_getActionCommand_0(l_evt) == jgetf_APPROVE_SELECTION(jm_getJFileChooser1_0(this_v))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+            if (((((((((l_files != 0ll) ? 1ll : 0ll) != 0ll) && (((jr_alen(l_files) > 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jm_onFiles_1__hA(FileJDialog__uget_finishedListenerInterface(this_v), l_files);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }

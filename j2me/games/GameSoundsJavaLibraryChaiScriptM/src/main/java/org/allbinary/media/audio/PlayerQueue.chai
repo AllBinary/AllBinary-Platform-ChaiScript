@@ -20,10 +20,16 @@ global PlayerQueue__sinit = 0ll;
 global PlayerQueue__sv_TOTAL = 0ll;
 def PlayerQueue__sget_TOTAL() {
     PlayerQueue__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PlayerQueue__sv_TOTAL;
 }
 def PlayerQueue__sset_TOTAL(v) {
     PlayerQueue__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PlayerQueue__sv_TOTAL = v;
     v;
 }
@@ -33,7 +39,13 @@ def PlayerQueue__clinit() {
     }
     PlayerQueue__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PlayerQueue__sv_TOTAL = jr_str(jr_lit("jls_83_111_117_110_100_115_32_73_110_32_81_117_101_117_101_58_32"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PlayerQueue__initFields(this_v) {
@@ -69,11 +81,13 @@ def PlayerQueue__new_1(p_max) {
 def PlayerQueue__m_add_1__pO(this_v, p_sound) {
     var l_sound = p_sound;
         while (true) {
-            if ((jnot(jm_contains_1__hO(PlayerQueue__uget_list(this_v), l_sound)) != 0ll)) {
+            if ((((jnot(jm_contains_1__hO(PlayerQueue__uget_list(this_v), l_sound)) != 0ll) && (jexc == 0ll)))) {
                 jm_add_1__hO(PlayerQueue__uget_list(this_v), l_sound);
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             break;
         }
@@ -97,7 +111,7 @@ def PlayerQueue__m_process_0(this_v) {
         }
         while (true) {
             var l_played = 0ll;
-            if ((((jm_size_0(PlayerQueue__uget_list(this_v)) > 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_size_0(PlayerQueue__uget_list(this_v)) > 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 l_sound = jm_removeAt_1__hI(PlayerQueue__uget_list(this_v), 0ll);
                 if ((jexc != 0ll)) {
                     break;
@@ -108,7 +122,7 @@ def PlayerQueue__m_process_0(this_v) {
                         break;
                     }
                 }
-                while ((((jm_size_0(PlayerQueue__uget_list(this_v)) > PlayerQueue__uget_max(this_v)) ? 1ll : 0ll) != 0ll)) {
+                while ((((((jm_size_0(PlayerQueue__uget_list(this_v)) > PlayerQueue__uget_max(this_v)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     jm_removeAt_1__hI(PlayerQueue__uget_list(this_v), 0ll);
                     if ((jexc != 0ll)) {
                         break;
@@ -118,6 +132,8 @@ def PlayerQueue__m_process_0(this_v) {
                     break;
                 }
                 l_played = 1ll;
+            } else if ((jexc != 0ll)) {
+                break;
             }
             return l_played;
             break;

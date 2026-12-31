@@ -9,6 +9,9 @@ def BaseAdaptiveQuality__clinit() {
     }
     BaseAdaptiveQuality__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def BaseAdaptiveQuality__initFields(this_v) {
@@ -90,7 +93,10 @@ def BaseAdaptiveQuality__new_2(p_source, p_tag) {
 def BaseAdaptiveQuality__m_restore_1__pI(this_v, p_saved) {
     var l_saved = p_saved;
         BaseAdaptiveQuality__uset_saved(this_v, l_saved);
-        BaseAdaptiveQuality__uset_qualityLevel(this_v, (((((((l_saved >= FrameQuality__sget_LEGACY()) ? 1ll : 0ll) != 0ll) && (((l_saved <= FrameQuality__sget_ULTRA()) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) ? l_saved : FrameQuality__sget_ULTRA()));
+        BaseAdaptiveQuality__uset_qualityLevel(this_v, ((((((((l_saved >= FrameQuality__sget_LEGACY()) ? 1ll : 0ll) != 0ll) && (((l_saved <= FrameQuality__sget_ULTRA()) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)) ? l_saved : ((jexc != 0ll) ? 0ll : FrameQuality__sget_ULTRA())));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
     0ll;
 }
 def BaseAdaptiveQuality__m_save_1__pI(this_v, p_level) {
@@ -116,6 +122,9 @@ def BaseAdaptiveQuality__m_start_1__pI(this_v, p_maximum) {
             return 0ll;
         }
         BaseAdaptiveQuality__uset_lastScene(this_v, FrameQuality__sget_NONE());
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         BaseAdaptiveQuality__uset_reportedStable(this_v, 0ll);
         jm_putF_3__hSOS(LogUtil__s_getInstance_0(), jm_toString_0(jm_appendboolean_1__hZ(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), BaseAdaptiveQuality__uget_tag(this_v)), BaseAdaptiveQuality__uget_QUALITY(this_v)), FrameQuality__s_name_1__hI(BaseAdaptiveQuality__uget_qualityLevel(this_v))), BaseAdaptiveQuality__uget_CACHED(this_v)), ((BaseAdaptiveQuality__uget_saved(this_v) == BaseAdaptiveQuality__uget_qualityLevel(this_v)) ? 1ll : 0ll))), this_v, BaseAdaptiveQuality__uget_START_METHOD(this_v));
         if ((jexc != 0ll)) {
@@ -124,16 +133,23 @@ def BaseAdaptiveQuality__m_start_1__pI(this_v, p_maximum) {
     0ll;
 }
 def BaseAdaptiveQuality__m_samplingDemo_0(this_v) {
-        if ((((jm_scene_0(BaseAdaptiveQuality__uget_source(this_v)) == FrameQuality__sget_DEMO()) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_scene_0(BaseAdaptiveQuality__uget_source(this_v)) == FrameQuality__sget_DEMO()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((((BaseAdaptiveQuality__uget_lastScene(this_v) != FrameQuality__sget_NONE()) ? 1ll : 0ll) != 0ll)) {
+        if ((((((BaseAdaptiveQuality__uget_lastScene(this_v) != FrameQuality__sget_NONE()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             BaseAdaptiveQuality__uset_lastScene(this_v, FrameQuality__sget_NONE());
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
             jm_reset_0(BaseAdaptiveQuality__uget_sampler(this_v));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
             BaseAdaptiveQuality__uset_reportedStable(this_v, 0ll);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return 0ll;
     0ll;
@@ -142,7 +158,9 @@ def BaseAdaptiveQuality__m_measure_3__pLZZ(this_v, p_now, p_drewScene, p_canRest
     var l_now = p_now;
     var l_drewScene = p_drewScene;
     var l_canRestartDemo = p_canRestartDemo;
-        if (((((jm_legacy_0(this_v) != 0ll) || (BaseAdaptiveQuality__uget_pendingLegacy(this_v) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((jm_legacy_0(this_v) != 0ll) || ((jexc == 0ll) && (BaseAdaptiveQuality__uget_pendingLegacy(this_v) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+            return 0ll;
+        } else if ((jexc != 0ll)) {
             return 0ll;
         }
         var l_scene = ((l_drewScene != 0ll) ? jm_scene_0(BaseAdaptiveQuality__uget_source(this_v)) : FrameQuality__sget_NONE());
@@ -157,7 +175,9 @@ def BaseAdaptiveQuality__m_measure_3__pLZZ(this_v, p_now, p_drewScene, p_canRest
                 return 0ll;
             }
         }
-        if ((((l_scene != FrameQuality__sget_DEMO()) ? 1ll : 0ll) != 0ll)) {
+        if ((((((l_scene != FrameQuality__sget_DEMO()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+            return 0ll;
+        } else if ((jexc != 0ll)) {
             return 0ll;
         }
         var l_target = jm_targetMs_0(BaseAdaptiveQuality__uget_source(this_v));
@@ -177,6 +197,9 @@ def BaseAdaptiveQuality__m_measure_3__pLZZ(this_v, p_now, p_drewScene, p_canRest
         }
         BaseAdaptiveQuality__uset_reportedStable(this_v, l_stable);
         BaseAdaptiveQuality__uset_pendingLegacy(this_v, (((((l_result == FrameQuality__sget_LEGACY()) ? 1ll : 0ll) != 0ll) && (jnot(l_canRestartDemo) != 0ll)) ? 1ll : 0ll));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         jm_putF_3__hSOS(LogUtil__s_getInstance_0(), jm_toString_0(jm_appendboolean_1__hZ(jm_append_1__hS(jm_appendboolean_1__hZ(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), BaseAdaptiveQuality__uget_tag(this_v)), BaseAdaptiveQuality__uget_MEASURED(this_v)), FrameQuality__s_name_1__hI(BaseAdaptiveQuality__uget_qualityLevel(this_v))), BaseAdaptiveQuality__uget_SCENE(this_v)), BaseAdaptiveQuality__uget_DEMO(this_v)), BaseAdaptiveQuality__uget_AVERAGE_MS(this_v)), jm_averageMs_0(BaseAdaptiveQuality__uget_sampler(this_v))), BaseAdaptiveQuality__uget_TARGET_MS(this_v)), l_target), BaseAdaptiveQuality__uget_LATE_PERCENT(this_v)), jm_latePercent_0(BaseAdaptiveQuality__uget_sampler(this_v))), BaseAdaptiveQuality__uget_QUALITY(this_v)), FrameQuality__s_name_1__hI(l_result)), BaseAdaptiveQuality__uget_STABLE(this_v)), l_stable), BaseAdaptiveQuality__uget_NEXT_LAUNCH(this_v)), BaseAdaptiveQuality__uget_pendingLegacy(this_v))), this_v, BaseAdaptiveQuality__uget_MEASURE_METHOD(this_v));
         if ((jexc != 0ll)) {
             return 0ll;
@@ -199,8 +222,10 @@ def BaseAdaptiveQuality__s_scaledSize_2__pII(p_size, p_level) {
     BaseAdaptiveQuality__clinit();
     var l_size = p_size;
     var l_level = p_level;
-        if (((((((l_level == FrameQuality__sget_LOW()) ? 1ll : 0ll) != 0ll) || (((l_level == FrameQuality__sget_MEDIUM()) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
-            return jr_lmax(1ll, jidiv(ji((l_size * (((((l_level == FrameQuality__sget_MEDIUM()) ? 1ll : 0ll) != 0ll) ? 3ll : 2ll)))), 4ll));
+        if (((((((((l_level == FrameQuality__sget_LOW()) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((l_level == FrameQuality__sget_MEDIUM()) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+            return jr_lmax(1ll, jidiv(ji((l_size * ((((((l_level == FrameQuality__sget_MEDIUM()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)) ? 3ll : ((jexc != 0ll) ? 0ll : 2ll))))), 4ll));
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return l_size;
     0ll;

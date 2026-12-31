@@ -20,30 +20,48 @@ global NullGameCanvas__sinit = 0ll;
 global NullGameCanvas__sv_instance = 0ll;
 def NullGameCanvas__sget_instance() {
     NullGameCanvas__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullGameCanvas__sv_instance;
 }
 def NullGameCanvas__sset_instance(v) {
     NullGameCanvas__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullGameCanvas__sv_instance = v;
     v;
 }
 global NullGameCanvas__sv_NO_GAME = 0ll;
 def NullGameCanvas__sget_NO_GAME() {
     NullGameCanvas__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullGameCanvas__sv_NO_GAME;
 }
 def NullGameCanvas__sset_NO_GAME(v) {
     NullGameCanvas__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullGameCanvas__sv_NO_GAME = v;
     v;
 }
 global NullGameCanvas__sv_TYPE = 0ll;
 def NullGameCanvas__sget_TYPE() {
     NullGameCanvas__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullGameCanvas__sv_TYPE;
 }
 def NullGameCanvas__sset_TYPE(v) {
     NullGameCanvas__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullGameCanvas__sv_TYPE = v;
     v;
 }
@@ -53,8 +71,17 @@ def NullGameCanvas__clinit() {
     }
     NullGameCanvas__sinit = 1ll;
     AllBinaryGameCanvas__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullGameCanvas__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullGameCanvas__sv_NO_GAME = jr_str(jr_lit("jls_78_111_32_66_97_99_107_103_114_111_117_110_100_32_71_97_109_101"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullGameCanvas__sv_TYPE = 1ll;
     0ll;
 }
@@ -94,11 +121,13 @@ def NullGameCanvas__s_createNull_0() {
 }
 def NullGameCanvas__s_getInstance_0() {
     NullGameCanvas__clinit();
-        if ((((NullGameCanvas__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) {
+        if ((((((NullGameCanvas__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             NullGameCanvas__sset_instance(NullGameCanvas__s_createNull_0());
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return NullGameCanvas__sget_instance();
     0ll;

@@ -19,20 +19,32 @@ global TimeUtil__sinit = 0ll;
 global TimeUtil__sv_instance = 0ll;
 def TimeUtil__sget_instance() {
     TimeUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TimeUtil__sv_instance;
 }
 def TimeUtil__sset_instance(v) {
     TimeUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TimeUtil__sv_instance = v;
     v;
 }
 global TimeUtil__sv_calendar = 0ll;
 def TimeUtil__sget_calendar() {
     TimeUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TimeUtil__sv_calendar;
 }
 def TimeUtil__sset_calendar(v) {
     TimeUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TimeUtil__sv_calendar = v;
     v;
 }
@@ -42,8 +54,17 @@ def TimeUtil__clinit() {
     }
     TimeUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TimeUtil__sv_instance = TimeUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TimeUtil__sv_calendar = Calendar__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def TimeUtil__initFields(this_v) {

@@ -19,10 +19,16 @@ global DisposalUtil__sinit = 0ll;
 global DisposalUtil__sv_instance = 0ll;
 def DisposalUtil__sget_instance() {
     DisposalUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DisposalUtil__sv_instance;
 }
 def DisposalUtil__sset_instance(v) {
     DisposalUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DisposalUtil__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def DisposalUtil__clinit() {
     }
     DisposalUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DisposalUtil__sv_instance = DisposalUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def DisposalUtil__initFields(this_v) {
@@ -65,11 +77,13 @@ def DisposalUtil__m_disposeImage_1__pO(this_v, p_image) {
 }
 def DisposalUtil__m_disposeResource_1__pO(this_v, p_resource) {
     var l_resource = p_resource;
-        if ((jnot(jm_isDisposed_0(l_resource)) != 0ll)) {
+        if ((((jnot(jm_isDisposed_0(l_resource)) != 0ll) && (jexc == 0ll)))) {
             jm_dispose_0(l_resource);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }

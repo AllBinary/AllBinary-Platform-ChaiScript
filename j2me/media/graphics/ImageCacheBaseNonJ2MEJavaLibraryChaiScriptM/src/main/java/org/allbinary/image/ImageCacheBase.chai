@@ -23,6 +23,9 @@ def ImageCacheBase__clinit() {
     }
     ImageCacheBase__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ImageCacheBase__initFields(this_v) {
@@ -76,13 +79,13 @@ def ImageCacheBase__init_0(this_v) {
     ImageCacheBase__initFields(this_v);
         if (true) {
             var l_index = ji((jr_alen(ImageCacheBase__uget_listOfList(this_v)) - 1ll));
-            var jfirst_N74962 = 1ll;
+            var jfirst_N75174 = 1ll;
             while (true) {
-                if ((!(jfirst_N74962 != 0ll))) {
+                if ((!(jfirst_N75174 != 0ll))) {
                     l_index = ji((l_index - 1ll));
                 }
-                jfirst_N74962 = 0ll;
-                if ((!(((l_index >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                jfirst_N75174 = 0ll;
+                if ((!((((l_index >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             jr_aset(ImageCacheBase__uget_listOfList(this_v), l_index, BasicArrayListD__new_0());
@@ -96,13 +99,13 @@ def ImageCacheBase__init_0(this_v) {
         }
         if (true) {
             var l_index = ji((jr_alen(ImageCacheBase__uget_availableListOfList(this_v)) - 1ll));
-            var jfirst_N75104 = 1ll;
+            var jfirst_N75316 = 1ll;
             while (true) {
-                if ((!(jfirst_N75104 != 0ll))) {
+                if ((!(jfirst_N75316 != 0ll))) {
                     l_index = ji((l_index - 1ll));
                 }
-                jfirst_N75104 = 0ll;
-                if ((!(((l_index >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                jfirst_N75316 = 0ll;
+                if ((!((((l_index >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             jr_aset(ImageCacheBase__uget_availableListOfList(this_v), l_index, BasicArrayListD__new_0());
@@ -140,13 +143,13 @@ def ImageCacheBase__m_getImage_1__pO(this_v, p_resourceId) {
 def ImageCacheBase__m_releaseAll_0(this_v) {
         if (true) {
             var l_index = ji((jr_alen(ImageCacheBase__uget_listOfList(this_v)) - 1ll));
-            var jfirst_N75460 = 1ll;
+            var jfirst_N75672 = 1ll;
             while (true) {
-                if ((!(jfirst_N75460 != 0ll))) {
+                if ((!(jfirst_N75672 != 0ll))) {
                     l_index = ji((l_index - 1ll));
                 }
-                jfirst_N75460 = 0ll;
-                if ((!(((l_index >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                jfirst_N75672 = 0ll;
+                if ((!((((l_index >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             jm_clear_0(jr_aget(ImageCacheBase__uget_availableListOfList(this_v), l_index));
@@ -173,20 +176,25 @@ def ImageCacheBase__m_getIndexWH_2__pII(this_v, p_width, p_height) {
     var l_height = p_height;
         var l_foundIndex = ((0ll - 1ll));
         var l_size = jr_alen(ImageCacheBase__uget_widths(this_v));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         if (true) {
             var l_index = 0ll;
-            var jfirst_N75839 = 1ll;
+            var jfirst_N76051 = 1ll;
             while (true) {
-                if ((!(jfirst_N75839 != 0ll))) {
+                if ((!(jfirst_N76051 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N75839 = 0ll;
+                jfirst_N76051 = 0ll;
                 if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
-            if (((((((jr_aget(ImageCacheBase__uget_widths(this_v), l_index) == l_width) ? 1ll : 0ll) != 0ll) && (((jr_aget(ImageCacheBase__uget_heights(this_v), l_index) == l_height) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            if (((((((((jr_aget(ImageCacheBase__uget_widths(this_v), l_index) == l_width) ? 1ll : 0ll) != 0ll) && (((jr_aget(ImageCacheBase__uget_heights(this_v), l_index) == l_height) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 l_foundIndex = l_index;
                 return l_foundIndex;
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }
@@ -201,12 +209,14 @@ def ImageCacheBase__m_getFromAvailable_3__pIII(this_v, p_foundIndex, p_width, p_
     var l_width = p_width;
     var l_height = p_height;
         if ((((l_foundIndex != ((0ll - 1ll))) ? 1ll : 0ll) != 0ll)) {
-            if ((((jm_size_0(jr_aget(ImageCacheBase__uget_availableListOfList(this_v), l_foundIndex)) > 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_size_0(jr_aget(ImageCacheBase__uget_availableListOfList(this_v), l_foundIndex)) > 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 var l_list = jr_aget(ImageCacheBase__uget_availableListOfList(this_v), l_foundIndex);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
                 return jm_removeAt_1__hI(l_list, ji((jm_size_0(l_list) - 1ll)));
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
         }
         return NullImage__sget_NULL_IMAGE();
@@ -250,12 +260,12 @@ def ImageCacheBase__m_toString_0(this_v) {
         }
         if (true) {
             var l_index = ji((ImageCacheBase__uget_nextIndex(this_v) - 1ll));
-            var jfirst_N76980 = 1ll;
+            var jfirst_N77192 = 1ll;
             while (true) {
-                if ((!(jfirst_N76980 != 0ll))) {
+                if ((!(jfirst_N77192 != 0ll))) {
                     l_index = ji((l_index - 1ll));
                 }
-                jfirst_N76980 = 0ll;
+                jfirst_N77192 = 0ll;
                 if ((!(((l_index >= 0ll) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }

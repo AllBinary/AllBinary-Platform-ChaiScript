@@ -20,10 +20,16 @@ global HighScoreNamePersistanceSingleton__sinit = 0ll;
 global HighScoreNamePersistanceSingleton__sv_SINGLETON = 0ll;
 def HighScoreNamePersistanceSingleton__sget_SINGLETON() {
     HighScoreNamePersistanceSingleton__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     HighScoreNamePersistanceSingleton__sv_SINGLETON;
 }
 def HighScoreNamePersistanceSingleton__sset_SINGLETON(v) {
     HighScoreNamePersistanceSingleton__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     HighScoreNamePersistanceSingleton__sv_SINGLETON = v;
     v;
 }
@@ -33,7 +39,13 @@ def HighScoreNamePersistanceSingleton__clinit() {
     }
     HighScoreNamePersistanceSingleton__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     HighScoreNamePersistanceSingleton__sv_SINGLETON = HighScoreNamePersistanceSingleton__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def HighScoreNamePersistanceSingleton__initFields(this_v) {
@@ -142,6 +154,9 @@ def HighScoreNamePersistanceSingleton__m_delete_3__pOOI(this_v, p_abeClientInfor
     var l_gameInfo = p_gameInfo;
     var l_deleteId = p_deleteId;
         var l_recordStore = NullRecordStore__sget_NULL_RECORD_STORE();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         while (true) {
             jm_putF_3__hSOS(HighScoreNamePersistanceSingleton__uget_logUtil(this_v), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_68_101_108_101_116_105_110_103_58_32"))), l_deleteId)), this_v, jgetf_delete(HighScoreNamePersistanceSingleton__uget_commonStrings(this_v)));
             if ((jexc != 0ll)) {
@@ -198,8 +213,11 @@ def HighScoreNamePersistanceSingleton__m_load_2__pOO(this_v, p_abeClientInformat
     var l_abeClientInformation = p_abeClientInformation;
     var l_gameInfo = p_gameInfo;
         var l_recordStore = NullRecordStore__sget_NULL_RECORD_STORE();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         while (true) {
-            if ((((HighScoreNamePersistanceSingleton__uget_name(this_v) == jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) {
+            if ((((((HighScoreNamePersistanceSingleton__uget_name(this_v) == jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 var l_LOADING_ID = jr_str(jr_lit("jls_76_111_97_100_105_110_103_32_105_100_58_32"));
                 l_recordStore = RecordStore__s_openRecordStore_2__hSZ(jm_getRecordId_1__hO(this_v, l_abeClientInformation), 1ll);
                 if ((jexc != 0ll)) {
@@ -216,7 +234,7 @@ def HighScoreNamePersistanceSingleton__m_load_2__pOO(this_v, p_abeClientInformat
                 var l_recordAsBytes = 0ll;
                 var l_byteArrayInputStream = 0ll;
                 var l_inputStream = 0ll;
-                while ((jm_hasNextElement_0(l_recordEnum) != 0ll)) {
+                while ((((jm_hasNextElement_0(l_recordEnum) != 0ll) && (jexc == 0ll)))) {
                     var l_id = jm_nextRecordId_0(l_recordEnum);
                     if ((jexc != 0ll)) {
                         break;
@@ -237,7 +255,7 @@ def HighScoreNamePersistanceSingleton__m_load_2__pOO(this_v, p_abeClientInformat
                     if ((jexc != 0ll)) {
                         break;
                     }
-                    while ((((jm_available_0(l_inputStream) > 0ll) ? 1ll : 0ll) != 0ll)) {
+                    while ((((((jm_available_0(l_inputStream) > 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         HighScoreNamePersistanceSingleton__uset_name(this_v, jm_readUTF_0(l_inputStream));
                         if ((jexc != 0ll)) {
                             break;
@@ -254,6 +272,8 @@ def HighScoreNamePersistanceSingleton__m_load_2__pOO(this_v, p_abeClientInformat
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             break;
         }
@@ -314,6 +334,9 @@ def HighScoreNamePersistanceSingleton__m_save_3__pOOS(this_v, p_abeClientInforma
     var l_gameInfo = p_gameInfo;
     var l_name = p_name;
         var l_recordStore = NullRecordStore__sget_NULL_RECORD_STORE();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         while (true) {
             jm_putF_3__hSOS(HighScoreNamePersistanceSingleton__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_83_97_118_105_110_103_58_32"))), l_name)), this_v, jgetf_SAVE(HighScoreNamePersistanceSingleton__uget_commonStrings(this_v)));
             if ((jexc != 0ll)) {

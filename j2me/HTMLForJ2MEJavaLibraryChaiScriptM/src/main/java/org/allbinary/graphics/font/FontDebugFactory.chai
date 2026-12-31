@@ -19,10 +19,16 @@ global FontDebugFactory__sinit = 0ll;
 global FontDebugFactory__sv_instance = 0ll;
 def FontDebugFactory__sget_instance() {
     FontDebugFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FontDebugFactory__sv_instance;
 }
 def FontDebugFactory__sset_instance(v) {
     FontDebugFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FontDebugFactory__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def FontDebugFactory__clinit() {
     }
     FontDebugFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FontDebugFactory__sv_instance = FontDebugFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def FontDebugFactory__initFields(this_v) {

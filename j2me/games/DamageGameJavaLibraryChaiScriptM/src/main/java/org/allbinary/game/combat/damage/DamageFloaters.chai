@@ -19,10 +19,16 @@ global DamageFloaters__sinit = 0ll;
 global DamageFloaters__sv_SINGLETON = 0ll;
 def DamageFloaters__sget_SINGLETON() {
     DamageFloaters__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DamageFloaters__sv_SINGLETON;
 }
 def DamageFloaters__sset_SINGLETON(v) {
     DamageFloaters__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DamageFloaters__sv_SINGLETON = v;
     v;
 }
@@ -32,7 +38,13 @@ def DamageFloaters__clinit() {
     }
     DamageFloaters__sinit = 1ll;
     Paintable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DamageFloaters__sv_SINGLETON = DamageFloaters__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def DamageFloaters__initFields(this_v) {

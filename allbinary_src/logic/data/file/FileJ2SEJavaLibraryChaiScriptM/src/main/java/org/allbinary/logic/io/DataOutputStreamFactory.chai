@@ -19,10 +19,16 @@ global DataOutputStreamFactory__sinit = 0ll;
 global DataOutputStreamFactory__sv_instance = 0ll;
 def DataOutputStreamFactory__sget_instance() {
     DataOutputStreamFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DataOutputStreamFactory__sv_instance;
 }
 def DataOutputStreamFactory__sset_instance(v) {
     DataOutputStreamFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DataOutputStreamFactory__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def DataOutputStreamFactory__clinit() {
     }
     DataOutputStreamFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DataOutputStreamFactory__sv_instance = DataOutputStreamFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def DataOutputStreamFactory__initFields(this_v) {

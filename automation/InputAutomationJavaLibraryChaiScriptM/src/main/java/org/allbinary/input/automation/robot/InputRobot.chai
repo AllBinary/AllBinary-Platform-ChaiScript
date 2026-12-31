@@ -20,10 +20,16 @@ global InputRobot__sinit = 0ll;
 global InputRobot__sv_NAME = 0ll;
 def InputRobot__sget_NAME() {
     InputRobot__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InputRobot__sv_NAME;
 }
 def InputRobot__sset_NAME(v) {
     InputRobot__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InputRobot__sv_NAME = v;
     v;
 }
@@ -33,7 +39,13 @@ def InputRobot__clinit() {
     }
     InputRobot__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InputRobot__sv_NAME = jr_str(jr_lit("jls_74_97_118_97_32_82_111_98_111_116"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def InputRobot__initFields(this_v) {

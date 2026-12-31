@@ -19,10 +19,16 @@ global EmailQueueFactory__sinit = 0ll;
 global EmailQueueFactory__sv_emailQueueInterface = 0ll;
 def EmailQueueFactory__sget_emailQueueInterface() {
     EmailQueueFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     EmailQueueFactory__sv_emailQueueInterface;
 }
 def EmailQueueFactory__sset_emailQueueInterface(v) {
     EmailQueueFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     EmailQueueFactory__sv_emailQueueInterface = v;
     v;
 }
@@ -32,7 +38,13 @@ def EmailQueueFactory__clinit() {
     }
     EmailQueueFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     EmailQueueFactory__sv_emailQueueInterface = BasicEmailQueue__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def EmailQueueFactory__initFields(this_v) {

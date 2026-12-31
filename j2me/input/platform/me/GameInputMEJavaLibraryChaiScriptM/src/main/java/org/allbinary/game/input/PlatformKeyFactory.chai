@@ -19,10 +19,16 @@ global PlatformKeyFactory__sinit = 0ll;
 global PlatformKeyFactory__sv_instance = 0ll;
 def PlatformKeyFactory__sget_instance() {
     PlatformKeyFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PlatformKeyFactory__sv_instance;
 }
 def PlatformKeyFactory__sset_instance(v) {
     PlatformKeyFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PlatformKeyFactory__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def PlatformKeyFactory__clinit() {
     }
     PlatformKeyFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PlatformKeyFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PlatformKeyFactory__initFields(this_v) {
@@ -56,11 +68,13 @@ def PlatformKeyFactory__new_0() {
 }
 def PlatformKeyFactory__s_getInstance_0() {
     PlatformKeyFactory__clinit();
-        if ((((PlatformKeyFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) {
+        if ((((((PlatformKeyFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             PlatformKeyFactory__sset_instance(PlatformKeyFactory__new_0());
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return PlatformKeyFactory__sget_instance();
     0ll;

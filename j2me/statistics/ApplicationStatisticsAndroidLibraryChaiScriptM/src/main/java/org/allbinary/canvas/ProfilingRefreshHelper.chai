@@ -20,10 +20,16 @@ global ProfilingRefreshHelper__sinit = 0ll;
 global ProfilingRefreshHelper__sv_instance = 0ll;
 def ProfilingRefreshHelper__sget_instance() {
     ProfilingRefreshHelper__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ProfilingRefreshHelper__sv_instance;
 }
 def ProfilingRefreshHelper__sset_instance(v) {
     ProfilingRefreshHelper__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ProfilingRefreshHelper__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def ProfilingRefreshHelper__clinit() {
     }
     ProfilingRefreshHelper__sinit = 1ll;
     AndroidGameStatistics__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ProfilingRefreshHelper__sv_instance = ProfilingRefreshHelper__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ProfilingRefreshHelper__initFields(this_v) {
@@ -76,6 +88,9 @@ def ProfilingRefreshHelper__m_initView_1__pO(this_v, p_view) {
             return 0ll;
         }
         ProfilingRefreshHelper__uset_bestFrameProcessingTime(this_v, Integer__sget_MAX_VALUE());
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         ProfilingRefreshHelper__uset_worstFrameProcessingTime(this_v, 0ll);
     0ll;
 }

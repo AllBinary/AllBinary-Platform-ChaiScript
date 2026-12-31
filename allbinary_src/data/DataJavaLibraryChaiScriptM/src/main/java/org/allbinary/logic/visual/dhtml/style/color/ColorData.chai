@@ -20,10 +20,16 @@ global ColorData__sinit = 0ll;
 global ColorData__sv_instance = 0ll;
 def ColorData__sget_instance() {
     ColorData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ColorData__sv_instance;
 }
 def ColorData__sset_instance(v) {
     ColorData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ColorData__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def ColorData__clinit() {
     }
     ColorData__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ColorData__sv_instance = ColorData__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ColorData__initFields(this_v) {

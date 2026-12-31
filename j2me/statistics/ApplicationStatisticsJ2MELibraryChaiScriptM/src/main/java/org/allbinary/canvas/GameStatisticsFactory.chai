@@ -20,10 +20,16 @@ global GameStatisticsFactory__sinit = 0ll;
 global GameStatisticsFactory__sv_instance = 0ll;
 def GameStatisticsFactory__sget_instance() {
     GameStatisticsFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameStatisticsFactory__sv_instance;
 }
 def GameStatisticsFactory__sset_instance(v) {
     GameStatisticsFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameStatisticsFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def GameStatisticsFactory__clinit() {
     }
     GameStatisticsFactory__sinit = 1ll;
     BaseGameStatistics__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameStatisticsFactory__sv_instance = GameStatisticsFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GameStatisticsFactory__initFields(this_v) {
@@ -71,7 +83,7 @@ def GameStatisticsFactory__s_getInstance_0() {
 def GameStatisticsFactory__m_add_1__pS(this_v, p_string) {
     var l_string = p_string;
         if (true) {
-            if ((((jm_length_0(GameStatisticsFactory__uget_stringBuffer(this_v)) > 12000ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_length_0(GameStatisticsFactory__uget_stringBuffer(this_v)) > 12000ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jm_delete_2__hII(GameStatisticsFactory__uget_stringBuffer(this_v), 0ll, jm_length_0(GameStatisticsFactory__uget_stringBuffer(this_v)));
                 if ((jexc != 0ll)) {
                     return 0ll;
@@ -80,6 +92,8 @@ def GameStatisticsFactory__m_add_1__pS(this_v, p_string) {
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             jm_append_1__hS(GameStatisticsFactory__uget_stringBuffer(this_v), l_string);
             if ((jexc != 0ll)) {

@@ -19,10 +19,16 @@ global GameBeginSound__sinit = 0ll;
 global GameBeginSound__sv_soundInterface = 0ll;
 def GameBeginSound__sget_soundInterface() {
     GameBeginSound__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameBeginSound__sv_soundInterface;
 }
 def GameBeginSound__sset_soundInterface(v) {
     GameBeginSound__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameBeginSound__sv_soundInterface = v;
     v;
 }
@@ -32,7 +38,13 @@ def GameBeginSound__clinit() {
     }
     GameBeginSound__sinit = 1ll;
     CompositeSound__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameBeginSound__sv_soundInterface = GameBeginSound__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GameBeginSound__initFields(this_v) {

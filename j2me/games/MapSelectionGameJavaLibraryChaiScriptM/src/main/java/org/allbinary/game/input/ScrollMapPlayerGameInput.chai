@@ -23,6 +23,9 @@ def ScrollMapPlayerGameInput__clinit() {
     }
     ScrollMapPlayerGameInput__sinit = 1ll;
     PlayerGameInput__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ScrollMapPlayerGameInput__initFields(this_v) {
@@ -34,7 +37,7 @@ def ScrollMapPlayerGameInput__initFields(this_v) {
     if ((jexc != 0ll)) {
         return 0ll;
     }
-    ScrollMapPlayerGameInput__uset_isSingleKeyProcessing(this_v, (((jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_SINGLE_KEY_REPEAT_PRESS(InputFeatureFactory__s_getInstance_0())) != 0ll) || (jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_SINGLE_KEY_PRESS(InputFeatureFactory__s_getInstance_0())) != 0ll)) ? 1ll : 0ll));
+    ScrollMapPlayerGameInput__uset_isSingleKeyProcessing(this_v, (((jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_SINGLE_KEY_REPEAT_PRESS(InputFeatureFactory__s_getInstance_0())) != 0ll) || ((jexc == 0ll) && (jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_SINGLE_KEY_PRESS(InputFeatureFactory__s_getInstance_0())) != 0ll))) ? 1ll : 0ll));
     if ((jexc != 0ll)) {
         return 0ll;
     }
@@ -119,7 +122,7 @@ def ScrollMapPlayerGameInput__m_scrollMiddleX_0(this_v) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((jm_getWidth_0(l_terrainTiledLayer) < jm_getLastWidth_0(l_displayInfo)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_getWidth_0(l_terrainTiledLayer) < jm_getLastWidth_0(l_displayInfo)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             var l_diffX = (jishr((ji((jm_getLastWidth_0(l_displayInfo) - jm_getWidth_0(l_terrainTiledLayer)))), 1ll));
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -128,6 +131,8 @@ def ScrollMapPlayerGameInput__m_scrollMiddleX_0(this_v) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             var l_diffX = (jishr((ji((jm_getWidth_0(l_terrainTiledLayer) - jm_getLastWidth_0(l_displayInfo)))), 1ll));
             if ((jexc != 0ll)) {
@@ -150,12 +155,14 @@ def ScrollMapPlayerGameInput__m_scrollY_1__pI(this_v, p_anchor) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((l_anchor == Graphics__sget_TOP()) ? 1ll : 0ll) != 0ll)) {
+        if ((((((l_anchor == Graphics__sget_TOP()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jm_putF_3__hSOS(ScrollMapPlayerGameInput__uget_logUtil(this_v), jr_str(jr_lit("jls_84_111_112")), this_v, jr_str(jr_lit("jls_115_99_114_111_108_108_89")));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-        } else if ((((l_anchor == Graphics__sget_BOTTOM()) ? 1ll : 0ll) != 0ll)) {
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        } else if ((((((l_anchor == Graphics__sget_BOTTOM()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jm_putF_3__hSOS(ScrollMapPlayerGameInput__uget_logUtil(this_v), jr_str(jr_lit("jls_66_111_116_116_111_109")), this_v, jr_str(jr_lit("jls_115_99_114_111_108_108_89")));
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -168,7 +175,9 @@ def ScrollMapPlayerGameInput__m_scrollY_1__pI(this_v, p_anchor) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-        } else if ((((l_anchor == Graphics__sget_VCENTER()) ? 1ll : 0ll) != 0ll)) {
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        } else if ((((((l_anchor == Graphics__sget_VCENTER()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jm_putF_3__hSOS(ScrollMapPlayerGameInput__uget_logUtil(this_v), jr_str(jr_lit("jls_67_101_110_116_101_114")), this_v, jr_str(jr_lit("jls_115_99_114_111_108_108_89")));
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -181,6 +190,8 @@ def ScrollMapPlayerGameInput__m_scrollY_1__pI(this_v, p_anchor) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             jthrow(Exception__new_1(jr_str(jr_lit("jls_78_111_32_83_117_99_104_32_65_110_99_104_111_114_32_83_117_112_112_111_114_116_101_100"))));
             if ((jexc != 0ll)) {
@@ -194,11 +205,13 @@ def ScrollMapPlayerGameInput__m_up_0(this_v) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_keepOnMapMinY_1__hI(this_v, l_y) != 0ll)) {
+        if ((((jm_keepOnMapMinY_1__hI(this_v, l_y) != 0ll) && (jexc == 0ll)))) {
             jm_move_2__hII(this_v, 0ll, ((0ll - 10ll)));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
@@ -207,11 +220,13 @@ def ScrollMapPlayerGameInput__m_down_0(this_v) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_keepOnMapMaxY_1__hI(this_v, l_y) != 0ll)) {
+        if ((((jm_keepOnMapMaxY_1__hI(this_v, l_y) != 0ll) && (jexc == 0ll)))) {
             jm_move_2__hII(this_v, 0ll, 10ll);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
@@ -220,11 +235,13 @@ def ScrollMapPlayerGameInput__m_right_0(this_v) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_keepOnMapMinX_1__hI(this_v, l_x) != 0ll)) {
+        if ((((jm_keepOnMapMinX_1__hI(this_v, l_x) != 0ll) && (jexc == 0ll)))) {
             jm_move_2__hII(this_v, 10ll, 0ll);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
@@ -233,11 +250,13 @@ def ScrollMapPlayerGameInput__m_left_0(this_v) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_keepOnMapMaxX_1__hI(this_v, l_x) != 0ll)) {
+        if ((((jm_keepOnMapMaxX_1__hI(this_v, l_x) != 0ll) && (jexc == 0ll)))) {
             jm_move_2__hII(this_v, ((0ll - 10ll)), 0ll);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
@@ -343,8 +362,10 @@ def ScrollMapPlayerGameInput__m_getSpecialHeight_0(this_v) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((jm_getHeight_0(l_terrainTiledLayer) > jm_getLastHeight_0(l_displayInfo)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_getHeight_0(l_terrainTiledLayer) > jm_getLastHeight_0(l_displayInfo)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return ji((jm_getHeight_0(l_terrainTiledLayer) - jm_getLastHeight_0(l_displayInfo)));
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return ji((ji((jm_getLastHeight_0(l_displayInfo) - jm_getHeight_0(l_terrainTiledLayer))) + jm_getCellHeight_0(l_terrainTiledLayer)));
         }
@@ -359,8 +380,10 @@ def ScrollMapPlayerGameInput__m_getSpecialWidth_0(this_v) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((jm_getWidth_0(l_terrainTiledLayer) > jm_getLastWidth_0(l_displayInfo)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_getWidth_0(l_terrainTiledLayer) > jm_getLastWidth_0(l_displayInfo)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return ji((jm_getWidth_0(l_terrainTiledLayer) - jm_getLastWidth_0(l_displayInfo)));
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return ji((ji((jm_getLastWidth_0(l_displayInfo) - jm_getWidth_0(l_terrainTiledLayer))) + jm_getCellWidth_0(l_terrainTiledLayer)));
         }

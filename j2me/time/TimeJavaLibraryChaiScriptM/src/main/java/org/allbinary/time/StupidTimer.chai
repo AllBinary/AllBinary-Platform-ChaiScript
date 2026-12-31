@@ -9,6 +9,9 @@ def StupidTimer__clinit() {
     }
     StupidTimer__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def StupidTimer__initFields(this_v) {
@@ -69,7 +72,7 @@ def StupidTimer__m_visit_2__pOO(this_v, p_visitorInterface, p_timeDelayHelper) {
             return 0ll;
         }
         var l_index = 0ll;
-        while ((jm_visitBool_1__hO(this_v, l_visitorInterface) != 0ll)) {
+        while ((((jm_visitBool_1__hO(this_v, l_visitorInterface) != 0ll) && (jexc == 0ll)))) {
             if ((((jirem(l_index, 10ll) == 0ll) ? 1ll : 0ll) != 0ll)) {
                 PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), l_WAITING_FOR), l_index)), this_v, jgetf_VISIT(StupidTimer__uget_commonStrings(this_v)));
                 if ((jexc != 0ll)) {
@@ -83,8 +86,10 @@ def StupidTimer__m_visit_2__pOO(this_v, p_visitorInterface, p_timeDelayHelper) {
                     break;
                 }
             }
-            if ((jm_isTimeTNT_0(l_timeDelayHelper) != 0ll)) {
+            if ((((jm_isTimeTNT_0(l_timeDelayHelper) != 0ll) && (jexc == 0ll)))) {
                 l_tookTooLong = 1ll;
+                break;
+            } else if ((jexc != 0ll)) {
                 break;
             }
         }

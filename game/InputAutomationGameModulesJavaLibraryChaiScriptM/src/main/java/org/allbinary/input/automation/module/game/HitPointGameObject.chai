@@ -23,6 +23,9 @@ def HitPointGameObject__clinit() {
     }
     HitPointGameObject__sinit = 1ll;
     MeteredGameObject__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def HitPointGameObject__initFields(this_v) {
@@ -58,19 +61,23 @@ def HitPointGameObject__init_4(this_v, p_bufferedImage, p_minX, p_maxX, p_y) {
             return 0ll;
         }
         HitPointGameObject__initFields(this_v);
-        if ((((jx_real(jm_doubleValue_0(jr_aget(jm_getRatios_0(this_v), ji((jr_alen(l_bufferedImage) - 1ll))))) < jx_real(1.0)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jx_real(jm_doubleValue_0(jr_aget(jm_getRatios_0(this_v), ji((jr_alen(l_bufferedImage) - 1ll))))) < jx_real(1.0)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jm_setDamaged_1__hZ(this_v, 1ll);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             jm_setDamaged_1__hZ(this_v, 0ll);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
         }
-        if ((((jx_real(jm_doubleValue_0(jr_aget(jm_getRatios_0(this_v), ji((jr_alen(l_bufferedImage) - 1ll))))) > jx_real(jdl_3fd0000000000000)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jx_real(jm_doubleValue_0(jr_aget(jm_getRatios_0(this_v), ji((jr_alen(l_bufferedImage) - 1ll))))) > jx_real(jdl_3fd0000000000000)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             HitPointGameObject__uset_closeDeath(this_v, 0ll);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             HitPointGameObject__uset_closeDeath(this_v, 1ll);
         }
@@ -87,8 +94,10 @@ def HitPointGameObject__new_4(p_bufferedImage, p_minX, p_maxX, p_y) {
 }
 def HitPointGameObject__m_isMoreThan_1__pD(this_v, p_aFloat) {
     var l_aFloat = p_aFloat;
-        if ((((jx_real(jm_doubleValue_0(jr_aget(jm_getRatios_0(this_v), ji((jr_alen(jm_getRatios_0(this_v)) - 1ll))))) > jx_real(l_aFloat)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jx_real(jm_doubleValue_0(jr_aget(jm_getRatios_0(this_v), ji((jr_alen(jm_getRatios_0(this_v)) - 1ll))))) > jx_real(l_aFloat)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return 0ll;
         }

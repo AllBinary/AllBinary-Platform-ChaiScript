@@ -20,10 +20,16 @@ global LicenseUtil__sinit = 0ll;
 global LicenseUtil__sv_instance = 0ll;
 def LicenseUtil__sget_instance() {
     LicenseUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LicenseUtil__sv_instance;
 }
 def LicenseUtil__sset_instance(v) {
     LicenseUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LicenseUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def LicenseUtil__clinit() {
     }
     LicenseUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LicenseUtil__sv_instance = LicenseUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def LicenseUtil__initFields(this_v) {

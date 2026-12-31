@@ -23,6 +23,9 @@ def GameFrameRunnable__clinit() {
     }
     GameFrameRunnable__sinit = 1ll;
     GameRunnable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GameFrameRunnable__initFields(this_v) {
@@ -74,11 +77,13 @@ def GameFrameRunnable__m_run_0(this_v) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if (((((jnot(jm_isRunning_0(l_allBinaryGameCanvas)) != 0ll) || (jm_isPaused_0(l_allBinaryGameCanvas) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            if (((((((jnot(jm_isRunning_0(l_allBinaryGameCanvas)) != 0ll) || ((jexc == 0ll) && (jm_isPaused_0(l_allBinaryGameCanvas) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jm_notifyDonePainting_0(l_allBinaryGameCanvas);
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             break;
         }

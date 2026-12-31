@@ -20,10 +20,16 @@ global ValidationOnlyTempUtil__sinit = 0ll;
 global ValidationOnlyTempUtil__sv_instance = 0ll;
 def ValidationOnlyTempUtil__sget_instance() {
     ValidationOnlyTempUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ValidationOnlyTempUtil__sv_instance;
 }
 def ValidationOnlyTempUtil__sset_instance(v) {
     ValidationOnlyTempUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ValidationOnlyTempUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def ValidationOnlyTempUtil__clinit() {
     }
     ValidationOnlyTempUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ValidationOnlyTempUtil__sv_instance = ValidationOnlyTempUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ValidationOnlyTempUtil__initFields(this_v) {
@@ -72,27 +84,31 @@ def ValidationOnlyTempUtil__m_view_1__pO(this_v, p_validationComponentInterface)
             return 0ll;
         }
         while (true) {
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_putF_3__hSOS(ValidationOnlyTempUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_86_105_101_119_32_78_97_109_101_58_32")), jm_getName_0(jm_getTransformInfoInterface_0(l_validationComponentInterface))), this_v, jr_str(jr_lit("jls_118_105_101_119_40_41")));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
-            var jret_N69306 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+            var jret_N69366 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
             if ((jexc != 0ll)) {
                 break;
             }
-            return jret_N69306;
+            return jret_N69366;
             break;
         }
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(ValidationOnlyTempUtil__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jr_str(jr_lit("jls_118_105_101_119_40_41")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             jthrow(l_e);
             if ((jexc != 0ll)) {

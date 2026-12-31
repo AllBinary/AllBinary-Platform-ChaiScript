@@ -20,10 +20,16 @@ global BasicGameResources__sinit = 0ll;
 global BasicGameResources__sv_stringBuffer = 0ll;
 def BasicGameResources__sget_stringBuffer() {
     BasicGameResources__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicGameResources__sv_stringBuffer;
 }
 def BasicGameResources__sset_stringBuffer(v) {
     BasicGameResources__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicGameResources__sv_stringBuffer = v;
     v;
 }
@@ -33,7 +39,13 @@ def BasicGameResources__clinit() {
     }
     BasicGameResources__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicGameResources__sv_stringBuffer = StringMaker__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def BasicGameResources__initFields(this_v) {
@@ -76,11 +88,13 @@ def BasicGameResources__m_init_2__pSA(this_v, p_ROOT, p_SIZE) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if (((((((l_scale > 1ll) ? 1ll : 0ll) != 0ll) && (((ji((l_scale - 1ll)) < jr_alen(l_SIZE)) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            if (((((((((l_scale > 1ll) ? 1ll : 0ll) != 0ll) && (((ji((l_scale - 1ll)) < jr_alen(l_SIZE)) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jm_append_2__hSS(this_v, l_ROOT, jr_aget(l_SIZE, ji((l_scale - 1ll))));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             } else {
                 jthrow(Exception__new_1(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_73_110_118_97_108_105_100_32_86_97_108_117_101_58_32"))), l_scale))));
                 if ((jexc != 0ll)) {

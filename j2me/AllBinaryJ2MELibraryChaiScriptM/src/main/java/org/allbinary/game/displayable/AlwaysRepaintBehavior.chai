@@ -20,10 +20,16 @@ global AlwaysRepaintBehavior__sinit = 0ll;
 global AlwaysRepaintBehavior__sv_instanceC = 0ll;
 def AlwaysRepaintBehavior__sget_instanceC() {
     AlwaysRepaintBehavior__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AlwaysRepaintBehavior__sv_instanceC;
 }
 def AlwaysRepaintBehavior__sset_instanceC(v) {
     AlwaysRepaintBehavior__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AlwaysRepaintBehavior__sv_instanceC = v;
     v;
 }
@@ -33,7 +39,13 @@ def AlwaysRepaintBehavior__clinit() {
     }
     AlwaysRepaintBehavior__sinit = 1ll;
     RepaintBehavior__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AlwaysRepaintBehavior__sv_instanceC = AlwaysRepaintBehavior__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AlwaysRepaintBehavior__initFields(this_v) {
@@ -74,11 +86,13 @@ def AlwaysRepaintBehavior__m_repaint_1__pO(this_v, p_canvas) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isFeature_1__hU(l_features, jgetf_OPENGL(l_openGLFeatureFactory)) != 0ll)) {
+        if ((((jm_isFeature_1__hU(l_features, jgetf_OPENGL(l_openGLFeatureFactory)) != 0ll) && (jexc == 0ll)))) {
             jm_process_0(DisplayInfoSingleton__s_getInstance_0());
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             var l_thread = Thread__new_2(RepaintRunnable__new_1(l_canvas), AlwaysRepaintBehavior__uget_NAME(this_v));
             if ((jexc != 0ll)) {

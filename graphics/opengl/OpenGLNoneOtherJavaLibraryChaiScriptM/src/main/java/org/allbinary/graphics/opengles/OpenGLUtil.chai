@@ -5,10 +5,16 @@ global OpenGLUtil__sinit = 0ll;
 global OpenGLUtil__sv_instance = 0ll;
 def OpenGLUtil__sget_instance() {
     OpenGLUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLUtil__sv_instance;
 }
 def OpenGLUtil__sset_instance(v) {
     OpenGLUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLUtil__sv_instance = v;
     v;
 }
@@ -18,7 +24,13 @@ def OpenGLUtil__clinit() {
     }
     OpenGLUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLUtil__sv_instance = OpenGLUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def OpenGLUtil__initFields(this_v) {

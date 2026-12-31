@@ -20,10 +20,16 @@ global SmallIntegerSingletonFactory__sinit = 0ll;
 global SmallIntegerSingletonFactory__sv_instance = 0ll;
 def SmallIntegerSingletonFactory__sget_instance() {
     SmallIntegerSingletonFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SmallIntegerSingletonFactory__sv_instance;
 }
 def SmallIntegerSingletonFactory__sset_instance(v) {
     SmallIntegerSingletonFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SmallIntegerSingletonFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def SmallIntegerSingletonFactory__clinit() {
     }
     SmallIntegerSingletonFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SmallIntegerSingletonFactory__sv_instance = SmallIntegerSingletonFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def SmallIntegerSingletonFactory__initFields(this_v) {
@@ -78,8 +90,10 @@ def SmallIntegerSingletonFactory__m_getMin_0(this_v) {
             return 0ll;
         }
         if ((((SmallIntegerSingletonFactory__uget_MIN(this_v) <= l_minAllowed) ? 1ll : 0ll) != 0ll)) {
-            if ((J2MEUtil__s_isJ2ME_0() != 0ll)) {
-            } else if ((AndroidUtil__s_isAndroid_0() != 0ll)) {
+            if ((((J2MEUtil__s_isJ2ME_0() != 0ll) && (jexc == 0ll)))) {
+            } else if ((jexc != 0ll)) {
+                return 0ll;
+            } else if ((((AndroidUtil__s_isAndroid_0() != 0ll) && (jexc == 0ll)))) {
                 var l_logUtil = LogUtil__s_getInstance_0();
                 if ((jexc != 0ll)) {
                     return 0ll;
@@ -92,6 +106,8 @@ def SmallIntegerSingletonFactory__m_getMin_0(this_v) {
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             } else {
                 var l_logUtil = LogUtil__s_getInstance_0();
                 if ((jexc != 0ll)) {
@@ -121,11 +137,15 @@ def SmallIntegerSingletonFactory__m_getMin_0(this_v) {
     0ll;
 }
 def SmallIntegerSingletonFactory__m_getMinAllowed_0(this_v) {
-        if ((J2MEUtil__s_isJ2ME_0() != 0ll)) {
+        if ((((J2MEUtil__s_isJ2ME_0() != 0ll) && (jexc == 0ll)))) {
+            return 0ll;
+        } else if ((jexc != 0ll)) {
             return 0ll;
         } else {
-            if ((AndroidUtil__s_isAndroid_0() != 0ll)) {
+            if ((((AndroidUtil__s_isAndroid_0() != 0ll) && (jexc == 0ll)))) {
                 return 257ll;
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             } else {
                 return 23ll;
             }
@@ -260,8 +280,10 @@ def SmallIntegerSingletonFactory__m_getAt_1__pI(this_v, p_index) {
 }
 def SmallIntegerSingletonFactory__m_getAtNoThrow_1__pI(this_v, p_index) {
     var l_index = p_index;
-        if ((((ji((l_index + SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(this_v))) > ji((jr_alen(SmallIntegerSingletonFactory__uget_INTEGER_ARRAY(this_v)) - 1ll))) ? 1ll : 0ll) != 0ll)) {
+        if ((((((ji((l_index + SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(this_v))) > ji((jr_alen(SmallIntegerSingletonFactory__uget_INTEGER_ARRAY(this_v)) - 1ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return jr_aget(SmallIntegerSingletonFactory__uget_INTEGER_ARRAY(this_v), ji((((0ll - 1ll)) + SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(this_v))));
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return jr_aget(SmallIntegerSingletonFactory__uget_INTEGER_ARRAY(this_v), ji((l_index + SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(this_v))));
     0ll;
@@ -284,11 +306,13 @@ def SmallIntegerSingletonFactory__m_createInstance_1__pI(this_v, p_index) {
 def SmallIntegerSingletonFactory__m_getString_1__pI(this_v, p_index) {
     var l_index = p_index;
         var l_i = ji((l_index + SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(this_v)));
-        if ((((jr_aget(SmallIntegerSingletonFactory__uget_STRING_ARRAY(this_v), l_i) == 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jr_aget(SmallIntegerSingletonFactory__uget_STRING_ARRAY(this_v), l_i) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jr_aset(SmallIntegerSingletonFactory__uget_STRING_ARRAY(this_v), l_i, jm_toString_0(jr_aget(SmallIntegerSingletonFactory__uget_INTEGER_ARRAY(this_v), l_i)));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return jr_aget(SmallIntegerSingletonFactory__uget_STRING_ARRAY(this_v), l_i);
     0ll;

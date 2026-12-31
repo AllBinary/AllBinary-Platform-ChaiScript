@@ -23,6 +23,9 @@ def BillingAddressTag__clinit() {
     }
     BillingAddressTag__sinit = 1ll;
     TableTag__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def BillingAddressTag__initFields(this_v) {
@@ -94,11 +97,13 @@ def BillingAddressTag__m_set_0(this_v) {
             var l_e = jexc;
             jexc = 0ll;
             var l_error = jr_str(jr_lit("jls_70_97_105_108_101_100_32_116_111_32_115_101_116_32_98_105_108_108_105_110_103_32_65_100_100_114_101_115_115"));
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(BillingAddressTag__uget_logUtil(this_v), jgetf_EXCEPTION(BillingAddressTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_115_101_116_40_41")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             return l_error;
         }
@@ -139,11 +144,13 @@ def BillingAddressTag__m_setToShippingAddress_0(this_v) {
             var l_e = jexc;
             jexc = 0ll;
             var l_error = jr_str(jr_lit("jls_70_97_105_108_101_100_32_116_111_32_83_101_116_32_66_105_108_108_105_110_103_32_97_100_100_114_101_115_115_32_116_111_32_83_104_105_112_112_105_110_103_32_65_100_100_114_101_115_115"));
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(BillingAddressTag__uget_logUtil(this_v), jgetf_EXCEPTION(BillingAddressTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_115_101_116_84_111_83_104_105_112_112_105_110_103_65_100_100_114_101_115_115_40_41")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             return l_error;
         }
@@ -154,19 +161,23 @@ def BillingAddressTag__m_setToShippingAddress_0(this_v) {
 }
 def BillingAddressTag__m_doStartTag_0(this_v) {
         while (true) {
-            if ((jm_isEnabled_0(this_v) != 0ll)) {
-                if ((((jm_getCommand_0(this_v) != 0ll) ? 1ll : 0ll) != 0ll)) {
-                    if ((((jm_compareTo_1__hS__qString(jm_getCommand_0(this_v), BillingAddressData__sget_SELECT()) == 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((jm_isEnabled_0(this_v) != 0ll) && (jexc == 0ll)))) {
+                if ((((((jm_getCommand_0(this_v) != 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+                    if ((((((jm_compareTo_1__hS__qString(jm_getCommand_0(this_v), BillingAddressData__sget_SELECT()) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         jm_set_0(this_v);
                         if ((jexc != 0ll)) {
                             break;
                         }
                         return BillingAddressTag__uget_EVAL_BODY_INCLUDE(this_v);
-                    } else if ((((jm_compareTo_1__hS__qString(jm_getCommand_0(this_v), BillingAddressData__sget_SETTOSHIPPINGADDRESS()) == 0ll) ? 1ll : 0ll) != 0ll)) {
+                    } else if ((jexc != 0ll)) {
+                        break;
+                    } else if ((((((jm_compareTo_1__hS__qString(jm_getCommand_0(this_v), BillingAddressData__sget_SETTOSHIPPINGADDRESS()) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         jm_setToShippingAddress_0(this_v);
                         if ((jexc != 0ll)) {
                             break;
                         }
+                    } else if ((jexc != 0ll)) {
+                        break;
                     } else {
                         var jret_N71285 = TableTag__m_doStartTag_0(this_v);
                         if ((jexc != 0ll)) {
@@ -174,7 +185,11 @@ def BillingAddressTag__m_doStartTag_0(this_v) {
                         }
                         return jret_N71285;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             return BillingAddressTag__uget_SKIP_BODY(this_v);
             break;

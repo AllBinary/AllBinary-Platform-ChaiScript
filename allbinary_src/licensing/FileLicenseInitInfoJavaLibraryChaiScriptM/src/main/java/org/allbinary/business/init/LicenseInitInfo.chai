@@ -23,6 +23,9 @@ def LicenseInitInfo__clinit() {
     }
     LicenseInitInfo__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def LicenseInitInfo__initFields(this_v) {
@@ -101,8 +104,10 @@ def LicenseInitInfo__m_getServerList_0(this_v) {
 }
 def LicenseInitInfo__m_setServerList_1__pO(this_v, p_servers) {
     var l_servers = p_servers;
-        if ((((DebugFactory__s_getInstance_0() == NoDebug__s_getInstance_0()) ? 1ll : 0ll) != 0ll)) {
+        if ((((((DebugFactory__s_getInstance_0() == NoDebug__s_getInstance_0()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             LicenseInitInfo__uset_serverVector(this_v, l_servers);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }

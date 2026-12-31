@@ -20,10 +20,16 @@ global GameStrings__sinit = 0ll;
 global GameStrings__sv_instance = 0ll;
 def GameStrings__sget_instance() {
     GameStrings__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameStrings__sv_instance;
 }
 def GameStrings__sset_instance(v) {
     GameStrings__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameStrings__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def GameStrings__clinit() {
     }
     GameStrings__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameStrings__sv_instance = GameStrings__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GameStrings__initFields(this_v) {

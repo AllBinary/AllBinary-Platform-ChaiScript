@@ -20,10 +20,16 @@ global TimeData__sinit = 0ll;
 global TimeData__sv_instance = 0ll;
 def TimeData__sget_instance() {
     TimeData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TimeData__sv_instance;
 }
 def TimeData__sset_instance(v) {
     TimeData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TimeData__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def TimeData__clinit() {
     }
     TimeData__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TimeData__sv_instance = TimeData__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def TimeData__initFields(this_v) {

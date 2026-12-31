@@ -22,6 +22,9 @@ def TextItemVisitor__clinit() {
     }
     TextItemVisitor__sinit = 1ll;
     Visitor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def TextItemVisitor__initFields(this_v) {
@@ -47,8 +50,10 @@ def TextItemVisitor__new_0() {
 def TextItemVisitor__m_visit_1__pO(this_v, p_anyType) {
     var l_anyType = p_anyType;
         var l_value = l_anyType;
-        if ((((jm_length_0(l_value) < 2ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_length_0(l_value) < 2ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return jgetf_TRUE(BooleanFactory__s_getInstance_0());
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return jgetf_FALSE(BooleanFactory__s_getInstance_0());
         }

@@ -20,10 +20,16 @@ global BasicPlayer__sinit = 0ll;
 global BasicPlayer__sv_CONTROL_TYPE = 0ll;
 def BasicPlayer__sget_CONTROL_TYPE() {
     BasicPlayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicPlayer__sv_CONTROL_TYPE;
 }
 def BasicPlayer__sset_CONTROL_TYPE(v) {
     BasicPlayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicPlayer__sv_CONTROL_TYPE = v;
     v;
 }
@@ -33,7 +39,13 @@ def BasicPlayer__clinit() {
     }
     BasicPlayer__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicPlayer__sv_CONTROL_TYPE = jr_str(jr_lit("jls_84_111_110_101_67_111_110_116_114_111_108"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def BasicPlayer__initFields(this_v) {
@@ -91,11 +103,13 @@ def BasicPlayer__m_close_0(this_v) {
 def BasicPlayer__m_addPlayerListener_1__pO(this_v, p_playerListener) {
     var l_playerListener = p_playerListener;
         if (true) {
-            if ((jnot(jm_contains_1__hO(BasicPlayer__uget_listenersList(this_v), l_playerListener)) != 0ll)) {
+            if ((((jnot(jm_contains_1__hO(BasicPlayer__uget_listenersList(this_v), l_playerListener)) != 0ll) && (jexc == 0ll)))) {
                 jm_add_1__hO(BasicPlayer__uget_listenersList(this_v), l_playerListener);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
         }
     0ll;

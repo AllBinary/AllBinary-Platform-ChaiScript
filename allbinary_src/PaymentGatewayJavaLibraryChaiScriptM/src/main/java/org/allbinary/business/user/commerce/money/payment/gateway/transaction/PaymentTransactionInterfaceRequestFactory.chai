@@ -20,10 +20,16 @@ global PaymentTransactionInterfaceRequestFactory__sinit = 0ll;
 global PaymentTransactionInterfaceRequestFactory__sv_instance = 0ll;
 def PaymentTransactionInterfaceRequestFactory__sget_instance() {
     PaymentTransactionInterfaceRequestFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PaymentTransactionInterfaceRequestFactory__sv_instance;
 }
 def PaymentTransactionInterfaceRequestFactory__sset_instance(v) {
     PaymentTransactionInterfaceRequestFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PaymentTransactionInterfaceRequestFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def PaymentTransactionInterfaceRequestFactory__clinit() {
     }
     PaymentTransactionInterfaceRequestFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PaymentTransactionInterfaceRequestFactory__sv_instance = PaymentTransactionInterfaceRequestFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PaymentTransactionInterfaceRequestFactory__initFields(this_v) {
@@ -85,12 +97,14 @@ def PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO(this_v, p_tra
             if ((jexc != 0ll)) {
                 break;
             }
-            if (((((((l_command != 0ll) ? 1ll : 0ll) != 0ll) && (((jm_compareTo_1__hS(l_command, GLOBALS2__sget_AUTHORIZEFORMEVALBODYONERROR()) == 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
-                var jret_N77120 = jm_generateFromTestData_1__hO(this_v, l_transformInfoInterface);
+            if (((((((((l_command != 0ll) ? 1ll : 0ll) != 0ll) && (((jm_compareTo_1__hS(l_command, GLOBALS2__sget_AUTHORIZEFORMEVALBODYONERROR()) == 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+                var jret_N77180 = jm_generateFromTestData_1__hO(this_v, l_transformInfoInterface);
                 if ((jexc != 0ll)) {
                     break;
                 }
-                return jret_N77120;
+                return jret_N77180;
+            } else if ((jexc != 0ll)) {
+                break;
             } else {
                 var l_propertiesHashMap = jm_getPropertiesHashMap_0(l_httpTransformInfoInterface);
                 if ((jexc != 0ll)) {
@@ -136,11 +150,13 @@ def PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO(this_v, p_tra
                 if ((jexc != 0ll)) {
                     break;
                 }
-                if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PAYMENT(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+                if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PAYMENT(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                     jm_putF_3__hSOS(PaymentTransactionInterfaceRequestFactory__uget_logUtil(this_v), jm_getId_0(l_orderReview), this_v, jr_str(jr_lit("jls_103_101_116_80_97_121_109_101_110_116_84_114_97_110_115_97_99_116_105_111_110_73_110_116_101_114_102_97_99_101_40_41")));
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
                 var l_paymentTransactionInterface = jm_getInstance_1__hO(PaymentTransactionInterfaceFactory__s_getInstance_0(), l_orderReview);
                 if ((jexc != 0ll)) {
@@ -153,11 +169,13 @@ def PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO(this_v, p_tra
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(PaymentTransactionInterfaceRequestFactory__uget_logUtil(this_v), jgetf_EXCEPTION(PaymentTransactionInterfaceRequestFactory__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_103_101_116_80_97_121_109_101_110_116_84_114_97_110_115_97_99_116_105_111_110_73_110_116_101_114_102_97_99_101_40_41")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             jthrow(l_e);
             if ((jexc != 0ll)) {
@@ -197,11 +215,13 @@ def PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO(this
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_gatewayName) != 0ll)) {
+            if ((((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_gatewayName) != 0ll) && (jexc == 0ll)))) {
                 l_gatewayName = jm_getParameter_1__hS(l_httpServletRequest, jm_toString_0(PaymentGatewayData__sget_NAME()));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             var l_transactionType = jm_getParameter_1__hS(l_httpServletRequest, PaymentData__sget_TRANSACTIONTYPE());
             if ((jexc != 0ll)) {
@@ -243,7 +263,7 @@ def PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO(this
             if ((jexc != 0ll)) {
                 break;
             }
-            if (((((((l_orderId == 0ll) ? 1ll : 0ll) != 0ll) || (((jm_compareTo_1__hS(l_orderId, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())) == 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            if (((((((((l_orderId == 0ll) ? 1ll : 0ll) != 0ll) || (((jm_compareTo_1__hS(l_orderId, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())) == 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 l_orderId = jm_getNext_0(OrderIdGenerator__new_0());
                 if ((jexc != 0ll)) {
                     break;
@@ -372,6 +392,8 @@ def PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO(this
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             } else {
                 jm_setId_1__hS(l_orderReview, l_orderId);
                 if ((jexc != 0ll)) {
@@ -392,11 +414,13 @@ def PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO(this
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(PaymentTransactionInterfaceRequestFactory__uget_logUtil(this_v), jgetf_EXCEPTION(PaymentTransactionInterfaceRequestFactory__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_103_101_110_101_114_97_116_101_80_97_121_109_101_110_116_84_114_97_110_115_97_99_116_105_111_110_73_110_116_101_114_102_97_99_101_70_114_111_109_84_101_115_116_68_97_116_97_40_41")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             jthrow(l_e);
             if ((jexc != 0ll)) {

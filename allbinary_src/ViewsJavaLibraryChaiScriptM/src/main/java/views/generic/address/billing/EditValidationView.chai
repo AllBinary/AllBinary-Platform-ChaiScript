@@ -23,6 +23,9 @@ def EditValidationView__clinit() {
     }
     EditValidationView__sinit = 1ll;
     BillingAddressView__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def EditValidationView__initFields(this_v) {
@@ -51,7 +54,9 @@ def EditValidationView__new_1(p_transformInfoInterface) {
     this_v;
 }
 def EditValidationView__m_isValid_0(this_v) {
-        if ((((jm_getUserName_0(jm_getWeblisketSession_0(this_v)) != 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_getUserName_0(jm_getWeblisketSession_0(this_v)) != 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+            return 0ll;
+        } else if ((jexc != 0ll)) {
             return 0ll;
         }
         var l_billingAddressesEntity = BillingAddressesEntity__new_1(jm_getUserName_0(jm_getWeblisketSession_0(this_v)));

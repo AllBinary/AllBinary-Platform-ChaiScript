@@ -20,10 +20,16 @@ global MediaData__sinit = 0ll;
 global MediaData__sv_hashMap = 0ll;
 def MediaData__sget_hashMap() {
     MediaData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MediaData__sv_hashMap;
 }
 def MediaData__sset_hashMap(v) {
     MediaData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MediaData__sv_hashMap = v;
     v;
 }
@@ -33,7 +39,13 @@ def MediaData__clinit() {
     }
     MediaData__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MediaData__sv_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def MediaData__initFields(this_v) {
@@ -81,8 +93,10 @@ def MediaData__m_getExtension_0(this_v) {
 }
 def MediaData__m_isConvertableTo_1__pO(this_v, p_mediaData) {
     var l_mediaData = p_mediaData;
-        if (((((((this_v == jgetf_GIF(MediaDataFactory__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (((l_mediaData == jgetf_JPG(MediaDataFactory__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((((this_v == jgetf_GIF(MediaDataFactory__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (((l_mediaData == jgetf_JPG(MediaDataFactory__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return 0ll;
     0ll;

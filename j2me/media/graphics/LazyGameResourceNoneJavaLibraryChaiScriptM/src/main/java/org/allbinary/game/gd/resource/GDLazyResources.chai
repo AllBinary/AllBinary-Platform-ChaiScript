@@ -20,10 +20,16 @@ global GDLazyResources__sinit = 0ll;
 global GDLazyResources__sv_instance = 0ll;
 def GDLazyResources__sget_instance() {
     GDLazyResources__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GDLazyResources__sv_instance;
 }
 def GDLazyResources__sset_instance(v) {
     GDLazyResources__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GDLazyResources__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def GDLazyResources__clinit() {
     }
     GDLazyResources__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GDLazyResources__sv_instance = GDLazyResources__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GDLazyResources__initFields(this_v) {

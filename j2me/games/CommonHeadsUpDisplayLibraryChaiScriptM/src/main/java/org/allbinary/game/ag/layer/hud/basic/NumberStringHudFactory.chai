@@ -20,10 +20,16 @@ global NumberStringHudFactory__sinit = 0ll;
 global NumberStringHudFactory__sv_instance = 0ll;
 def NumberStringHudFactory__sget_instance() {
     NumberStringHudFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NumberStringHudFactory__sv_instance;
 }
 def NumberStringHudFactory__sset_instance(v) {
     NumberStringHudFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NumberStringHudFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def NumberStringHudFactory__clinit() {
     }
     NumberStringHudFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NumberStringHudFactory__sv_instance = NullUtil__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def NumberStringHudFactory__initFields(this_v) {
@@ -61,11 +73,13 @@ def NumberStringHudFactory__new_0() {
 }
 def NumberStringHudFactory__s_getInstance_0() {
     NumberStringHudFactory__clinit();
-        if ((((NumberStringHudFactory__sget_instance() == NullUtil__s_getInstance_0()) ? 1ll : 0ll) != 0ll)) {
+        if ((((((NumberStringHudFactory__sget_instance() == NullUtil__s_getInstance_0()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             NumberStringHudFactory__sset_instance(NumberStringHudFactory__new_0());
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return NumberStringHudFactory__sget_instance();
     0ll;

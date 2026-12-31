@@ -23,6 +23,9 @@ def ImageModifierUtil__clinit() {
     }
     ImageModifierUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ImageModifierUtil__initFields(this_v) {
@@ -93,7 +96,7 @@ def ImageModifierUtil__m_setAlphaF_4__pOOID(this_v, p_originalImage, p_image, p_
     var l_image = p_image;
     var l_imageIndex = p_imageIndex;
     var l_alpha = p_alpha;
-        if ((jr_aget(ImageModifierUtil__uget_alphaArray(this_v), l_imageIndex) != 0ll)) {
+        if ((((jr_aget(ImageModifierUtil__uget_alphaArray(this_v), l_imageIndex) != 0ll) && (jexc == 0ll)))) {
             jr_aset(ImageModifierUtil__uget_alphaArray(this_v), l_imageIndex, 0ll);
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -102,6 +105,8 @@ def ImageModifierUtil__m_setAlphaF_4__pOOID(this_v, p_originalImage, p_image, p_
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
@@ -160,6 +165,9 @@ def ImageModifierUtil__m_setAlpha3_2__pOD(this_v, p_image, p_alpha) {
 def ImageModifierUtil__m_getImageArray_1__pA(this_v, p_originalImageArray) {
     var l_originalImageArray = p_originalImageArray;
         var l_size = jr_alen(l_originalImageArray);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         ImageModifierUtil__uset_alphaArray(this_v, jr_newArray(l_size));
         if ((jexc != 0ll)) {
             return 0ll;
@@ -170,12 +178,12 @@ def ImageModifierUtil__m_getImageArray_1__pA(this_v, p_originalImageArray) {
         }
         if (true) {
             var l_index = 0ll;
-            var jfirst_N74805 = 1ll;
+            var jfirst_N75017 = 1ll;
             while (true) {
-                if ((!(jfirst_N74805 != 0ll))) {
+                if ((!(jfirst_N75017 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N74805 = 0ll;
+                jfirst_N75017 = 0ll;
                 if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
@@ -204,11 +212,13 @@ def ImageModifierUtil__m_handleImage_3__pAIO(this_v, p_imageArray, p_index, p_im
             return 0ll;
         }
         if ((((l_image3 != 0ll) ? 1ll : 0ll) != 0ll)) {
-            if ((((((((jm_isReady_0(l_image3) != 0ll) || (((jladd(jm_width_0(l_image3), jm_height_0(l_image3)) <= 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) || (((jm_getName_0(l_image) == jgetf_FROM_DATA(ImageModifierUtil__uget_resourceCallbackStrings(this_v))) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            if ((((((((((jm_isReady_0(l_image3) != 0ll) || ((jexc == 0ll) && (((jladd(jm_width_0(l_image3), jm_height_0(l_image3)) <= 0ll) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((jm_getName_0(l_image) == jgetf_FROM_DATA(ImageModifierUtil__uget_resourceCallbackStrings(this_v))) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jm_copy_4__hAIOO(this_v, l_imageArray, l_index, l_image, l_image3);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             } else {
                 var l_callback = ImageModifierUtil_1__new_5(this_v, l_image, l_imageArray, l_index, l_image3);
                 if ((jexc != 0ll)) {
@@ -266,14 +276,17 @@ def ImageModifierUtil__m_copy_4__pAIOO(this_v, p_imageArray, p_index, p_image, p
 }
 def ImageModifierUtil__m_reset_0(this_v) {
         var l_size = jr_alen(ImageModifierUtil__uget_alphaArray(this_v));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         if (true) {
             var l_index = 0ll;
-            var jfirst_N76635 = 1ll;
+            var jfirst_N76847 = 1ll;
             while (true) {
-                if ((!(jfirst_N76635 != 0ll))) {
+                if ((!(jfirst_N76847 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N76635 = 0ll;
+                jfirst_N76847 = 0ll;
                 if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }

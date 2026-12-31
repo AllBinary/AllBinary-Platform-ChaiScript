@@ -20,10 +20,16 @@ global WaypointCellPositionHistory__sinit = 0ll;
 global WaypointCellPositionHistory__sv_SINGLETON = 0ll;
 def WaypointCellPositionHistory__sget_SINGLETON() {
     WaypointCellPositionHistory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     WaypointCellPositionHistory__sv_SINGLETON;
 }
 def WaypointCellPositionHistory__sset_SINGLETON(v) {
     WaypointCellPositionHistory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     WaypointCellPositionHistory__sv_SINGLETON = v;
     v;
 }
@@ -33,7 +39,13 @@ def WaypointCellPositionHistory__clinit() {
     }
     WaypointCellPositionHistory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     WaypointCellPositionHistory__sv_SINGLETON = WaypointCellPositionHistory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def WaypointCellPositionHistory__initFields(this_v) {
@@ -92,7 +104,7 @@ def WaypointCellPositionHistory__m_addList_2__pOO(this_v, p_list, p_layerInterfa
                     l_index = ji((l_index - 1ll));
                 }
                 jfirst_N68982 = 0ll;
-                if ((!(((l_index >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((l_index >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             jm_add_2__hOO(this_v, jm_get_1__hI(l_list, l_index), l_layerInterface);
@@ -174,11 +186,13 @@ def WaypointCellPositionHistory__m_anyCellPositionWithDrop_1__pO(this_v, p_list)
                     l_index = ji((l_index - 1ll));
                 }
                 jfirst_N69793 = 0ll;
-                if ((!(((l_index >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((l_index >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
-            if ((jm_isCellPositionWithDrop_1__hO(this_v, jm_get_1__hI(l_list, l_index)) != 0ll)) {
+            if ((((jm_isCellPositionWithDrop_1__hO(this_v, jm_get_1__hI(l_list, l_index)) != 0ll) && (jexc == 0ll)))) {
                 return 1ll;
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }

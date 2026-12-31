@@ -20,10 +20,16 @@ global LogUtil__sinit = 0ll;
 global LogUtil__sv_instance = 0ll;
 def LogUtil__sget_instance() {
     LogUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LogUtil__sv_instance;
 }
 def LogUtil__sset_instance(v) {
     LogUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LogUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def LogUtil__clinit() {
     }
     LogUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LogUtil__sv_instance = LogUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def LogUtil__initFields(this_v) {
@@ -71,7 +83,9 @@ def LogUtil__new_0() {
 }
 def LogUtil__m_putL_1__pO(this_v, p_log) {
     var l_log = p_log;
-        if ((((l_log == LogFactory__sget_LOG()) ? 1ll : 0ll) != 0ll)) {
+        if ((((((l_log == LogFactory__sget_LOG()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+            return 0ll;
+        } else if ((jexc != 0ll)) {
             return 0ll;
         }
         var l_exception = jm_getThrowable_0(l_log);
@@ -120,11 +134,13 @@ def LogUtil__m_put_4__pSOSO(this_v, p_specialMessage, p_anyType, p_functionName,
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((jr_classNameOf(l_anyType) != 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jr_classNameOf(l_anyType) != 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             l_className = jr_newString1(jr_classNameOf(l_anyType));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         var l_message = jm_get_4__hSSSO(LogUtil__uget_logFormatUtil(this_v), l_className, l_functionName, l_specialMessage, l_exception);
         if ((jexc != 0ll)) {

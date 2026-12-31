@@ -20,10 +20,16 @@ global AndroidInfoFactory__sinit = 0ll;
 global AndroidInfoFactory__sv_instance = 0ll;
 def AndroidInfoFactory__sget_instance() {
     AndroidInfoFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AndroidInfoFactory__sv_instance;
 }
 def AndroidInfoFactory__sset_instance(v) {
     AndroidInfoFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AndroidInfoFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def AndroidInfoFactory__clinit() {
     }
     AndroidInfoFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AndroidInfoFactory__sv_instance = AndroidInfoFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AndroidInfoFactory__initFields(this_v) {

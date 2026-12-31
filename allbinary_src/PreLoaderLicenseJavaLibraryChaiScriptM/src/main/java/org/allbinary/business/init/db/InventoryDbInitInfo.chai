@@ -19,10 +19,16 @@ global InventoryDbInitInfo__sinit = 0ll;
 global InventoryDbInitInfo__sv_INITFILE = 0ll;
 def InventoryDbInitInfo__sget_INITFILE() {
     InventoryDbInitInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InventoryDbInitInfo__sv_INITFILE;
 }
 def InventoryDbInitInfo__sset_INITFILE(v) {
     InventoryDbInitInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InventoryDbInitInfo__sv_INITFILE = v;
     v;
 }
@@ -32,7 +38,13 @@ def InventoryDbInitInfo__clinit() {
     }
     InventoryDbInitInfo__sinit = 1ll;
     DbInitInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InventoryDbInitInfo__sv_INITFILE = jr_str(jr_lit("jls_105_110_118_101_110_116_111_114_121_100_98_105_110_105_116_100_97_116_97_46_100_97_116"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def InventoryDbInitInfo__initFields(this_v) {

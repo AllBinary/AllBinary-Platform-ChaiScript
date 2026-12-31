@@ -19,10 +19,16 @@ global WaypointEventHandlerFactory__sinit = 0ll;
 global WaypointEventHandlerFactory__sv_eventHandlerArray = 0ll;
 def WaypointEventHandlerFactory__sget_eventHandlerArray() {
     WaypointEventHandlerFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     WaypointEventHandlerFactory__sv_eventHandlerArray;
 }
 def WaypointEventHandlerFactory__sset_eventHandlerArray(v) {
     WaypointEventHandlerFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     WaypointEventHandlerFactory__sv_eventHandlerArray = v;
     v;
 }
@@ -32,7 +38,13 @@ def WaypointEventHandlerFactory__clinit() {
     }
     WaypointEventHandlerFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     WaypointEventHandlerFactory__sv_eventHandlerArray = jr_arrayOfL([WaypointEventHandler__new_0(), WaypointEventHandler__new_0(), WaypointEventHandler__new_0(), WaypointEventHandler__new_0(), WaypointEventHandler__new_0(), WaypointEventHandler__new_0(), WaypointEventHandler__new_0(), WaypointEventHandler__new_0(), WaypointEventHandler__new_0(), WaypointEventHandler__new_0()]);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def WaypointEventHandlerFactory__initFields(this_v) {
@@ -68,13 +80,13 @@ def WaypointEventHandlerFactory__s_removeAll_0() {
     WaypointEventHandlerFactory__clinit();
         if (true) {
             var l_index = ji((jr_alen(WaypointEventHandlerFactory__sget_eventHandlerArray()) - 1ll));
-            var jfirst_N69110 = 1ll;
+            var jfirst_N69322 = 1ll;
             while (true) {
-                if ((!(jfirst_N69110 != 0ll))) {
+                if ((!(jfirst_N69322 != 0ll))) {
                     l_index = ji((l_index - 1ll));
                 }
-                jfirst_N69110 = 0ll;
-                if ((!(((l_index >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                jfirst_N69322 = 0ll;
+                if ((!((((l_index >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             jm_removeAllListeners_0(jr_aget(WaypointEventHandlerFactory__sget_eventHandlerArray(), l_index));

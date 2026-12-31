@@ -20,10 +20,16 @@ global KeyValueFactory__sinit = 0ll;
 global KeyValueFactory__sv_instance = 0ll;
 def KeyValueFactory__sget_instance() {
     KeyValueFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     KeyValueFactory__sv_instance;
 }
 def KeyValueFactory__sset_instance(v) {
     KeyValueFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     KeyValueFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def KeyValueFactory__clinit() {
     }
     KeyValueFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     KeyValueFactory__sv_instance = KeyValueFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def KeyValueFactory__initFields(this_v) {
@@ -66,8 +78,10 @@ def KeyValueFactory__s_getInstance_0() {
 }
 def KeyValueFactory__m_get_1__pS(this_v, p_key) {
     var l_key = p_key;
-        if ((jnot(jm_containsKey_1__hO(KeyValueFactory__uget_MAP(this_v), l_key)) != 0ll)) {
+        if ((((jnot(jm_containsKey_1__hO(KeyValueFactory__uget_MAP(this_v), l_key)) != 0ll) && (jexc == 0ll)))) {
             return l_key;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return jm_get_1__hO(KeyValueFactory__uget_MAP(this_v), l_key);
     0ll;

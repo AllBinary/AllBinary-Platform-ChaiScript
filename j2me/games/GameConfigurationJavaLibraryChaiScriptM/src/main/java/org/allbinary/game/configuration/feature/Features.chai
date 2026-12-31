@@ -20,10 +20,16 @@ global Features__sinit = 0ll;
 global Features__sv_SINGLETON = 0ll;
 def Features__sget_SINGLETON() {
     Features__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Features__sv_SINGLETON;
 }
 def Features__sset_SINGLETON(v) {
     Features__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Features__sv_SINGLETON = v;
     v;
 }
@@ -33,7 +39,13 @@ def Features__clinit() {
     }
     Features__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Features__sv_SINGLETON = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def Features__initFields(this_v) {
@@ -49,11 +61,13 @@ def Features__initFields(this_v) {
 }
 def Features__s_getInstance_0() {
     Features__clinit();
-        if ((((Features__sget_SINGLETON() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) {
+        if ((((((Features__sget_SINGLETON() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             Features__sset_SINGLETON(Features__new_0());
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return Features__sget_SINGLETON();
     0ll;
@@ -93,17 +107,19 @@ def Features__m_addDefault_1__pO(this_v, p_gameFeature) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jnot(jm_contains_1__hO(Features__uget_defaultList(this_v), l_gameFeature)) != 0ll)) {
+        if ((((jnot(jm_contains_1__hO(Features__uget_defaultList(this_v), l_gameFeature)) != 0ll) && (jexc == 0ll)))) {
             jm_add_1__hO(Features__uget_defaultList(this_v), l_gameFeature);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
 def Features__m_add_1__pO(this_v, p_gameFeature) {
     var l_gameFeature = p_gameFeature;
-        if ((jnot(jm_contains_1__hO(Features__uget_list(this_v), l_gameFeature)) != 0ll)) {
+        if ((((jnot(jm_contains_1__hO(Features__uget_list(this_v), l_gameFeature)) != 0ll) && (jexc == 0ll)))) {
             jm_putF_3__hSOS(Features__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_START_LABEL(CommonLabels__s_getInstance_0())), jm_toString_0(l_gameFeature))), this_v, jgetf_ADD(Features__uget_commonStrings(this_v)));
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -116,6 +132,8 @@ def Features__m_add_1__pO(this_v, p_gameFeature) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
@@ -137,7 +155,7 @@ def Features__m_removeDefault_1__pO(this_v, p_gameFeature) {
 }
 def Features__m_remove_1__pO(this_v, p_gameFeature) {
     var l_gameFeature = p_gameFeature;
-        if ((jm_contains_1__hO(Features__uget_list(this_v), l_gameFeature) != 0ll)) {
+        if ((((jm_contains_1__hO(Features__uget_list(this_v), l_gameFeature) != 0ll) && (jexc == 0ll)))) {
             jm_putF_3__hSOS(Features__uget_logUtil(this_v), jgetf_START(Features__uget_commonStrings(this_v)), this_v, jgetf_REMOVE(Features__uget_commonStrings(this_v)));
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -150,6 +168,8 @@ def Features__m_remove_1__pO(this_v, p_gameFeature) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
@@ -207,7 +227,7 @@ def Features__m_init_0(this_v) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jm_isOverScan_0(l_operatingSystemInterface) != 0ll)) {
+            if ((((jm_isOverScan_0(l_operatingSystemInterface) != 0ll) && (jexc == 0ll)))) {
                 jm_addDefault_1__hU(this_v, jgetf_NO_ORIENTATION(l_sensorFeatureFactory));
                 if ((jexc != 0ll)) {
                     break;
@@ -216,6 +236,8 @@ def Features__m_init_0(this_v) {
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             } else {
                 jm_addDefault_1__hU(this_v, jgetf_ORIENTATION_SENSORS(l_sensorFeatureFactory));
                 if ((jexc != 0ll)) {
@@ -265,11 +287,13 @@ def Features__m_isFeature_1__pO(this_v, p_gameFeature) {
 }
 def Features__m_toggle_1__pO(this_v, p_gameFeature) {
     var l_gameFeature = p_gameFeature;
-        if ((jm_isFeature_1__hO(this_v, l_gameFeature) != 0ll)) {
+        if ((((jm_isFeature_1__hO(this_v, l_gameFeature) != 0ll) && (jexc == 0ll)))) {
             jm_remove_1__hO(this_v, l_gameFeature);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             jm_add_1__hO(this_v, l_gameFeature);
             if ((jexc != 0ll)) {

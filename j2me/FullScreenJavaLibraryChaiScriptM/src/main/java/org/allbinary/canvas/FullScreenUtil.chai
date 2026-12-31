@@ -19,10 +19,16 @@ global FullScreenUtil__sinit = 0ll;
 global FullScreenUtil__sv_instance = 0ll;
 def FullScreenUtil__sget_instance() {
     FullScreenUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FullScreenUtil__sv_instance;
 }
 def FullScreenUtil__sset_instance(v) {
     FullScreenUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FullScreenUtil__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def FullScreenUtil__clinit() {
     }
     FullScreenUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FullScreenUtil__sv_instance = FullScreenUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def FullScreenUtil__initFields(this_v) {
@@ -84,11 +96,13 @@ def FullScreenUtil__m_init_1__pO(this_v, p_fullScreenInterface) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isFeature_1__hU(l_features, jgetf_FULL_SCREEN(l_mainFeatureFactory)) != 0ll)) {
+        if ((((jm_isFeature_1__hU(l_features, jgetf_FULL_SCREEN(l_mainFeatureFactory)) != 0ll) && (jexc == 0ll)))) {
             jm_setFullScreenMode_1__hZ(l_fullScreenInterface, 1ll);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             jm_setFullScreenMode_1__hZ(l_fullScreenInterface, 0ll);
             if ((jexc != 0ll)) {
@@ -107,8 +121,10 @@ def FullScreenUtil__m_isScreenChange_1__pZ(this_v, p_isFullScreen) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((jm_isFeature_1__hU(l_features, jgetf_FULL_SCREEN(l_mainFeatureFactory)) != l_isFullScreen) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_isFeature_1__hU(l_features, jgetf_FULL_SCREEN(l_mainFeatureFactory)) != l_isFullScreen) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return 0ll;
     0ll;

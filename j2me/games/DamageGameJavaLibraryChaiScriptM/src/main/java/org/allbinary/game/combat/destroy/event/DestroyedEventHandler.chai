@@ -20,20 +20,32 @@ global DestroyedEventHandler__sinit = 0ll;
 global DestroyedEventHandler__sv_CLASS_LOCK_OBJECT = 0ll;
 def DestroyedEventHandler__sget_CLASS_LOCK_OBJECT() {
     DestroyedEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DestroyedEventHandler__sv_CLASS_LOCK_OBJECT;
 }
 def DestroyedEventHandler__sset_CLASS_LOCK_OBJECT(v) {
     DestroyedEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DestroyedEventHandler__sv_CLASS_LOCK_OBJECT = v;
     v;
 }
 global DestroyedEventHandler__sv_instance = 0ll;
 def DestroyedEventHandler__sget_instance() {
     DestroyedEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DestroyedEventHandler__sv_instance;
 }
 def DestroyedEventHandler__sset_instance(v) {
     DestroyedEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DestroyedEventHandler__sv_instance = v;
     v;
 }
@@ -43,8 +55,17 @@ def DestroyedEventHandler__clinit() {
     }
     DestroyedEventHandler__sinit = 1ll;
     BasicEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DestroyedEventHandler__sv_CLASS_LOCK_OBJECT = SynchObject__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DestroyedEventHandler__sv_instance = DestroyedEventHandler__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def DestroyedEventHandler__initFields(this_v) {
@@ -80,11 +101,13 @@ def DestroyedEventHandler__new_0() {
 }
 def DestroyedEventHandler__m_addListener_1__pO(this_v, p_collidableDestroyableDamageableLayer) {
     var l_collidableDestroyableDamageableLayer = p_collidableDestroyableDamageableLayer;
-        if ((jnot(jm_contains_1__hO(DestroyedEventHandler__uget_list(this_v), l_collidableDestroyableDamageableLayer)) != 0ll)) {
+        if ((((jnot(jm_contains_1__hO(DestroyedEventHandler__uget_list(this_v), l_collidableDestroyableDamageableLayer)) != 0ll) && (jexc == 0ll)))) {
             jm_add_1__hO(DestroyedEventHandler__uget_list(this_v), l_collidableDestroyableDamageableLayer);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
@@ -122,7 +145,7 @@ def DestroyedEventHandler__m_fireEvent_1__pO(this_v, p_eventObject) {
             var jfirst_N74513 = 1ll;
             while (true) {
                 jfirst_N74513 = 0ll;
-                if ((!(((jr_predec(l_index) >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((jr_predec(l_index) >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             while (true) {

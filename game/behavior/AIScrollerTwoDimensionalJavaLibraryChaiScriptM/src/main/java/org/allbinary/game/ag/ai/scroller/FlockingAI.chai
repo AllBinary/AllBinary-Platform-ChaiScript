@@ -23,6 +23,9 @@ def FlockingAI__clinit() {
     }
     FlockingAI__sinit = 1ll;
     BasicAI__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def FlockingAI__initFields(this_v) {
@@ -60,6 +63,9 @@ def FlockingAI__m_processAI_1__pO(this_v, p_allBinaryLayerManager) {
     var l_allBinaryLayerManager = p_allBinaryLayerManager;
         var l_maxDistance = 0ll;
         var l_farAllbinaryLayer = AllBinaryLayer__sget_NULL_ALLBINARY_LAYER();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         var l_groupLayerManagerListener = GroupLayerManagerListener__s_getInstance_0();
         if ((jexc != 0ll)) {
             return 0ll;
@@ -89,7 +95,7 @@ def FlockingAI__m_processAI_1__pO(this_v, p_allBinaryLayerManager) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jm_getType_0(l_allBinaryLayer) != WeaponLayer__s_getStaticType_0()) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_getType_0(l_allBinaryLayer) != WeaponLayer__s_getStaticType_0()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 var l_distance = jm_getXYDistance_1__hO(this_v, l_allBinaryLayer);
                 if ((jexc != 0ll)) {
                     break;
@@ -101,6 +107,8 @@ def FlockingAI__m_processAI_1__pO(this_v, p_allBinaryLayerManager) {
                         break;
                     }
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }
@@ -108,32 +116,42 @@ def FlockingAI__m_processAI_1__pO(this_v, p_allBinaryLayerManager) {
             return 0ll;
         }
         if ((((l_maxDistance > FlockingAI__uget_allowedDistance(this_v)) ? 1ll : 0ll) != 0ll)) {
-            if ((((l_farAllbinaryLayer != AllBinaryLayer__sget_NULL_ALLBINARY_LAYER()) ? 1ll : 0ll) != 0ll)) {
+            if ((((((l_farAllbinaryLayer != AllBinaryLayer__sget_NULL_ALLBINARY_LAYER()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 l_ownerLayerInterface = jm_getOwnerLayerInterface_0(this_v);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
-                if ((((jm_getXP_0(l_farAllbinaryLayer) < jm_getXP_0(l_ownerLayerInterface)) ? 1ll : 0ll) != 0ll)) {
+                if ((((((jm_getXP_0(l_farAllbinaryLayer) < jm_getXP_0(l_ownerLayerInterface)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     jm_processKeyAI_1__hU(this_v, Canvas__sget_LEFT());
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
-                } else if ((((jm_getXP_0(l_farAllbinaryLayer) > jm_getXP_0(l_ownerLayerInterface)) ? 1ll : 0ll) != 0ll)) {
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
+                } else if ((((((jm_getXP_0(l_farAllbinaryLayer) > jm_getXP_0(l_ownerLayerInterface)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     jm_processKeyAI_1__hU(this_v, Canvas__sget_RIGHT());
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
-                } else if ((((jm_getYP_0(l_farAllbinaryLayer) > jm_getYP_0(l_ownerLayerInterface)) ? 1ll : 0ll) != 0ll)) {
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
+                } else if ((((((jm_getYP_0(l_farAllbinaryLayer) > jm_getYP_0(l_ownerLayerInterface)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     jm_processKeyAI_1__hU(this_v, Canvas__sget_UP());
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
-                } else if ((((jm_getYP_0(l_farAllbinaryLayer) < jm_getYP_0(l_ownerLayerInterface)) ? 1ll : 0ll) != 0ll)) {
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
+                } else if ((((((jm_getYP_0(l_farAllbinaryLayer) < jm_getYP_0(l_ownerLayerInterface)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     jm_processKeyAI_1__hU(this_v, Canvas__sget_DOWN());
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
         }
     0ll;

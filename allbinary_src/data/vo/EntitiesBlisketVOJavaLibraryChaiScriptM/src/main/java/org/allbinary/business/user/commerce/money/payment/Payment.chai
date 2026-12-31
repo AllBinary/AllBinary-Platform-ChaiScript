@@ -23,6 +23,9 @@ def Payment__clinit() {
     }
     Payment__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def Payment__initFields(this_v) {
@@ -67,8 +70,10 @@ def Payment__init_1(this_v, p_payment) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if (((((((l_def != 0ll) ? 1ll : 0ll) != 0ll) && (((jm_compareTo_1__hS(l_def, jgetf_DEFAULT(EntryData__s_getInstance_0())) == 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((((l_def != 0ll) ? 1ll : 0ll) != 0ll) && (((jm_compareTo_1__hS(l_def, jgetf_DEFAULT(EntryData__s_getInstance_0())) == 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             Payment__uset_isDefault(this_v, 1ll);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             Payment__uset_isDefault(this_v, 0ll);
         }
@@ -220,20 +225,33 @@ def Payment__m_isValid_0(this_v) {
             return 0ll;
         }
         var l_aFalse = 0ll;
-        if (((((((Payment__uget_name(this_v) == 0ll) ? 1ll : 0ll) != 0ll) || (((jm_compareTo_1__hS(Payment__uget_name(this_v), jgetf_EMPTY_STRING(l_stringUtil)) == 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
-            return l_aFalse;
+        if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if (((((((Payment__uget_type(this_v) == 0ll) ? 1ll : 0ll) != 0ll) || (((jm_compareTo_1__hS(Payment__uget_type(this_v), jgetf_EMPTY_STRING(l_stringUtil)) == 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((((Payment__uget_name(this_v) == 0ll) ? 1ll : 0ll) != 0ll) || (((jm_compareTo_1__hS(Payment__uget_name(this_v), jgetf_EMPTY_STRING(l_stringUtil)) == 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return l_aFalse;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if (((((((Payment__uget_expiration(this_v) == 0ll) ? 1ll : 0ll) != 0ll) || (((jm_compareTo_1__hS(Payment__uget_expiration(this_v), jgetf_EMPTY_STRING(l_stringUtil)) == 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((((Payment__uget_type(this_v) == 0ll) ? 1ll : 0ll) != 0ll) || (((jm_compareTo_1__hS(Payment__uget_type(this_v), jgetf_EMPTY_STRING(l_stringUtil)) == 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return l_aFalse;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if (((((((Payment__uget_number(this_v) == 0ll) ? 1ll : 0ll) != 0ll) || (((jm_compareTo_1__hS(Payment__uget_number(this_v), jgetf_EMPTY_STRING(l_stringUtil)) == 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((((Payment__uget_expiration(this_v) == 0ll) ? 1ll : 0ll) != 0ll) || (((jm_compareTo_1__hS(Payment__uget_expiration(this_v), jgetf_EMPTY_STRING(l_stringUtil)) == 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return l_aFalse;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((((jm_length_0(Payment__uget_number(this_v)) > CreditCardType__sget_MAXLEN()) ? 1ll : 0ll) != 0ll)) {
+        if (((((((((Payment__uget_number(this_v) == 0ll) ? 1ll : 0ll) != 0ll) || (((jm_compareTo_1__hS(Payment__uget_number(this_v), jgetf_EMPTY_STRING(l_stringUtil)) == 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return l_aFalse;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        if ((((((jm_length_0(Payment__uget_number(this_v)) > CreditCardType__sget_MAXLEN()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+            return l_aFalse;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return 1ll;
     0ll;
@@ -368,8 +386,10 @@ def Payment__m_getMagneticInkCheckReader_0(this_v) {
     0ll;
 }
 def Payment__m_getLastFour_0(this_v) {
-        if (((((((jm_length_0(Payment__uget_number(this_v)) > PaymentData__sget_MIN()) ? 1ll : 0ll) != 0ll) && (((jm_length_0(Payment__uget_number(this_v)) <= PaymentData__sget_MAX()) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((((jm_length_0(Payment__uget_number(this_v)) > PaymentData__sget_MIN()) ? 1ll : 0ll) != 0ll) && (((jm_length_0(Payment__uget_number(this_v)) <= PaymentData__sget_MAX()) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return jm_substring_1__hI(Payment__uget_number(this_v), ji((jm_length_0(Payment__uget_number(this_v)) - 4ll)));
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return jr_str(jr_lit("jls_73_110_118_97_108_105_100_32_35"));
         }

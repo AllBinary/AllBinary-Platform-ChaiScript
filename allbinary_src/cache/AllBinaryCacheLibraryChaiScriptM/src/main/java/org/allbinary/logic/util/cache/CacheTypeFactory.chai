@@ -6,10 +6,16 @@ global CacheTypeFactory__sinit = 0ll;
 global CacheTypeFactory__sv_instance = 0ll;
 def CacheTypeFactory__sget_instance() {
     CacheTypeFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     CacheTypeFactory__sv_instance;
 }
 def CacheTypeFactory__sset_instance(v) {
     CacheTypeFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     CacheTypeFactory__sv_instance = v;
     v;
 }
@@ -19,7 +25,13 @@ def CacheTypeFactory__clinit() {
     }
     CacheTypeFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     CacheTypeFactory__sv_instance = CacheTypeFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def CacheTypeFactory__initFields(this_v) {

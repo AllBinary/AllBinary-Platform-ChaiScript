@@ -19,10 +19,16 @@ global VirtualKeyboardFactory__sinit = 0ll;
 global VirtualKeyboardFactory__sv_virtualKeyboard = 0ll;
 def VirtualKeyboardFactory__sget_virtualKeyboard() {
     VirtualKeyboardFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     VirtualKeyboardFactory__sv_virtualKeyboard;
 }
 def VirtualKeyboardFactory__sset_virtualKeyboard(v) {
     VirtualKeyboardFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     VirtualKeyboardFactory__sv_virtualKeyboard = v;
     v;
 }
@@ -32,7 +38,13 @@ def VirtualKeyboardFactory__clinit() {
     }
     VirtualKeyboardFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     VirtualKeyboardFactory__sv_virtualKeyboard = VirtualKeyboard__sget_NULL_VIRTUAL_KEYBOARD();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def VirtualKeyboardFactory__initFields(this_v) {

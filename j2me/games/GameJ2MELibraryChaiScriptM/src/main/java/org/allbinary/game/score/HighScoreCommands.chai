@@ -20,10 +20,16 @@ global HighScoreCommands__sinit = 0ll;
 global HighScoreCommands__sv_instance = 0ll;
 def HighScoreCommands__sget_instance() {
     HighScoreCommands__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     HighScoreCommands__sv_instance;
 }
 def HighScoreCommands__sset_instance(v) {
     HighScoreCommands__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     HighScoreCommands__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def HighScoreCommands__clinit() {
     }
     HighScoreCommands__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     HighScoreCommands__sv_instance = HighScoreCommands__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def HighScoreCommands__initFields(this_v) {

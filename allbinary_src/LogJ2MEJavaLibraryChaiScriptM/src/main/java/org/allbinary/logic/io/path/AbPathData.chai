@@ -20,10 +20,16 @@ global AbPathData__sinit = 0ll;
 global AbPathData__sv_instance = 0ll;
 def AbPathData__sget_instance() {
     AbPathData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AbPathData__sv_instance;
 }
 def AbPathData__sset_instance(v) {
     AbPathData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AbPathData__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def AbPathData__clinit() {
     }
     AbPathData__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AbPathData__sv_instance = AbPathData__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AbPathData__initFields(this_v) {

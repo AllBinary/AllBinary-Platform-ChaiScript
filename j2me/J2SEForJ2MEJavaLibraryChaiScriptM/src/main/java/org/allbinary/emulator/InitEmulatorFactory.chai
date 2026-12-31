@@ -20,10 +20,16 @@ global InitEmulatorFactory__sinit = 0ll;
 global InitEmulatorFactory__sv_instance = 0ll;
 def InitEmulatorFactory__sget_instance() {
     InitEmulatorFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InitEmulatorFactory__sv_instance;
 }
 def InitEmulatorFactory__sset_instance(v) {
     InitEmulatorFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InitEmulatorFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def InitEmulatorFactory__clinit() {
     }
     InitEmulatorFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InitEmulatorFactory__sv_instance = InitEmulatorFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def InitEmulatorFactory__initFields(this_v) {

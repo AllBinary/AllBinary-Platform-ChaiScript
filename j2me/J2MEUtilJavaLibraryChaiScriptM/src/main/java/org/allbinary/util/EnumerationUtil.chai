@@ -19,10 +19,16 @@ global EnumerationUtil__sinit = 0ll;
 global EnumerationUtil__sv_instance = 0ll;
 def EnumerationUtil__sget_instance() {
     EnumerationUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     EnumerationUtil__sv_instance;
 }
 def EnumerationUtil__sset_instance(v) {
     EnumerationUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     EnumerationUtil__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def EnumerationUtil__clinit() {
     }
     EnumerationUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     EnumerationUtil__sv_instance = EnumerationUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def EnumerationUtil__initFields(this_v) {
@@ -75,7 +87,7 @@ def EnumerationUtil__m_getAsArray_1__pO(this_v, p_enumeration) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        while ((jm_hasMoreElements_1__hO(this_v, l_enumeration) != 0ll)) {
+        while ((((jm_hasMoreElements_1__hO(this_v, l_enumeration) != 0ll) && (jexc == 0ll)))) {
             jm_add_1__hO(l_basicArrayList, jm_nextElement_1__hO(this_v, l_enumeration));
             if ((jexc != 0ll)) {
                 break;

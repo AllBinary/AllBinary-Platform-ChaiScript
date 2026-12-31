@@ -19,10 +19,16 @@ global ModifierBaseProcessor__sinit = 0ll;
 global ModifierBaseProcessor__sv_instance = 0ll;
 def ModifierBaseProcessor__sget_instance() {
     ModifierBaseProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ModifierBaseProcessor__sv_instance;
 }
 def ModifierBaseProcessor__sset_instance(v) {
     ModifierBaseProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ModifierBaseProcessor__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def ModifierBaseProcessor__clinit() {
     }
     ModifierBaseProcessor__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ModifierBaseProcessor__sv_instance = ModifierBaseProcessor__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ModifierBaseProcessor__initFields(this_v) {

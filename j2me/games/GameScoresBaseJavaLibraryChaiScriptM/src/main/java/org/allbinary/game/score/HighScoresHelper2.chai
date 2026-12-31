@@ -23,6 +23,9 @@ def HighScoresHelper2__clinit() {
     }
     HighScoresHelper2__sinit = 1ll;
     HighScoresHelperBase__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def HighScoresHelper2__initFields(this_v) {
@@ -78,11 +81,13 @@ def HighScoresHelper2__m_setHighScoresArray_1__pA(this_v, p_highScoresArrayP) {
     0ll;
 }
 def HighScoresHelper2__m_selectHighScores_0(this_v) {
-        if ((((jr_alen(HighScoresHelper2__uget_highScoresArrayP(this_v)) == 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jr_alen(HighScoresHelper2__uget_highScoresArrayP(this_v)) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jm_setSelectedHighScores_1__hU(this_v, NullHighScoresSingletonFactory__s_getInstance_0());
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+            return 0ll;
+        } else if ((jexc != 0ll)) {
             return 0ll;
         }
         jm_next_0(HighScoresHelper2__uget_circularIndexUtil(this_v));
@@ -94,7 +99,7 @@ def HighScoresHelper2__m_selectHighScores_0(this_v) {
             return 0ll;
         }
         var l_index = 0ll;
-        while (((((((jm_getTotal_0(l_highScores) < 1ll) ? 1ll : 0ll) != 0ll) && (((l_index < jr_alen(HighScoresHelper2__uget_highScoresArrayP(this_v))) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        while (((((((((jm_getTotal_0(l_highScores) < 1ll) ? 1ll : 0ll) != 0ll) && (((l_index < jr_alen(HighScoresHelper2__uget_highScoresArrayP(this_v))) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             l_highScores = jr_aget(HighScoresHelper2__uget_highScoresArrayP(this_v), jm_next_0(HighScoresHelper2__uget_circularIndexUtil(this_v)));
             if ((jexc != 0ll)) {
                 break;

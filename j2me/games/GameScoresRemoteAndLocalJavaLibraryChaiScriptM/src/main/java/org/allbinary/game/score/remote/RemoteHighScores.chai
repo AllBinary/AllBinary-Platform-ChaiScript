@@ -20,20 +20,32 @@ global RemoteHighScores__sinit = 0ll;
 global RemoteHighScores__sv_CLASS_LOCK_OBJECT = 0ll;
 def RemoteHighScores__sget_CLASS_LOCK_OBJECT() {
     RemoteHighScores__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     RemoteHighScores__sv_CLASS_LOCK_OBJECT;
 }
 def RemoteHighScores__sset_CLASS_LOCK_OBJECT(v) {
     RemoteHighScores__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     RemoteHighScores__sv_CLASS_LOCK_OBJECT = v;
     v;
 }
 global RemoteHighScores__sv_hashTable = 0ll;
 def RemoteHighScores__sget_hashTable() {
     RemoteHighScores__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     RemoteHighScores__sv_hashTable;
 }
 def RemoteHighScores__sset_hashTable(v) {
     RemoteHighScores__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     RemoteHighScores__sv_hashTable = v;
     v;
 }
@@ -43,8 +55,17 @@ def RemoteHighScores__clinit() {
     }
     RemoteHighScores__sinit = 1ll;
     HighScores__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     RemoteHighScores__sv_CLASS_LOCK_OBJECT = SynchObject__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     RemoteHighScores__sv_hashTable = jm_createHashtable_0(StdUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def RemoteHighScores__initFields(this_v) {
@@ -239,7 +260,7 @@ def RemoteHighScores__m_update_1__pO(this_v, p_hashtable) {
                 return 0ll;
             }
             var l_nextElement = 0ll;
-            while ((jm_hasMoreElements_1__hO(RemoteHighScores__uget_enumerationUtil(this_v), l_enumeration) != 0ll)) {
+            while ((((jm_hasMoreElements_1__hO(RemoteHighScores__uget_enumerationUtil(this_v), l_enumeration) != 0ll) && (jexc == 0ll)))) {
                 l_nextElement = jm_nextElement_1__hO(RemoteHighScores__uget_enumerationUtil(this_v), l_enumeration);
                 if ((jexc != 0ll)) {
                     break;

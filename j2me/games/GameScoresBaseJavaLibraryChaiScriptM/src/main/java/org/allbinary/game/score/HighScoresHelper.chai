@@ -23,6 +23,9 @@ def HighScoresHelper__clinit() {
     }
     HighScoresHelper__sinit = 1ll;
     HighScoresHelperBase__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def HighScoresHelper__initFields(this_v) {
@@ -70,7 +73,7 @@ def HighScoresHelper__m_getNextHighScores_0(this_v) {
             return 0ll;
         }
         var l_index = 0ll;
-        while (((((((((((jm_getTotal_0(l_highScores) < 1ll) ? 1ll : 0ll) != 0ll) || (((HighScoresHelper__uget_lastIndex(this_v) == jm_getIndex_0(HighScoresHelper__uget_circularIndexUtil(this_v))) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll)) != 0ll) && (((l_index < jr_alen(HighScoresHelper__uget_highScoresArrayP(this_v))) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        while (((((((((((((jm_getTotal_0(l_highScores) < 1ll) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((HighScoresHelper__uget_lastIndex(this_v) == jm_getIndex_0(HighScoresHelper__uget_circularIndexUtil(this_v))) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll)) != 0ll) && (((l_index < jr_alen(HighScoresHelper__uget_highScoresArrayP(this_v))) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jm_next_0(HighScoresHelper__uget_circularIndexUtil(this_v));
             if ((jexc != 0ll)) {
                 break;
@@ -92,7 +95,9 @@ def HighScoresHelper__m_getNextHighScores_0(this_v) {
     0ll;
 }
 def HighScoresHelper__m_isAnyHighScores_0(this_v) {
-        if ((((jr_alen(HighScoresHelper__uget_highScoresArrayP(this_v)) < 1ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jr_alen(HighScoresHelper__uget_highScoresArrayP(this_v)) < 1ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+            return 0ll;
+        } else if ((jexc != 0ll)) {
             return 0ll;
         }
         var l_anyScores = 0ll;
@@ -105,15 +110,17 @@ def HighScoresHelper__m_isAnyHighScores_0(this_v) {
                     l_index = ji((l_index - 1ll));
                 }
                 jfirst_N67266 = 0ll;
-                if ((!(((l_index >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((l_index >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             l_highScores = jr_aget(HighScoresHelper__uget_highScoresArrayP(this_v), l_index);
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jm_getTotal_0(l_highScores) > 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_getTotal_0(l_highScores) > 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 l_anyScores = 1ll;
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }

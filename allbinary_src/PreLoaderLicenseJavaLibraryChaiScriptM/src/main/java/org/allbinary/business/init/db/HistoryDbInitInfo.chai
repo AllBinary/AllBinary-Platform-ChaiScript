@@ -19,10 +19,16 @@ global HistoryDbInitInfo__sinit = 0ll;
 global HistoryDbInitInfo__sv_INITFILE = 0ll;
 def HistoryDbInitInfo__sget_INITFILE() {
     HistoryDbInitInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     HistoryDbInitInfo__sv_INITFILE;
 }
 def HistoryDbInitInfo__sset_INITFILE(v) {
     HistoryDbInitInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     HistoryDbInitInfo__sv_INITFILE = v;
     v;
 }
@@ -32,7 +38,13 @@ def HistoryDbInitInfo__clinit() {
     }
     HistoryDbInitInfo__sinit = 1ll;
     DbInitInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     HistoryDbInitInfo__sv_INITFILE = jr_str(jr_lit("jls_104_105_115_116_111_114_121_100_98_105_110_105_116_100_97_116_97_46_100_97_116"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def HistoryDbInitInfo__initFields(this_v) {

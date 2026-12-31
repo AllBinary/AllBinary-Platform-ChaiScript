@@ -6,10 +6,16 @@ global TimeTypeUtil__sinit = 0ll;
 global TimeTypeUtil__sv_instance = 0ll;
 def TimeTypeUtil__sget_instance() {
     TimeTypeUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TimeTypeUtil__sv_instance;
 }
 def TimeTypeUtil__sset_instance(v) {
     TimeTypeUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TimeTypeUtil__sv_instance = v;
     v;
 }
@@ -19,7 +25,13 @@ def TimeTypeUtil__clinit() {
     }
     TimeTypeUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TimeTypeUtil__sv_instance = TimeTypeUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def TimeTypeUtil__initFields(this_v) {
@@ -71,7 +83,7 @@ def TimeTypeUtil__m_getHourOfDay_0(this_v) {
     0ll;
 }
 def TimeTypeUtil__m_getNightOrDay_0(this_v) {
-        return ((jm_isNight_0(this_v) != 0ll) ? TimeTypeUtil__uget_NIGHT(this_v) : TimeTypeUtil__uget_DAY(this_v));
+        return (((jm_isNight_0(this_v) != 0ll) && (jexc == 0ll)) ? TimeTypeUtil__uget_NIGHT(this_v) : ((jexc != 0ll) ? 0ll : TimeTypeUtil__uget_DAY(this_v)));
     0ll;
 }
 def TimeTypeUtil__m_getHourOfDay_1__pL(this_v, p_timeInMillis) {
@@ -98,7 +110,7 @@ def TimeTypeUtil__m_isNight_1__pL(this_v, p_timeInMillis) {
 }
 def TimeTypeUtil__m_getNightOrDay_1__pL(this_v, p_timeInMillis) {
     var l_timeInMillis = p_timeInMillis;
-        return ((jm_isNight_1__hL(this_v, l_timeInMillis) != 0ll) ? TimeTypeUtil__uget_NIGHT(this_v) : TimeTypeUtil__uget_DAY(this_v));
+        return (((jm_isNight_1__hL(this_v, l_timeInMillis) != 0ll) && (jexc == 0ll)) ? TimeTypeUtil__uget_NIGHT(this_v) : ((jexc != 0ll) ? 0ll : TimeTypeUtil__uget_DAY(this_v)));
     0ll;
 }
 // The String literals (UTF-16 code units) of this file

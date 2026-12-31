@@ -19,10 +19,16 @@ global FileFactory__sinit = 0ll;
 global FileFactory__sv_instance = 0ll;
 def FileFactory__sget_instance() {
     FileFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FileFactory__sv_instance;
 }
 def FileFactory__sset_instance(v) {
     FileFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FileFactory__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def FileFactory__clinit() {
     }
     FileFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FileFactory__sv_instance = FileFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def FileFactory__initFields(this_v) {
@@ -76,8 +88,10 @@ def FileFactory__m_isFile_1__pS(this_v, p_path) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_exists_0(l_file) != 0ll)) {
+        if ((((jm_exists_0(l_file) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return 0ll;
         }

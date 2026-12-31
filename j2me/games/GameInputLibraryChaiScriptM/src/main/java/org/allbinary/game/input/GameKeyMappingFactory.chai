@@ -20,10 +20,16 @@ global GameKeyMappingFactory__sinit = 0ll;
 global GameKeyMappingFactory__sv_instance = 0ll;
 def GameKeyMappingFactory__sget_instance() {
     GameKeyMappingFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameKeyMappingFactory__sv_instance;
 }
 def GameKeyMappingFactory__sset_instance(v) {
     GameKeyMappingFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameKeyMappingFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def GameKeyMappingFactory__clinit() {
     }
     GameKeyMappingFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameKeyMappingFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GameKeyMappingFactory__initFields(this_v) {
@@ -45,11 +57,13 @@ def GameKeyMappingFactory__initFields(this_v) {
 }
 def GameKeyMappingFactory__s_getInstance_0() {
     GameKeyMappingFactory__clinit();
-        if ((((GameKeyMappingFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) {
+        if ((((((GameKeyMappingFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             GameKeyMappingFactory__sset_instance(GameKeyMappingFactory__new_0());
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return GameKeyMappingFactory__sget_instance();
     0ll;

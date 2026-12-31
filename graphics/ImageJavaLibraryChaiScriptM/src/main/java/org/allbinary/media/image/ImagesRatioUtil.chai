@@ -20,10 +20,16 @@ global ImagesRatioUtil__sinit = 0ll;
 global ImagesRatioUtil__sv_instance = 0ll;
 def ImagesRatioUtil__sget_instance() {
     ImagesRatioUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImagesRatioUtil__sv_instance;
 }
 def ImagesRatioUtil__sset_instance(v) {
     ImagesRatioUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImagesRatioUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def ImagesRatioUtil__clinit() {
     }
     ImagesRatioUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImagesRatioUtil__sv_instance = ImagesRatioUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ImagesRatioUtil__initFields(this_v) {
@@ -73,8 +85,13 @@ def ImagesRatioUtil__m_isEqual_2__pAI(this_v, p_bufferedImageArray, p_totalImage
     var l_bufferedImageArray = p_bufferedImageArray;
     var l_totalImages = p_totalImages;
         var l_end = l_totalImages;
-        if ((((jr_alen(l_bufferedImageArray) < l_totalImages) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jr_alen(l_bufferedImageArray) < l_totalImages) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             l_end = jr_alen(l_bufferedImageArray);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         var l_ratio = (jr_ddiv(jx_real(jm_getWidth_0(jr_aget(l_bufferedImageArray, 0ll))), jx_real(jm_getHeight_0(jr_aget(l_bufferedImageArray, 0ll)))));
         if ((jexc != 0ll)) {
@@ -91,8 +108,10 @@ def ImagesRatioUtil__m_isEqual_2__pAI(this_v, p_bufferedImageArray, p_totalImage
                 if ((!(((l_index < l_end) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
-            if ((((jx_real(l_ratio) != jx_real((jr_ddiv(jx_real(jm_getWidth_0(jr_aget(l_bufferedImageArray, l_index))), jx_real(jm_getHeight_0(jr_aget(l_bufferedImageArray, l_index))))))) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jx_real(l_ratio) != jx_real((jr_ddiv(jx_real(jm_getWidth_0(jr_aget(l_bufferedImageArray, l_index))), jx_real(jm_getHeight_0(jr_aget(l_bufferedImageArray, l_index))))))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 return 0ll;
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }
@@ -107,8 +126,13 @@ def ImagesRatioUtil__m_getAverage_2__pAI(this_v, p_bufferedImageArray, p_totalIm
     var l_totalImages = p_totalImages;
         var l_ratio = 0.0;
         var l_end = l_totalImages;
-        if ((((jr_alen(l_bufferedImageArray) < l_totalImages) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jr_alen(l_bufferedImageArray) < l_totalImages) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             l_end = jr_alen(l_bufferedImageArray);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         if (true) {
             var l_index = 0ll;
@@ -187,7 +211,7 @@ def ImagesRatioUtil__m_fudge_2__pOD(this_v, p_bufferedImage, p_ratio) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((jgetf_x(l_point) > 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jgetf_x(l_point) > 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             var l_firstColumnBufferedImage = jm_getSubimage_4__hIIII(l_bufferedImage, 0ll, 0ll, 1ll, jm_getHeight_0(l_bufferedImage));
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -208,7 +232,7 @@ def ImagesRatioUtil__m_fudge_2__pOD(this_v, p_bufferedImage, p_ratio) {
                         l_index = ji((l_index + 1ll));
                     }
                     jfirst_N71318 = 0ll;
-                    if ((!(((l_index < jgetf_x(l_point)) ? 1ll : 0ll) != 0ll))) {
+                    if ((!((((l_index < jgetf_x(l_point)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         break;
                     }
                 jm_drawImage_4__hOIIN(l_g, l_firstColumnBufferedImage, l_index, 0ll, 0ll);
@@ -224,8 +248,10 @@ def ImagesRatioUtil__m_fudge_2__pOD(this_v, p_bufferedImage, p_ratio) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((((jgetf_y(l_point) > 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jgetf_y(l_point) > 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             var l_firstRowBufferedImage = jm_getSubimage_4__hIIII(l_bufferedImage, 0ll, 0ll, jm_getWidth_0(l_bufferedImage), 1ll);
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -246,7 +272,7 @@ def ImagesRatioUtil__m_fudge_2__pOD(this_v, p_bufferedImage, p_ratio) {
                         l_index = ji((l_index + 1ll));
                     }
                     jfirst_N71759 = 0ll;
-                    if ((!(((l_index < jgetf_y(l_point)) ? 1ll : 0ll) != 0ll))) {
+                    if ((!((((l_index < jgetf_y(l_point)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         break;
                     }
                 jm_drawImage_4__hOIIN(l_g, l_firstRowBufferedImage, 0ll, l_index, 0ll);
@@ -262,6 +288,8 @@ def ImagesRatioUtil__m_fudge_2__pOD(this_v, p_bufferedImage, p_ratio) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         jm_drawImage_6__hOIIIIN(l_g, l_bufferedImage, jgetf_x(l_point), jgetf_y(l_point), jm_getWidth_0(l_bufferedImage), jm_getHeight_0(l_bufferedImage), 0ll);
         if ((jexc != 0ll)) {
@@ -275,8 +303,13 @@ def ImagesRatioUtil__m_fudge_3__pAID(this_v, p_bufferedImageArray, p_totalImages
     var l_totalImages = p_totalImages;
     var l_ratio = p_ratio;
         var l_end = l_totalImages;
-        if ((((jr_alen(l_bufferedImageArray) < l_totalImages) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jr_alen(l_bufferedImageArray) < l_totalImages) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             l_end = jr_alen(l_bufferedImageArray);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         var l_fudgedBufferedImageArray = jr_newArray(l_end);
         if ((jexc != 0ll)) {

@@ -23,6 +23,9 @@ def DownloadFileServlet__clinit() {
     }
     DownloadFileServlet__sinit = 1ll;
     HttpServlet__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def DownloadFileServlet__initFields(this_v) {
@@ -106,12 +109,14 @@ def DownloadFileServlet__m_processRequest_2__pOO(this_v, p_request, p_response) 
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jnot(jm_exists_0(l_file)) != 0ll)) {
+            if ((((jnot(jm_exists_0(l_file)) != 0ll) && (jexc == 0ll)))) {
                 jm_sendError_1__hU(l_response, HttpServletResponse__sget_SC_NOT_FOUND());
                 if ((jexc != 0ll)) {
                     break;
                 }
                 jpr_N72932 = 1ll;
+                break;
+            } else if ((jexc != 0ll)) {
                 break;
             }
             var l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0());
@@ -122,8 +127,8 @@ def DownloadFileServlet__m_processRequest_2__pOO(this_v, p_request, p_response) 
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jm_isAuthenticated_0(l_authenticationHelper) != 0ll)) {
-                if ((jm_isAuthorized_2__hOS(AuthenticationHelperUtil__s_getInstance_0(), l_authenticationHelper, l_filePath) != 0ll)) {
+            if ((((jm_isAuthenticated_0(l_authenticationHelper) != 0ll) && (jexc == 0ll)))) {
+                if ((((jm_isAuthorized_2__hOS(AuthenticationHelperUtil__s_getInstance_0(), l_authenticationHelper, l_filePath) != 0ll) && (jexc == 0ll)))) {
                     l_inputStream = jm_getFile_1__hO(CloudStreamUtil__s_getInstance_0(), l_file);
                     if ((jexc != 0ll)) {
                         break;
@@ -175,12 +180,16 @@ def DownloadFileServlet__m_processRequest_2__pOO(this_v, p_request, p_response) 
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 } else {
                     jm_sendError_2__hUS(l_response, HttpServletResponse__sget_SC_UNAUTHORIZED(), jr_str(jr_lit("jls_89_111_117_32_97_114_101_32_110_111_116_32_65_117_116_104_111_114_105_122_101_100")));
                     if ((jexc != 0ll)) {
                         break;
                     }
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             } else {
                 jm_sendError_2__hUS(l_response, HttpServletResponse__sget_SC_UNAUTHORIZED(), jr_str(jr_lit("jls_80_108_101_97_115_101_32_76_111_103_105_110")));
                 if ((jexc != 0ll)) {
@@ -193,11 +202,13 @@ def DownloadFileServlet__m_processRequest_2__pOO(this_v, p_request, p_response) 
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(DownloadFileServlet__uget_logUtil(this_v), jgetf_EXCEPTION(DownloadFileServlet__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_112_114_111_99_101_115_115_82_101_113_117_101_115_116_40_41")), l_e);
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             jm_sendError_1__hU(l_response, HttpServletResponse__sget_SC_NOT_FOUND());
             if ((jexc != 0ll)) {
@@ -213,7 +224,9 @@ def DownloadFileServlet__m_processRequest_2__pOO(this_v, p_request, p_response) 
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-            if ((jnot(jm_close_1__hO(StreamUtil__s_getInstance_0(), l_inputStream)) != 0ll)) {
+            if ((((jnot(jm_close_1__hO(StreamUtil__s_getInstance_0(), l_inputStream)) != 0ll) && (jexc == 0ll)))) {
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             if ((jexc == 0ll)) {
                 jexc = jsave_N72828;

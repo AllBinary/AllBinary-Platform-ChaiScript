@@ -20,10 +20,16 @@ global CamelCaseUtil__sinit = 0ll;
 global CamelCaseUtil__sv_instance = 0ll;
 def CamelCaseUtil__sget_instance() {
     CamelCaseUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     CamelCaseUtil__sv_instance;
 }
 def CamelCaseUtil__sset_instance(v) {
     CamelCaseUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     CamelCaseUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def CamelCaseUtil__clinit() {
     }
     CamelCaseUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     CamelCaseUtil__sv_instance = CamelCaseUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def CamelCaseUtil__initFields(this_v) {
@@ -107,7 +119,7 @@ def CamelCaseUtil__m_getAsCamelCase_2__pSO(this_v, p_string, p_stringBuilder) {
             if ((jexc != 0ll)) {
                 break;
             }
-            l_word = ((jm_isEmpty_1__hS(l_stringValidationUtil, l_word) != 0ll) ? l_word : jm_toString_0(jm_append_1__hS(jm_appendchar_1__hS(StringMaker__new_0(), Character__s_toUpperCase_1__hC(jm_charAt_1__hI(l_word, 0ll))), jm_toLowerCase_0(jm_substring_1__hI(l_word, 1ll)))));
+            l_word = (((jm_isEmpty_1__hS(l_stringValidationUtil, l_word) != 0ll) && (jexc == 0ll)) ? l_word : ((jexc != 0ll) ? 0ll : jm_toString_0(jm_append_1__hS(jm_appendchar_1__hS(StringMaker__new_0(), Character__s_toUpperCase_1__hC(jm_charAt_1__hI(l_word, 0ll))), jm_toLowerCase_0(jm_substring_1__hI(l_word, 1ll))))));
             if ((jexc != 0ll)) {
                 break;
             }

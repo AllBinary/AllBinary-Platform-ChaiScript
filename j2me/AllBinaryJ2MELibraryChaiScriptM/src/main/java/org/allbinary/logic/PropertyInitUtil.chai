@@ -19,10 +19,16 @@ global PropertyInitUtil__sinit = 0ll;
 global PropertyInitUtil__sv_instance = 0ll;
 def PropertyInitUtil__sget_instance() {
     PropertyInitUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PropertyInitUtil__sv_instance;
 }
 def PropertyInitUtil__sset_instance(v) {
     PropertyInitUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PropertyInitUtil__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def PropertyInitUtil__clinit() {
     }
     PropertyInitUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PropertyInitUtil__sv_instance = PropertyInitUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PropertyInitUtil__initFields(this_v) {

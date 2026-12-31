@@ -23,6 +23,9 @@ def CustomLoaderTag__clinit() {
     }
     CustomLoaderTag__sinit = 1ll;
     CustomTagSupport__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def CustomLoaderTag__initFields(this_v) {
@@ -78,11 +81,13 @@ def CustomLoaderTag__m_setCustomLoaderWebappPath_0(this_v) {
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(CustomLoaderTag__uget_logUtil(this_v), jgetf_EXCEPTION(CustomLoaderTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_115_101_116_67_117_115_116_111_109_76_111_97_100_101_114_87_101_98_97_112_112_80_97_116_104_40_41")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
         }
         if ((jexc != 0ll)) {
@@ -92,18 +97,22 @@ def CustomLoaderTag__m_setCustomLoaderWebappPath_0(this_v) {
 }
 def CustomLoaderTag__m_doStartTag_0(this_v) {
         while (true) {
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_putF_3__hSOS(CustomLoaderTag__uget_logUtil(this_v), jgetf_START(CustomLoaderTag__uget_commonStrings(this_v)), this_v, jgetf_DO_START_TAG(CustomLoaderTag__uget_tagStrings(this_v)));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             if ((((CustomLoaderTag__uget_command(this_v) != 0ll) ? 1ll : 0ll) != 0ll)) {
-                if ((((jm_compareTo_1__hS(CustomLoaderTag__uget_command(this_v), GLOBALS2__sget_SET()) == 0ll) ? 1ll : 0ll) != 0ll)) {
+                if ((((((jm_compareTo_1__hS(CustomLoaderTag__uget_command(this_v), GLOBALS2__sget_SET()) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     jm_setCustomLoaderWebappPath_0(this_v);
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
             }
             return CustomLoaderTag__uget_SKIP_BODY(this_v);

@@ -23,6 +23,9 @@ def InterfaceCastProxy__clinit() {
     }
     InterfaceCastProxy__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def InterfaceCastProxy__initFields(this_v) {
@@ -65,11 +68,13 @@ def InterfaceCastProxy__m_invoke_3__pOOA(this_v, p_proxyObject, p_proxyMethod, p
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jnot(jm_isAccessible_0(l_realMethod)) != 0ll)) {
+        if ((((jnot(jm_isAccessible_0(l_realMethod)) != 0ll) && (jexc == 0ll)))) {
             jm_setAccessible_1__hZ(l_realMethod, 1ll);
         if ((jexc != 0ll)) {
             return 0ll;
         }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return jm_invoke_2__hOA(l_proxyMethod, InterfaceCastProxy__uget_anyType(this_v), l_proxyArgs);
     0ll;

@@ -6,10 +6,16 @@ global ThreadObjectUtil__sinit = 0ll;
 global ThreadObjectUtil__sv_instance = 0ll;
 def ThreadObjectUtil__sget_instance() {
     ThreadObjectUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ThreadObjectUtil__sv_instance;
 }
 def ThreadObjectUtil__sset_instance(v) {
     ThreadObjectUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ThreadObjectUtil__sv_instance = v;
     v;
 }
@@ -19,7 +25,13 @@ def ThreadObjectUtil__clinit() {
     }
     ThreadObjectUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ThreadObjectUtil__sv_instance = ThreadObjectUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ThreadObjectUtil__initFields(this_v) {

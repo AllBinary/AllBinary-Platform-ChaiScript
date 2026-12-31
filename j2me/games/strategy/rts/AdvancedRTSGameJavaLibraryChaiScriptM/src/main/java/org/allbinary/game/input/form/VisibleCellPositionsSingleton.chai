@@ -20,10 +20,16 @@ global VisibleCellPositionsSingleton__sinit = 0ll;
 global VisibleCellPositionsSingleton__sv_instance = 0ll;
 def VisibleCellPositionsSingleton__sget_instance() {
     VisibleCellPositionsSingleton__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     VisibleCellPositionsSingleton__sv_instance;
 }
 def VisibleCellPositionsSingleton__sset_instance(v) {
     VisibleCellPositionsSingleton__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     VisibleCellPositionsSingleton__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def VisibleCellPositionsSingleton__clinit() {
     }
     VisibleCellPositionsSingleton__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     VisibleCellPositionsSingleton__sv_instance = VisibleCellPositionsSingleton__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def VisibleCellPositionsSingleton__initFields(this_v) {
@@ -154,7 +166,7 @@ def VisibleCellPositionsSingleton__m_addStationaryCellPositions_1__pO(this_v, p_
                     l_index = ji((l_index - 1ll));
                 }
                 jfirst_N71113 = 0ll;
-                if ((!(((l_index >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((l_index >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             var l_cellPosition = jm_get_1__hI(l_list, l_index);
@@ -182,7 +194,7 @@ def VisibleCellPositionsSingleton__m_removeStationaryCellPositions_1__pO(this_v,
                     l_index = ji((l_index - 1ll));
                 }
                 jfirst_N71375 = 0ll;
-                if ((!(((l_index >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((l_index >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             var l_cellPosition = jm_get_1__hI(l_list, l_index);
@@ -213,7 +225,7 @@ def VisibleCellPositionsSingleton__m_update_0(this_v) {
                         l_index = ji((l_index - 1ll));
                     }
                     jfirst_N71775 = 0ll;
-                    if ((!(((l_index >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                    if ((!((((l_index >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         break;
                     }
                 if (true) {
@@ -224,7 +236,7 @@ def VisibleCellPositionsSingleton__m_update_0(this_v) {
                             l_index2 = ji((l_index2 - 1ll));
                         }
                         jfirst_N71783 = 0ll;
-                        if ((!(((l_index2 >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                        if ((!((((l_index2 >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                             break;
                         }
                     jr_aset(jr_aget(VisibleCellPositionsSingleton__uget_visibleCellPositions(this_v), l_index), l_index2, jr_aget(jr_aget(VisibleCellPositionsSingleton__uget_stationaryVisibleCellPositions(this_v), l_index), l_index2));
@@ -266,7 +278,7 @@ def VisibleCellPositionsSingleton__m_addCellPositions_1__pO(this_v, p_list) {
                     l_index = ji((l_index - 1ll));
                 }
                 jfirst_N72237 = 0ll;
-                if ((!(((l_index >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((l_index >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             var l_cellPosition = jm_get_1__hI(l_list, l_index);
@@ -286,8 +298,10 @@ def VisibleCellPositionsSingleton__m_addCellPositions_1__pO(this_v, p_list) {
 }
 def VisibleCellPositionsSingleton__m_isVisible_1__pO(this_v, p_cellPosition) {
     var l_cellPosition = p_cellPosition;
-        if ((((jr_aget(jr_aget(VisibleCellPositionsSingleton__uget_visibleCellPositions(this_v), jm_getRow_0(l_cellPosition)), jm_getColumn_0(l_cellPosition)) > 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jr_aget(jr_aget(VisibleCellPositionsSingleton__uget_visibleCellPositions(this_v), jm_getRow_0(l_cellPosition)), jm_getColumn_0(l_cellPosition)) > 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return 0ll;
         }

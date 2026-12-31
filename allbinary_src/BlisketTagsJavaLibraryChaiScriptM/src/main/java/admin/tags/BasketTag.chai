@@ -23,6 +23,9 @@ def BasketTag__clinit() {
     }
     BasketTag__sinit = 1ll;
     CustomTagSupport__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def BasketTag__initFields(this_v) {
@@ -90,11 +93,13 @@ def BasketTag__m_isBasketEmpty_0(this_v) {
         } else if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(BasketTag__uget_logUtil(this_v), jgetf_EXCEPTION(BasketTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_105_115_66_97_115_107_101_116_69_109_112_116_121_40_41")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             return 1ll;
         }
@@ -135,11 +140,13 @@ def BasketTag__m_addItemToBasket_0(this_v) {
             var l_e = jexc;
             jexc = 0ll;
             var l_error = jr_str(jr_lit("jls_70_97_105_108_101_100_32_116_111_32_97_100_100_32_105_116_101_109_32_102_114_111_109_32_66_97_115_107_101_116"));
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(BasketTag__uget_logUtil(this_v), jgetf_EXCEPTION(BasketTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_97_100_100_73_116_101_109_84_111_66_97_115_107_101_116_40_41")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             return 0ll;
         }
@@ -180,11 +187,13 @@ def BasketTag__m_removeItemFromBasket_0(this_v) {
             var l_e = jexc;
             jexc = 0ll;
             var l_error = jr_str(jr_lit("jls_70_97_105_108_101_100_32_116_111_32_114_101_109_111_118_101_32_105_116_101_109_32_102_114_111_109_32_66_97_115_107_101_116"));
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(BasketTag__uget_logUtil(this_v), jgetf_EXCEPTION(BasketTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_114_101_109_111_118_101_73_116_101_109_70_114_111_109_66_97_115_107_101_116_40_41")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             return 0ll;
         }
@@ -225,11 +234,13 @@ def BasketTag__m_adjustBasket_0(this_v) {
             var l_e = jexc;
             jexc = 0ll;
             var l_error = jr_str(jr_lit("jls_70_97_105_108_101_100_32_116_111_32_65_100_106_117_115_116_32_66_97_115_107_101_116"));
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(BasketTag__uget_logUtil(this_v), jgetf_EXCEPTION(BasketTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_97_100_106_117_115_116_66_97_115_107_101_116_40_41")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             return 0ll;
         }
@@ -249,29 +260,41 @@ def BasketTag__m_doStartTag_0(this_v) {
                 if ((jexc != 0ll)) {
                     break;
                 }
-                if ((((jm_compareTo_1__hS(BasketTag__uget_command(this_v), BasketData__sget_INSERT()) == 0ll) ? 1ll : 0ll) != 0ll)) {
-                    if ((jnot(jm_addItemToBasket_0(this_v)) != 0ll)) {
+                if ((((((jm_compareTo_1__hS(BasketTag__uget_command(this_v), BasketData__sget_INSERT()) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+                    if ((((jnot(jm_addItemToBasket_0(this_v)) != 0ll) && (jexc == 0ll)))) {
                         jm_println_1__hS__qString(jm_getOut_0(BasketTag__uget_pageContext(this_v)), jr_str(jr_lit("jls_73_116_101_109_32_105_115_32_110_111_116_32_99_117_114_114_101_110_116_108_121_32_98_101_105_110_103_32_115_111_108_100_46_60_112_47_62")));
                         if ((jexc != 0ll)) {
                             break;
                         }
+                    } else if ((jexc != 0ll)) {
+                        break;
                     }
-                } else if ((((jm_compareTo_1__hS(BasketTag__uget_command(this_v), BasketData__sget_DELETE()) == 0ll) ? 1ll : 0ll) != 0ll)) {
+                } else if ((jexc != 0ll)) {
+                    break;
+                } else if ((((((jm_compareTo_1__hS(BasketTag__uget_command(this_v), BasketData__sget_DELETE()) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     jm_removeItemFromBasket_0(this_v);
                     if ((jexc != 0ll)) {
                         break;
                     }
-                } else if ((((jm_compareTo_1__hS(BasketTag__uget_command(this_v), BasketData__sget_ADJUST()) == 0ll) ? 1ll : 0ll) != 0ll)) {
+                } else if ((jexc != 0ll)) {
+                    break;
+                } else if ((((((jm_compareTo_1__hS(BasketTag__uget_command(this_v), BasketData__sget_ADJUST()) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     jm_adjustBasket_0(this_v);
                     if ((jexc != 0ll)) {
                         break;
                     }
-                } else if ((((jm_compareTo_1__hS(BasketTag__uget_command(this_v), BasketData__sget_ISEMPTY()) == 0ll) ? 1ll : 0ll) != 0ll)) {
-                    if ((jm_isBasketEmpty_0(this_v) != 0ll)) {
+                } else if ((jexc != 0ll)) {
+                    break;
+                } else if ((((((jm_compareTo_1__hS(BasketTag__uget_command(this_v), BasketData__sget_ISEMPTY()) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+                    if ((((jm_isBasketEmpty_0(this_v) != 0ll) && (jexc == 0ll)))) {
                         return BasketTag__uget_EVAL_BODY_INCLUDE(this_v);
+                    } else if ((jexc != 0ll)) {
+                        break;
                     } else {
                         return BasketTag__uget_SKIP_BODY(this_v);
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
             }
             return BasketTag__uget_SKIP_BODY(this_v);

@@ -20,10 +20,16 @@ global ImageScaleUtil__sinit = 0ll;
 global ImageScaleUtil__sv_instance = 0ll;
 def ImageScaleUtil__sget_instance() {
     ImageScaleUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageScaleUtil__sv_instance;
 }
 def ImageScaleUtil__sset_instance(v) {
     ImageScaleUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageScaleUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def ImageScaleUtil__clinit() {
     }
     ImageScaleUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageScaleUtil__sv_instance = ImageScaleUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ImageScaleUtil__initFields(this_v) {
@@ -107,14 +119,16 @@ def ImageScaleUtil__m_createImageInternal_3__pODD(this_v, p_originalImage, p_sca
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isMutable_0(l_image) != 0ll)) {
+        if ((((jm_isMutable_0(l_image) != 0ll) && (jexc == 0ll)))) {
             var l_originalPlayNImage = 0ll;
-            if ((jm_isMutable_0(l_originalImage) != 0ll)) {
+            if ((((jm_isMutable_0(l_originalImage) != 0ll) && (jexc == 0ll)))) {
                 var l_originalHTMLImage = l_originalImage;
                 l_originalPlayNImage = jm_getImage_0(l_originalHTMLImage);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             } else {
                 var l_originalHTMLImage = l_originalImage;
                 l_originalPlayNImage = jm_getImage_0(l_originalHTMLImage);
@@ -136,6 +150,8 @@ def ImageScaleUtil__m_createImageInternal_3__pODD(this_v, p_originalImage, p_sca
                 return 0ll;
             }
             return l_image;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             jthrow(Exception__new_1(jr_str(jr_lit("jls_78_111_116_32_77_117_116_97_98_108_101"))));
             if ((jexc != 0ll)) {

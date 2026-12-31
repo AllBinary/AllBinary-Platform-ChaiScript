@@ -19,10 +19,16 @@ global NoMenuInputProcessor__sinit = 0ll;
 global NoMenuInputProcessor__sv_SINGLETON = 0ll;
 def NoMenuInputProcessor__sget_SINGLETON() {
     NoMenuInputProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NoMenuInputProcessor__sv_SINGLETON;
 }
 def NoMenuInputProcessor__sset_SINGLETON(v) {
     NoMenuInputProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NoMenuInputProcessor__sv_SINGLETON = v;
     v;
 }
@@ -32,7 +38,13 @@ def NoMenuInputProcessor__clinit() {
     }
     NoMenuInputProcessor__sinit = 1ll;
     BasicMenuInputProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NoMenuInputProcessor__sv_SINGLETON = NoMenuInputProcessor__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def NoMenuInputProcessor__initFields(this_v) {

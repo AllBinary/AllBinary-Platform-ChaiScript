@@ -20,10 +20,16 @@ global BasicLayerProcessor__sinit = 0ll;
 global BasicLayerProcessor__sv_NULL_LAYER_PROCESSOR = 0ll;
 def BasicLayerProcessor__sget_NULL_LAYER_PROCESSOR() {
     BasicLayerProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicLayerProcessor__sv_NULL_LAYER_PROCESSOR;
 }
 def BasicLayerProcessor__sset_NULL_LAYER_PROCESSOR(v) {
     BasicLayerProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicLayerProcessor__sv_NULL_LAYER_PROCESSOR = v;
     v;
 }
@@ -33,7 +39,13 @@ def BasicLayerProcessor__clinit() {
     }
     BasicLayerProcessor__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicLayerProcessor__sv_NULL_LAYER_PROCESSOR = BasicLayerProcessor__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def BasicLayerProcessor__initFields(this_v) {
@@ -66,11 +78,13 @@ def BasicLayerProcessor__new_0() {
 }
 def BasicLayerProcessor__m_add_1__pO(this_v, p_layerInterface) {
     var l_layerInterface = p_layerInterface;
-        if ((jnot(jm_contains_1__hO(BasicLayerProcessor__uget_list(this_v), l_layerInterface)) != 0ll)) {
+        if ((((jnot(jm_contains_1__hO(BasicLayerProcessor__uget_list(this_v), l_layerInterface)) != 0ll) && (jexc == 0ll)))) {
             jm_add_1__hO(BasicLayerProcessor__uget_list(this_v), l_layerInterface);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }

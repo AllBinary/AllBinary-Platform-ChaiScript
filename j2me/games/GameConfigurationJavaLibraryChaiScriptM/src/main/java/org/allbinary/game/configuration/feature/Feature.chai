@@ -20,10 +20,16 @@ global Feature__sinit = 0ll;
 global Feature__sv_hashtable = 0ll;
 def Feature__sget_hashtable() {
     Feature__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Feature__sv_hashtable;
 }
 def Feature__sset_hashtable(v) {
     Feature__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Feature__sv_hashtable = v;
     v;
 }
@@ -33,7 +39,13 @@ def Feature__clinit() {
     }
     Feature__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Feature__sv_hashtable = jm_createHashtable_0(StdUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def Feature__initFields(this_v) {

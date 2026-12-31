@@ -22,6 +22,9 @@ def GameInputLayerProcessor__clinit() {
     }
     GameInputLayerProcessor__sinit = 1ll;
     LayerProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GameInputLayerProcessor__initFields(this_v) {
@@ -57,8 +60,10 @@ def GameInputLayerProcessor__m_processAt_3__pOOI(this_v, p_allBinaryLayerManager
 }
 def GameInputLayerProcessor__m_isProcessorLayer_1__pO(this_v, p_layerInterface) {
     var l_layerInterface = p_layerInterface;
-        if ((jm_implmentsGameInputInterface_0(l_layerInterface) != 0ll)) {
+        if ((((jm_implmentsGameInputInterface_0(l_layerInterface) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return 0ll;
         }

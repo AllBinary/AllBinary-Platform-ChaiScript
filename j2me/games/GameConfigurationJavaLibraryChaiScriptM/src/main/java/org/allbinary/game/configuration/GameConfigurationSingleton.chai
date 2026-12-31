@@ -20,10 +20,16 @@ global GameConfigurationSingleton__sinit = 0ll;
 global GameConfigurationSingleton__sv_SINGLETON = 0ll;
 def GameConfigurationSingleton__sget_SINGLETON() {
     GameConfigurationSingleton__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameConfigurationSingleton__sv_SINGLETON;
 }
 def GameConfigurationSingleton__sset_SINGLETON(v) {
     GameConfigurationSingleton__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameConfigurationSingleton__sv_SINGLETON = v;
     v;
 }
@@ -33,7 +39,13 @@ def GameConfigurationSingleton__clinit() {
     }
     GameConfigurationSingleton__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameConfigurationSingleton__sv_SINGLETON = GameConfigurationSingleton__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GameConfigurationSingleton__initFields(this_v) {

@@ -20,10 +20,16 @@ global VectorMirrorGenerator__sinit = 0ll;
 global VectorMirrorGenerator__sv_instance = 0ll;
 def VectorMirrorGenerator__sget_instance() {
     VectorMirrorGenerator__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     VectorMirrorGenerator__sv_instance;
 }
 def VectorMirrorGenerator__sset_instance(v) {
     VectorMirrorGenerator__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     VectorMirrorGenerator__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def VectorMirrorGenerator__clinit() {
     }
     VectorMirrorGenerator__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     VectorMirrorGenerator__sv_instance = VectorMirrorGenerator__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def VectorMirrorGenerator__initFields(this_v) {
@@ -81,6 +93,9 @@ def VectorMirrorGenerator__m_getInstance_2__pAI(this_v, p_points, p_width) {
             var l_nextPoints = 0ll;
             var l_size2 = 0ll;
             var l_size = jr_alen(l_points);
+            if ((jexc != 0ll)) {
+                break;
+            }
             var l_pointsBasicArrayList = BasicArrayListS__new_1(l_size);
             if ((jexc != 0ll)) {
                 break;
@@ -101,6 +116,9 @@ def VectorMirrorGenerator__m_getInstance_2__pAI(this_v, p_points, p_width) {
                     break;
                 }
                 l_size2 = jr_alen(l_nextPoints);
+                if ((jexc != 0ll)) {
+                    break;
+                }
                 l_pointBasicArrayList = BasicArrayListS__new_1(l_size2);
                 if ((jexc != 0ll)) {
                     break;
@@ -142,7 +160,7 @@ def VectorMirrorGenerator__m_getInstance_2__pAI(this_v, p_points, p_width) {
                         l_index = ji((l_index + 1ll));
                     }
                     jfirst_N69097 = 0ll;
-                    if ((!(((l_index < jr_alen(l_points)) ? 1ll : 0ll) != 0ll))) {
+                    if ((!((((l_index < jr_alen(l_points)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         break;
                     }
                 jm_add_1__hU(l_pointsBasicArrayList, jm_getInstance_2__hOI(this_v, jr_aget(jgetf_objectArray(l_pointsBasicArrayList), l_index), l_width));

@@ -20,10 +20,16 @@ global TagStrings__sinit = 0ll;
 global TagStrings__sv_instance = 0ll;
 def TagStrings__sget_instance() {
     TagStrings__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TagStrings__sv_instance;
 }
 def TagStrings__sset_instance(v) {
     TagStrings__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TagStrings__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def TagStrings__clinit() {
     }
     TagStrings__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TagStrings__sv_instance = TagStrings__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def TagStrings__initFields(this_v) {

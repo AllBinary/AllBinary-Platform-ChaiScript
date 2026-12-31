@@ -23,6 +23,9 @@ def BasicPlatormGeographicMapCellTypeFactory__clinit() {
     }
     BasicPlatormGeographicMapCellTypeFactory__sinit = 1ll;
     GeographicMapCellTypeFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def BasicPlatormGeographicMapCellTypeFactory__initFields(this_v) {
@@ -69,7 +72,7 @@ def BasicPlatormGeographicMapCellTypeFactory__init_2(this_v, p_tileTypeToTileIds
         var l_idsWithTypeList = 0ll;
         var l_key = 0ll;
         var l_basicPlatormGeographicMapCellType = 0ll;
-        while ((jm_hasMoreElements_1__hO(BasicPlatormGeographicMapCellTypeFactory__uget_enumerationUtil(this_v), l_enumeration) != 0ll)) {
+        while ((((jm_hasMoreElements_1__hO(BasicPlatormGeographicMapCellTypeFactory__uget_enumerationUtil(this_v), l_enumeration) != 0ll) && (jexc == 0ll)))) {
             l_key = jm_nextElement_1__hO(BasicPlatormGeographicMapCellTypeFactory__uget_enumerationUtil(this_v), l_enumeration);
             if ((jexc != 0ll)) {
                 break;
@@ -86,14 +89,20 @@ def BasicPlatormGeographicMapCellTypeFactory__init_2(this_v, p_tileTypeToTileIds
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jm_equals_1__hS(l_key, l_PLATFORM) != 0ll)) {
+            if ((((jm_equals_1__hS(l_key, l_PLATFORM) != 0ll) && (jexc == 0ll)))) {
                 l_BLOCK_CELL_TYPE = l_basicPlatormGeographicMapCellType;
+            } else if ((jexc != 0ll)) {
+                break;
             }
-            if ((jm_equals_1__hS(l_key, l_JUMP_TRHU) != 0ll)) {
+            if ((((jm_equals_1__hS(l_key, l_JUMP_TRHU) != 0ll) && (jexc == 0ll)))) {
                 l_JUMP_THRU_CELL_TYPE = l_basicPlatormGeographicMapCellType;
+            } else if ((jexc != 0ll)) {
+                break;
             }
-            if ((jm_equals_1__hS(l_key, l_LADDER) != 0ll)) {
+            if ((((jm_equals_1__hS(l_key, l_LADDER) != 0ll) && (jexc == 0ll)))) {
                 l_LADDER_CELL_TYPE = l_basicPlatormGeographicMapCellType;
+            } else if ((jexc != 0ll)) {
+                break;
             }
         }
         if ((jexc != 0ll)) {
@@ -139,8 +148,10 @@ def BasicPlatormGeographicMapCellTypeFactory__m_getEmptyType_0(this_v) {
 }
 def BasicPlatormGeographicMapCellTypeFactory__m_isPath_1__pO(this_v, p_cellType) {
     var l_cellType = p_cellType;
-        if ((((jm_getType_0(l_cellType) == 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_getType_0(l_cellType) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return 0ll;
     0ll;

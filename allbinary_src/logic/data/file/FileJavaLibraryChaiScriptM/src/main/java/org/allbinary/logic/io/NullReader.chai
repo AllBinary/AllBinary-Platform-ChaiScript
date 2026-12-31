@@ -19,10 +19,16 @@ global NullReader__sinit = 0ll;
 global NullReader__sv_NULL_READER = 0ll;
 def NullReader__sget_NULL_READER() {
     NullReader__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullReader__sv_NULL_READER;
 }
 def NullReader__sset_NULL_READER(v) {
     NullReader__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullReader__sv_NULL_READER = v;
     v;
 }
@@ -32,7 +38,13 @@ def NullReader__clinit() {
     }
     NullReader__sinit = 1ll;
     Reader__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullReader__sv_NULL_READER = NullReader__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def NullReader__initFields(this_v) {

@@ -23,6 +23,9 @@ def BasicEventHandler__clinit() {
     }
     BasicEventHandler__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def BasicEventHandler__initFields(this_v) {
@@ -140,21 +143,25 @@ def BasicEventHandler__m_removeListeners_1__pO(this_v, p_vector) {
 }
 def BasicEventHandler__m_addListenerSingleThreaded_1__pO(this_v, p_eventListenerInterface) {
     var l_eventListenerInterface = p_eventListenerInterface;
-        if ((jnot(jm_contains_1__hO(BasicEventHandler__uget_eventListenerInterfaceList(this_v), l_eventListenerInterface)) != 0ll)) {
+        if ((((jnot(jm_contains_1__hO(BasicEventHandler__uget_eventListenerInterfaceList(this_v), l_eventListenerInterface)) != 0ll) && (jexc == 0ll)))) {
             jm_add_1__hO(BasicEventHandler__uget_eventListenerInterfaceList(this_v), l_eventListenerInterface);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
 def BasicEventHandler__m_addListenerInterface_1__pO(this_v, p_eventListenerInterface) {
     var l_eventListenerInterface = p_eventListenerInterface;
-        if ((jnot(jm_contains_1__hO(BasicEventHandler__uget_eventListenerInterfaceList(this_v), l_eventListenerInterface)) != 0ll)) {
+        if ((((jnot(jm_contains_1__hO(BasicEventHandler__uget_eventListenerInterfaceList(this_v), l_eventListenerInterface)) != 0ll) && (jexc == 0ll)))) {
             jm_add_1__hO(BasicEventHandler__uget_eventListenerInterfaceList(this_v), l_eventListenerInterface);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
@@ -178,7 +185,7 @@ def BasicEventHandler__m_fireEvent_1__pO(this_v, p_eventObject) {
     var l_eventObject = p_eventObject;
         var l_eventListenerInterface = 0ll;
         var l_index = 0ll;
-        while ((((l_index < jm_size_0(BasicEventHandler__uget_eventListenerInterfaceList(this_v))) ? 1ll : 0ll) != 0ll)) {
+        while ((((((l_index < jm_size_0(BasicEventHandler__uget_eventListenerInterfaceList(this_v))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             while (true) {
                 l_eventListenerInterface = jm_get_1__hI(BasicEventHandler__uget_eventListenerInterfaceList(this_v), l_index);
                 if ((jexc != 0ll)) {
@@ -236,7 +243,7 @@ def BasicEventHandler__m_toString_0(this_v) {
         }
         var l_eventListenerInterface = 0ll;
         var l_index = 0ll;
-        while ((((l_index < jm_size_0(BasicEventHandler__uget_eventListenerInterfaceList(this_v))) ? 1ll : 0ll) != 0ll)) {
+        while ((((((l_index < jm_size_0(BasicEventHandler__uget_eventListenerInterfaceList(this_v))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             while (true) {
                 l_eventListenerInterface = jm_get_1__hI(BasicEventHandler__uget_eventListenerInterfaceList(this_v), l_index);
                 if ((jexc != 0ll)) {

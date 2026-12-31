@@ -20,10 +20,16 @@ global PermissionItemsEntityFactory__sinit = 0ll;
 global PermissionItemsEntityFactory__sv_instance = 0ll;
 def PermissionItemsEntityFactory__sget_instance() {
     PermissionItemsEntityFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PermissionItemsEntityFactory__sv_instance;
 }
 def PermissionItemsEntityFactory__sset_instance(v) {
     PermissionItemsEntityFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PermissionItemsEntityFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def PermissionItemsEntityFactory__clinit() {
     }
     PermissionItemsEntityFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PermissionItemsEntityFactory__sv_instance = PermissionItemsEntityFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PermissionItemsEntityFactory__initFields(this_v) {
@@ -86,11 +98,13 @@ def PermissionItemsEntityFactory__s_getPermissionItemsEntityInstance_0() {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSSSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), jr_str(jr_lit("jls_80_101_114_109_105_115_115_105_111_110_73_116_101_109_115_69_110_116_105_116_121_70_97_99_116_111_114_121")), jgetf_GET_INSTANCE(l_commonStrings), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             return 0ll;
         }

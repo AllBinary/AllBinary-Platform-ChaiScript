@@ -6,10 +6,16 @@ global PoolTypeFactory__sinit = 0ll;
 global PoolTypeFactory__sv_instance = 0ll;
 def PoolTypeFactory__sget_instance() {
     PoolTypeFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PoolTypeFactory__sv_instance;
 }
 def PoolTypeFactory__sset_instance(v) {
     PoolTypeFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PoolTypeFactory__sv_instance = v;
     v;
 }
@@ -19,7 +25,13 @@ def PoolTypeFactory__clinit() {
     }
     PoolTypeFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PoolTypeFactory__sv_instance = PoolTypeFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PoolTypeFactory__initFields(this_v) {

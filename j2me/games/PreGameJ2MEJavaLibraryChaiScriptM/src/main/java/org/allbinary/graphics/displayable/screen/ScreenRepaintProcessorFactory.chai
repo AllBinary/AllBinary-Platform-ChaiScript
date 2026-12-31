@@ -19,10 +19,16 @@ global ScreenRepaintProcessorFactory__sinit = 0ll;
 global ScreenRepaintProcessorFactory__sv_instance = 0ll;
 def ScreenRepaintProcessorFactory__sget_instance() {
     ScreenRepaintProcessorFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ScreenRepaintProcessorFactory__sv_instance;
 }
 def ScreenRepaintProcessorFactory__sset_instance(v) {
     ScreenRepaintProcessorFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ScreenRepaintProcessorFactory__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def ScreenRepaintProcessorFactory__clinit() {
     }
     ScreenRepaintProcessorFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ScreenRepaintProcessorFactory__sv_instance = ScreenRepaintProcessorFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ScreenRepaintProcessorFactory__initFields(this_v) {
@@ -62,8 +74,10 @@ def ScreenRepaintProcessorFactory__new_0() {
 }
 def ScreenRepaintProcessorFactory__m_create_1__pO(this_v, p_displayable) {
     var l_displayable = p_displayable;
-        if ((jnot(J2MEUtil__s_isJ2ME_0()) != 0ll)) {
+        if ((((jnot(J2MEUtil__s_isJ2ME_0()) != 0ll) && (jexc == 0ll)))) {
             return ScreenRepaintProcessor__new_1(l_displayable);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return Processor__s_getInstance_0();
         }

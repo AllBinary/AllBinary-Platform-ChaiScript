@@ -19,10 +19,16 @@ global GameKeyUtil__sinit = 0ll;
 global GameKeyUtil__sv_instance = 0ll;
 def GameKeyUtil__sget_instance() {
     GameKeyUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameKeyUtil__sv_instance;
 }
 def GameKeyUtil__sset_instance(v) {
     GameKeyUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameKeyUtil__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def GameKeyUtil__clinit() {
     }
     GameKeyUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameKeyUtil__sv_instance = GameKeyUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GameKeyUtil__initFields(this_v) {
@@ -56,8 +68,10 @@ def GameKeyUtil__new_0() {
 }
 def GameKeyUtil__m_isDirectionKey_1__pI(this_v, p_key) {
     var l_key = p_key;
-        if (((((((((((((l_key == Canvas__sget_UP()) ? 1ll : 0ll) != 0ll) || (((l_key == Canvas__sget_DOWN()) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) || (((l_key == Canvas__sget_LEFT()) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) || (((l_key == Canvas__sget_RIGHT()) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((((((((((l_key == Canvas__sget_UP()) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((l_key == Canvas__sget_DOWN()) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((l_key == Canvas__sget_LEFT()) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((l_key == Canvas__sget_RIGHT()) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return 0ll;
         }

@@ -19,10 +19,16 @@ global NoOperatingSystem__sinit = 0ll;
 global NoOperatingSystem__sv_NO_OPERATING_SYSTEM = 0ll;
 def NoOperatingSystem__sget_NO_OPERATING_SYSTEM() {
     NoOperatingSystem__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NoOperatingSystem__sv_NO_OPERATING_SYSTEM;
 }
 def NoOperatingSystem__sset_NO_OPERATING_SYSTEM(v) {
     NoOperatingSystem__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NoOperatingSystem__sv_NO_OPERATING_SYSTEM = v;
     v;
 }
@@ -32,7 +38,13 @@ def NoOperatingSystem__clinit() {
     }
     NoOperatingSystem__sinit = 1ll;
     GenericOperatingSystem__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NoOperatingSystem__sv_NO_OPERATING_SYSTEM = GenericOperatingSystem__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def NoOperatingSystem__initFields(this_v) {

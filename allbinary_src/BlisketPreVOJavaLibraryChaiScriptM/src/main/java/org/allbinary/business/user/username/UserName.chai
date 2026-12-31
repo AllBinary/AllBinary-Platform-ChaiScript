@@ -20,10 +20,16 @@ global UserName__sinit = 0ll;
 global UserName__sv_instance = 0ll;
 def UserName__sget_instance() {
     UserName__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     UserName__sv_instance;
 }
 def UserName__sset_instance(v) {
     UserName__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     UserName__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def UserName__clinit() {
     }
     UserName__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     UserName__sv_instance = UserName__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def UserName__initFields(this_v) {
@@ -99,11 +111,13 @@ def UserName__m_isValid_0(this_v) {
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(UserName__uget_logUtil(this_v), jr_str(jr_lit("jls_70_97_105_108_101_100_32_116_111_32_118_97_108_105_100_97_116_101_32_102_111_114_109")), this_v, jr_str(jr_lit("jls_105_115_85_115_101_114_78_97_109_101_86_97_108_105_100_40_41")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             return 0ll;
         }
@@ -128,20 +142,32 @@ def UserName__m_isValid_1__pS(this_v, p_aUserName) {
                 break;
             }
             var l_valid = jgetf_TRUE(l_booleanFactory);
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VALIDATION(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((jexc != 0ll)) {
+                break;
+            }
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VALIDATION(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_putF_3__hSOS(UserName__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_85_115_101_114_78_97_109_101_58_32")), l_aUserName), this_v, jgetf_IS_VALID(l_commonStrings));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
-            if ((jnot(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0(), l_aUserName, 5ll, UserData__sget_MAXLEN())) != 0ll)) {
-                if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VALIDATION(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jnot(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0(), l_aUserName, 5ll, UserData__sget_MAXLEN())) != 0ll) && (jexc == 0ll)))) {
+                if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VALIDATION(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                     jm_putF_3__hSOS(UserName__uget_logUtil(this_v), jr_str(jr_lit("jls_85_115_101_114_78_97_109_101_32_105_115_32_105_110_118_97_108_105_100")), this_v, jgetf_IS_VALID(l_commonStrings));
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
                 l_valid = jgetf_FALSE(l_booleanFactory);
+                if ((jexc != 0ll)) {
+                    break;
+                }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             return l_valid;
             break;
@@ -149,11 +175,13 @@ def UserName__m_isValid_1__pS(this_v, p_aUserName) {
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(UserName__uget_logUtil(this_v), jr_str(jr_lit("jls_70_97_105_108_101_100_32_116_111_32_118_97_108_105_100_97_116_101_32_102_111_114_109")), this_v, jgetf_IS_VALID(l_commonStrings), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             return 0ll;
         }
@@ -165,8 +193,10 @@ def UserName__m_isValid_1__pS(this_v, p_aUserName) {
 def UserName__s_getValidationInfo_1__pS(p_aUserName) {
     UserName__clinit();
     var l_aUserName = p_aUserName;
-        if ((jnot(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0(), l_aUserName, 5ll, UserData__sget_MAXLEN())) != 0ll)) {
+        if ((((jnot(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0(), l_aUserName, 5ll, UserData__sget_MAXLEN())) != 0ll) && (jexc == 0ll)))) {
             return jr_str(jr_lit("jls_80_108_101_97_115_101_32_101_110_116_101_114_32_97_32_85_115_101_114_32_78_97_109_101_32_119_105_116_104_32_109_111_114_101_32_116_104_97_110_32_53_32_99_104_97_114_97_99_116_101_114_115_46_60_98_114_47_62"));
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
     0ll;

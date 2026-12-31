@@ -20,10 +20,16 @@ global ImageCompleteUtil__sinit = 0ll;
 global ImageCompleteUtil__sv_instance = 0ll;
 def ImageCompleteUtil__sget_instance() {
     ImageCompleteUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageCompleteUtil__sv_instance;
 }
 def ImageCompleteUtil__sset_instance(v) {
     ImageCompleteUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageCompleteUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def ImageCompleteUtil__clinit() {
     }
     ImageCompleteUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageCompleteUtil__sv_instance = ImageCompleteUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ImageCompleteUtil__initFields(this_v) {
@@ -86,13 +98,17 @@ def ImageCompleteUtil__m_isReady_3__pOSO(this_v, p_image, p_name, p_timeDelayHel
     var l_name = p_name;
     var l_timeDelayHelper = p_timeDelayHelper;
         var l_playnImage = l_image;
-        if (((((jnot(jm_isReady_0(jm_getImage_0(l_playnImage))) != 0ll) && (((jladd(jm_width_0(jm_getImage_0(l_playnImage)), jm_height_0(jm_getImage_0(l_playnImage))) == 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
-            if ((jm_isTime_0(l_timeDelayHelper) != 0ll)) {
+        if (((((((jnot(jm_isReady_0(jm_getImage_0(l_playnImage))) != 0ll) && (((jladd(jm_width_0(jm_getImage_0(l_playnImage)), jm_height_0(jm_getImage_0(l_playnImage))) == 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+            if ((((jm_isTime_0(l_timeDelayHelper) != 0ll) && (jexc == 0ll)))) {
                 jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_105_115_82_101_97_100_121_58_32_84_105_109_101_111_117_116_32_87_97_105_116_105_110_103_32_111_114_32_71_97_109_101_72_116_109_108_72_97_115_76_111_97_100_101_100_82_101_115_111_117_114_99_101_115_80_114_111_99_101_115_115_111_114_32_100_111_101_115_32_110_111_116_32_104_97_118_101_32_116_104_105_115_32_73_109_97_103_101_58_32")), l_name)));
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
+            return 0ll;
+        } else if ((jexc != 0ll)) {
             return 0ll;
         }
         return 1ll;
@@ -103,12 +119,14 @@ def ImageCompleteUtil__m_waitForATime_3__pOSO(this_v, p_image, p_name, p_timeDel
     var l_name = p_name;
     var l_timeDelayHelper = p_timeDelayHelper;
         var l_playnImage = l_image;
-        while (((((jnot(jm_isReady_0(jm_getImage_0(l_playnImage))) != 0ll) && (((jladd(jm_width_0(jm_getImage_0(l_playnImage)), jm_height_0(jm_getImage_0(l_playnImage))) == 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
-            if ((jm_isTime_0(l_timeDelayHelper) != 0ll)) {
+        while (((((((jnot(jm_isReady_0(jm_getImage_0(l_playnImage))) != 0ll) && (((jladd(jm_width_0(jm_getImage_0(l_playnImage)), jm_height_0(jm_getImage_0(l_playnImage))) == 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+            if ((((jm_isTime_0(l_timeDelayHelper) != 0ll) && (jexc == 0ll)))) {
                 jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_119_97_105_116_70_111_114_58_32_84_105_109_101_111_117_116_32_87_97_105_116_105_110_103_32_111_114_32_71_97_109_101_72_116_109_108_72_97_115_76_111_97_100_101_100_82_101_115_111_117_114_99_101_115_80_114_111_99_101_115_115_111_114_32_100_111_101_115_32_110_111_116_32_104_97_118_101_32_116_104_105_115_32_73_109_97_103_101_58_32")), l_name)));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
         }
         if ((jexc != 0ll)) {
@@ -130,18 +148,21 @@ def ImageCompleteUtil__m_waitForAll_0(this_v) {
             return 0ll;
         }
         var l_size = jr_alen(l_objectArray);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         PreLogUtil__s_put_3__hSOS(jr_concat(jr_str(jr_lit("jls_84_111_116_97_108_58_32")), jr_strOfLong(l_size)), this_v, jr_str(jr_lit("jls_119_97_105_116_70_111_114_65_108_108")));
         if ((jexc != 0ll)) {
             return 0ll;
         }
         if (true) {
             var l_index = 0ll;
-            var jfirst_N73007 = 1ll;
+            var jfirst_N73219 = 1ll;
             while (true) {
-                if ((!(jfirst_N73007 != 0ll))) {
+                if ((!(jfirst_N73219 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N73007 = 0ll;
+                jfirst_N73219 = 0ll;
                 if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }

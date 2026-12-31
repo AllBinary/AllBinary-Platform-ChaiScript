@@ -19,10 +19,16 @@ global FireworksSound__sinit = 0ll;
 global FireworksSound__sv_soundInterface = 0ll;
 def FireworksSound__sget_soundInterface() {
     FireworksSound__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FireworksSound__sv_soundInterface;
 }
 def FireworksSound__sset_soundInterface(v) {
     FireworksSound__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FireworksSound__sv_soundInterface = v;
     v;
 }
@@ -32,7 +38,13 @@ def FireworksSound__clinit() {
     }
     FireworksSound__sinit = 1ll;
     CompositeSound__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FireworksSound__sv_soundInterface = FireworksSound__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def FireworksSound__initFields(this_v) {

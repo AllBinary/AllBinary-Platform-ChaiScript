@@ -19,10 +19,16 @@ global Unit2DecalGameResources__sinit = 0ll;
 global Unit2DecalGameResources__sv_instance = 0ll;
 def Unit2DecalGameResources__sget_instance() {
     Unit2DecalGameResources__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Unit2DecalGameResources__sv_instance;
 }
 def Unit2DecalGameResources__sset_instance(v) {
     Unit2DecalGameResources__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Unit2DecalGameResources__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def Unit2DecalGameResources__clinit() {
     }
     Unit2DecalGameResources__sinit = 1ll;
     BasicGameResources__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Unit2DecalGameResources__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def Unit2DecalGameResources__initFields(this_v) {
@@ -40,11 +52,13 @@ def Unit2DecalGameResources__initFields(this_v) {
 }
 def Unit2DecalGameResources__s_getInstance_0() {
     Unit2DecalGameResources__clinit();
-        if ((((Unit2DecalGameResources__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) {
+        if ((((((Unit2DecalGameResources__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             Unit2DecalGameResources__sset_instance(Unit2DecalGameResources__new_0());
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return Unit2DecalGameResources__sget_instance();
     0ll;
@@ -87,8 +101,10 @@ def Unit2DecalGameResources__m_append_2__pSS(this_v, p_ROOT, p_sizeString) {
     0ll;
 }
 def Unit2DecalGameResources__m_getString_0(this_v) {
-        if ((AndroidUtil__s_isAndroid_0() != 0ll)) {
+        if ((((AndroidUtil__s_isAndroid_0() != 0ll) && (jexc == 0ll)))) {
             return jm_getStringForFeature_1__hU(GameGraphicsResourceUtil__s_getInstance_0(), jgetf_SPRITE_QUARTER_ROTATION_GRAPHICS(GraphicsFeatureFactory__s_getInstance_0()));
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return BasicGameResources__m_getString_0(this_v);
         }

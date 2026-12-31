@@ -20,10 +20,16 @@ global CloudStreamUtil__sinit = 0ll;
 global CloudStreamUtil__sv_instance = 0ll;
 def CloudStreamUtil__sget_instance() {
     CloudStreamUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     CloudStreamUtil__sv_instance;
 }
 def CloudStreamUtil__sset_instance(v) {
     CloudStreamUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     CloudStreamUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def CloudStreamUtil__clinit() {
     }
     CloudStreamUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     CloudStreamUtil__sv_instance = CloudStreamUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def CloudStreamUtil__initFields(this_v) {
@@ -75,11 +87,13 @@ def CloudStreamUtil__m_getFile_1__pO(this_v, p_file) {
             return 0ll;
         }
         if ((((l_available > 0ll) ? 1ll : 0ll) != 0ll)) {
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_putF_3__hSOS(CloudStreamUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_67_108_111_117_100_32_70_105_108_101_32_66_121_116_101_115_58_32")), jr_strOfLong(l_available)), this_v, jr_str(jr_lit("jls_112_114_111_99_101_115_115_82_101_113_117_101_115_116_40_41")));
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
         }
         return l_inputStream;
@@ -96,11 +110,13 @@ def CloudStreamUtil__m_getFileAnyWhere_1__pO(this_v, p_file) {
             return 0ll;
         }
         if ((((l_available > 0ll) ? 1ll : 0ll) != 0ll)) {
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_putF_3__hSOS(CloudStreamUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_76_111_99_97_108_32_70_105_108_101_32_66_121_116_101_115_58_32")), jr_strOfLong(l_available)), this_v, jr_str(jr_lit("jls_112_114_111_99_101_115_115_82_101_113_117_101_115_116_40_41")));
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
         } else {
             l_inputStream = AbFileInputStream__s_createFromAbFile_1__hO(l_file);
@@ -112,11 +128,13 @@ def CloudStreamUtil__m_getFileAnyWhere_1__pO(this_v, p_file) {
                 return 0ll;
             }
             if ((((l_available > 0ll) ? 1ll : 0ll) != 0ll)) {
-                if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+                if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                     jm_putF_3__hSOS(CloudStreamUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_67_108_111_117_100_32_70_105_108_101_32_66_121_116_101_115_58_32")), jr_strOfLong(l_available)), this_v, jr_str(jr_lit("jls_112_114_111_99_101_115_115_82_101_113_117_101_115_116_40_41")));
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
                 }
             }
         }
@@ -134,11 +152,13 @@ def CloudStreamUtil__m_getFileLocal_1__pO(this_v, p_file) {
             return 0ll;
         }
         if ((((l_available > 0ll) ? 1ll : 0ll) != 0ll)) {
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_putF_3__hSOS(CloudStreamUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_76_111_99_97_108_32_70_105_108_101_32_66_121_116_101_115_58_32")), jr_strOfLong(l_available)), this_v, jr_str(jr_lit("jls_112_114_111_99_101_115_115_82_101_113_117_101_115_116_40_41")));
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
         }
         return l_inputStream;

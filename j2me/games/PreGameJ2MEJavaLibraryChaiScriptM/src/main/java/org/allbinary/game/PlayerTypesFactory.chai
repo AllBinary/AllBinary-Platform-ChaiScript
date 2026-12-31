@@ -20,10 +20,16 @@ global PlayerTypesFactory__sinit = 0ll;
 global PlayerTypesFactory__sv_SINGLETON = 0ll;
 def PlayerTypesFactory__sget_SINGLETON() {
     PlayerTypesFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PlayerTypesFactory__sv_SINGLETON;
 }
 def PlayerTypesFactory__sset_SINGLETON(v) {
     PlayerTypesFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PlayerTypesFactory__sv_SINGLETON = v;
     v;
 }
@@ -33,7 +39,13 @@ def PlayerTypesFactory__clinit() {
     }
     PlayerTypesFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PlayerTypesFactory__sv_SINGLETON = PlayerTypesFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PlayerTypesFactory__initFields(this_v) {

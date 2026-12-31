@@ -19,10 +19,16 @@ global DynamicObjectData__sinit = 0ll;
 global DynamicObjectData__sv_NAME = 0ll;
 def DynamicObjectData__sget_NAME() {
     DynamicObjectData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DynamicObjectData__sv_NAME;
 }
 def DynamicObjectData__sset_NAME(v) {
     DynamicObjectData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DynamicObjectData__sv_NAME = v;
     v;
 }
@@ -32,7 +38,13 @@ def DynamicObjectData__clinit() {
     }
     DynamicObjectData__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DynamicObjectData__sv_NAME = jr_str(jr_lit("jls_68_89_78_65_77_73_67_67_79_77_80_79_78_69_78_84_95_78_65_77_69"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def DynamicObjectData__initFields(this_v) {

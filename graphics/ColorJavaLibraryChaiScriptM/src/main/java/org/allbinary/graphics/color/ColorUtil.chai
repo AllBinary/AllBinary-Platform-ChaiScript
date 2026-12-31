@@ -19,10 +19,16 @@ global ColorUtil__sinit = 0ll;
 global ColorUtil__sv_instance = 0ll;
 def ColorUtil__sget_instance() {
     ColorUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ColorUtil__sv_instance;
 }
 def ColorUtil__sset_instance(v) {
     ColorUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ColorUtil__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def ColorUtil__clinit() {
     }
     ColorUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ColorUtil__sv_instance = ColorUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ColorUtil__initFields(this_v) {
@@ -61,7 +73,9 @@ def ColorUtil__s_getInstance_0() {
 }
 def ColorUtil__m_isGreyishOrWhiteLike_1__pO(this_v, p_color) {
     var l_color = p_color;
-        if ((((((((((jr_iabs(ji((jm_getRed_0(l_color) - jm_getGreen_0(l_color)))) > 20ll) ? 1ll : 0ll) != 0ll) || (((jr_iabs(ji((jm_getRed_0(l_color) - jm_getBlue_0(l_color)))) > 20ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) || (((jr_iabs(ji((jm_getGreen_0(l_color) - jm_getBlue_0(l_color)))) > 20ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((((((((jr_iabs(ji((jm_getRed_0(l_color) - jm_getGreen_0(l_color)))) > 20ll) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((jr_iabs(ji((jm_getRed_0(l_color) - jm_getBlue_0(l_color)))) > 20ll) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((jr_iabs(ji((jm_getGreen_0(l_color) - jm_getBlue_0(l_color)))) > 20ll) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+            return 0ll;
+        } else if ((jexc != 0ll)) {
             return 0ll;
         }
         return 1ll;
@@ -69,8 +83,10 @@ def ColorUtil__m_isGreyishOrWhiteLike_1__pO(this_v, p_color) {
 }
 def ColorUtil__m_isDark_1__pO(this_v, p_color) {
     var l_color = p_color;
-        if ((((((((((jm_getRed_0(l_color) < 119ll) ? 1ll : 0ll) != 0ll) && (((jm_getRed_0(l_color) < 119ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((jm_getRed_0(l_color) < 119ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((((((((jm_getRed_0(l_color) < 119ll) ? 1ll : 0ll) != 0ll) && (((jm_getRed_0(l_color) < 119ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((jm_getRed_0(l_color) < 119ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return 0ll;
     0ll;

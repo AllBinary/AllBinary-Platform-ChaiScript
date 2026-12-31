@@ -23,6 +23,9 @@ def WeblisketSession__clinit() {
     }
     WeblisketSession__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def WeblisketSession__initFields(this_v) {
@@ -57,11 +60,13 @@ def WeblisketSession__init_b_2(this_v, p_hashMap, p_httpServletRequest) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((jm_getStoreName_0(this_v) == 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_getStoreName_0(this_v) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jm_setStoreName_1__hO(this_v, jm_get_1__hS(l_propertiesHashMap, jgetf_NAME(StoreFrontData__s_getInstance_0())));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
@@ -194,7 +199,7 @@ def WeblisketSession__m_getOrder_0(this_v) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_basketName)) != 0ll)) {
+        if ((((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_basketName)) != 0ll) && (jexc == 0ll)))) {
             var l_orderInterface = jm_getAttribute_1__hS(WeblisketSession__uget_session(this_v), l_basketName);
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -210,6 +215,8 @@ def WeblisketSession__m_getOrder_0(this_v) {
                 return 0ll;
             }
             return l_orderInterface;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             jthrow(Exception__new_1(jr_str(jr_lit("jls_66_97_115_107_101_116_32_78_97_109_101_32_78_111_116_32_70_111_117_110_100"))));
             if ((jexc != 0ll)) {
@@ -262,11 +269,13 @@ def WeblisketSession__m_removeBasket_0(this_v) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_basketName)) != 0ll)) {
+        if ((((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_basketName)) != 0ll) && (jexc == 0ll)))) {
             jm_removeAttribute_1__hS(WeblisketSession__uget_session(this_v), l_basketName);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }

@@ -23,6 +23,9 @@ def BaseGameStatistics__clinit() {
     }
     BaseGameStatistics__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def BaseGameStatistics__initFields(this_v) {
@@ -140,7 +143,7 @@ def BaseGameStatistics__m_to2DCharArray_0(this_v) {
             return 0ll;
         }
         l_totalTime = (jlshr(l_totalTime, BaseGameStatistics__uget_DEFAULT_SCALE_FACTOR(this_v)));
-        if (((((((l_totalTime > 0ll) ? 1ll : 0ll) != 0ll) && (jm_isTime_1__hL(BaseGameStatistics__uget_updateDelayHelper(this_v), jgetf_startTime(BaseGameStatistics__uget_gameTickTimeDelayHelper(this_v))) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((((l_totalTime > 0ll) ? 1ll : 0ll) != 0ll) && (jm_isTime_1__hL(BaseGameStatistics__uget_updateDelayHelper(this_v), jgetf_startTime(BaseGameStatistics__uget_gameTickTimeDelayHelper(this_v))) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             var l_framesPerSec = ji((jldiv(BaseGameStatistics__uget_totalFrames(this_v), l_totalTime)));
             if ((((l_framesPerSec < 10ll) ? 1ll : 0ll) != 0ll)) {
                 jr_aset(jr_aget(BaseGameStatistics__uget_CHAR_ARRAY(this_v), 1ll), 0ll, BaseGameStatistics__uget_SPACE_CHAR(this_v));
@@ -203,6 +206,8 @@ def BaseGameStatistics__m_to2DCharArray_0(this_v) {
                     return 0ll;
                 }
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return BaseGameStatistics__uget_CHAR_ARRAY(this_v);
     0ll;

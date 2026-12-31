@@ -5,10 +5,16 @@ global ABCustomItem__sinit = 0ll;
 global ABCustomItem__sv_NULL_CUSTOM_ITEM = 0ll;
 def ABCustomItem__sget_NULL_CUSTOM_ITEM() {
     ABCustomItem__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ABCustomItem__sv_NULL_CUSTOM_ITEM;
 }
 def ABCustomItem__sset_NULL_CUSTOM_ITEM(v) {
     ABCustomItem__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ABCustomItem__sv_NULL_CUSTOM_ITEM = v;
     v;
 }
@@ -18,7 +24,13 @@ def ABCustomItem__clinit() {
     }
     ABCustomItem__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ABCustomItem__sv_NULL_CUSTOM_ITEM = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ABCustomItem__initFields(this_v) {
@@ -26,11 +38,13 @@ def ABCustomItem__initFields(this_v) {
 }
 def ABCustomItem__s_getNullInstance_0() {
     ABCustomItem__clinit();
-        if ((((ABCustomItem__sget_NULL_CUSTOM_ITEM() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) {
+        if ((((((ABCustomItem__sget_NULL_CUSTOM_ITEM() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             ABCustomItem__sset_NULL_CUSTOM_ITEM(ABCustomItem__new_3(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_BLACK(BasicColorFactory__s_getInstance_0()), jgetf_WHITE(BasicColorFactory__s_getInstance_0())));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return ABCustomItem__sget_NULL_CUSTOM_ITEM();
     0ll;

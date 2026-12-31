@@ -23,6 +23,9 @@ def RunnableCanvas__clinit() {
     }
     RunnableCanvas__sinit = 1ll;
     MyCanvas__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def RunnableCanvas__initFields(this_v) {
@@ -156,8 +159,10 @@ def RunnableCanvas__m_initCommands_1__pO(this_v, p_cmdListener) {
     0ll;
 }
 def RunnableCanvas__m_isMainCanvas_0(this_v) {
-        if ((((jm_getCustomCommandListener_0(this_v) != 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_getCustomCommandListener_0(this_v) != 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return 0ll;
         }
@@ -173,6 +178,9 @@ def RunnableCanvas__m_setRunning_1__pZ(this_v, p_running) {
         RunnableCanvas__uset_running(this_v, l_running);
         if ((jnot(RunnableCanvas__uget_running(this_v)) != 0ll)) {
             RunnableCanvas__uset_thread(this_v, NullThread__sget_NULL_THREAD());
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
             if (true) {
                 jm_notifyObject_1__hU(RunnableCanvas__uget_threadObjectUtil(this_v), RunnableCanvas__uget_lockObject(this_v));
                 if ((jexc != 0ll)) {
@@ -231,6 +239,9 @@ def RunnableCanvas__m_getLoopTimeHelperP_0(this_v) {
 def RunnableCanvas__m_setWait_1__pI(this_v, p_wait) {
     var l_wait = p_wait;
         jsetf_delay(RunnableCanvas__uget_loopTimeHelper(this_v), l_wait);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         RunnableCanvas__uset_pauseWait(this_v, jlmul(l_wait, 3ll));
         jm_putF_3__hSOS(RunnableCanvas__uget_logUtil(this_v), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_115_101_116_87_97_105_116_32_45_32_100_101_108_97_121_58_32"))), jgetf_delay(RunnableCanvas__uget_loopTimeHelper(this_v)))), this_v, jgetf_CONSTRUCTOR(RunnableCanvas__uget_commonStrings(this_v)));
         if ((jexc != 0ll)) {
@@ -331,12 +342,12 @@ def RunnableCanvas__m_processLoopSleep_0(this_v) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isPaused_0(this_v) != 0ll)) {
+        if ((((jm_isPaused_0(this_v) != 0ll) && (jexc == 0ll)))) {
             var l_stringMaker = StringMaker__new_0();
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-            if (((((jm_isRunning_0(this_v) != 0ll) && (jnot(jm_isSingleThread_0(this_v)) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            if (((((((jm_isRunning_0(this_v) != 0ll) && (jnot(jm_isSingleThread_0(this_v)) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jm_delete_2__hII(l_stringMaker, 0ll, jm_length_0(l_stringMaker));
                 if ((jexc != 0ll)) {
                     return 0ll;
@@ -349,12 +360,12 @@ def RunnableCanvas__m_processLoopSleep_0(this_v) {
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
-                while ((((((((jm_isPaused_0(this_v) != 0ll) && (jm_isRunning_0(this_v) != 0ll)) ? 1ll : 0ll) != 0ll) && (jnot(jm_isSingleThread_0(this_v)) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+                while ((((((((((jm_isPaused_0(this_v) != 0ll) && (jm_isRunning_0(this_v) != 0ll)) ? 1ll : 0ll) != 0ll) && (jnot(jm_isSingleThread_0(this_v)) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     jm_processSleep_0(this_v);
                     if ((jexc != 0ll)) {
                         break;
                     }
-                    if ((jnot(jm_isPausable_0(this_v)) != 0ll)) {
+                    if ((((jnot(jm_isPausable_0(this_v)) != 0ll) && (jexc == 0ll)))) {
                         jm_delete_2__hII(l_stringMaker, 0ll, jm_length_0(l_stringMaker));
                         if ((jexc != 0ll)) {
                             break;
@@ -364,18 +375,27 @@ def RunnableCanvas__m_processLoopSleep_0(this_v) {
                             break;
                         }
                         return 0ll;
+                    } else if ((jexc != 0ll)) {
+                        break;
                     }
                 }
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         var l_elapsedTime = jm_getElapsedTNT_0(RunnableCanvas__uget_loopTimeHelper(this_v));
         if ((jexc != 0ll)) {
             return 0ll;
         }
         var l_wait = jgetf_delay(RunnableCanvas__uget_loopTimeHelper(this_v));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         if ((((l_elapsedTime > l_wait) ? 1ll : 0ll) != 0ll)) {
             l_elapsedTime = l_wait;
         } else {

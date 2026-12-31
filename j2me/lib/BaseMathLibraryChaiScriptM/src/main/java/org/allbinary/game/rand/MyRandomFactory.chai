@@ -20,10 +20,16 @@ global MyRandomFactory__sinit = 0ll;
 global MyRandomFactory__sv_instance = 0ll;
 def MyRandomFactory__sget_instance() {
     MyRandomFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MyRandomFactory__sv_instance;
 }
 def MyRandomFactory__sset_instance(v) {
     MyRandomFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MyRandomFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def MyRandomFactory__clinit() {
     }
     MyRandomFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MyRandomFactory__sv_instance = MyRandomFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def MyRandomFactory__initFields(this_v) {
@@ -80,6 +92,9 @@ def MyRandomFactory__m_setSeed_1__pL(this_v, p_seed) {
 def MyRandomFactory__m_getNextInt_1__pI(this_v, p_range) {
     var l_range = p_range;
         var l_div = ji(((jidiv(Integer__sget_MAX_VALUE(), l_range)) + 1ll));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         return (jidiv(jm_nextInt_0(MyRandomFactory__uget_rand(this_v)), l_div));
     0ll;
 }
@@ -109,6 +124,9 @@ def MyRandomFactory__m_shuffleTotal_2__pAI(this_v, p_intArray, p_shuffleTotal) {
     var l_intArray = p_intArray;
     var l_shuffleTotal = p_shuffleTotal;
         var l_size = jr_alen(l_intArray);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         var l_randomIndex = 0ll;
         var l_randomIndex2 = 0ll;
         var l_value = 0ll;
@@ -164,6 +182,9 @@ def MyRandomFactory__m_shuffle2Total_3__pAAI(this_v, p_intArray, p_intArray2, p_
     var l_intArray2 = p_intArray2;
     var l_shuffleTotal = p_shuffleTotal;
         var l_size = jr_alen(l_intArray);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         var l_randomIndex = 0ll;
         var l_randomIndex2 = 0ll;
         var l_value = 0ll;
@@ -271,6 +292,9 @@ def MyRandomFactory__s_main_1__pA(p_args) {
             return 0ll;
         }
         var l_size = jr_alen(l_intArray);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         if (true) {
             var l_index = 0ll;
             var jfirst_N69761 = 1ll;
@@ -375,8 +399,10 @@ def MyRandomFactory__s_main_1__pA(p_args) {
                     if ((!(((l_index2 < l_size) ? 1ll : 0ll) != 0ll))) {
                         break;
                     }
-                if ((((jr_aget(l_intArray, l_index2) == l_index) ? 1ll : 0ll) != 0ll)) {
+                if ((((((jr_aget(l_intArray, l_index2) == l_index) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     l_found = 1ll;
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
                 }
             }

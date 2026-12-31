@@ -23,6 +23,9 @@ def AuthenticationHelper__clinit() {
     }
     AuthenticationHelper__sinit = 1ll;
     TagHelper__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AuthenticationHelper__initFields(this_v) {
@@ -63,11 +66,13 @@ def AuthenticationHelper__init_b_2(this_v, p_hashMap, p_httpServletRequest) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_AUTHENTICATION(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+        if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_AUTHENTICATION(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
             jm_putF_3__hSOS(AuthenticationHelper__uget_logUtil(this_v), jm_outputSessionInfo_0(this_v), this_v, jgetf_CONSTRUCTOR(AuthenticationHelper__uget_commonStrings(this_v)));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
@@ -109,21 +114,23 @@ def AuthenticationHelper__m_invalidateSession_0(this_v) {
             if ((jexc != 0ll)) {
                 break;
             }
-            var jret_N73419 = Integer__new_1(TagSupport__sget_EVAL_BODY_INCLUDE());
+            var jret_N73479 = Integer__new_1(TagSupport__sget_EVAL_BODY_INCLUDE());
             if ((jexc != 0ll)) {
                 break;
             }
-            return jret_N73419;
+            return jret_N73479;
             break;
         }
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_AUTHENTICATIONERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_AUTHENTICATIONERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(AuthenticationHelper__uget_logUtil(this_v), jgetf_EXCEPTION(AuthenticationHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_105_110_118_97_108_105_100_97_116_101_83_101_115_115_105_111_110_40_41")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             return 0ll;
         }
@@ -151,7 +158,7 @@ def AuthenticationHelper__m_isSessionOld_0(this_v) {
                 return 0ll;
             }
             if ((((l_timeFirst > l_timeCreated) ? 1ll : 0ll) != 0ll)) {
-                if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_AUTHENTICATION(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+                if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_AUTHENTICATION(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                     var l_stringBuffer = StringMaker__new_0();
                     if ((jexc != 0ll)) {
                         return 0ll;
@@ -184,15 +191,19 @@ def AuthenticationHelper__m_isSessionOld_0(this_v) {
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
                 }
                 return 1ll;
             }
         } else {
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_AUTHENTICATION(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_AUTHENTICATION(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_putF_3__hSOS(AuthenticationHelper__uget_logUtil(this_v), jr_str(jr_lit("jls_82_111_108_101_32_73_115_32_78_111_116_32_73_110_32_83_101_115_115_105_111_110")), this_v, jr_str(jr_lit("jls_105_115_83_101_115_115_105_111_110_79_108_100_40_41")));
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
         }
         return jm_isRarelyUsedSession_0(this_v);
@@ -220,7 +231,7 @@ def AuthenticationHelper__m_isRarelyUsedSession_0(this_v) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_AUTHENTICATION(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_AUTHENTICATION(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 var l_stringBuffer = StringMaker__new_0();
                 if ((jexc != 0ll)) {
                     return 0ll;
@@ -253,13 +264,17 @@ def AuthenticationHelper__m_isRarelyUsedSession_0(this_v) {
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
         } else {
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_AUTHENTICATION(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_AUTHENTICATION(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_putF_3__hSOS(AuthenticationHelper__uget_logUtil(this_v), jr_str(jr_lit("jls_82_111_108_101_32_73_115_32_78_111_116_32_73_110_32_83_101_115_115_105_111_110")), this_v, jr_str(jr_lit("jls_105_115_82_97_114_101_108_121_85_115_101_100_83_101_115_115_105_111_110_40_41")));
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
         }
         return 0ll;
@@ -275,22 +290,24 @@ def AuthenticationHelper__m_validRole_0(this_v) {
             if ((jexc != 0ll)) {
                 break;
             }
-            var jret_N75211 = jm_toString_0(l_stringBuffer);
+            var jret_N75271 = jm_toString_0(l_stringBuffer);
             if ((jexc != 0ll)) {
                 break;
             }
-            return jret_N75211;
+            return jret_N75271;
             break;
         }
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
             var l_error = jr_str(jr_lit("jls_70_97_105_108_101_100_32_116_111_32_115_101_116_32_118_97_108_105_100_32_114_111_108_101"));
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_AUTHENTICATIONERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_AUTHENTICATIONERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(AuthenticationHelper__uget_logUtil(this_v), jgetf_EXCEPTION(AuthenticationHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_118_97_108_105_100_82_111_108_101_40_41")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             return l_error;
         }
@@ -317,22 +334,24 @@ def AuthenticationHelper__m_invalidRole_0(this_v) {
             if ((jexc != 0ll)) {
                 break;
             }
-            var jret_N75591 = jm_toString_0(l_stringBuffer);
+            var jret_N75651 = jm_toString_0(l_stringBuffer);
             if ((jexc != 0ll)) {
                 break;
             }
-            return jret_N75591;
+            return jret_N75651;
             break;
         }
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
             var l_error = jr_str(jr_lit("jls_70_97_105_108_101_100_32_116_111_32_115_101_116_32_114_111_108_101_32_105_110_118_97_108_105_100"));
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_AUTHENTICATIONERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_AUTHENTICATIONERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(AuthenticationHelper__uget_logUtil(this_v), jgetf_EXCEPTION(AuthenticationHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_105_110_118_97_108_105_100_82_111_108_101_40_41")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             return l_error;
         }
@@ -342,8 +361,10 @@ def AuthenticationHelper__m_invalidRole_0(this_v) {
     0ll;
 }
 def AuthenticationHelper__m_isAuthenticated_0(this_v) {
-        if ((jm_getFromString_1__hS(BooleanUtil__s_getInstance_0(), AuthenticationHelper__uget_authenticated(this_v)) != 0ll)) {
+        if ((((jm_getFromString_1__hS(BooleanUtil__s_getInstance_0(), AuthenticationHelper__uget_authenticated(this_v)) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return 0ll;
         }
@@ -353,7 +374,7 @@ def AuthenticationHelper__m_isAuthenticationSessionValid_1__pO(this_v, p_roles) 
     var l_roles = p_roles;
         while (true) {
             if ((((AuthenticationHelper__uget_role(this_v) != 0ll) ? 1ll : 0ll) != 0ll)) {
-                if ((jm_isAuthenticated_0(this_v) != 0ll)) {
+                if ((((jm_isAuthenticated_0(this_v) != 0ll) && (jexc == 0ll)))) {
                     if ((((AuthenticationHelper__uget_sessionUserName(this_v) != 0ll) ? 1ll : 0ll) != 0ll)) {
                         var l_basicUserRole = jm_getBasicUserRole_0(AuthenticationHelper__uget_role(this_v));
                         if ((jexc != 0ll)) {
@@ -364,14 +385,17 @@ def AuthenticationHelper__m_isAuthenticationSessionValid_1__pO(this_v, p_roles) 
                             break;
                         }
                         var l_size = jr_alen(l_basicUserRoleArray);
+                        if ((jexc != 0ll)) {
+                            break;
+                        }
                         if (true) {
                             var l_index = 0ll;
-                            var jfirst_N76283 = 1ll;
+                            var jfirst_N76343 = 1ll;
                             while (true) {
-                                if ((!(jfirst_N76283 != 0ll))) {
+                                if ((!(jfirst_N76343 != 0ll))) {
                                     l_index = ji((l_index + 1ll));
                                 }
-                                jfirst_N76283 = 0ll;
+                                jfirst_N76343 = 0ll;
                                 if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                                     break;
                                 }
@@ -379,8 +403,8 @@ def AuthenticationHelper__m_isAuthenticationSessionValid_1__pO(this_v, p_roles) 
                             if ((jexc != 0ll)) {
                                 break;
                             }
-                            if ((jm_equals_1__hO(l_basicUserRole, l_mustBeOfRole) != 0ll)) {
-                                if ((jm_equals_1__hU(l_basicUserRole, jgetf_CUSTOMER(UserRoleFactory__s_getInstance_0())) != 0ll)) {
+                            if ((((jm_equals_1__hO(l_basicUserRole, l_mustBeOfRole) != 0ll) && (jexc == 0ll)))) {
+                                if ((((jm_equals_1__hU(l_basicUserRole, jgetf_CUSTOMER(UserRoleFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                                     var l_userEntityInterface = UserEntityFactory__s_getInstance_0();
                                     if ((jexc != 0ll)) {
                                         break;
@@ -389,11 +413,17 @@ def AuthenticationHelper__m_isAuthenticationSessionValid_1__pO(this_v, p_roles) 
                                     if ((jexc != 0ll)) {
                                         break;
                                     }
-                                    if ((jnot(jm_booleanValue_0(jm_isSessionValid_0(l_userInterface))) != 0ll)) {
+                                    if ((((jnot(jm_booleanValue_0(jm_isSessionValid_0(l_userInterface))) != 0ll) && (jexc == 0ll)))) {
                                         return 0ll;
+                                    } else if ((jexc != 0ll)) {
+                                        break;
                                     }
+                                } else if ((jexc != 0ll)) {
+                                    break;
                                 }
                                 return 1ll;
+                            } else if ((jexc != 0ll)) {
+                                break;
                             }
                             }
                         }
@@ -402,13 +432,17 @@ def AuthenticationHelper__m_isAuthenticationSessionValid_1__pO(this_v, p_roles) 
                         }
                     }
                     return 0ll;
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
             } else {
-                if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_AUTHENTICATION(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+                if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_AUTHENTICATION(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                     jm_putF_3__hSOS(AuthenticationHelper__uget_logUtil(this_v), jr_str(jr_lit("jls_82_111_108_101_32_73_115_32_78_111_116_32_73_110_32_83_101_115_115_105_111_110")), this_v, jr_str(jr_lit("jls_105_115_65_117_116_104_101_110_116_105_99_97_116_105_111_110_83_101_115_115_105_111_110_86_97_108_105_100_40_41")));
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
             }
             return 0ll;
@@ -417,11 +451,13 @@ def AuthenticationHelper__m_isAuthenticationSessionValid_1__pO(this_v, p_roles) 
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_AUTHENTICATIONERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_AUTHENTICATIONERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(AuthenticationHelper__uget_logUtil(this_v), jgetf_EXCEPTION(AuthenticationHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_105_115_65_117_116_104_101_110_116_105_99_97_116_101_100_83_101_115_115_105_111_110_86_97_108_105_100_40_41")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             return 0ll;
         }
@@ -431,11 +467,13 @@ def AuthenticationHelper__m_isAuthenticationSessionValid_1__pO(this_v, p_roles) 
     0ll;
 }
 def AuthenticationHelper__m_nextAttempt_0(this_v) {
-        if (((((((AuthenticationHelper__uget_attemptsInteger(this_v) != 0ll) ? 1ll : 0ll) != 0ll) && (((jm_intValue_0(AuthenticationHelper__uget_attemptsInteger(this_v)) > 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((((AuthenticationHelper__uget_attemptsInteger(this_v) != 0ll) ? 1ll : 0ll) != 0ll) && (((jm_intValue_0(AuthenticationHelper__uget_attemptsInteger(this_v)) > 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jm_setAttempts_1__hO(AuthenticationHelper__uget_weblisketSession(this_v), Integer__new_1(ji((jm_intValue_0(AuthenticationHelper__uget_attemptsInteger(this_v)) + 1ll))));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             jm_setAttempts_1__hO(AuthenticationHelper__uget_weblisketSession(this_v), Integer__new_1(1ll));
             if ((jexc != 0ll)) {
@@ -448,13 +486,15 @@ def AuthenticationHelper__m_processIfNewLogin_2__pSS(this_v, p_userName, p_passw
     var l_userName = p_userName;
     var l_password = p_password;
         while (true) {
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_AUTHENTICATIONERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_AUTHENTICATIONERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_putF_3__hSOS(AuthenticationHelper__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_83_116_97_114_116_105_110_103_58_32")), l_userName), this_v, jr_str(jr_lit("jls_112_114_111_99_101_115_115_73_102_78_101_119_76_111_103_105_110_40_41")));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
-            if (((((((((((((l_userName != 0ll) ? 1ll : 0ll) != 0ll) && (((jm_compareTo_1__hS(l_userName, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())) != 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((l_password != 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((jm_compareTo_1__hS(l_password, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())) != 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            if (((((((((((((((l_userName != 0ll) ? 1ll : 0ll) != 0ll) && (((jm_compareTo_1__hS(l_userName, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())) != 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((l_password != 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((jm_compareTo_1__hS(l_password, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())) != 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 var l_login = 0ll;
                 var l_userEntityInterface = UserEntityFactory__s_getInstance_0();
                 if ((jexc != 0ll)) {
@@ -464,24 +504,30 @@ def AuthenticationHelper__m_processIfNewLogin_2__pSS(this_v, p_userName, p_passw
                 if ((jexc != 0ll)) {
                     break;
                 }
-                if ((((jm_compareTo_1__hS(l_login, GLOBALS2__sget_LOGINSUCCESS()) == 0ll) ? 1ll : 0ll) != 0ll)) {
+                if ((((((jm_compareTo_1__hS(l_login, GLOBALS2__sget_LOGINSUCCESS()) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     var l_userInterface = jm_getUser_1__hS(l_userEntityInterface, l_userName);
                     if ((jexc != 0ll)) {
                         break;
                     }
-                    if ((jm_booleanValue_0(jm_isSessionValid_0(l_userInterface)) != 0ll)) {
+                    if ((((jm_booleanValue_0(jm_isSessionValid_0(l_userInterface)) != 0ll) && (jexc == 0ll)))) {
                         jm_setAttempts_1__hO(AuthenticationHelper__uget_weblisketSession(this_v), Integer__new_1(0ll));
                         if ((jexc != 0ll)) {
                             break;
                         }
                         return 1ll;
+                    } else if ((jexc != 0ll)) {
+                        break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
                 jm_nextAttempt_0(this_v);
                 if ((jexc != 0ll)) {
                     break;
                 }
                 return 0ll;
+            } else if ((jexc != 0ll)) {
+                break;
             }
             jm_nextAttempt_0(this_v);
             if ((jexc != 0ll)) {
@@ -493,11 +539,13 @@ def AuthenticationHelper__m_processIfNewLogin_2__pSS(this_v, p_userName, p_passw
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_AUTHENTICATIONERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_AUTHENTICATIONERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(AuthenticationHelper__uget_logUtil(this_v), jgetf_EXCEPTION(AuthenticationHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_112_114_111_99_101_115_115_73_102_78_101_119_76_111_103_105_110_40_41")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             return 0ll;
         }
@@ -508,12 +556,14 @@ def AuthenticationHelper__m_processIfNewLogin_2__pSS(this_v, p_userName, p_passw
 }
 def AuthenticationHelper__m_processInvalidation_0(this_v) {
         while (true) {
-            if ((jm_getFromString_1__hS(BooleanUtil__s_getInstance_0(), AuthenticationHelper__uget_timeout(this_v)) != 0ll)) {
+            if ((((jm_getFromString_1__hS(BooleanUtil__s_getInstance_0(), AuthenticationHelper__uget_timeout(this_v)) != 0ll) && (jexc == 0ll)))) {
                 jm_invalidateSession_0(this_v);
                 if ((jexc != 0ll)) {
                     break;
                 }
                 return 1ll;
+            } else if ((jexc != 0ll)) {
+                break;
             }
             if (true) {
                 jm_setTimeout_1__hS(AuthenticationHelper__uget_weblisketSession(this_v), jgetf_TRUE_STRING(BooleanFactory__s_getInstance_0()));
@@ -527,11 +577,13 @@ def AuthenticationHelper__m_processInvalidation_0(this_v) {
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_AUTHENTICATIONERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_AUTHENTICATIONERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(AuthenticationHelper__uget_logUtil(this_v), jgetf_EXCEPTION(AuthenticationHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_112_114_111_99_101_115_115_73_110_118_97_108_105_100_97_116_105_111_110_40_41")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             return 0ll;
         }
@@ -633,11 +685,11 @@ def AuthenticationHelper__m_outputSessionInfo_0(this_v) {
                     break;
                 }
             }
-            var jret_N79349 = jm_toString_0(l_stringBuffer);
+            var jret_N79409 = jm_toString_0(l_stringBuffer);
             if ((jexc != 0ll)) {
                 break;
             }
-            return jret_N79349;
+            return jret_N79409;
             break;
         }
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {

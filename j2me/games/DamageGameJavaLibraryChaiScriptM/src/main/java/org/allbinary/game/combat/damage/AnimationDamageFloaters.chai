@@ -23,6 +23,9 @@ def AnimationDamageFloaters__clinit() {
     }
     AnimationDamageFloaters__sinit = 1ll;
     DamageFloaters__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AnimationDamageFloaters__initFields(this_v) {
@@ -51,7 +54,7 @@ def AnimationDamageFloaters__init_4(this_v, p_layerInterface, p_animationInterfa
                     l_index = ji((l_index - 1ll));
                 }
                 jfirst_N71597 = 0ll;
-                if ((!(((l_index >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((l_index >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             jm_setFrame_1__hI(jr_aget(AnimationDamageFloaters__uget_animationInterfaceArray(this_v), l_index), ji((jm_getSize_0(jr_aget(AnimationDamageFloaters__uget_animationInterfaceArray(this_v), l_index)) - 1ll)));
@@ -120,14 +123,14 @@ def AnimationDamageFloaters__m_paint_1__pO(this_v, p_graphics) {
                         l_index = ji((l_index + 1ll));
                     }
                     jfirst_N72325 = 0ll;
-                    if ((!(((l_index < jr_alen(AnimationDamageFloaters__uget_animationInterfaceArray(this_v))) ? 1ll : 0ll) != 0ll))) {
+                    if ((!((((l_index < jr_alen(AnimationDamageFloaters__uget_animationInterfaceArray(this_v))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         break;
                     }
                 var l_animationInterface = jr_aget(AnimationDamageFloaters__uget_animationInterfaceArray(this_v), l_index);
                 if ((jexc != 0ll)) {
                     break;
                 }
-                if ((((jm_getFrame_0(l_animationInterface) < ji((jm_getAnimationSize_0(l_animationInterface) - 1ll))) ? 1ll : 0ll) != 0ll)) {
+                if ((((((jm_getFrame_0(l_animationInterface) < ji((jm_getAnimationSize_0(l_animationInterface) - 1ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     var l_delta = ji((jm_getFrame_0(l_animationInterface) * 20ll));
                     if ((jexc != 0ll)) {
                         break;
@@ -140,6 +143,8 @@ def AnimationDamageFloaters__m_paint_1__pO(this_v, p_graphics) {
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
                 }
             }

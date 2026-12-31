@@ -20,10 +20,16 @@ global PressGameKeyEventHandler__sinit = 0ll;
 global PressGameKeyEventHandler__sv_instance = 0ll;
 def PressGameKeyEventHandler__sget_instance() {
     PressGameKeyEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PressGameKeyEventHandler__sv_instance;
 }
 def PressGameKeyEventHandler__sset_instance(v) {
     PressGameKeyEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PressGameKeyEventHandler__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def PressGameKeyEventHandler__clinit() {
     }
     PressGameKeyEventHandler__sinit = 1ll;
     BasicEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PressGameKeyEventHandler__sv_instance = PressGameKeyEventHandler__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PressGameKeyEventHandler__initFields(this_v) {
@@ -67,11 +79,13 @@ def PressGameKeyEventHandler__new_0() {
 }
 def PressGameKeyEventHandler__m_addListener_1__pO(this_v, p_playerGameInput) {
     var l_playerGameInput = p_playerGameInput;
-        if ((jnot(jm_contains_1__hO(PressGameKeyEventHandler__uget_list(this_v), l_playerGameInput)) != 0ll)) {
+        if ((((jnot(jm_contains_1__hO(PressGameKeyEventHandler__uget_list(this_v), l_playerGameInput)) != 0ll) && (jexc == 0ll)))) {
             jm_add_1__hO(PressGameKeyEventHandler__uget_list(this_v), l_playerGameInput);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
@@ -105,7 +119,7 @@ def PressGameKeyEventHandler__m_fireEvent_1__pO(this_v, p_eventObject) {
             var jfirst_N68963 = 1ll;
             while (true) {
                 jfirst_N68963 = 0ll;
-                if ((!(((jr_predec(l_index) >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((jr_predec(l_index) >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             while (true) {

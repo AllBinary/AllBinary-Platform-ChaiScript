@@ -20,10 +20,16 @@ global LevelLayersFinder__sinit = 0ll;
 global LevelLayersFinder__sv_instance = 0ll;
 def LevelLayersFinder__sget_instance() {
     LevelLayersFinder__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LevelLayersFinder__sv_instance;
 }
 def LevelLayersFinder__sset_instance(v) {
     LevelLayersFinder__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LevelLayersFinder__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def LevelLayersFinder__clinit() {
     }
     LevelLayersFinder__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LevelLayersFinder__sv_instance = LevelLayersFinder__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def LevelLayersFinder__initFields(this_v) {
@@ -81,7 +93,7 @@ def LevelLayersFinder__m_get_1__pO(this_v, p_hashtable) {
         var l_layerHashtableCanBeNull = 0ll;
         var l_integerCanBeNull = 0ll;
         var l_cachedIntegerCanBeNull = 0ll;
-        while ((jm_hasMoreElements_1__hO(LevelLayersFinder__uget_enumerationUtil(this_v), l_enumeration) != 0ll)) {
+        while ((((jm_hasMoreElements_1__hO(LevelLayersFinder__uget_enumerationUtil(this_v), l_enumeration) != 0ll) && (jexc == 0ll)))) {
             l_layerHashtableCanBeNull = jm_get_1__hO(l_hashtable, jm_nextElement_1__hO(LevelLayersFinder__uget_enumerationUtil(this_v), l_enumeration));
             if ((jexc != 0ll)) {
                 break;
@@ -94,11 +106,13 @@ def LevelLayersFinder__m_get_1__pO(this_v, p_hashtable) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jnot(jm_contains_1__hO(l_list, l_cachedIntegerCanBeNull)) != 0ll)) {
+            if ((((jnot(jm_contains_1__hO(l_list, l_cachedIntegerCanBeNull)) != 0ll) && (jexc == 0ll)))) {
                 jm_add_1__hO(l_list, l_cachedIntegerCanBeNull);
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
         }
         if ((jexc != 0ll)) {

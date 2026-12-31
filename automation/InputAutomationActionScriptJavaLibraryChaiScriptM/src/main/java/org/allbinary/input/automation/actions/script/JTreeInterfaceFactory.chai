@@ -12,10 +12,16 @@ global JTreeInterfaceFactory__sinit = 0ll;
 global JTreeInterfaceFactory__sv_instance = 0ll;
 def JTreeInterfaceFactory__sget_instance() {
     JTreeInterfaceFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     JTreeInterfaceFactory__sv_instance;
 }
 def JTreeInterfaceFactory__sset_instance(v) {
     JTreeInterfaceFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     JTreeInterfaceFactory__sv_instance = v;
     v;
 }
@@ -25,7 +31,13 @@ def JTreeInterfaceFactory__clinit() {
     }
     JTreeInterfaceFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     JTreeInterfaceFactory__sv_instance = JTreeInterfaceFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def JTreeInterfaceFactory__initFields(this_v) {

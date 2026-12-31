@@ -19,10 +19,16 @@ global SoundThreadPool__sinit = 0ll;
 global SoundThreadPool__sv_instance = 0ll;
 def SoundThreadPool__sget_instance() {
     SoundThreadPool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SoundThreadPool__sv_instance;
 }
 def SoundThreadPool__sset_instance(v) {
     SoundThreadPool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SoundThreadPool__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def SoundThreadPool__clinit() {
     }
     SoundThreadPool__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SoundThreadPool__sv_instance = ThreadPool__new_3(jr_str(jr_lit("jls_83_111_117_110_100")), 1ll, ThreadPool__sget_NORMAL_PRIORITY());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def SoundThreadPool__initFields(this_v) {

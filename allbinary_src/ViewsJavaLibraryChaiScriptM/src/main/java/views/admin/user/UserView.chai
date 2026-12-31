@@ -23,6 +23,9 @@ def UserView__clinit() {
     }
     UserView__sinit = 1ll;
     HttpContextView__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def UserView__initFields(this_v) {
@@ -63,21 +66,23 @@ def UserView__m_view_0(this_v) {
             if ((jexc != 0ll)) {
                 break;
             }
-            var jret_N70354 = HttpContextView__m_view_0(this_v);
+            var jret_N70414 = HttpContextView__m_view_0(this_v);
             if ((jexc != 0ll)) {
                 break;
             }
-            return jret_N70354;
+            return jret_N70414;
             break;
         }
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(UserView__uget_logUtil(this_v), jgetf_EXCEPTION(UserView__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_118_105_101_119_40_41")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             jthrow(l_e);
             if ((jexc != 0ll)) {

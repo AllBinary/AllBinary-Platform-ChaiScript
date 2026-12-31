@@ -19,10 +19,16 @@ global NoPlayer__sinit = 0ll;
 global NoPlayer__sv_NO_PLAYER = 0ll;
 def NoPlayer__sget_NO_PLAYER() {
     NoPlayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NoPlayer__sv_NO_PLAYER;
 }
 def NoPlayer__sset_NO_PLAYER(v) {
     NoPlayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NoPlayer__sv_NO_PLAYER = v;
     v;
 }
@@ -32,7 +38,13 @@ def NoPlayer__clinit() {
     }
     NoPlayer__sinit = 1ll;
     BasicPlayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NoPlayer__sv_NO_PLAYER = NoPlayer__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def NoPlayer__initFields(this_v) {

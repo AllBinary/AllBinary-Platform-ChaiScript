@@ -23,6 +23,9 @@ def MirrorSpriteImageJPanel__clinit() {
     }
     MirrorSpriteImageJPanel__sinit = 1ll;
     JPanel__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def MirrorSpriteImageJPanel__initFields(this_v) {
@@ -299,7 +302,7 @@ def MirrorSpriteImageJPanel_1__m_run_0(this_v) {
                                 l_index = ji((l_index + 1ll));
                             }
                             jfirst_N71759 = 0ll;
-                            if ((!(((l_index < jr_alen(l_bufferedImageArray)) ? 1ll : 0ll) != 0ll))) {
+                            if ((!((((l_index < jr_alen(l_bufferedImageArray)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                                 break;
                             }
                         l_generatedBufferedImageArray = jm_getImages_3__hOUU(MirrorImageUtil__s_getInstance_0(), jr_aget(l_bufferedImageArray, l_index), jm_isSelected_0(MirrorSpriteImageJPanel_1__uget_verticleJCheckBox(this_v)), jm_isSelected_0(MirrorSpriteImageJPanel_1__uget_horizontalJCheckBox(this_v)));
@@ -318,7 +321,7 @@ def MirrorSpriteImageJPanel_1__m_run_0(this_v) {
                         if ((jexc != 0ll)) {
                             break;
                         }
-                        if ((jnot(jm_isSelected_0(MirrorSpriteImageJPanel_1__uget_writeOverOriginalJCheckBox(this_v))) != 0ll)) {
+                        if ((((jnot(jm_isSelected_0(MirrorSpriteImageJPanel_1__uget_writeOverOriginalJCheckBox(this_v))) != 0ll) && (jexc == 0ll)))) {
                             var l_filePath = jm_getAbsolutePath_0(l_file);
                             if ((jexc != 0ll)) {
                                 break;
@@ -339,6 +342,8 @@ def MirrorSpriteImageJPanel_1__m_run_0(this_v) {
                             if ((jexc != 0ll)) {
                                 break;
                             }
+                        } else if ((jexc != 0ll)) {
+                            break;
                         }
                         var l_isWritten = ImageIO__s_write_3__hOSO(MirrorSpriteImageJPanel_1__uget_result(this_v), jgetf_PNG(MirrorSpriteImageJPanel_1__uget_imageStrings(this_v)), l_file);
                         if ((jexc != 0ll)) {

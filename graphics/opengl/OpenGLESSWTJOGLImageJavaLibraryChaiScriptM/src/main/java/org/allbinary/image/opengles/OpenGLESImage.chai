@@ -20,30 +20,48 @@ global OpenGLESImage__sinit = 0ll;
 global OpenGLESImage__sv_NULL_OPENGL_IMAGE = 0ll;
 def OpenGLESImage__sget_NULL_OPENGL_IMAGE() {
     OpenGLESImage__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLESImage__sv_NULL_OPENGL_IMAGE;
 }
 def OpenGLESImage__sset_NULL_OPENGL_IMAGE(v) {
     OpenGLESImage__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLESImage__sv_NULL_OPENGL_IMAGE = v;
     v;
 }
 global OpenGLESImage__sv_texture2dList = 0ll;
 def OpenGLESImage__sget_texture2dList() {
     OpenGLESImage__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLESImage__sv_texture2dList;
 }
 def OpenGLESImage__sset_texture2dList(v) {
     OpenGLESImage__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLESImage__sv_texture2dList = v;
     v;
 }
 global OpenGLESImage__sv_TYPE = 0ll;
 def OpenGLESImage__sget_TYPE() {
     OpenGLESImage__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLESImage__sv_TYPE;
 }
 def OpenGLESImage__sset_TYPE(v) {
     OpenGLESImage__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLESImage__sv_TYPE = v;
     v;
 }
@@ -53,8 +71,17 @@ def OpenGLESImage__clinit() {
     }
     OpenGLESImage__sinit = 1ll;
     Image__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLESImage__sv_NULL_OPENGL_IMAGE = OpenGLESImage__new_3(NullImage__sget_NULL_IMAGE(), PlatformBitmapBaseFactory__sget_NULL_PLATFORM_BITMAP_BASE_FACTORY(), PlatformTextureBaseFactory__sget_NULL_PLATFORM_TEXTURE_BASE_FACTORY());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLESImage__sv_texture2dList = BasicArrayListD__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLESImage__sv_TYPE = 4ll;
     0ll;
 }
@@ -132,7 +159,7 @@ def OpenGLESImage__m_set_1__pO(this_v, p_gl) {
 }
 def OpenGLESImage__m_initTexture_1__pO(this_v, p_gl) {
     var l_gl = p_gl;
-        if ((jnot(jm_contains_1__hO(OpenGLESImage__sget_texture2dList(), this_v)) != 0ll)) {
+        if ((((jnot(jm_contains_1__hO(OpenGLESImage__sget_texture2dList(), this_v)) != 0ll) && (jexc == 0ll)))) {
             jm_add_1__hO__qOpenGLESImage(OpenGLESImage__sget_texture2dList(), this_v);
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -145,7 +172,7 @@ def OpenGLESImage__m_initTexture_1__pO(this_v, p_gl) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-            if ((((jgetf_textureID(OpenGLESImage__uget_openGLESImageProperties(this_v)) != ((0ll - 1ll))) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jgetf_textureID(OpenGLESImage__uget_openGLESImageProperties(this_v)) != ((0ll - 1ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jr_aset(l_textures, 0ll, jgetf_textureID(OpenGLESImage__uget_openGLESImageProperties(this_v)));
                 if ((jexc != 0ll)) {
                     return 0ll;
@@ -154,6 +181,8 @@ def OpenGLESImage__m_initTexture_1__pO(this_v, p_gl) {
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             jm_glGenTextures_3__hIAI(l_gl, 1ll, l_textures, 0ll);
             if ((jexc != 0ll)) {
@@ -180,6 +209,8 @@ def OpenGLESImage__m_initTexture_1__pO(this_v, p_gl) {
                 return 0ll;
             }
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return 0ll;
     0ll;

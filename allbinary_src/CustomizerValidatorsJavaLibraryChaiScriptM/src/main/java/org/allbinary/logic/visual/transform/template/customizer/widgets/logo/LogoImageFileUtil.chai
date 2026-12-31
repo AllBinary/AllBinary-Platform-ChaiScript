@@ -23,6 +23,9 @@ def LogoImageFileUtil__clinit() {
     }
     LogoImageFileUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def LogoImageFileUtil__initFields(this_v) {
@@ -61,11 +64,13 @@ def LogoImageFileUtil__m_saveFiles_1__pO(this_v, p_fileItem) {
                 return 0ll;
             }
         }
-        if ((jnot(jm_create_1__hO(LogoImageFileUtil__uget_directory(this_v), LogoImageFileUtil__uget_imageFileAbPath(this_v))) != 0ll)) {
+        if ((((jnot(jm_create_1__hO(LogoImageFileUtil__uget_directory(this_v), LogoImageFileUtil__uget_imageFileAbPath(this_v))) != 0ll) && (jexc == 0ll)))) {
             jthrow(Exception__new_1(jr_str(jr_lit("jls_85_110_97_98_108_101_32_116_111_32_115_97_118_101_32_102_105_108_101_32_116_111_32_110_111_110_32_99_114_101_97_116_97_98_108_101_32_100_105_114_101_99_116_111_114_121"))));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         var l_originalImageFile = AbFile__s_createAbFile_1__hS(jr_concat(jm_toString_0(LogoImageFileUtil__uget_imageFileAbPath(this_v)), LogoImageFileUtil__uget_fileName(this_v)));
         if ((jexc != 0ll)) {

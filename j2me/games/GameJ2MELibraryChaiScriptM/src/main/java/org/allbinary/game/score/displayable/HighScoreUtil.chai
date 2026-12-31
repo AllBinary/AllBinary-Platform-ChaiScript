@@ -20,10 +20,16 @@ global HighScoreUtil__sinit = 0ll;
 global HighScoreUtil__sv_SUBMIT_TEXTBOX_COMMAND = 0ll;
 def HighScoreUtil__sget_SUBMIT_TEXTBOX_COMMAND() {
     HighScoreUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     HighScoreUtil__sv_SUBMIT_TEXTBOX_COMMAND;
 }
 def HighScoreUtil__sset_SUBMIT_TEXTBOX_COMMAND(v) {
     HighScoreUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     HighScoreUtil__sv_SUBMIT_TEXTBOX_COMMAND = v;
     v;
 }
@@ -33,7 +39,13 @@ def HighScoreUtil__clinit() {
     }
     HighScoreUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     HighScoreUtil__sv_SUBMIT_TEXTBOX_COMMAND = Command__new_4(jr_str(jr_lit("jls_83_117_98_109_105_116")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def HighScoreUtil__initFields(this_v) {
@@ -112,6 +124,9 @@ def HighScoreUtil__m_saveHighScore_0(this_v) {
             return 0ll;
         }
         var l_size = jr_alen(HighScoreUtil__uget_highScoresArray(this_v));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         if (((((HighScoreUtil__uget_firstTime(this_v) != 0ll) && (((l_size == 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
             jm_putF_3__hSOS(HighScoreUtil__uget_logUtil(this_v), jr_str(jr_lit("jls_71_97_109_101_115_32_99_97_110_118_97_115_32_100_105_100_32_110_111_116_32_103_105_118_101_32_117_115_32_97_110_121_32_72_105_103_104_83_99_111_114_101_115")), this_v, jr_str(jr_lit("jls_115_97_118_101_72_105_103_104_83_99_111_114_101")));
             if ((jexc != 0ll)) {

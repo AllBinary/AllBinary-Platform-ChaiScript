@@ -23,6 +23,9 @@ def CloudImageServlet__clinit() {
     }
     CloudImageServlet__sinit = 1ll;
     HttpServlet__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def CloudImageServlet__initFields(this_v) {
@@ -95,11 +98,13 @@ def CloudImageServlet__m_processRequest_2__pOO(this_v, p_request, p_response) {
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(CloudImageServlet__uget_logUtil(this_v), jgetf_EXCEPTION(CloudImageServlet__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_112_114_111_99_101_115_115_82_101_113_117_101_115_116_40_41")), l_e);
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
         }
             break;
@@ -111,11 +116,13 @@ def CloudImageServlet__m_processRequest_2__pOO(this_v, p_request, p_response) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-            if ((jnot(jm_close_1__hO(StreamUtil__s_getInstance_0(), l_inputStream)) != 0ll)) {
+            if ((((jnot(jm_close_1__hO(StreamUtil__s_getInstance_0(), l_inputStream)) != 0ll) && (jexc == 0ll)))) {
                 jm_sendError_1__hU(l_response, HttpServletResponse__sget_SC_NOT_FOUND());
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             if ((jexc == 0ll)) {
                 jexc = jsave_N71284;

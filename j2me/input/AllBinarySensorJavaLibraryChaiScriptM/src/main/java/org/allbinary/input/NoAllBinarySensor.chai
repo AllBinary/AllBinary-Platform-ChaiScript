@@ -19,10 +19,16 @@ global NoAllBinarySensor__sinit = 0ll;
 global NoAllBinarySensor__sv_instance = 0ll;
 def NoAllBinarySensor__sget_instance() {
     NoAllBinarySensor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NoAllBinarySensor__sv_instance;
 }
 def NoAllBinarySensor__sset_instance(v) {
     NoAllBinarySensor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NoAllBinarySensor__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def NoAllBinarySensor__clinit() {
     }
     NoAllBinarySensor__sinit = 1ll;
     AllBinarySensor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NoAllBinarySensor__sv_instance = NoAllBinarySensor__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def NoAllBinarySensor__initFields(this_v) {

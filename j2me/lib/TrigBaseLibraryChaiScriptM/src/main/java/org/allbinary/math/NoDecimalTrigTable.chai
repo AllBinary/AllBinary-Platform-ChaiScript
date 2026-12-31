@@ -20,10 +20,16 @@ global NoDecimalTrigTable__sinit = 0ll;
 global NoDecimalTrigTable__sv_instance = 0ll;
 def NoDecimalTrigTable__sget_instance() {
     NoDecimalTrigTable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NoDecimalTrigTable__sv_instance;
 }
 def NoDecimalTrigTable__sset_instance(v) {
     NoDecimalTrigTable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NoDecimalTrigTable__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def NoDecimalTrigTable__clinit() {
     }
     NoDecimalTrigTable__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NoDecimalTrigTable__sv_instance = NoDecimalTrigTable__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def NoDecimalTrigTable__initFields(this_v) {
@@ -63,6 +75,9 @@ def NoDecimalTrigTable__init_0(this_v) {
             return 0ll;
         }
         var l_MAX_VALUE = (Integer__sget_MAX_VALUE());
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         NoDecimalTrigTable__uset_noDecimalSin(this_v, jr_newArray(l_TOTAL_ANGLE));
         if ((jexc != 0ll)) {
             return 0ll;
@@ -4429,7 +4444,13 @@ def NoDecimalTrigTable__m_antiTan_2__pII(this_v, p_dx, p_dy) {
     var l_dx = p_dx;
     var l_dy = p_dy;
         var l_MAX_VALUE = (Integer__sget_MAX_VALUE());
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         var l_MIN_VALUE = (Integer__sget_MIN_VALUE());
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         var l_ratio = (jlsub(l_MAX_VALUE, 1ll));
         if ((((l_dy != 0ll) ? 1ll : 0ll) != 0ll)) {
             var l_dxl = (l_dx);
@@ -4453,12 +4474,18 @@ def NoDecimalTrigTable__m_antiTan_2__pII(this_v, p_dx, p_dy) {
                     if ((!(((l_index > 90ll) ? 1ll : 0ll) != 0ll))) {
                         break;
                     }
-                if ((((l_ratio <= jr_aget(NoDecimalTrigTable__uget_noDecimalTan(this_v), l_index)) ? 1ll : 0ll) != 0ll)) {
-                    if ((((l_ratio > jr_aget(NoDecimalTrigTable__uget_noDecimalTan(this_v), ji((l_index - 1ll)))) ? 1ll : 0ll) != 0ll)) {
+                if ((((((l_ratio <= jr_aget(NoDecimalTrigTable__uget_noDecimalTan(this_v), l_index)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+                    if ((((((l_ratio > jr_aget(NoDecimalTrigTable__uget_noDecimalTan(this_v), ji((l_index - 1ll)))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         return (jr_i16(l_index));
-                    } else if (((((((jr_aget(NoDecimalTrigTable__uget_noDecimalTan(this_v), ji((l_index - 1ll))) == l_MAX_VALUE) ? 1ll : 0ll) != 0ll) && (((l_ratio > l_MIN_VALUE) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+                    } else if ((jexc != 0ll)) {
+                        break;
+                    } else if (((((((((jr_aget(NoDecimalTrigTable__uget_noDecimalTan(this_v), ji((l_index - 1ll))) == l_MAX_VALUE) ? 1ll : 0ll) != 0ll) && (((l_ratio > l_MIN_VALUE) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         return (jr_i16(l_index));
+                    } else if ((jexc != 0ll)) {
+                        break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
                 }
             }
@@ -4477,8 +4504,10 @@ def NoDecimalTrigTable__m_antiTan_2__pII(this_v, p_dx, p_dy) {
                     if ((!(((l_index > 180ll) ? 1ll : 0ll) != 0ll))) {
                         break;
                     }
-                if (((((((l_ratio < jr_aget(NoDecimalTrigTable__uget_noDecimalTan(this_v), l_index)) ? 1ll : 0ll) != 0ll) && (((l_ratio >= jr_aget(NoDecimalTrigTable__uget_noDecimalTan(this_v), ji((l_index - 1ll)))) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+                if (((((((((l_ratio < jr_aget(NoDecimalTrigTable__uget_noDecimalTan(this_v), l_index)) ? 1ll : 0ll) != 0ll) && (((l_ratio >= jr_aget(NoDecimalTrigTable__uget_noDecimalTan(this_v), ji((l_index - 1ll)))) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     return (jr_i16(l_index));
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
                 }
             }
@@ -4494,15 +4523,21 @@ def NoDecimalTrigTable__m_antiTan_2__pII(this_v, p_dx, p_dy) {
                         l_index = ji((l_index - 1ll));
                     }
                     jfirst_N106089 = 0ll;
-                    if ((!(((l_index > 270ll) ? 1ll : 0ll) != 0ll))) {
+                    if ((!((((l_index > 270ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         break;
                     }
-                if ((((l_ratio < jr_aget(NoDecimalTrigTable__uget_noDecimalTan(this_v), l_index)) ? 1ll : 0ll) != 0ll)) {
-                    if ((((l_ratio >= jr_aget(NoDecimalTrigTable__uget_noDecimalTan(this_v), ji((l_index - 1ll)))) ? 1ll : 0ll) != 0ll)) {
+                if ((((((l_ratio < jr_aget(NoDecimalTrigTable__uget_noDecimalTan(this_v), l_index)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+                    if ((((((l_ratio >= jr_aget(NoDecimalTrigTable__uget_noDecimalTan(this_v), ji((l_index - 1ll)))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         return (jr_i16(l_index));
-                    } else if (((((((jr_aget(NoDecimalTrigTable__uget_noDecimalTan(this_v), ji((l_index - 1ll))) == l_MAX_VALUE) ? 1ll : 0ll) != 0ll) && (((l_ratio >= l_MIN_VALUE) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+                    } else if ((jexc != 0ll)) {
+                        break;
+                    } else if (((((((((jr_aget(NoDecimalTrigTable__uget_noDecimalTan(this_v), ji((l_index - 1ll))) == l_MAX_VALUE) ? 1ll : 0ll) != 0ll) && (((l_ratio >= l_MIN_VALUE) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         return (jr_i16(l_index));
+                    } else if ((jexc != 0ll)) {
+                        break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
                 }
             }
@@ -4521,8 +4556,10 @@ def NoDecimalTrigTable__m_antiTan_2__pII(this_v, p_dx, p_dy) {
                     if ((!(((l_index > 0ll) ? 1ll : 0ll) != 0ll))) {
                         break;
                     }
-                if (((((((l_ratio < jr_aget(NoDecimalTrigTable__uget_noDecimalTan(this_v), l_index)) ? 1ll : 0ll) != 0ll) && (((l_ratio >= jr_aget(NoDecimalTrigTable__uget_noDecimalTan(this_v), ji((l_index - 1ll)))) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+                if (((((((((l_ratio < jr_aget(NoDecimalTrigTable__uget_noDecimalTan(this_v), l_index)) ? 1ll : 0ll) != 0ll) && (((l_ratio >= jr_aget(NoDecimalTrigTable__uget_noDecimalTan(this_v), ji((l_index - 1ll)))) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     return (jr_i16(l_index));
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
                 }
             }
@@ -4645,7 +4682,7 @@ def NoDecimalTrigTable__m_antiTanDebug_4__pIIII(this_v, p_screenX, p_screenY, p_
                     l_index = ji((l_index + 1ll));
                 }
                 jfirst_N108493 = 0ll;
-                if ((!(((l_index < jr_alen(l_dx)) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((l_index < jr_alen(l_dx)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             if (true) {
@@ -4656,7 +4693,7 @@ def NoDecimalTrigTable__m_antiTanDebug_4__pIIII(this_v, p_screenX, p_screenY, p_
                         l_index2 = ji((l_index2 + 1ll));
                     }
                     jfirst_N108501 = 0ll;
-                    if ((!(((l_index2 < jr_alen(l_dy)) ? 1ll : 0ll) != 0ll))) {
+                    if ((!((((l_index2 < jr_alen(l_dy)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         break;
                     }
                 l_angleOfTarget = jm_antiTan_2__hII(this_v, jr_aget(l_dx, l_index), jr_aget(l_dy, l_index2));

@@ -23,6 +23,9 @@ def PopupMenuInputProcessor__clinit() {
     }
     PopupMenuInputProcessor__sinit = 1ll;
     BasicMenuInputProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PopupMenuInputProcessor__initFields(this_v) {
@@ -69,7 +72,7 @@ def PopupMenuInputProcessor__m_init_1__pO(this_v, p_rectangle) {
 }
 def PopupMenuInputProcessor__m_processInput_1__pI(this_v, p_key) {
     var l_key = p_key;
-        if ((((l_key == Canvas__sget_KEY_STAR()) ? 1ll : 0ll) != 0ll)) {
+        if ((((((l_key == Canvas__sget_KEY_STAR()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             var l_gameCanvas = jm_getCanvas_0(this_v);
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -79,6 +82,8 @@ def PopupMenuInputProcessor__m_processInput_1__pI(this_v, p_key) {
                 return 0ll;
             }
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return 0ll;
     0ll;
@@ -101,12 +106,12 @@ def PopupMenuInputProcessor__m_processInputList_0(this_v) {
             var l_gameKeyEvent = 0ll;
             if (true) {
                 var l_index = 0ll;
-                var jfirst_N82991 = 1ll;
+                var jfirst_N83962 = 1ll;
                 while (true) {
-                    if ((!(jfirst_N82991 != 0ll))) {
+                    if ((!(jfirst_N83962 != 0ll))) {
                         l_index = ji((l_index + 1ll));
                     }
-                    jfirst_N82991 = 0ll;
+                    jfirst_N83962 = 0ll;
                     if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                         break;
                     }
@@ -119,7 +124,9 @@ def PopupMenuInputProcessor__m_processInputList_0(this_v) {
                     if ((jexc != 0ll)) {
                         break;
                     }
-                    if ((((jm_processInput_1__hI(this_v, l_key) == 1ll) ? 1ll : 0ll) != 0ll)) {
+                    if ((((((jm_processInput_1__hI(this_v, l_key) == 1ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+                        break;
+                    } else if ((jexc != 0ll)) {
                         break;
                     }
                 }
@@ -192,7 +199,7 @@ def PopupMenuInputProcessor__m_processMotionInput_1__pO(this_v, p_motionGestureE
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((l_motionGestureInput == jgetf_RELEASED(l_touchMotionGestureFactory)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((l_motionGestureInput == jgetf_RELEASED(l_touchMotionGestureFactory)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             var l_point = jm_getCurrentPoint_0(l_motionGestureEvent);
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -201,8 +208,8 @@ def PopupMenuInputProcessor__m_processMotionInput_1__pO(this_v, p_motionGestureE
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-            if ((jm_isInside_6__hIIIIII(PopupMenuInputProcessor__uget_rectangleCollisionUtil(this_v), jm_getX_0(l_rectPoint), jm_getY_0(l_rectPoint), ji((jm_getMaxX_0(PopupMenuInputProcessor__uget_rectangle(this_v)) + 20ll)), jm_getMaxY_0(PopupMenuInputProcessor__uget_rectangle(this_v)), jm_getX_0(l_point), jm_getY_0(l_point)) != 0ll)) {
-                if ((jm_isTimeTNT_0(PopupMenuInputProcessor__uget_clickTimeHelper(this_v)) != 0ll)) {
+            if ((((jm_isInside_6__hIIIIII(PopupMenuInputProcessor__uget_rectangleCollisionUtil(this_v), jm_getX_0(l_rectPoint), jm_getY_0(l_rectPoint), ji((jm_getMaxX_0(PopupMenuInputProcessor__uget_rectangle(this_v)) + 20ll)), jm_getMaxY_0(PopupMenuInputProcessor__uget_rectangle(this_v)), jm_getX_0(l_point), jm_getY_0(l_point)) != 0ll) && (jexc == 0ll)))) {
+                if ((((jm_isTimeTNT_0(PopupMenuInputProcessor__uget_clickTimeHelper(this_v)) != 0ll) && (jexc == 0ll)))) {
                     var l_gameCanvas = jm_getCanvas_0(this_v);
                     if ((jexc != 0ll)) {
                         return 0ll;
@@ -211,8 +218,14 @@ def PopupMenuInputProcessor__m_processMotionInput_1__pO(this_v, p_motionGestureE
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }

@@ -20,10 +20,16 @@ global FileUnamedUtil__sinit = 0ll;
 global FileUnamedUtil__sv_instance = 0ll;
 def FileUnamedUtil__sget_instance() {
     FileUnamedUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FileUnamedUtil__sv_instance;
 }
 def FileUnamedUtil__sset_instance(v) {
     FileUnamedUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FileUnamedUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def FileUnamedUtil__clinit() {
     }
     FileUnamedUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FileUnamedUtil__sv_instance = FileUnamedUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def FileUnamedUtil__initFields(this_v) {

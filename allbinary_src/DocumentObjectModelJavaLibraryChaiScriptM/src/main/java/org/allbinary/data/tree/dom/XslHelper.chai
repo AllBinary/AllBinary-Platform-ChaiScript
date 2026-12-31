@@ -20,10 +20,16 @@ global XslHelper__sinit = 0ll;
 global XslHelper__sv_instance = 0ll;
 def XslHelper__sget_instance() {
     XslHelper__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     XslHelper__sv_instance;
 }
 def XslHelper__sset_instance(v) {
     XslHelper__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     XslHelper__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def XslHelper__clinit() {
     }
     XslHelper__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     XslHelper__sv_instance = XslHelper__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def XslHelper__initFields(this_v) {
@@ -98,11 +110,11 @@ def XslHelper__m_translate_3__pOOO__qStreamSource_StreamSource_StreamResult(this
             if ((jexc != 0ll)) {
                 break;
             }
-            var jret_N72580 = jm_getOutputStream_0(l_streamResult);
+            var jret_N72640 = jm_getOutputStream_0(l_streamResult);
             if ((jexc != 0ll)) {
                 break;
             }
-            return jret_N72580;
+            return jret_N72640;
             break;
         }
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
@@ -140,11 +152,11 @@ def XslHelper__m_translate_4__pOOOO(this_v, p_resolver, p_xsltStreamSource, p_xm
             if ((jexc != 0ll)) {
                 break;
             }
-            var jret_N72954 = jm_getOutputStream_0(l_streamResult);
+            var jret_N73014 = jm_getOutputStream_0(l_streamResult);
             if ((jexc != 0ll)) {
                 break;
             }
-            return jret_N72954;
+            return jret_N73014;
             break;
         }
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
@@ -176,11 +188,11 @@ def XslHelper__m_translateTemplate_2__pOO(this_v, p_templates, p_xmlStreamSource
             if ((jexc != 0ll)) {
                 break;
             }
-            var jret_N73318 = jm_toString_0(jm_getOutputStream_0(l_streamResult));
+            var jret_N73378 = jm_toString_0(jm_getOutputStream_0(l_streamResult));
             if ((jexc != 0ll)) {
                 break;
             }
-            return jret_N73318;
+            return jret_N73378;
             break;
         }
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
@@ -204,11 +216,11 @@ def XslHelper__m_translate_2__pOO__qStreamSource_Document(this_v, p_xsltStreamSo
             if ((jexc != 0ll)) {
                 break;
             }
-            var jret_N73538 = jm_toString_0(jm_translate_3__hOOO__qStreamSource_StreamSource_StreamResult(this_v, l_xsltStreamSource, StreamSource__new_1(StringBufferInputStream__new_1(XmlDocumentHelper__s_toString_1__hO__qDocument(l_xmlDocument))), StreamResult__new_1(l_outputStream)));
+            var jret_N73598 = jm_toString_0(jm_translate_3__hOOO__qStreamSource_StreamSource_StreamResult(this_v, l_xsltStreamSource, StreamSource__new_1(StringBufferInputStream__new_1(XmlDocumentHelper__s_toString_1__hO__qDocument(l_xmlDocument))), StreamResult__new_1(l_outputStream)));
             if ((jexc != 0ll)) {
                 break;
             }
-            return jret_N73538;
+            return jret_N73598;
             break;
         }
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
@@ -232,11 +244,11 @@ def XslHelper__m_translate_2__pOO__qStreamSource_StreamSource(this_v, p_xsltStre
             if ((jexc != 0ll)) {
                 break;
             }
-            var jret_N73844 = jm_toString_0(jm_translate_3__hOOO__qStreamSource_StreamSource_StreamResult(this_v, l_xsltStreamSource, l_xmlStreamSource, StreamResult__new_1(l_outputStream)));
+            var jret_N73904 = jm_toString_0(jm_translate_3__hOOO__qStreamSource_StreamSource_StreamResult(this_v, l_xsltStreamSource, l_xmlStreamSource, StreamResult__new_1(l_outputStream)));
             if ((jexc != 0ll)) {
                 break;
             }
-            return jret_N73844;
+            return jret_N73904;
             break;
         }
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
@@ -261,11 +273,11 @@ def XslHelper__m_translate_3__pOOO__qURIResolver_StreamSource_StreamSource(this_
             if ((jexc != 0ll)) {
                 break;
             }
-            var jret_N74101 = jm_toString_0(jm_translate_4__hOOOO(this_v, l_resolver, l_xsltStreamSource, l_xmlStreamSource, StreamResult__new_1(l_outputStream)));
+            var jret_N74161 = jm_toString_0(jm_translate_4__hOOOO(this_v, l_resolver, l_xsltStreamSource, l_xmlStreamSource, StreamResult__new_1(l_outputStream)));
             if ((jexc != 0ll)) {
                 break;
             }
-            return jret_N74101;
+            return jret_N74161;
             break;
         }
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
@@ -316,70 +328,112 @@ global XslHelper_Processor__sinit = 0ll;
 global XslHelper_Processor__sv_QUIXSLT_FACTORY_PROPERTY = 0ll;
 def XslHelper_Processor__sget_QUIXSLT_FACTORY_PROPERTY() {
     XslHelper_Processor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     XslHelper_Processor__sv_QUIXSLT_FACTORY_PROPERTY;
 }
 def XslHelper_Processor__sset_QUIXSLT_FACTORY_PROPERTY(v) {
     XslHelper_Processor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     XslHelper_Processor__sv_QUIXSLT_FACTORY_PROPERTY = v;
     v;
 }
 global XslHelper_Processor__sv_GAE = 0ll;
 def XslHelper_Processor__sget_GAE() {
     XslHelper_Processor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     XslHelper_Processor__sv_GAE;
 }
 def XslHelper_Processor__sset_GAE(v) {
     XslHelper_Processor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     XslHelper_Processor__sv_GAE = v;
     v;
 }
 global XslHelper_Processor__sv_JAXP = 0ll;
 def XslHelper_Processor__sget_JAXP() {
     XslHelper_Processor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     XslHelper_Processor__sv_JAXP;
 }
 def XslHelper_Processor__sset_JAXP(v) {
     XslHelper_Processor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     XslHelper_Processor__sv_JAXP = v;
     v;
 }
 global XslHelper_Processor__sv_JDK_XSLTC = 0ll;
 def XslHelper_Processor__sget_JDK_XSLTC() {
     XslHelper_Processor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     XslHelper_Processor__sv_JDK_XSLTC;
 }
 def XslHelper_Processor__sset_JDK_XSLTC(v) {
     XslHelper_Processor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     XslHelper_Processor__sv_JDK_XSLTC = v;
     v;
 }
 global XslHelper_Processor__sv_SAXON = 0ll;
 def XslHelper_Processor__sget_SAXON() {
     XslHelper_Processor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     XslHelper_Processor__sv_SAXON;
 }
 def XslHelper_Processor__sset_SAXON(v) {
     XslHelper_Processor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     XslHelper_Processor__sv_SAXON = v;
     v;
 }
 global XslHelper_Processor__sv_XALAN = 0ll;
 def XslHelper_Processor__sget_XALAN() {
     XslHelper_Processor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     XslHelper_Processor__sv_XALAN;
 }
 def XslHelper_Processor__sset_XALAN(v) {
     XslHelper_Processor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     XslHelper_Processor__sv_XALAN = v;
     v;
 }
 global XslHelper_Processor__sv_QUIXSLT = 0ll;
 def XslHelper_Processor__sget_QUIXSLT() {
     XslHelper_Processor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     XslHelper_Processor__sv_QUIXSLT;
 }
 def XslHelper_Processor__sset_QUIXSLT(v) {
     XslHelper_Processor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     XslHelper_Processor__sv_QUIXSLT = v;
     v;
 }
@@ -389,13 +443,37 @@ def XslHelper_Processor__clinit() {
     }
     XslHelper_Processor__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     XslHelper_Processor__sv_QUIXSLT_FACTORY_PROPERTY = jr_str(jr_lit("jls_97_108_108_98_105_110_97_114_121_46_120_115_108_116_46_113_117_105_120_115_108_116_46_102_97_99_116_111_114_121"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     XslHelper_Processor__sv_GAE = XslHelper_Processor__s_named_2__hSS(jr_str(jr_lit("jls_71_65_69")), jr_str(jr_lit("jls_111_114_103_46_97_112_97_99_104_101_46_120_97_108_97_110_46_112_114_111_99_101_115_115_111_114_46_84_114_97_110_115_102_111_114_109_101_114_70_97_99_116_111_114_121_73_109_112_108")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     XslHelper_Processor__sv_JAXP = XslHelper_Processor__new_2(jr_str(jr_lit("jls_74_65_88_80")), jr_unsupported_otherwise());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     XslHelper_Processor__sv_JDK_XSLTC = XslHelper_Processor__s_named_2__hSS(jr_str(jr_lit("jls_74_68_75_95_88_83_76_84_67")), jr_str(jr_lit("jls_99_111_109_46_115_117_110_46_111_114_103_46_97_112_97_99_104_101_46_120_97_108_97_110_46_105_110_116_101_114_110_97_108_46_120_115_108_116_99_46_116_114_97_120_46_84_114_97_110_115_102_111_114_109_101_114_70_97_99_116_111_114_121_73_109_112_108")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     XslHelper_Processor__sv_SAXON = XslHelper_Processor__s_named_2__hSS(jr_str(jr_lit("jls_83_65_88_79_78")), jr_str(jr_lit("jls_110_101_116_46_115_102_46_115_97_120_111_110_46_84_114_97_110_115_102_111_114_109_101_114_70_97_99_116_111_114_121_73_109_112_108")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     XslHelper_Processor__sv_XALAN = XslHelper_Processor__s_named_2__hSS(jr_str(jr_lit("jls_88_65_76_65_78")), jr_str(jr_lit("jls_111_114_103_46_97_112_97_99_104_101_46_120_97_108_97_110_46_120_115_108_116_99_46_116_114_97_120_46_84_114_97_110_115_102_111_114_109_101_114_70_97_99_116_111_114_121_73_109_112_108")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     XslHelper_Processor__sv_QUIXSLT = XslHelper_Processor__new_2(jr_str(jr_lit("jls_81_85_73_88_83_76_84")), jr_unsupported_otherwise());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def XslHelper_Processor__initFields(this_v) {
@@ -441,11 +519,13 @@ def XslHelper_Processor__s_newQuiXsltFactory_0() {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-            if ((jm_isEmpty_0(l_factoryClass) != 0ll)) {
+            if ((((jm_isEmpty_0(l_factoryClass) != 0ll) && (jexc == 0ll)))) {
                 jthrow(TransformerFactoryConfigurationError__new_1(jr_concat(jr_concat(jr_str(jr_lit("jls_81_117_105_88_83_76_84_32_114_101_113_117_105_114_101_115_32_97_32_74_65_88_80_32_97_100_97_112_116_101_114_32_111_110_32_116_104_101_32_99_108_97_115_115_112_97_116_104_46_32_83_101_116_32")), XslHelper_Processor__uget_QUIXSLT_FACTORY_PROPERTY(0ll)), jr_str(jr_lit("jls_32_116_111_32_105_116_115_32_84_114_97_110_115_102_111_114_109_101_114_70_97_99_116_111_114_121_32_99_108_97_115_115_32_110_97_109_101_46")))));
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             return XslHelper_Processor__s_loadFactory_1__hS(l_factoryClass);
     0ll;
@@ -468,6 +548,9 @@ def TemplatesCache__clinit() {
     }
     TemplatesCache__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def TemplatesCache__initFields(this_v) {

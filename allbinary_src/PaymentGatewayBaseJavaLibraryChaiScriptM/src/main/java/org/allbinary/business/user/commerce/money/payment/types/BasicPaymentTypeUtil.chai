@@ -20,10 +20,16 @@ global BasicPaymentTypeUtil__sinit = 0ll;
 global BasicPaymentTypeUtil__sv_instance = 0ll;
 def BasicPaymentTypeUtil__sget_instance() {
     BasicPaymentTypeUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicPaymentTypeUtil__sv_instance;
 }
 def BasicPaymentTypeUtil__sset_instance(v) {
     BasicPaymentTypeUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicPaymentTypeUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def BasicPaymentTypeUtil__clinit() {
     }
     BasicPaymentTypeUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicPaymentTypeUtil__sv_instance = BasicPaymentTypeUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def BasicPaymentTypeUtil__initFields(this_v) {
@@ -94,8 +106,10 @@ def BasicPaymentTypeUtil__m_get_1__pS(this_v, p_paymentTypeString) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jm_compareTo_1__hS__qString(jm_getName_0(l_paymentType), l_paymentTypeString) == 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_compareTo_1__hS__qString(jm_getName_0(l_paymentType), l_paymentTypeString) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 return l_paymentType;
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }
@@ -138,11 +152,13 @@ def BasicPaymentTypeUtil__m_difference_1__pO(this_v, p_a_PaymentTypeVector) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jnot(jm_contains_1__hO(l_a_PaymentTypeVector, l_paymentType)) != 0ll)) {
+            if ((((jnot(jm_contains_1__hO(l_a_PaymentTypeVector, l_paymentType)) != 0ll) && (jexc == 0ll)))) {
                 jm_add_1__hO(l_diff, l_paymentType);
             if ((jexc != 0ll)) {
                 break;
             }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }

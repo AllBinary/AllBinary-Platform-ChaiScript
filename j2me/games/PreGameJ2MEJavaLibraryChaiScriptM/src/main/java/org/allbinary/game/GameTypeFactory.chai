@@ -20,10 +20,16 @@ global GameTypeFactory__sinit = 0ll;
 global GameTypeFactory__sv_instance = 0ll;
 def GameTypeFactory__sget_instance() {
     GameTypeFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameTypeFactory__sv_instance;
 }
 def GameTypeFactory__sset_instance(v) {
     GameTypeFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameTypeFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def GameTypeFactory__clinit() {
     }
     GameTypeFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameTypeFactory__sv_instance = GameTypeFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GameTypeFactory__initFields(this_v) {

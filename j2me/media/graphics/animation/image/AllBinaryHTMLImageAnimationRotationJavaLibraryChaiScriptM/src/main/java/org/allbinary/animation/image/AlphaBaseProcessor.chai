@@ -19,10 +19,16 @@ global AlphaBaseProcessor__sinit = 0ll;
 global AlphaBaseProcessor__sv_instance = 0ll;
 def AlphaBaseProcessor__sget_instance() {
     AlphaBaseProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AlphaBaseProcessor__sv_instance;
 }
 def AlphaBaseProcessor__sset_instance(v) {
     AlphaBaseProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AlphaBaseProcessor__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def AlphaBaseProcessor__clinit() {
     }
     AlphaBaseProcessor__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AlphaBaseProcessor__sv_instance = AlphaBaseProcessor__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AlphaBaseProcessor__initFields(this_v) {

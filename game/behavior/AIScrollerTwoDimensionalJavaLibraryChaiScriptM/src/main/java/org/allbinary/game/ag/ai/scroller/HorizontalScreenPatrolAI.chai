@@ -20,10 +20,16 @@ global HorizontalScreenPatrolAI__sinit = 0ll;
 global HorizontalScreenPatrolAI__sv_SOUND = 0ll;
 def HorizontalScreenPatrolAI__sget_SOUND() {
     HorizontalScreenPatrolAI__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     HorizontalScreenPatrolAI__sv_SOUND;
 }
 def HorizontalScreenPatrolAI__sset_SOUND(v) {
     HorizontalScreenPatrolAI__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     HorizontalScreenPatrolAI__sv_SOUND = v;
     v;
 }
@@ -33,7 +39,13 @@ def HorizontalScreenPatrolAI__clinit() {
     }
     HorizontalScreenPatrolAI__sinit = 1ll;
     BasicAI__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     HorizontalScreenPatrolAI__sv_SOUND = jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 433ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def HorizontalScreenPatrolAI__initFields(this_v) {
@@ -103,7 +115,7 @@ def HorizontalScreenPatrolAI__m_processAI_1__pO(this_v, p_allBinaryLayerManager)
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isTimeTNT_0(HorizontalScreenPatrolAI__uget_timeDelayHelper(this_v)) != 0ll)) {
+        if ((((jm_isTimeTNT_0(HorizontalScreenPatrolAI__uget_timeDelayHelper(this_v)) != 0ll) && (jexc == 0ll)))) {
             var l_layerInterface = jm_getOwnerLayerInterface_0(this_v);
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -112,7 +124,7 @@ def HorizontalScreenPatrolAI__m_processAI_1__pO(this_v, p_allBinaryLayerManager)
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-            if ((((l_currentOwnerLayerX < ji((0ll - jm_getWidth_0(l_layerInterface)))) ? 1ll : 0ll) != 0ll)) {
+            if ((((((l_currentOwnerLayerX < ji((0ll - jm_getWidth_0(l_layerInterface)))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 var l_y = jm_getAbsoluteNextIntAllowZero_1__hI(MyRandomFactory__s_getInstance_0(), 50ll);
                 if ((jexc != 0ll)) {
                     return 0ll;
@@ -130,8 +142,10 @@ def HorizontalScreenPatrolAI__m_processAI_1__pO(this_v, p_allBinaryLayerManager)
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
-            if (((((((l_currentOwnerLayerX < HorizontalScreenPatrolAI__uget_firingX(this_v)) ? 1ll : 0ll) != 0ll) && (((l_currentOwnerLayerX > ji((0ll - jm_getWidth_0(l_layerInterface)))) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            if (((((((((l_currentOwnerLayerX < HorizontalScreenPatrolAI__uget_firingX(this_v)) ? 1ll : 0ll) != 0ll) && (((l_currentOwnerLayerX > ji((0ll - jm_getWidth_0(l_layerInterface)))) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 BasicAI__m_processKeyAI_1__hI(this_v, Canvas__sget_KEY_NUM1());
                 if ((jexc != 0ll)) {
                     return 0ll;
@@ -147,9 +161,16 @@ def HorizontalScreenPatrolAI__m_processAI_1__pO(this_v, p_allBinaryLayerManager)
                 if ((((HorizontalScreenPatrolAI__uget_firedIndex(this_v) > l_FIRE) ? 1ll : 0ll) != 0ll)) {
                     HorizontalScreenPatrolAI__uset_firedIndex(this_v, 0ll);
                     HorizontalScreenPatrolAI__uset_firingX(this_v, Integer__sget_MIN_VALUE());
+                    if ((jexc != 0ll)) {
+                        return 0ll;
+                    }
                 }
                 HorizontalScreenPatrolAI__uset_firedIndex(this_v, ji((HorizontalScreenPatrolAI__uget_firedIndex(this_v) + 1ll)));
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }

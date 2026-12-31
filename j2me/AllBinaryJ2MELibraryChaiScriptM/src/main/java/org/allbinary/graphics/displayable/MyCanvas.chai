@@ -23,6 +23,9 @@ def MyCanvas__clinit() {
     }
     MyCanvas__sinit = 1ll;
     Canvas__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def MyCanvas__initFields(this_v) {
@@ -136,7 +139,7 @@ def MyCanvas__m_isCommand_1__pO(this_v, p_command) {
 def MyCanvas__m_addCommand_1__pO(this_v, p_command) {
     var l_command = p_command;
         if (true) {
-            if ((jnot(jm_contains_1__hO(MyCanvas__uget_commandStack(this_v), l_command)) != 0ll)) {
+            if ((((jnot(jm_contains_1__hO(MyCanvas__uget_commandStack(this_v), l_command)) != 0ll) && (jexc == 0ll)))) {
                 jm_push_1__hO(MyCanvas__uget_commandStack(this_v), l_command);
                 if ((jexc != 0ll)) {
                     return 0ll;
@@ -145,6 +148,8 @@ def MyCanvas__m_addCommand_1__pO(this_v, p_command) {
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
         }
     0ll;

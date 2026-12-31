@@ -20,20 +20,32 @@ global GameInfo__sinit = 0ll;
 global GameInfo__sv_NONE = 0ll;
 def GameInfo__sget_NONE() {
     GameInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameInfo__sv_NONE;
 }
 def GameInfo__sset_NONE(v) {
     GameInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameInfo__sv_NONE = v;
     v;
 }
 global GameInfo__sv_LEVEL_NAME = 0ll;
 def GameInfo__sget_LEVEL_NAME() {
     GameInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameInfo__sv_LEVEL_NAME;
 }
 def GameInfo__sset_LEVEL_NAME(v) {
     GameInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameInfo__sv_LEVEL_NAME = v;
     v;
 }
@@ -43,8 +55,17 @@ def GameInfo__clinit() {
     }
     GameInfo__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameInfo__sv_NONE = GameInfo__new_5(jgetf_NONE(GameTypeFactory__s_getInstance_0()), GameMode__sget_NONE(), jgetf_PLAYER_TYPE_ONE(PlayerTypesFactory__s_getInstance_0()), ((0ll - 1ll)), ((0ll - 1ll)));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameInfo__sv_LEVEL_NAME = jr_str(jr_lit("jls_76_69_86_69_76"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GameInfo__initFields(this_v) {
@@ -135,8 +156,10 @@ def GameInfo__m_setCurrentLevel_1__pI(this_v, p_currentLevel) {
     0ll;
 }
 def GameInfo__m_nextGameLevel_0(this_v) {
-        if ((((jm_getCurrentLevel_0(this_v) < jm_getHighestLevel_0(this_v)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_getCurrentLevel_0(this_v) < jm_getHighestLevel_0(this_v)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             GameInfo__uset_currentLevel(this_v, ji((GameInfo__uget_currentLevel(this_v) + 1ll)));
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         jm_putF_3__hSOS(GameInfo__uget_logUtil(this_v), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_NEXT(CommonLabels__s_getInstance_0())), jgetf_SPACE(CommonSeps__s_getInstance_0())), GameInfo__uget_NEW_LEVEL(this_v)), jm_getCurrentLevel_0(this_v))), this_v, GameInfo__uget_NEXT_GAME_LEVEL(this_v));
         if ((jexc != 0ll)) {
@@ -145,14 +168,18 @@ def GameInfo__m_nextGameLevel_0(this_v) {
     0ll;
 }
 def GameInfo__m_previousGameLevel_0(this_v) {
-        if ((((jm_getCurrentLevel_0(this_v) > 1ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_getCurrentLevel_0(this_v) > 1ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             GameInfo__uset_currentLevel(this_v, ji((GameInfo__uget_currentLevel(this_v) - 1ll)));
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
 def GameInfo__m_isLastLevel_0(this_v) {
-        if ((((jm_getCurrentLevel_0(this_v) >= jm_getHighestLevel_0(this_v)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_getCurrentLevel_0(this_v) >= jm_getHighestLevel_0(this_v)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return 0ll;
         }

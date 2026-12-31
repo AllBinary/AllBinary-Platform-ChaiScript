@@ -19,10 +19,16 @@ global ErrorSound__sinit = 0ll;
 global ErrorSound__sv_soundInterface = 0ll;
 def ErrorSound__sget_soundInterface() {
     ErrorSound__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ErrorSound__sv_soundInterface;
 }
 def ErrorSound__sset_soundInterface(v) {
     ErrorSound__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ErrorSound__sv_soundInterface = v;
     v;
 }
@@ -32,7 +38,13 @@ def ErrorSound__clinit() {
     }
     ErrorSound__sinit = 1ll;
     CompositeSound__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ErrorSound__sv_soundInterface = ErrorSound__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ErrorSound__initFields(this_v) {

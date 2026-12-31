@@ -20,10 +20,16 @@ global CommonStrings__sinit = 0ll;
 global CommonStrings__sv_instance = 0ll;
 def CommonStrings__sget_instance() {
     CommonStrings__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     CommonStrings__sv_instance;
 }
 def CommonStrings__sset_instance(v) {
     CommonStrings__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     CommonStrings__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def CommonStrings__clinit() {
     }
     CommonStrings__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     CommonStrings__sv_instance = CommonStrings__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def CommonStrings__initFields(this_v) {

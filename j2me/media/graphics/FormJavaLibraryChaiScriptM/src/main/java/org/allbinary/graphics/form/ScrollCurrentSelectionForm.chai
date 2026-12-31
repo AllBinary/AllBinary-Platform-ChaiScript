@@ -23,6 +23,9 @@ def ScrollCurrentSelectionForm__clinit() {
     }
     ScrollCurrentSelectionForm__sinit = 1ll;
     ScrollSelectionForm__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ScrollCurrentSelectionForm__initFields(this_v) {
@@ -85,7 +88,7 @@ def ScrollCurrentSelectionForm__m_init_2__pOO(this_v, p_rectangle, p_formType) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((l_formType == jgetf_TEMP_HORIZONTAL_FORM(l_formTypeFactory)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((l_formType == jgetf_TEMP_HORIZONTAL_FORM(l_formTypeFactory)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             ScrollCurrentSelectionForm__uset_processor(this_v, TempHorizontalFormProcessor__new_1(this_v));
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -94,7 +97,9 @@ def ScrollCurrentSelectionForm__m_init_2__pOO(this_v, p_rectangle, p_formType) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-        } else if ((((l_formType == jgetf_HORIZONTAL_FORM(l_formTypeFactory)) ? 1ll : 0ll) != 0ll)) {
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        } else if ((((((l_formType == jgetf_HORIZONTAL_FORM(l_formTypeFactory)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             ScrollCurrentSelectionForm__uset_processor(this_v, HorizontalFormProcessor__new_1(this_v));
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -103,7 +108,9 @@ def ScrollCurrentSelectionForm__m_init_2__pOO(this_v, p_rectangle, p_formType) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-        } else if ((((l_formType == jgetf_VERTICAL_CENTER_FORM(l_formTypeFactory)) ? 1ll : 0ll) != 0ll)) {
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        } else if ((((((l_formType == jgetf_VERTICAL_CENTER_FORM(l_formTypeFactory)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             ScrollCurrentSelectionForm__uset_processor(this_v, VerticalFormProcessor__new_1(this_v));
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -112,7 +119,11 @@ def ScrollCurrentSelectionForm__m_init_2__pOO(this_v, p_rectangle, p_formType) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-        } else if ((((l_formType == jgetf_NULL_FORM_TYPE(l_formTypeFactory)) ? 1ll : 0ll) != 0ll)) {
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        } else if ((((((l_formType == jgetf_NULL_FORM_TYPE(l_formTypeFactory)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             jm_putF_3__hSOS(ScrollCurrentSelectionForm__uget_logUtil(this_v), jgetf_UNK(l_formTypeFactory), this_v, jgetf_INIT(ScrollCurrentSelectionForm__uget_commonStrings(this_v)));
             if ((jexc != 0ll)) {
@@ -147,12 +158,12 @@ def ScrollCurrentSelectionForm__m_processHorizontalForm_0(this_v) {
         var l_item = 0ll;
         if (true) {
             var l_index = 0ll;
-            var jfirst_N75137 = 1ll;
+            var jfirst_N76108 = 1ll;
             while (true) {
-                if ((!(jfirst_N75137 != 0ll))) {
+                if ((!(jfirst_N76108 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N75137 = 0ll;
+                jfirst_N76108 = 0ll;
                 if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
@@ -194,12 +205,12 @@ def ScrollCurrentSelectionForm__m_processVerticalForm_0(this_v) {
         var l_item2 = 0ll;
         if (true) {
             var l_index = 0ll;
-            var jfirst_N75694 = 1ll;
+            var jfirst_N76665 = 1ll;
             while (true) {
-                if ((!(jfirst_N75694 != 0ll))) {
+                if ((!(jfirst_N76665 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N75694 = 0ll;
+                jfirst_N76665 = 0ll;
                 if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
@@ -207,11 +218,13 @@ def ScrollCurrentSelectionForm__m_processVerticalForm_0(this_v) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((ScrollCurrentSelectionForm__uget_maxWidth(this_v) < jm_getMinimumWidth_0(l_item2)) ? 1ll : 0ll) != 0ll)) {
+            if ((((((ScrollCurrentSelectionForm__uget_maxWidth(this_v) < jm_getMinimumWidth_0(l_item2)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 ScrollCurrentSelectionForm__uset_maxWidth(this_v, jm_getMinimumWidth_0(l_item2));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             l_totalHeight = ji((l_totalHeight + ji((jm_getMinimumHeight_0(l_item2) + ScrollCurrentSelectionForm__uget_border(this_v)))));
             if ((jexc != 0ll)) {
@@ -226,7 +239,7 @@ def ScrollCurrentSelectionForm__m_processVerticalForm_0(this_v) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((jm_size_0(this_v) > 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_size_0(this_v) > 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             ScrollCurrentSelectionForm__uset_dy(this_v, ji((ScrollCurrentSelectionForm__uget_y(this_v) + (jidiv((ji((jm_getHeight_0(ScrollCurrentSelectionForm__uget_rectangle(this_v)) - l_totalHeight))), 2ll)))));
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -237,6 +250,8 @@ def ScrollCurrentSelectionForm__m_processVerticalForm_0(this_v) {
                     ScrollCurrentSelectionForm__uset_dy(this_v, l_maxTitleHeight);
                 }
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             ScrollCurrentSelectionForm__uset_dy(this_v, ScrollCurrentSelectionForm__uget_y(this_v));
         }
@@ -306,12 +321,12 @@ def ScrollCurrentSelectionForm__m_paint_1__pO(this_v, p_graphics) {
             var l_item = 0ll;
             if (true) {
                 var l_index = 0ll;
-                var jfirst_N77150 = 1ll;
+                var jfirst_N78121 = 1ll;
                 while (true) {
-                    if ((!(jfirst_N77150 != 0ll))) {
+                    if ((!(jfirst_N78121 != 0ll))) {
                         l_index = ji((l_index + 1ll));
                     }
-                    jfirst_N77150 = 0ll;
+                    jfirst_N78121 = 0ll;
                     if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                         break;
                     }
@@ -323,7 +338,7 @@ def ScrollCurrentSelectionForm__m_paint_1__pO(this_v, p_graphics) {
                 if ((jexc != 0ll)) {
                     break;
                 }
-                if ((((l_index == jm_getSelectedIndex_0(this_v)) ? 1ll : 0ll) != 0ll)) {
+                if ((((((l_index == jm_getSelectedIndex_0(this_v)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     l_delta = jm_paintItem_5__hOIOII(this_v, l_graphics, l_index, l_item, ji((l_deltaX + l_diffX)), l_deltaY);
                     if ((jexc != 0ll)) {
                         break;
@@ -332,6 +347,8 @@ def ScrollCurrentSelectionForm__m_paint_1__pO(this_v, p_graphics) {
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 } else {
                     l_delta = jm_paintUnselectedItem_5__hOIOII(this_v, l_graphics, l_index, l_item, ji((l_deltaX + l_diffX)), l_deltaY);
                     if ((jexc != 0ll)) {
@@ -342,11 +359,17 @@ def ScrollCurrentSelectionForm__m_paint_1__pO(this_v, p_graphics) {
                         break;
                     }
                 }
-                if ((((ScrollCurrentSelectionForm__uget_formType(this_v) == jgetf_TEMP_HORIZONTAL_FORM(l_formTypeFactory)) ? 1ll : 0ll) != 0ll)) {
-                } else if ((((ScrollCurrentSelectionForm__uget_formType(this_v) == jgetf_HORIZONTAL_FORM(l_formTypeFactory)) ? 1ll : 0ll) != 0ll)) {
+                if ((((((ScrollCurrentSelectionForm__uget_formType(this_v) == jgetf_TEMP_HORIZONTAL_FORM(l_formTypeFactory)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+                } else if ((jexc != 0ll)) {
+                    break;
+                } else if ((((((ScrollCurrentSelectionForm__uget_formType(this_v) == jgetf_HORIZONTAL_FORM(l_formTypeFactory)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     l_deltaX = l_delta;
-                } else if ((((ScrollCurrentSelectionForm__uget_formType(this_v) == jgetf_VERTICAL_CENTER_FORM(l_formTypeFactory)) ? 1ll : 0ll) != 0ll)) {
+                } else if ((jexc != 0ll)) {
+                    break;
+                } else if ((((((ScrollCurrentSelectionForm__uget_formType(this_v) == jgetf_VERTICAL_CENTER_FORM(l_formTypeFactory)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     l_deltaY = l_delta;
+                } else if ((jexc != 0ll)) {
+                    break;
                 } else {
                     jthrow(Exception__new_1(jgetf_UNK(l_formTypeFactory)));
                     if ((jexc != 0ll)) {

@@ -19,10 +19,16 @@ global PrimaryPlayerQueueFactory__sinit = 0ll;
 global PrimaryPlayerQueueFactory__sv_SINGLETON = 0ll;
 def PrimaryPlayerQueueFactory__sget_SINGLETON() {
     PrimaryPlayerQueueFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PrimaryPlayerQueueFactory__sv_SINGLETON;
 }
 def PrimaryPlayerQueueFactory__sset_SINGLETON(v) {
     PrimaryPlayerQueueFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PrimaryPlayerQueueFactory__sv_SINGLETON = v;
     v;
 }
@@ -32,7 +38,13 @@ def PrimaryPlayerQueueFactory__clinit() {
     }
     PrimaryPlayerQueueFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PrimaryPlayerQueueFactory__sv_SINGLETON = PlayerQueue__new_1(4ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PrimaryPlayerQueueFactory__initFields(this_v) {

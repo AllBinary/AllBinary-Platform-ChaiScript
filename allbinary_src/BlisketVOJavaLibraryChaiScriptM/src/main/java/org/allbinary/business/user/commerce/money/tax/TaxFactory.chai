@@ -20,10 +20,16 @@ global TaxFactory__sinit = 0ll;
 global TaxFactory__sv_instance = 0ll;
 def TaxFactory__sget_instance() {
     TaxFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TaxFactory__sv_instance;
 }
 def TaxFactory__sset_instance(v) {
     TaxFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TaxFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def TaxFactory__clinit() {
     }
     TaxFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TaxFactory__sv_instance = TaxFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def TaxFactory__initFields(this_v) {
@@ -134,13 +146,13 @@ def TaxFactory__m_getInstance_2__pOO(this_v, p_abeClientInformation, p_storeFron
         }
         if (true) {
             var l_index = 0ll;
-            var jfirst_N74224 = 1ll;
+            var jfirst_N74284 = 1ll;
             while (true) {
-                if ((!(jfirst_N74224 != 0ll))) {
+                if ((!(jfirst_N74284 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N74224 = 0ll;
-                if ((!(((l_index < jm_getLength_0(l_taxNameNodeList)) ? 1ll : 0ll) != 0ll))) {
+                jfirst_N74284 = 0ll;
+                if ((!((((l_index < jm_getLength_0(l_taxNameNodeList)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             var l_node = jm_item_1__hI(l_taxNameNodeList, l_index);
@@ -163,19 +175,23 @@ def TaxFactory__m_getInstance_2__pOO(this_v, p_abeClientInformation, p_storeFron
                     }
                     return jm_getInstance_2__hOS(AbeFactory__s_getInstance_0(), l_abeClientInformation, l_className);
                 } else {
-                    if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAX(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+                    if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAX(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                         jm_putF_3__hSOS(TaxFactory__uget_logUtil(this_v), jr_str(jr_lit("jls_67_108_97_115_115_32_78_111_100_101_32_78_117_108_108")), this_v, jgetf_GET_INSTANCE(TaxFactory__uget_commonStrings(this_v)));
                         if ((jexc != 0ll)) {
                             break;
                         }
+                    } else if ((jexc != 0ll)) {
+                        break;
                     }
                 }
             } else {
-                if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAX(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+                if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAX(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                     jm_putF_3__hSOS(TaxFactory__uget_logUtil(this_v), jr_str(jr_lit("jls_84_97_120_32_78_97_109_101_32_78_111_100_101_32_78_111_100_101_32_67_104_105_108_100_114_101_110")), this_v, jgetf_GET_INSTANCE(TaxFactory__uget_commonStrings(this_v)));
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
             }
             }

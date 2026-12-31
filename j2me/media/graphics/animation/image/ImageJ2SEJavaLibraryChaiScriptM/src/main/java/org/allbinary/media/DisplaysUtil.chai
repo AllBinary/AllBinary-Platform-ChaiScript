@@ -19,10 +19,16 @@ global DisplaysUtil__sinit = 0ll;
 global DisplaysUtil__sv_instance = 0ll;
 def DisplaysUtil__sget_instance() {
     DisplaysUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DisplaysUtil__sv_instance;
 }
 def DisplaysUtil__sset_instance(v) {
     DisplaysUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DisplaysUtil__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def DisplaysUtil__clinit() {
     }
     DisplaysUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DisplaysUtil__sv_instance = DisplaysUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def DisplaysUtil__initFields(this_v) {
@@ -80,18 +92,21 @@ def DisplaysUtil__m_getScreenSizesAsRectangleArray_0(this_v) {
         var l_displayMode = 0ll;
         var l_rectangle = 0ll;
         var l_size = jr_alen(l_graphicsDeviceArray);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         var l_rectangleArray = jr_newArray(l_size);
         if ((jexc != 0ll)) {
             return 0ll;
         }
         if (true) {
             var l_index = 0ll;
-            var jfirst_N67128 = 1ll;
+            var jfirst_N68099 = 1ll;
             while (true) {
-                if ((!(jfirst_N67128 != 0ll))) {
+                if ((!(jfirst_N68099 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N67128 = 0ll;
+                jfirst_N68099 = 0ll;
                 if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }

@@ -20,10 +20,16 @@ global ExplosionResources__sinit = 0ll;
 global ExplosionResources__sv_instance = 0ll;
 def ExplosionResources__sget_instance() {
     ExplosionResources__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ExplosionResources__sv_instance;
 }
 def ExplosionResources__sset_instance(v) {
     ExplosionResources__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ExplosionResources__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def ExplosionResources__clinit() {
     }
     ExplosionResources__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ExplosionResources__sv_instance = ExplosionResources__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ExplosionResources__initFields(this_v) {

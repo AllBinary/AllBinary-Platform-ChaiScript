@@ -20,10 +20,16 @@ global ImageJ2SEUtil__sinit = 0ll;
 global ImageJ2SEUtil__sv_instance = 0ll;
 def ImageJ2SEUtil__sget_instance() {
     ImageJ2SEUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageJ2SEUtil__sv_instance;
 }
 def ImageJ2SEUtil__sset_instance(v) {
     ImageJ2SEUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageJ2SEUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def ImageJ2SEUtil__clinit() {
     }
     ImageJ2SEUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageJ2SEUtil__sv_instance = ImageJ2SEUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ImageJ2SEUtil__initFields(this_v) {

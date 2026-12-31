@@ -20,10 +20,16 @@ global MotionEventFactory__sinit = 0ll;
 global MotionEventFactory__sv_index = 0ll;
 def MotionEventFactory__sget_index() {
     MotionEventFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MotionEventFactory__sv_index;
 }
 def MotionEventFactory__sset_index(v) {
     MotionEventFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MotionEventFactory__sv_index = v;
     v;
 }
@@ -33,6 +39,9 @@ def MotionEventFactory__clinit() {
     }
     MotionEventFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MotionEventFactory__sv_index = 0ll;
     0ll;
 }
@@ -73,8 +82,10 @@ def MotionEventFactory__m_getInstance_0(this_v) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((l_input == jgetf_NO_INPUT(l_inputFactory)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((l_input == jgetf_NO_INPUT(l_inputFactory)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return MotionGestureEvent__new_3(MotionEventFactory__uget_source(this_v), MotionEventFactory__uget_id(this_v), jgetf_NO_MOTION(TouchMotionGestureFactory__s_getInstance_0()));
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return MotionGestureEvent__new_3(MotionEventFactory__uget_source(this_v), MotionEventFactory__uget_id(this_v), l_input);
         }

@@ -19,10 +19,16 @@ global PathFindingInfoFactory__sinit = 0ll;
 global PathFindingInfoFactory__sv_instance = 0ll;
 def PathFindingInfoFactory__sget_instance() {
     PathFindingInfoFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PathFindingInfoFactory__sv_instance;
 }
 def PathFindingInfoFactory__sset_instance(v) {
     PathFindingInfoFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PathFindingInfoFactory__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def PathFindingInfoFactory__clinit() {
     }
     PathFindingInfoFactory__sinit = 1ll;
     BasePathFindingInfoFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PathFindingInfoFactory__sv_instance = PathFindingInfoFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PathFindingInfoFactory__initFields(this_v) {

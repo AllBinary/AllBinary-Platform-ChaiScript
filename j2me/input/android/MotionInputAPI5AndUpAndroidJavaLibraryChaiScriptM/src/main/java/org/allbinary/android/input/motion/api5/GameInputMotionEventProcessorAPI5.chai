@@ -20,10 +20,16 @@ global GameInputMotionEventProcessorAPI5__sinit = 0ll;
 global GameInputMotionEventProcessorAPI5__sv_instance = 0ll;
 def GameInputMotionEventProcessorAPI5__sget_instance() {
     GameInputMotionEventProcessorAPI5__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameInputMotionEventProcessorAPI5__sv_instance;
 }
 def GameInputMotionEventProcessorAPI5__sset_instance(v) {
     GameInputMotionEventProcessorAPI5__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameInputMotionEventProcessorAPI5__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def GameInputMotionEventProcessorAPI5__clinit() {
     }
     GameInputMotionEventProcessorAPI5__sinit = 1ll;
     BaseGameInputMotionEventProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameInputMotionEventProcessorAPI5__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GameInputMotionEventProcessorAPI5__initFields(this_v) {
@@ -49,11 +61,13 @@ def GameInputMotionEventProcessorAPI5__initFields(this_v) {
 }
 def GameInputMotionEventProcessorAPI5__s_getInstance_0() {
     GameInputMotionEventProcessorAPI5__clinit();
-        if ((((GameInputMotionEventProcessorAPI5__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) {
+        if ((((((GameInputMotionEventProcessorAPI5__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             GameInputMotionEventProcessorAPI5__sset_instance(GameInputMotionEventProcessorAPI5__new_0());
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return GameInputMotionEventProcessorAPI5__sget_instance();
     0ll;
@@ -126,11 +140,16 @@ def GameInputMotionEventProcessorAPI5__m_process_1__pO(this_v, p_motionEvent) {
                 break;
             }
             var l_total = jr_alen(GameInputMotionEventProcessorAPI5__uget_motionRecognizerArray(this_v));
-            if ((((l_total > jm_getPointerCount_0(l_motionEvent)) ? 1ll : 0ll) != 0ll)) {
+            if ((jexc != 0ll)) {
+                break;
+            }
+            if ((((((l_total > jm_getPointerCount_0(l_motionEvent)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 l_total = jm_getPointerCount_0(l_motionEvent);
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             } else {
                 var l_message = jr_str(jr_lit("jls_76_111_103_32_116_104_97_116_32_65_110_100_114_111_105_100_32_104_97_115_32_109_111_114_101_32_112_111_105_110_116_101_114_115_32_116_104_97_110_32_73_32_104_97_118_101_32_101_120_112_101_99_116_101_100_32_115_111_32_105_110_99_114_101_97_115_101_32_105_116_32_109_111_116_105_111_110_69_118_101_110_116_46_103_101_116_80_111_105_110_116_101_114_67_111_117_110_116_40_41_58_32"));
                 ForcedLogUtil__s_log_2__hSO(jr_concat(l_message, jr_strOf(jm_getPointerCount_0(l_motionEvent))), this_v);
@@ -139,7 +158,7 @@ def GameInputMotionEventProcessorAPI5__m_process_1__pO(this_v, p_motionEvent) {
                 }
             }
             var l_totalMinusOne = ji((l_total - 1ll));
-            if ((((l_action == MotionEvent__sget_ACTION_DOWN()) ? 1ll : 0ll) != 0ll)) {
+            if ((((((l_action == MotionEvent__sget_ACTION_DOWN()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 if (true) {
                     var l_pointerIndex = l_totalMinusOne;
                     var jfirst_N71582 = 1ll;
@@ -155,7 +174,7 @@ def GameInputMotionEventProcessorAPI5__m_process_1__pO(this_v, p_motionEvent) {
                     if ((jexc != 0ll)) {
                         break;
                     }
-                    if ((jm_isValid_1__hI(this_v, l_pointerId) != 0ll)) {
+                    if ((((jm_isValid_1__hI(this_v, l_pointerId) != 0ll) && (jexc == 0ll)))) {
                         var l_scalableListener = jm_getScalableListener_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this_v));
                         if ((jexc != 0ll)) {
                             break;
@@ -172,13 +191,17 @@ def GameInputMotionEventProcessorAPI5__m_process_1__pO(this_v, p_motionEvent) {
                         if ((jexc != 0ll)) {
                             break;
                         }
+                    } else if ((jexc != 0ll)) {
+                        break;
                     }
                     }
                 }
                 if ((jexc != 0ll)) {
                     break;
                 }
-            } else if (((((((l_action == MotionEvent__sget_ACTION_UP()) ? 1ll : 0ll) != 0ll) || (((l_action == MotionEvent__sget_ACTION_CANCEL()) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            } else if ((jexc != 0ll)) {
+                break;
+            } else if (((((((((l_action == MotionEvent__sget_ACTION_UP()) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((l_action == MotionEvent__sget_ACTION_CANCEL()) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 if (true) {
                     var l_pointerIndex = l_totalMinusOne;
                     var jfirst_N70995 = 1ll;
@@ -194,7 +217,7 @@ def GameInputMotionEventProcessorAPI5__m_process_1__pO(this_v, p_motionEvent) {
                     if ((jexc != 0ll)) {
                         break;
                     }
-                    if ((jm_isValid_1__hI(this_v, l_pointerId) != 0ll)) {
+                    if ((((jm_isValid_1__hI(this_v, l_pointerId) != 0ll) && (jexc == 0ll)))) {
                         var l_scalableListener = jm_getScalableListener_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this_v));
                         if ((jexc != 0ll)) {
                             break;
@@ -211,13 +234,17 @@ def GameInputMotionEventProcessorAPI5__m_process_1__pO(this_v, p_motionEvent) {
                         if ((jexc != 0ll)) {
                             break;
                         }
+                    } else if ((jexc != 0ll)) {
+                        break;
                     }
                     }
                 }
                 if ((jexc != 0ll)) {
                     break;
                 }
-            } else if ((((l_action == MotionEvent__sget_ACTION_MOVE()) ? 1ll : 0ll) != 0ll)) {
+            } else if ((jexc != 0ll)) {
+                break;
+            } else if ((((((l_action == MotionEvent__sget_ACTION_MOVE()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 if (true) {
                     var l_pointerIndex = l_totalMinusOne;
                     var jfirst_N70416 = 1ll;
@@ -233,7 +260,7 @@ def GameInputMotionEventProcessorAPI5__m_process_1__pO(this_v, p_motionEvent) {
                     if ((jexc != 0ll)) {
                         break;
                     }
-                    if ((jm_isValid_1__hI(this_v, l_pointerId) != 0ll)) {
+                    if ((((jm_isValid_1__hI(this_v, l_pointerId) != 0ll) && (jexc == 0ll)))) {
                         var l_scalableListener = jm_getScalableListener_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this_v));
                         if ((jexc != 0ll)) {
                             break;
@@ -250,12 +277,16 @@ def GameInputMotionEventProcessorAPI5__m_process_1__pO(this_v, p_motionEvent) {
                         if ((jexc != 0ll)) {
                             break;
                         }
+                    } else if ((jexc != 0ll)) {
+                        break;
                     }
                     }
                 }
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             break;
         }

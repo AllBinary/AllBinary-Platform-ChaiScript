@@ -20,70 +20,112 @@ global InstallerInfo__sinit = 0ll;
 global InstallerInfo__sv_CLASS_LOCK_OBJECT = 0ll;
 def InstallerInfo__sget_CLASS_LOCK_OBJECT() {
     InstallerInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InstallerInfo__sv_CLASS_LOCK_OBJECT;
 }
 def InstallerInfo__sset_CLASS_LOCK_OBJECT(v) {
     InstallerInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InstallerInfo__sv_CLASS_LOCK_OBJECT = v;
     v;
 }
 global InstallerInfo__sv_instance = 0ll;
 def InstallerInfo__sget_instance() {
     InstallerInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InstallerInfo__sv_instance;
 }
 def InstallerInfo__sset_instance(v) {
     InstallerInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InstallerInfo__sv_instance = v;
     v;
 }
 global InstallerInfo__sv_INITFILENAME = 0ll;
 def InstallerInfo__sget_INITFILENAME() {
     InstallerInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InstallerInfo__sv_INITFILENAME;
 }
 def InstallerInfo__sset_INITFILENAME(v) {
     InstallerInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InstallerInfo__sv_INITFILENAME = v;
     v;
 }
 global InstallerInfo__sv_PACKAGE = 0ll;
 def InstallerInfo__sget_PACKAGE() {
     InstallerInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InstallerInfo__sv_PACKAGE;
 }
 def InstallerInfo__sset_PACKAGE(v) {
     InstallerInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InstallerInfo__sv_PACKAGE = v;
     v;
 }
 global InstallerInfo__sv_userName = 0ll;
 def InstallerInfo__sget_userName() {
     InstallerInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InstallerInfo__sv_userName;
 }
 def InstallerInfo__sset_userName(v) {
     InstallerInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InstallerInfo__sv_userName = v;
     v;
 }
 global InstallerInfo__sv_password = 0ll;
 def InstallerInfo__sget_password() {
     InstallerInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InstallerInfo__sv_password;
 }
 def InstallerInfo__sset_password(v) {
     InstallerInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InstallerInfo__sv_password = v;
     v;
 }
 global InstallerInfo__sv_hasRead = 0ll;
 def InstallerInfo__sget_hasRead() {
     InstallerInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InstallerInfo__sv_hasRead;
 }
 def InstallerInfo__sset_hasRead(v) {
     InstallerInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InstallerInfo__sv_hasRead = v;
     v;
 }
@@ -93,12 +135,33 @@ def InstallerInfo__clinit() {
     }
     InstallerInfo__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InstallerInfo__sv_CLASS_LOCK_OBJECT = Object__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InstallerInfo__sv_instance = InstallerInfo__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InstallerInfo__sv_INITFILENAME = jr_str(jr_lit("jls_105_110_115_116_97_108_108_101_114_100_97_116_97_46_100_97_116"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InstallerInfo__sv_PACKAGE = jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InstallerInfo__sv_userName = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InstallerInfo__sv_password = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InstallerInfo__sv_hasRead = 0ll;
     0ll;
 }
@@ -166,16 +229,21 @@ def InstallerInfo__m_write_0(this_v) {
                     break;
                 }
                 InstallerInfo__sset_hasRead(0ll);
+                if ((jexc != 0ll)) {
+                    break;
+                }
                 break;
             }
             if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
                 var l_e = jexc;
                 jexc = 0ll;
-                if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+                if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                     jm_putF_3__hSOS(InstallerInfo__uget_logUtil(this_v), jr_str(jr_lit("jls_70_97_105_108_101_100")), this_v, jr_str(jr_lit("jls_119_114_105_116_101")));
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
                 }
                 jthrow(l_e);
                 if ((jexc != 0ll)) {
@@ -199,7 +267,7 @@ def InstallerInfo__m_read_0(this_v) {
                 if ((jexc != 0ll)) {
                     break;
                 }
-                if ((jm_isFile_0(l_file) != 0ll)) {
+                if ((((jm_isFile_0(l_file) != 0ll) && (jexc == 0ll)))) {
                     var l_iFile = AbFileLocalInputStream__new_1(l_file);
                     if ((jexc != 0ll)) {
                         break;
@@ -224,12 +292,16 @@ def InstallerInfo__m_read_0(this_v) {
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 } else {
-                    if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+                    if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                         jm_putF_3__hSOS(InstallerInfo__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_78_111_116_32_97_32_70_105_108_101_32_45_32_70_97_105_108_101_100_32_76_111_97_100_105_110_103_58_32")), jm_toString_0(l_FILEABPATH)), this_v, jr_str(jr_lit("jls_114_101_97_100")));
                         if ((jexc != 0ll)) {
                             break;
                         }
+                    } else if ((jexc != 0ll)) {
+                        break;
                     }
                 }
                 break;
@@ -237,11 +309,13 @@ def InstallerInfo__m_read_0(this_v) {
             if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
                 var l_e = jexc;
                 jexc = 0ll;
-                if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+                if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                     jm_putF_3__hSOS(InstallerInfo__uget_logUtil(this_v), jr_str(jr_lit("jls_70_97_105_108_101_100")), this_v, jr_str(jr_lit("jls_114_101_97_100")));
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
                 }
             }
             if ((jexc != 0ll)) {
@@ -255,35 +329,53 @@ def InstallerInfo__s_setHasRead_1__pZ(p_value) {
     var l_value = p_value;
         if (true) {
             InstallerInfo__sset_hasRead(l_value);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
         }
     0ll;
 }
 def InstallerInfo__m_setUserName_1__pS(this_v, p_userName) {
     var l_userName = p_userName;
         InstallerInfo__sset_userName(l_userName);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
     0ll;
 }
 def InstallerInfo__m_setPassword_1__pS(this_v, p_password) {
     var l_password = p_password;
         InstallerInfo__sset_password(l_password);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
     0ll;
 }
 def InstallerInfo__m_updateIfNeeded_0(this_v) {
         if (true) {
-            if ((jnot(InstallerInfo__sget_hasRead()) != 0ll)) {
+            if ((((jnot(InstallerInfo__sget_hasRead()) != 0ll) && (jexc == 0ll)))) {
                 InstallerInfo__sset_hasRead(1ll);
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
                 jm_read_0(this_v);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
-                if (((((((InstallerInfo__sget_userName() == 0ll) ? 1ll : 0ll) != 0ll) || (((InstallerInfo__sget_password() == 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
-                    if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+                if (((((((((InstallerInfo__sget_userName() == 0ll) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((InstallerInfo__sget_password() == 0ll) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+                    if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                         jm_putF_3__hSOS(InstallerInfo__uget_logUtil(this_v), jr_str(jr_lit("jls_70_97_105_108_101_100")), this_v, jr_str(jr_lit("jls_117_112_100_97_116_101_73_102_78_101_101_100_101_100")));
                         if ((jexc != 0ll)) {
                             return 0ll;
                         }
+                    } else if ((jexc != 0ll)) {
+                        return 0ll;
                     }
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
         }
     0ll;
@@ -311,8 +403,10 @@ def InstallerInfo__m_isValid_2__pSS(this_v, p_userName, p_password) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if (((((((((((((InstallerInfo__uget_userName(this_v) != 0ll) ? 1ll : 0ll) != 0ll) && (((jm_compareTo_1__hS(InstallerInfo__uget_userName(this_v), l_userName) == 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((InstallerInfo__uget_password(this_v) != 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((jm_compareTo_1__hS(InstallerInfo__uget_password(this_v), l_password) == 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((((((((((InstallerInfo__uget_userName(this_v) != 0ll) ? 1ll : 0ll) != 0ll) && (((jm_compareTo_1__hS(InstallerInfo__uget_userName(this_v), l_userName) == 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((InstallerInfo__uget_password(this_v) != 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((jm_compareTo_1__hS(InstallerInfo__uget_password(this_v), l_password) == 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return 0ll;
     0ll;

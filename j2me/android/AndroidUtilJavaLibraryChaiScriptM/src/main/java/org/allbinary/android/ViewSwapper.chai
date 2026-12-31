@@ -6,10 +6,16 @@ global ViewSwapper__sinit = 0ll;
 global ViewSwapper__sv_NULL_VIEW_ARRAY = 0ll;
 def ViewSwapper__sget_NULL_VIEW_ARRAY() {
     ViewSwapper__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ViewSwapper__sv_NULL_VIEW_ARRAY;
 }
 def ViewSwapper__sset_NULL_VIEW_ARRAY(v) {
     ViewSwapper__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ViewSwapper__sv_NULL_VIEW_ARRAY = v;
     v;
 }
@@ -19,7 +25,13 @@ def ViewSwapper__clinit() {
     }
     ViewSwapper__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ViewSwapper__sv_NULL_VIEW_ARRAY = jr_newArray(0ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ViewSwapper__initFields(this_v) {
@@ -83,7 +95,7 @@ def ViewSwapper__m_setMainView_1__pI(this_v, p_id) {
                         l_index = ji((l_index + 1ll));
                     }
                     jfirst_N66398 = 0ll;
-                    if ((!(((l_index < jr_alen(ViewSwapper__uget_topViewArray(this_v))) ? 1ll : 0ll) != 0ll))) {
+                    if ((!((((l_index < jr_alen(ViewSwapper__uget_topViewArray(this_v))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         break;
                     }
                 jm_removeView_1__hO(l_viewGroup, jr_aget(ViewSwapper__uget_topViewArray(this_v), l_index));
@@ -103,14 +115,16 @@ def ViewSwapper__m_setMainView_1__pI(this_v, p_id) {
                         l_index = ji((l_index + 1ll));
                     }
                     jfirst_N66529 = 0ll;
-                    if ((!(((l_index < jr_alen(ViewSwapper__uget_mainViewArray(this_v))) ? 1ll : 0ll) != 0ll))) {
+                    if ((!((((l_index < jr_alen(ViewSwapper__uget_mainViewArray(this_v))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         break;
                     }
-                if ((((l_id != jm_getId_0(jr_aget(ViewSwapper__uget_mainViewArray(this_v), l_index))) ? 1ll : 0ll) != 0ll)) {
+                if ((((((l_id != jm_getId_0(jr_aget(ViewSwapper__uget_mainViewArray(this_v), l_index))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     jm_removeView_1__hO(l_viewGroup, jr_aget(ViewSwapper__uget_mainViewArray(this_v), l_index));
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
                 }
             }
@@ -125,15 +139,17 @@ def ViewSwapper__m_setMainView_1__pI(this_v, p_id) {
                         l_index = ji((l_index + 1ll));
                     }
                     jfirst_N66715 = 0ll;
-                    if ((!(((l_index < jr_alen(ViewSwapper__uget_mainViewArray(this_v))) ? 1ll : 0ll) != 0ll))) {
+                    if ((!((((l_index < jr_alen(ViewSwapper__uget_mainViewArray(this_v))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         break;
                     }
-                if ((((l_id == jm_getId_0(jr_aget(ViewSwapper__uget_mainViewArray(this_v), l_index))) ? 1ll : 0ll) != 0ll)) {
+                if ((((((l_id == jm_getId_0(jr_aget(ViewSwapper__uget_mainViewArray(this_v), l_index))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     jm_addView_1__hO(l_viewGroup, jr_aget(ViewSwapper__uget_mainViewArray(this_v), l_index));
                     if ((jexc != 0ll)) {
                         break;
                     }
                     ViewSwapper__uset_currentMainViewId(this_v, l_id);
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
                 }
             }
@@ -148,7 +164,7 @@ def ViewSwapper__m_setMainView_1__pI(this_v, p_id) {
                         l_index = ji((l_index + 1ll));
                     }
                     jfirst_N66929 = 0ll;
-                    if ((!(((l_index < jr_alen(ViewSwapper__uget_topViewArray(this_v))) ? 1ll : 0ll) != 0ll))) {
+                    if ((!((((l_index < jr_alen(ViewSwapper__uget_topViewArray(this_v))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         break;
                     }
                 jm_addView_1__hO(l_viewGroup, jr_aget(ViewSwapper__uget_topViewArray(this_v), l_index));

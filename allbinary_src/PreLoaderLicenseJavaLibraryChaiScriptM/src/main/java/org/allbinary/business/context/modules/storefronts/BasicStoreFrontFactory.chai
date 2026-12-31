@@ -20,10 +20,16 @@ global BasicStoreFrontFactory__sinit = 0ll;
 global BasicStoreFrontFactory__sv_instance = 0ll;
 def BasicStoreFrontFactory__sget_instance() {
     BasicStoreFrontFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicStoreFrontFactory__sv_instance;
 }
 def BasicStoreFrontFactory__sset_instance(v) {
     BasicStoreFrontFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicStoreFrontFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def BasicStoreFrontFactory__clinit() {
     }
     BasicStoreFrontFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicStoreFrontFactory__sv_instance = BasicStoreFrontFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def BasicStoreFrontFactory__initFields(this_v) {
@@ -82,7 +94,7 @@ def BasicStoreFrontFactory__m_getInstance_1__pS(this_v, p_storeName) {
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 var l_commonStrings = CommonStrings__s_getInstance_0();
                 if ((jexc != 0ll)) {
                     return 0ll;
@@ -91,6 +103,8 @@ def BasicStoreFrontFactory__m_getInstance_1__pS(this_v, p_storeName) {
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             return 0ll;
         }

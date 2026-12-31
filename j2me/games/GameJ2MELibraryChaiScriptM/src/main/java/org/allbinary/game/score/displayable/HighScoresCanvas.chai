@@ -20,10 +20,16 @@ global HighScoresCanvas__sinit = 0ll;
 global HighScoresCanvas__sv_NAME = 0ll;
 def HighScoresCanvas__sget_NAME() {
     HighScoresCanvas__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     HighScoresCanvas__sv_NAME;
 }
 def HighScoresCanvas__sset_NAME(v) {
     HighScoresCanvas__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     HighScoresCanvas__sv_NAME = v;
     v;
 }
@@ -33,7 +39,13 @@ def HighScoresCanvas__clinit() {
     }
     HighScoresCanvas__sinit = 1ll;
     GameCommandCanvas__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     HighScoresCanvas__sv_NAME = jr_str(jr_lit("jls_72_105_103_104_83_99_111_114_101_115_67_97_110_118_97_115"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def HighScoresCanvas__initFields(this_v) {
@@ -98,11 +110,13 @@ def HighScoresCanvas__init_6(this_v, p_commandListener, p_allBinaryGameLayerMana
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((jr_alen(jm_getHighScoresArray_0(HighScoresCanvas__uget_highScoresHelper(this_v))) == jr_alen(jgetf_NO_HIGH_SCORES(NoHighScoresFactory__s_getInstance_0()))) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jr_alen(jm_getHighScoresArray_0(HighScoresCanvas__uget_highScoresHelper(this_v))) == jr_alen(jgetf_NO_HIGH_SCORES(NoHighScoresFactory__s_getInstance_0()))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jm_setPaintable_1__hO(this_v, HighScoresCanvas__uget_waitPaintable(this_v));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             jm_putF_3__hSOS(HighScoresCanvas__uget_logUtil(this_v), jr_str(jr_lit("jls_83_104_111_119_32_72_105_103_104_83_99_111_114_101_115_32_116_104_97_116_32_97_114_101_32_97_108_114_101_97_100_121_32_108_111_97_100_101_100")), this_v, jgetf_CONSTRUCTOR(HighScoresCanvas__uget_commonStrings(this_v)));
             if ((jexc != 0ll)) {
@@ -269,7 +283,7 @@ def HighScoresCanvas__m_updateCommand_1__pO(this_v, p_command) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isHighScoreCommand_1__hO(HighScoresCanvas__uget_highScoreCommandsFactory(this_v), l_command) != 0ll)) {
+        if ((((jm_isHighScoreCommand_1__hO(HighScoresCanvas__uget_highScoreCommandsFactory(this_v), l_command) != 0ll) && (jexc == 0ll)))) {
             var l_index = jm_getIndex_1__hO(HighScoresCanvas__uget_highScoreCommandsFactory(this_v), l_command);
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -279,14 +293,18 @@ def HighScoresCanvas__m_updateCommand_1__pO(this_v, p_command) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-            if ((((l_nextIndex >= jr_alen(l_highScoresArray)) ? 1ll : 0ll) != 0ll)) {
+            if ((((((l_nextIndex >= jr_alen(l_highScoresArray)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 l_nextIndex = 0ll;
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
-            if ((((jr_alen(l_highScoresArray) > 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jr_alen(l_highScoresArray) > 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jm_setHighScores_1__hO(jm_getHighScoresPaintable_0(this_v), jr_aget(l_highScoresArray, l_index));
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             } else {
                 jm_setHighScores_1__hU(jm_getHighScoresPaintable_0(this_v), NullHighScoresSingletonFactory__s_getInstance_0());
                 if ((jexc != 0ll)) {
@@ -307,6 +325,8 @@ def HighScoresCanvas__m_updateCommand_1__pO(this_v, p_command) {
                     return 0ll;
                 }
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         HighScoresCanvas__uset_currentCommand(this_v, l_command);
         jm_close_0(this_v);

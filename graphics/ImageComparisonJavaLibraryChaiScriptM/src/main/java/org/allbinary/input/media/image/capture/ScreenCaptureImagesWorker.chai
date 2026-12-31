@@ -20,10 +20,16 @@ global ScreenCaptureImagesWorker__sinit = 0ll;
 global ScreenCaptureImagesWorker__sv_index = 0ll;
 def ScreenCaptureImagesWorker__sget_index() {
     ScreenCaptureImagesWorker__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ScreenCaptureImagesWorker__sv_index;
 }
 def ScreenCaptureImagesWorker__sset_index(v) {
     ScreenCaptureImagesWorker__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ScreenCaptureImagesWorker__sv_index = v;
     v;
 }
@@ -33,6 +39,9 @@ def ScreenCaptureImagesWorker__clinit() {
     }
     ScreenCaptureImagesWorker__sinit = 1ll;
     BasicEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ScreenCaptureImagesWorker__initFields(this_v) {
@@ -102,7 +111,7 @@ def ScreenCaptureImagesWorker__m_run_0(this_v) {
             if ((jexc != 0ll)) {
                 break;
             }
-            while ((ScreenCaptureImagesWorker__u_isRunning_0(this_v) != 0ll)) {
+            while ((((ScreenCaptureImagesWorker__u_isRunning_0(this_v) != 0ll) && (jexc == 0ll)))) {
                 jm_setStartTimeTNT_0(l_timeHelper);
                 if ((jexc != 0ll)) {
                     break;
@@ -116,6 +125,9 @@ def ScreenCaptureImagesWorker__m_run_0(this_v) {
                     break;
                 }
                 ScreenCaptureImagesWorker__sset_index(jladd(ScreenCaptureImagesWorker__sget_index(), 1ll));
+                if ((jexc != 0ll)) {
+                    break;
+                }
                 jm_add_1__hO(CapturedBufferedImagesCacheSingleton__s_getInstance_0(), BufferedImageFrameCacheable__new_2(l_bufferedImage, l_frame));
                 if ((jexc != 0ll)) {
                     break;

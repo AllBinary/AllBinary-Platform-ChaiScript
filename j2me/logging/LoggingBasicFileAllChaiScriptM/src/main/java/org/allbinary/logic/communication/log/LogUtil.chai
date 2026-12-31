@@ -19,10 +19,16 @@ global LogUtil__sinit = 0ll;
 global LogUtil__sv_instance = 0ll;
 def LogUtil__sget_instance() {
     LogUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LogUtil__sv_instance;
 }
 def LogUtil__sset_instance(v) {
     LogUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LogUtil__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def LogUtil__clinit() {
     }
     LogUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LogUtil__sv_instance = LogUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def LogUtil__initFields(this_v) {

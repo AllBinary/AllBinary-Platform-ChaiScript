@@ -23,6 +23,9 @@ def PathFindingNodeCostInfo__clinit() {
     }
     PathFindingNodeCostInfo__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PathFindingNodeCostInfo__initFields(this_v) {
@@ -69,11 +72,13 @@ def PathFindingNodeCostInfo__m_setTotalCost_1__pL(this_v, p_totalCost) {
 }
 def PathFindingNodeCostInfo__m_setCalculatedTotalCost_0(this_v) {
         PathFindingNodeCostInfo__uset_totalCostP(this_v, jladd(PathFindingNodeCostInfo__uget_costFromStartP(this_v), PathFindingNodeCostInfo__uget_costToEndP(this_v)));
-        if ((((PathFindingNodeCostInfo__uget_totalCostP(this_v) > jgetf_MAX_NODE_COST(PathFindingNodeCostInfo__uget_pathFindingNodeCostInfoData(this_v))) ? 1ll : 0ll) != 0ll)) {
+        if ((((((PathFindingNodeCostInfo__uget_totalCostP(this_v) > jgetf_MAX_NODE_COST(PathFindingNodeCostInfo__uget_pathFindingNodeCostInfoData(this_v))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jthrow(Exception__new_1(jr_str(jr_lit("jls_77_97_120_32_67_111_115_116_32_69_120_99_101_101_100_101_100"))));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
@@ -89,10 +94,14 @@ def PathFindingNodeCostInfo__m_addCostFromStart_1__pL(this_v, p_cost) {
 }
 def PathFindingNodeCostInfo__m_compareTo_1__pO(this_v, p_pathFindingNodeCostInfo) {
     var l_pathFindingNodeCostInfo = p_pathFindingNodeCostInfo;
-        if ((((PathFindingNodeCostInfo__uget_totalCostP(this_v) < jgetf_totalCostP(l_pathFindingNodeCostInfo)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((PathFindingNodeCostInfo__uget_totalCostP(this_v) < jgetf_totalCostP(l_pathFindingNodeCostInfo)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return ((0ll - 1ll));
-        } else if ((((PathFindingNodeCostInfo__uget_totalCostP(this_v) > jgetf_totalCostP(l_pathFindingNodeCostInfo)) ? 1ll : 0ll) != 0ll)) {
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        } else if ((((((PathFindingNodeCostInfo__uget_totalCostP(this_v) > jgetf_totalCostP(l_pathFindingNodeCostInfo)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return 0ll;
     0ll;

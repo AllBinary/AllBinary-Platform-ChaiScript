@@ -20,10 +20,16 @@ global ToolFactory__sinit = 0ll;
 global ToolFactory__sv_instance = 0ll;
 def ToolFactory__sget_instance() {
     ToolFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ToolFactory__sv_instance;
 }
 def ToolFactory__sset_instance(v) {
     ToolFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ToolFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def ToolFactory__clinit() {
     }
     ToolFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ToolFactory__sv_instance = ToolFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ToolFactory__initFields(this_v) {

@@ -19,10 +19,16 @@ global GameSpeed__sinit = 0ll;
 global GameSpeed__sv_instance = 0ll;
 def GameSpeed__sget_instance() {
     GameSpeed__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameSpeed__sv_instance;
 }
 def GameSpeed__sset_instance(v) {
     GameSpeed__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameSpeed__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def GameSpeed__clinit() {
     }
     GameSpeed__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameSpeed__sv_instance = GameSpeed__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GameSpeed__initFields(this_v) {

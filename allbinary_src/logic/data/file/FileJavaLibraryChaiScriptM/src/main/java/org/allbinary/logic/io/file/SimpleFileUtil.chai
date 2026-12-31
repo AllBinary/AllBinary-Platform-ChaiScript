@@ -20,10 +20,16 @@ global SimpleFileUtil__sinit = 0ll;
 global SimpleFileUtil__sv_instance = 0ll;
 def SimpleFileUtil__sget_instance() {
     SimpleFileUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SimpleFileUtil__sv_instance;
 }
 def SimpleFileUtil__sset_instance(v) {
     SimpleFileUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SimpleFileUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def SimpleFileUtil__clinit() {
     }
     SimpleFileUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SimpleFileUtil__sv_instance = SimpleFileUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def SimpleFileUtil__initFields(this_v) {
@@ -119,6 +131,9 @@ def SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI(this_v, p_inputStream, p
             return l_stringList;
         }
         var l_byteArray = jgetf_NULL_BYTE_ARRAY(SimpleFileUtil__uget_nullUtil(this_v));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         while (true) {
             var l_outputStream2 = ByteArrayOutputStream__new_1(l_max);
             if ((jexc != 0ll)) {
@@ -153,20 +168,25 @@ def SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI(this_v, p_inputStream, p
             return l_stringList;
         }
         var l_size = jr_alen(l_byteArray);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         var l_index = 0ll;
         var l_startIndex = 0ll;
         var l_returnLine = 0ll;
         while ((((l_index < l_size) ? 1ll : 0ll) != 0ll)) {
             l_startIndex = l_index;
-            while (((((((l_index < ji((l_size - 1ll))) ? 1ll : 0ll) != 0ll) && (((jr_aget(l_byteArray, l_index) != jr_i8(10ll)) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            while (((((((((l_index < ji((l_size - 1ll))) ? 1ll : 0ll) != 0ll) && (((jr_aget(l_byteArray, l_index) != jr_i8(10ll)) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 l_index = ji((l_index + 1ll));
             }
             if ((jexc != 0ll)) {
                 break;
             }
             if ((((l_includeReturnLine == 0ll) ? 1ll : 0ll) != 0ll)) {
-                if (((((((l_index > 0ll) ? 1ll : 0ll) != 0ll) && (((jr_aget(l_byteArray, ji((l_index - 1ll))) == jr_i8(13ll)) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+                if (((((((((l_index > 0ll) ? 1ll : 0ll) != 0ll) && (((jr_aget(l_byteArray, ji((l_index - 1ll))) == jr_i8(13ll)) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     l_returnLine = 1ll;
+                } else if ((jexc != 0ll)) {
+                    break;
                 } else {
                     l_returnLine = 0ll;
                 }
@@ -194,14 +214,17 @@ def SimpleFileUtil__m_createStringFromArrayOfStrings_1__pA(this_v, p_stringArray
             return 0ll;
         }
         var l_size = jr_alen(l_stringArray);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         if (true) {
             var l_index = 0ll;
-            var jfirst_N73413 = 1ll;
+            var jfirst_N73473 = 1ll;
             while (true) {
-                if ((!(jfirst_N73413 != 0ll))) {
+                if ((!(jfirst_N73473 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N73413 = 0ll;
+                jfirst_N73473 = 0ll;
                 if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }

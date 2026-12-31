@@ -20,10 +20,16 @@ global InputTypeData__sinit = 0ll;
 global InputTypeData__sv_instance = 0ll;
 def InputTypeData__sget_instance() {
     InputTypeData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InputTypeData__sv_instance;
 }
 def InputTypeData__sset_instance(v) {
     InputTypeData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InputTypeData__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def InputTypeData__clinit() {
     }
     InputTypeData__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InputTypeData__sv_instance = InputTypeData__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def InputTypeData__initFields(this_v) {

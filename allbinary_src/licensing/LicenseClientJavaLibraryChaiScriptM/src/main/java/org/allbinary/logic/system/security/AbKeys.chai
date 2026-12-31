@@ -20,10 +20,16 @@ global AbKeys__sinit = 0ll;
 global AbKeys__sv_instance = 0ll;
 def AbKeys__sget_instance() {
     AbKeys__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AbKeys__sv_instance;
 }
 def AbKeys__sset_instance(v) {
     AbKeys__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AbKeys__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def AbKeys__clinit() {
     }
     AbKeys__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AbKeys__sv_instance = AbKeys__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AbKeys__initFields(this_v) {
@@ -78,8 +90,10 @@ def AbKeys__m_getKey_2__pOS(this_v, p_abeClientInformation, p_keyName) {
                 if ((jexc != 0ll)) {
                     break;
                 }
-                if (((((((((((((jm_compareTo_1__hS(l_keyName, jr_str(jr_lit("jls_68_105_114_101_99_116_88_32_56"))) == 0ll) ? 1ll : 0ll) != 0ll) || (((jm_compareTo_1__hS(l_keyName, jr_str(jr_lit("jls_68_105_114_101_99_116_88"))) == 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) || (((jm_compareTo_1__hS(l_keyName, jr_str(jr_lit("jls_76_111_119_32_76_101_118_101_108"))) == 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) || (((jm_compareTo_1__hS(l_keyName, jr_str(jr_lit("jls_83_121_115_116_101_109_32_68_114_105_118_101_114_115"))) == 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+                if (((((((((((((((jm_compareTo_1__hS(l_keyName, jr_str(jr_lit("jls_68_105_114_101_99_116_88_32_56"))) == 0ll) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((jm_compareTo_1__hS(l_keyName, jr_str(jr_lit("jls_68_105_114_101_99_116_88"))) == 0ll) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((jm_compareTo_1__hS(l_keyName, jr_str(jr_lit("jls_76_111_119_32_76_101_118_101_108"))) == 0ll) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((jm_compareTo_1__hS(l_keyName, jr_str(jr_lit("jls_83_121_115_116_101_109_32_68_114_105_118_101_114_115"))) == 0ll) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     return jr_str(jr_lit("jls_84_101_109_112_32_70_111_114_32_73_110_112_117_116_32_76_105_98_114_97_114_121"));
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
                 var jret_N68712 = jm_getKey_1__hS(jm_getLicenseInstance_1__hO(AbeLicenseInterfaceFactory__s_getInstance_0(), l_abeClientInformation), l_keyName);
                 if ((jexc != 0ll)) {

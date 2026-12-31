@@ -19,10 +19,16 @@ global AboutCommandProcessor__sinit = 0ll;
 global AboutCommandProcessor__sv_instance = 0ll;
 def AboutCommandProcessor__sget_instance() {
     AboutCommandProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AboutCommandProcessor__sv_instance;
 }
 def AboutCommandProcessor__sset_instance(v) {
     AboutCommandProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AboutCommandProcessor__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def AboutCommandProcessor__clinit() {
     }
     AboutCommandProcessor__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AboutCommandProcessor__sv_instance = AboutCommandProcessor__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AboutCommandProcessor__initFields(this_v) {

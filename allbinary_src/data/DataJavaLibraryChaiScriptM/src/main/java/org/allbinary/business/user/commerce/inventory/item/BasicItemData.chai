@@ -20,10 +20,16 @@ global BasicItemData__sinit = 0ll;
 global BasicItemData__sv_instance = 0ll;
 def BasicItemData__sget_instance() {
     BasicItemData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicItemData__sv_instance;
 }
 def BasicItemData__sset_instance(v) {
     BasicItemData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicItemData__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def BasicItemData__clinit() {
     }
     BasicItemData__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicItemData__sv_instance = BasicItemData__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def BasicItemData__initFields(this_v) {

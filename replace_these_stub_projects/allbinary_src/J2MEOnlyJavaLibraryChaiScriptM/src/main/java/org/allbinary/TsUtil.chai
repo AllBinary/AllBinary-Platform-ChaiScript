@@ -19,10 +19,16 @@ global TsUtil__sinit = 0ll;
 global TsUtil__sv_instance = 0ll;
 def TsUtil__sget_instance() {
     TsUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TsUtil__sv_instance;
 }
 def TsUtil__sset_instance(v) {
     TsUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TsUtil__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def TsUtil__clinit() {
     }
     TsUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TsUtil__sv_instance = TsUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def TsUtil__initFields(this_v) {
@@ -89,7 +101,7 @@ def TsUtil__m_getRecord_2__pOI(this_v, p_anyType, p_recordId) {
                 return 0ll;
             }
         }
-        return ((((jr_alen(l_data) < 1ll) ? 1ll : 0ll) != 0ll) ? jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0()) : l_data);
+        return (((((jr_alen(l_data) < 1ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)) ? jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0()) : ((jexc != 0ll) ? 0ll : l_data));
     0ll;
 }
 def TsUtil__m_compareTo_2__pSS(this_v, p_a, p_b) {

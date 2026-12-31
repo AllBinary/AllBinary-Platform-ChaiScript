@@ -20,10 +20,16 @@ global PathUtil__sinit = 0ll;
 global PathUtil__sv_instance = 0ll;
 def PathUtil__sget_instance() {
     PathUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PathUtil__sv_instance;
 }
 def PathUtil__sset_instance(v) {
     PathUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PathUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def PathUtil__clinit() {
     }
     PathUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PathUtil__sv_instance = PathUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PathUtil__initFields(this_v) {
@@ -107,18 +119,24 @@ def PathUtil__m_getWithoutExtension_1__pS(this_v, p_filePath) {
 }
 def PathUtil__m_isValid_1__pS(this_v, p_path) {
     var l_path = p_path;
-        if ((jm_isValidStart_1__hS(this_v, l_path) != 0ll)) {
-            if ((jm_isValidEnd_1__hS(this_v, l_path) != 0ll)) {
+        if ((((jm_isValidStart_1__hS(this_v, l_path) != 0ll) && (jexc == 0ll)))) {
+            if ((((jm_isValidEnd_1__hS(this_v, l_path) != 0ll) && (jexc == 0ll)))) {
                 return 1ll;
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return 0ll;
     0ll;
 }
 def PathUtil__m_isValidStart_1__pS(this_v, p_path) {
     var l_path = p_path;
-        if (((((((jm_charAt_1__hI(l_path, 0ll) == jgetf_SEPARATORCHAR(PathUtil__uget_abPathData(this_v))) ? 1ll : 0ll) != 0ll) || (((jm_charAt_1__hI(l_path, 0ll) == 46ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((((jm_charAt_1__hI(l_path, 0ll) == jgetf_SEPARATORCHAR(PathUtil__uget_abPathData(this_v))) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((jm_charAt_1__hI(l_path, 0ll) == 46ll) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return 0ll;
         }
@@ -130,11 +148,15 @@ def PathUtil__m_isValidEnd_1__pS(this_v, p_path) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isEmpty_1__hS(l_stringValidationUtil, l_path) != 0ll)) {
+        if ((((jm_isEmpty_1__hS(l_stringValidationUtil, l_path) != 0ll) && (jexc == 0ll)))) {
+            return 0ll;
+        } else if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((jm_charAt_1__hI(l_path, ji((jm_length_0(l_path) - 1ll))) == jgetf_SEPARATORCHAR(PathUtil__uget_abPathData(this_v))) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_charAt_1__hI(l_path, ji((jm_length_0(l_path) - 1ll))) == jgetf_SEPARATORCHAR(PathUtil__uget_abPathData(this_v))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return 0ll;
         }
@@ -142,16 +164,26 @@ def PathUtil__m_isValidEnd_1__pS(this_v, p_path) {
 }
 def PathUtil__m_adjustStart_1__pS(this_v, p_path) {
     var l_path = p_path;
-        if ((jnot(jm_isValidStart_1__hS(this_v, l_path)) != 0ll)) {
+        if ((((jnot(jm_isValidStart_1__hS(this_v, l_path)) != 0ll) && (jexc == 0ll)))) {
             l_path = jr_concat(jgetf_SEPARATOR(PathUtil__uget_abPathData(this_v)), l_path);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return l_path;
     0ll;
 }
 def PathUtil__m_adjustEnd_1__pS(this_v, p_path) {
     var l_path = p_path;
-        if ((jnot(jm_isValidEnd_1__hS(this_v, l_path)) != 0ll)) {
+        if ((((jnot(jm_isValidEnd_1__hS(this_v, l_path)) != 0ll) && (jexc == 0ll)))) {
             l_path = jr_concat(l_path, jgetf_SEPARATOR(PathUtil__uget_abPathData(this_v)));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return l_path;
     0ll;
@@ -162,14 +194,18 @@ def PathUtil__m_adjust_1__pS(this_v, p_path) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isEmpty_1__hS(l_stringValidationUtil, l_path) != 0ll)) {
+        if ((((jm_isEmpty_1__hS(l_stringValidationUtil, l_path) != 0ll) && (jexc == 0ll)))) {
             return jgetf_SEPARATOR(PathUtil__uget_abPathData(this_v));
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((((jm_indexOf_1__hS(l_path, jr_str(jr_lit("jls_92"))) >= 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_indexOf_1__hS(l_path, jr_str(jr_lit("jls_92"))) >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             l_path = String__m_replaceChar_2(l_path, 92ll, jgetf_SEPARATORCHAR(PathUtil__uget_abPathData(this_v)));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return l_path;
     0ll;
@@ -189,8 +225,10 @@ def PathUtil__m_removeNameFromPath_1__pS(this_v, p_path) {
         if ((((l_endIndex < 0ll) ? 1ll : 0ll) != 0ll)) {
             return AbPath__s_createAbPath_0();
         }
-        if ((((jm_length_0(l_path) == ji((l_endIndex + 1ll))) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_length_0(l_path) == ji((l_endIndex + 1ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return jm_removeNameFromPath_1__hS(this_v, jm_substring_2__hII(l_path, 0ll, ji((l_endIndex - 1ll))));
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             var l_pathWithoutName = jm_substring_2__hII(l_path, 0ll, l_endIndex);
             if ((jexc != 0ll)) {

@@ -5,10 +5,16 @@ global NullCanvas__sinit = 0ll;
 global NullCanvas__sv_NULL_CANVAS = 0ll;
 def NullCanvas__sget_NULL_CANVAS() {
     NullCanvas__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullCanvas__sv_NULL_CANVAS;
 }
 def NullCanvas__sset_NULL_CANVAS(v) {
     NullCanvas__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullCanvas__sv_NULL_CANVAS = v;
     v;
 }
@@ -18,7 +24,13 @@ def NullCanvas__clinit() {
     }
     NullCanvas__sinit = 1ll;
     Canvas__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullCanvas__sv_NULL_CANVAS = NullCanvas__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def NullCanvas__initFields(this_v) {

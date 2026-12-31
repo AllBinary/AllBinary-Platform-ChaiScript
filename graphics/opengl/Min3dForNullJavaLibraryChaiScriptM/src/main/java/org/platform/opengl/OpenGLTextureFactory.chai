@@ -6,10 +6,16 @@ global OpenGLTextureFactory__sinit = 0ll;
 global OpenGLTextureFactory__sv_instance = 0ll;
 def OpenGLTextureFactory__sget_instance() {
     OpenGLTextureFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLTextureFactory__sv_instance;
 }
 def OpenGLTextureFactory__sset_instance(v) {
     OpenGLTextureFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLTextureFactory__sv_instance = v;
     v;
 }
@@ -19,7 +25,13 @@ def OpenGLTextureFactory__clinit() {
     }
     OpenGLTextureFactory__sinit = 1ll;
     PlatformTextureBaseFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLTextureFactory__sv_instance = OpenGLTextureFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def OpenGLTextureFactory__initFields(this_v) {

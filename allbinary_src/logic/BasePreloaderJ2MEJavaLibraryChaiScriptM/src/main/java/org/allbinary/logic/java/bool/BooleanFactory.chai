@@ -20,10 +20,16 @@ global BooleanFactory__sinit = 0ll;
 global BooleanFactory__sv_instance = 0ll;
 def BooleanFactory__sget_instance() {
     BooleanFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BooleanFactory__sv_instance;
 }
 def BooleanFactory__sset_instance(v) {
     BooleanFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BooleanFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def BooleanFactory__clinit() {
     }
     BooleanFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BooleanFactory__sv_instance = BooleanFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def BooleanFactory__initFields(this_v) {

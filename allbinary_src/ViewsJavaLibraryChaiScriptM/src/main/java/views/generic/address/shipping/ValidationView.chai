@@ -22,6 +22,9 @@ def ValidationView__clinit() {
     }
     ValidationView__sinit = 1ll;
     ShippingAddressesView__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ValidationView__initFields(this_v) {
@@ -63,12 +66,12 @@ def ValidationView__m_isValid_0(this_v) {
         }
         if (true) {
             var l_index = 0ll;
-            var jfirst_N73411 = 1ll;
+            var jfirst_N73471 = 1ll;
             while (true) {
-                if ((!(jfirst_N73411 != 0ll))) {
+                if ((!(jfirst_N73471 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N73411 = 0ll;
+                jfirst_N73471 = 0ll;
                 if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
@@ -76,18 +79,22 @@ def ValidationView__m_isValid_0(this_v) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jm_isValid_0(l_streetAddress) == 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_isValid_0(l_streetAddress) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jm_remove_1__hO(ValidationView__uget_streetAddressList(this_v), l_streetAddress);
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((jm_size_0(ValidationView__uget_streetAddressList(this_v)) < 1ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_size_0(ValidationView__uget_streetAddressList(this_v)) < 1ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+            return 0ll;
+        } else if ((jexc != 0ll)) {
             return 0ll;
         }
         return 1ll;

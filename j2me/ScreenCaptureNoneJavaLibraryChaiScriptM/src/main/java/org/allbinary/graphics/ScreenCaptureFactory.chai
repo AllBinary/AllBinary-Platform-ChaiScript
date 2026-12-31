@@ -19,10 +19,16 @@ global ScreenCaptureFactory__sinit = 0ll;
 global ScreenCaptureFactory__sv_instance = 0ll;
 def ScreenCaptureFactory__sget_instance() {
     ScreenCaptureFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ScreenCaptureFactory__sv_instance;
 }
 def ScreenCaptureFactory__sset_instance(v) {
     ScreenCaptureFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ScreenCaptureFactory__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def ScreenCaptureFactory__clinit() {
     }
     ScreenCaptureFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ScreenCaptureFactory__sv_instance = ScreenCaptureNoneFactory__s_getInstance_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ScreenCaptureFactory__initFields(this_v) {

@@ -22,6 +22,9 @@ def DomNodeHelper__clinit() {
     }
     DomNodeHelper__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def DomNodeHelper__initFields(this_v) {
@@ -51,27 +54,29 @@ def DomNodeHelper__s_getFirstChildElement_1__pO(p_parentNode) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if (((((((l_node != 0ll) ? 1ll : 0ll) != 0ll) && (((jm_getNodeType_0(l_node) != Node__sget_ELEMENT_NODE()) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((((l_node != 0ll) ? 1ll : 0ll) != 0ll) && (((jm_getNodeType_0(l_node) != Node__sget_ELEMENT_NODE()) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             var l_nodeList = jm_getChildNodes_0(l_parentNode);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
             if (true) {
                 var l_index = 0ll;
-                var jfirst_N68371 = 1ll;
+                var jfirst_N68431 = 1ll;
                 while (true) {
-                    if ((!(jfirst_N68371 != 0ll))) {
+                    if ((!(jfirst_N68431 != 0ll))) {
                         l_index = ji((l_index + 1ll));
                     }
-                    jfirst_N68371 = 0ll;
-                    if ((!(((l_index < jm_getLength_0(l_nodeList)) ? 1ll : 0ll) != 0ll))) {
+                    jfirst_N68431 = 0ll;
+                    if ((!((((l_index < jm_getLength_0(l_nodeList)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         break;
                     }
                 l_node = jm_item_1__hI(l_nodeList, l_index);
                 if ((jexc != 0ll)) {
                     break;
                 }
-                if ((((jm_getNodeType_0(l_node) == 1ll) ? 1ll : 0ll) != 0ll)) {
+                if ((((((jm_getNodeType_0(l_node) == 1ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+                    break;
+                } else if ((jexc != 0ll)) {
                     break;
                 }
                 }
@@ -79,6 +84,8 @@ def DomNodeHelper__s_getFirstChildElement_1__pO(p_parentNode) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return l_node;
     0ll;
@@ -121,26 +128,28 @@ def DomNodeHelper__s_getTextNodesValue_1__pO(p_node) {
         }
         if (true) {
             var l_index = 0ll;
-            var jfirst_N69045 = 1ll;
+            var jfirst_N69105 = 1ll;
             while (true) {
-                if ((!(jfirst_N69045 != 0ll))) {
+                if ((!(jfirst_N69105 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N69045 = 0ll;
-                if ((!(((l_index < jm_getLength_0(l_nodeList)) ? 1ll : 0ll) != 0ll))) {
+                jfirst_N69105 = 0ll;
+                if ((!((((l_index < jm_getLength_0(l_nodeList)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             var l_nodeTextNode = jm_item_1__hI(l_nodeList, l_index);
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jm_getNodeType_0(l_nodeTextNode) == Node__sget_TEXT_NODE()) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_getNodeType_0(l_nodeTextNode) == Node__sget_TEXT_NODE()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 if ((((l_nodeTextNode != 0ll) ? 1ll : 0ll) != 0ll)) {
                     jm_append_1__hU(l_stringBuffer, jm_getNodeValue_0(l_nodeTextNode));
                     if ((jexc != 0ll)) {
                         break;
                     }
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }

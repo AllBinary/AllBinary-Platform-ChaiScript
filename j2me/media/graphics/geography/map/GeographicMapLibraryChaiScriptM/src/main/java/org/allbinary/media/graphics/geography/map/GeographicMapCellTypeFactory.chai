@@ -20,10 +20,16 @@ global GeographicMapCellTypeFactory__sinit = 0ll;
 global GeographicMapCellTypeFactory__sv_instance = 0ll;
 def GeographicMapCellTypeFactory__sget_instance() {
     GeographicMapCellTypeFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GeographicMapCellTypeFactory__sv_instance;
 }
 def GeographicMapCellTypeFactory__sset_instance(v) {
     GeographicMapCellTypeFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GeographicMapCellTypeFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def GeographicMapCellTypeFactory__clinit() {
     }
     GeographicMapCellTypeFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GeographicMapCellTypeFactory__sv_instance = GeographicMapCellTypeFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GeographicMapCellTypeFactory__initFields(this_v) {
@@ -87,7 +99,7 @@ def GeographicMapCellTypeFactory__m_resolveType_1__pI(this_v, p_type) {
             }
         }
         var l_previous = GeographicMapCellTypeFactory__uget_geographicMapCellTypeArray(this_v);
-        if ((((l_type >= jr_alen(l_previous)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((l_type >= jr_alen(l_previous)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             var l_expanded = jr_newArray(jr_lmax(ji((l_type + 1ll)), ji((jr_alen(l_previous) * 2ll))));
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -97,9 +109,13 @@ def GeographicMapCellTypeFactory__m_resolveType_1__pI(this_v, p_type) {
                 return 0ll;
             }
             GeographicMapCellTypeFactory__uset_geographicMapCellTypeArray(this_v, l_expanded);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((((jr_aget(GeographicMapCellTypeFactory__uget_geographicMapCellTypeArray(this_v), l_type) == 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jr_aget(GeographicMapCellTypeFactory__uget_geographicMapCellTypeArray(this_v), l_type) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return GeographicMapCellType__new_2(l_type, 0ll);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return jr_aget(GeographicMapCellTypeFactory__uget_geographicMapCellTypeArray(this_v), l_type);
     0ll;

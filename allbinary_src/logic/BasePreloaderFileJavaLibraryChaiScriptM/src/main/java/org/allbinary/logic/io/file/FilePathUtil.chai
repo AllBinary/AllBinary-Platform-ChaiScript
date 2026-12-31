@@ -22,6 +22,9 @@ def FilePathUtil__clinit() {
     }
     FilePathUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def FilePathUtil__initFields(this_v) {
@@ -59,8 +62,10 @@ def FilePathUtil__s_adjust_1__pS(p_path) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isEmpty_1__hS(l_stringValidationUtil, l_path) != 0ll)) {
+        if ((((jm_isEmpty_1__hS(l_stringValidationUtil, l_path) != 0ll) && (jexc == 0ll)))) {
             return jgetf_PATH_START(l_filePathData);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         l_path = String__m_replaceChar_2(l_path, jgetf_SEPARATORCHAR(l_abPathData), jgetf_SEPARATORCHAR(l_filePathData));
         if ((jexc != 0ll)) {

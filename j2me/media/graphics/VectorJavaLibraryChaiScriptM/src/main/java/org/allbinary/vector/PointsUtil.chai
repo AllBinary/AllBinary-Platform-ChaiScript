@@ -19,10 +19,16 @@ global PointsUtil__sinit = 0ll;
 global PointsUtil__sv_instance = 0ll;
 def PointsUtil__sget_instance() {
     PointsUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PointsUtil__sv_instance;
 }
 def PointsUtil__sset_instance(v) {
     PointsUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PointsUtil__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def PointsUtil__clinit() {
     }
     PointsUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PointsUtil__sv_instance = PointsUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PointsUtil__initFields(this_v) {
@@ -64,6 +76,9 @@ def PointsUtil__m_adjustXY_3__pAII(this_v, p_points, p_x, p_y) {
     var l_x = p_x;
     var l_y = p_y;
         var l_size = jr_alen(l_points);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         var l_newPoints = jr_newArray3(l_size, 0ll, 0ll);
         if ((jexc != 0ll)) {
             return 0ll;
@@ -98,7 +113,7 @@ def PointsUtil__m_adjustXY_3__pAII(this_v, p_points, p_x, p_y) {
                     if ((!(((l_index2 < l_size2) ? 1ll : 0ll) != 0ll))) {
                         break;
                     }
-                if ((((jr_aget(jr_aget(jr_aget(l_points, l_index), l_index2), 0ll) != 1000ll) ? 1ll : 0ll) != 0ll)) {
+                if ((((((jr_aget(jr_aget(jr_aget(l_points, l_index), l_index2), 0ll) != 1000ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     jr_aset(jr_aget(jr_aget(l_newPoints, l_index), l_index2), 0ll, ji((jr_aget(jr_aget(jr_aget(l_points, l_index), l_index2), 0ll) + l_x)));
                     if ((jexc != 0ll)) {
                         break;
@@ -107,6 +122,8 @@ def PointsUtil__m_adjustXY_3__pAII(this_v, p_points, p_x, p_y) {
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 } else {
                     jr_aset(jr_aget(jr_aget(l_newPoints, l_index), l_index2), 0ll, 1000ll);
                     if ((jexc != 0ll)) {
@@ -152,10 +169,10 @@ def PointsUtil__m_adjust_3__pAII(this_v, p_points, p_x, p_y) {
                     l_index2 = ji((l_index2 + 1ll));
                 }
                 jfirst_N67001 = 0ll;
-                if ((!(((l_index2 < jr_alen(l_points)) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((l_index2 < jr_alen(l_points)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
-            if ((((jr_aget(jr_aget(l_points, l_index2), 0ll) != 1000ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jr_aget(jr_aget(l_points, l_index2), 0ll) != 1000ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jr_aset(jr_aget(l_newPoints, l_index2), 0ll, ji((jr_aget(jr_aget(l_points, l_index2), 0ll) + l_x)));
                 if ((jexc != 0ll)) {
                     break;
@@ -164,6 +181,8 @@ def PointsUtil__m_adjust_3__pAII(this_v, p_points, p_x, p_y) {
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             } else {
                 jr_aset(jr_aget(l_newPoints, l_index2), 0ll, 1000ll);
                 if ((jexc != 0ll)) {

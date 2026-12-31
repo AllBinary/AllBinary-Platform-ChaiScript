@@ -20,20 +20,32 @@ global InitializeCloud__sinit = 0ll;
 global InitializeCloud__sv_CLOUD = 0ll;
 def InitializeCloud__sget_CLOUD() {
     InitializeCloud__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InitializeCloud__sv_CLOUD;
 }
 def InitializeCloud__sset_CLOUD(v) {
     InitializeCloud__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InitializeCloud__sv_CLOUD = v;
     v;
 }
 global InitializeCloud__sv_CLOUD_UPDATE = 0ll;
 def InitializeCloud__sget_CLOUD_UPDATE() {
     InitializeCloud__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InitializeCloud__sv_CLOUD_UPDATE;
 }
 def InitializeCloud__sset_CLOUD_UPDATE(v) {
     InitializeCloud__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InitializeCloud__sv_CLOUD_UPDATE = v;
     v;
 }
@@ -43,8 +55,17 @@ def InitializeCloud__clinit() {
     }
     InitializeCloud__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InitializeCloud__sv_CLOUD = jr_str(jr_lit("jls_99_108_111_117_100_47"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InitializeCloud__sv_CLOUD_UPDATE = jr_str(jr_lit("jls_99_108_111_117_100_117_112_100_97_116_101_47"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def InitializeCloud__initFields(this_v) {
@@ -78,7 +99,7 @@ def InitializeCloud__m_initialize_5__pSZZII(this_v, p_cloud, p_overwriteNewer, p
     var l_current = p_current;
     var l_total = p_total;
         while (true) {
-            if ((jm_isType_1__hS(AbIOSystem__s_getInstance_0(), jr_str(jr_lit("jls_99_111_109_46_118_111_98_106_101_99_116_46_97_112_112_101_110_103_105_110_101_46_106_97_118_97_46_105_111"))) != 0ll)) {
+            if ((((jm_isType_1__hS(AbIOSystem__s_getInstance_0(), jr_str(jr_lit("jls_99_111_109_46_118_111_98_106_101_99_116_46_97_112_112_101_110_103_105_110_101_46_106_97_118_97_46_105_111"))) != 0ll) && (jexc == 0ll)))) {
                 var l_stringBuffer = StringMaker__new_0();
                 if ((jexc != 0ll)) {
                     break;
@@ -185,7 +206,9 @@ def InitializeCloud__m_initialize_5__pSZZII(this_v, p_cloud, p_overwriteNewer, p
                     if ((jexc != 0ll)) {
                         break;
                     }
-                    if ((jm_isDirectory_0(l_nextFile) != 0ll)) {
+                    if ((((jm_isDirectory_0(l_nextFile) != 0ll) && (jexc == 0ll)))) {
+                    } else if ((jexc != 0ll)) {
+                        break;
                     } else {
                         jm_copyToCloud_6__hOOOSZZ(FileUtil__s_getInstance_0(), l_nextFile, l_path, l_realPath, l_cloud, l_overwriteNewer, l_overwriteAll);
                         if ((jexc != 0ll)) {
@@ -201,6 +224,8 @@ def InitializeCloud__m_initialize_5__pSZZII(this_v, p_cloud, p_overwriteNewer, p
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             return 1ll;
             break;

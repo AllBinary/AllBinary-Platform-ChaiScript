@@ -5,10 +5,16 @@ global AndroidAPI9KeyFactory__sinit = 0ll;
 global AndroidAPI9KeyFactory__sv_instance = 0ll;
 def AndroidAPI9KeyFactory__sget_instance() {
     AndroidAPI9KeyFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AndroidAPI9KeyFactory__sv_instance;
 }
 def AndroidAPI9KeyFactory__sset_instance(v) {
     AndroidAPI9KeyFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AndroidAPI9KeyFactory__sv_instance = v;
     v;
 }
@@ -18,7 +24,13 @@ def AndroidAPI9KeyFactory__clinit() {
     }
     AndroidAPI9KeyFactory__sinit = 1ll;
     AndroidKeyFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AndroidAPI9KeyFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AndroidAPI9KeyFactory__initFields(this_v) {
@@ -26,11 +38,13 @@ def AndroidAPI9KeyFactory__initFields(this_v) {
 }
 def AndroidAPI9KeyFactory__s_getInstance_0() {
     AndroidAPI9KeyFactory__clinit();
-        if ((((AndroidAPI9KeyFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) {
+        if ((((((AndroidAPI9KeyFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             AndroidAPI9KeyFactory__sset_instance(AndroidAPI9KeyFactory__new_0());
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return AndroidAPI9KeyFactory__sget_instance();
     0ll;

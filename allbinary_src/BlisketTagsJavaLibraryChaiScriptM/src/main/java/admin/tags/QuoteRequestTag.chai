@@ -23,6 +23,9 @@ def QuoteRequestTag__clinit() {
     }
     QuoteRequestTag__sinit = 1ll;
     TableTag__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def QuoteRequestTag__initFields(this_v) {
@@ -94,11 +97,13 @@ def QuoteRequestTag__m_email_0(this_v) {
             var l_e = jexc;
             jexc = 0ll;
             var l_error = jr_str(jr_lit("jls_70_97_105_108_101_100_32_116_111_32_115_101_110_100_32_81_117_111_116_101_82_101_113_117_101_115_116_32_101_109_97_105_108_115"));
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(QuoteRequestTag__uget_logUtil(this_v), jgetf_EXCEPTION(QuoteRequestTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_115_101_110_100_69_109_97_105_108_40_41")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             return l_error;
         }
@@ -109,17 +114,19 @@ def QuoteRequestTag__m_email_0(this_v) {
 }
 def QuoteRequestTag__m_doStartTag_0(this_v) {
         while (true) {
-            if ((((jm_getCommand_0(this_v) != 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_getCommand_0(this_v) != 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jm_put_2__hSS__qString_String(jm_getPropertiesHashMap_0(this_v), jgetf_NAME(StoreFrontData__s_getInstance_0()), QuoteRequestTag__uget_storeName(this_v));
                 if ((jexc != 0ll)) {
                     break;
                 }
-                if ((((jm_compareTo_1__hS__qString(jm_getCommand_0(this_v), jr_str(jr_lit("jls_69_77_65_73_76"))) == 0ll) ? 1ll : 0ll) != 0ll)) {
+                if ((((((jm_compareTo_1__hS__qString(jm_getCommand_0(this_v), jr_str(jr_lit("jls_69_77_65_73_76"))) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     jm_email_0(this_v);
                     if ((jexc != 0ll)) {
                         break;
                     }
                     return QuoteRequestTag__uget_EVAL_BODY_INCLUDE(this_v);
+                } else if ((jexc != 0ll)) {
+                    break;
                 } else {
                     var jret_N70869 = TableTag__m_doStartTag_0(this_v);
                     if ((jexc != 0ll)) {
@@ -127,6 +134,8 @@ def QuoteRequestTag__m_doStartTag_0(this_v) {
                     }
                     return jret_N70869;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             return QuoteRequestTag__uget_SKIP_BODY(this_v);
             break;

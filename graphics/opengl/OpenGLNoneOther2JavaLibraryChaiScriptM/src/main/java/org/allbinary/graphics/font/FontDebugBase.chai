@@ -6,10 +6,16 @@ global FontDebugBase__sinit = 0ll;
 global FontDebugBase__sv_instanceBase = 0ll;
 def FontDebugBase__sget_instanceBase() {
     FontDebugBase__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FontDebugBase__sv_instanceBase;
 }
 def FontDebugBase__sset_instanceBase(v) {
     FontDebugBase__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FontDebugBase__sv_instanceBase = v;
     v;
 }
@@ -19,7 +25,13 @@ def FontDebugBase__clinit() {
     }
     FontDebugBase__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FontDebugBase__sv_instanceBase = FontDebugBase__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def FontDebugBase__initFields(this_v) {

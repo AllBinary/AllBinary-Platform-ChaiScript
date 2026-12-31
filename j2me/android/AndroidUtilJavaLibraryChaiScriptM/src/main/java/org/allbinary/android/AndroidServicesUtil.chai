@@ -20,10 +20,16 @@ global AndroidServicesUtil__sinit = 0ll;
 global AndroidServicesUtil__sv_instance = 0ll;
 def AndroidServicesUtil__sget_instance() {
     AndroidServicesUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AndroidServicesUtil__sv_instance;
 }
 def AndroidServicesUtil__sset_instance(v) {
     AndroidServicesUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AndroidServicesUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def AndroidServicesUtil__clinit() {
     }
     AndroidServicesUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AndroidServicesUtil__sv_instance = AndroidServicesUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AndroidServicesUtil__initFields(this_v) {
@@ -113,12 +125,17 @@ def AndroidServicesUtil__m_isServiceRunning_1__pS(this_v, p_name) {
                 break;
             }
             l_serviceComponent = jgetf_service(l_runningServiceInfo);
+            if ((jexc != 0ll)) {
+                break;
+            }
             l_serviceName = jm_toString_0(l_serviceComponent);
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jm_indexOf_1__hS(l_serviceName, l_name) >= 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_indexOf_1__hS(l_serviceName, l_name) >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 return 1ll;
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }

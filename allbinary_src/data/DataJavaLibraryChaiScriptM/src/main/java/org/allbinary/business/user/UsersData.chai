@@ -19,10 +19,16 @@ global UsersData__sinit = 0ll;
 global UsersData__sv_NAME = 0ll;
 def UsersData__sget_NAME() {
     UsersData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     UsersData__sv_NAME;
 }
 def UsersData__sset_NAME(v) {
     UsersData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     UsersData__sv_NAME = v;
     v;
 }
@@ -32,7 +38,13 @@ def UsersData__clinit() {
     }
     UsersData__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     UsersData__sv_NAME = jr_str(jr_lit("jls_85_83_69_82_83_95_78_65_77_69"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def UsersData__initFields(this_v) {

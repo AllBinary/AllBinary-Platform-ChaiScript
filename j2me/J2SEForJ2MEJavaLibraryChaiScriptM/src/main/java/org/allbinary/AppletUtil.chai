@@ -19,10 +19,16 @@ global AppletUtil__sinit = 0ll;
 global AppletUtil__sv_applet = 0ll;
 def AppletUtil__sget_applet() {
     AppletUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AppletUtil__sv_applet;
 }
 def AppletUtil__sset_applet(v) {
     AppletUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AppletUtil__sv_applet = v;
     v;
 }
@@ -32,6 +38,9 @@ def AppletUtil__clinit() {
     }
     AppletUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AppletUtil__sv_applet = 0ll;
     0ll;
 }
@@ -58,6 +67,9 @@ def AppletUtil__new_0() {
 def AppletUtil__s_setApplet_0() {
     AppletUtil__clinit();
         AppletUtil__sset_applet(1ll);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
     0ll;
 }
 def AppletUtil__s_isAppletLoader_1__pO(p_anyType) {

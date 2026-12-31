@@ -19,10 +19,16 @@ global SecondaryThreadPool__sinit = 0ll;
 global SecondaryThreadPool__sv_instance = 0ll;
 def SecondaryThreadPool__sget_instance() {
     SecondaryThreadPool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SecondaryThreadPool__sv_instance;
 }
 def SecondaryThreadPool__sset_instance(v) {
     SecondaryThreadPool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SecondaryThreadPool__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def SecondaryThreadPool__clinit() {
     }
     SecondaryThreadPool__sinit = 1ll;
     ThreadPool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SecondaryThreadPool__sv_instance = SecondaryThreadPool__new_3(jr_str(jr_lit("jls_83_101_99_111_110_100_97_114_121")), 1ll, ThreadPool__sget_NORMAL_PRIORITY());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def SecondaryThreadPool__initFields(this_v) {

@@ -20,10 +20,16 @@ global OpenGLCapabilities__sinit = 0ll;
 global OpenGLCapabilities__sv_instance = 0ll;
 def OpenGLCapabilities__sget_instance() {
     OpenGLCapabilities__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLCapabilities__sv_instance;
 }
 def OpenGLCapabilities__sset_instance(v) {
     OpenGLCapabilities__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLCapabilities__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def OpenGLCapabilities__clinit() {
     }
     OpenGLCapabilities__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLCapabilities__sv_instance = OpenGLCapabilities__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def OpenGLCapabilities__initFields(this_v) {
@@ -189,7 +201,7 @@ def OpenGLCapabilities__m_initCapabilities_1__pO(this_v, p_gl) {
                 break;
             }
             var l_GL_SHADING_LANGUAGE_VERSION = 35724ll;
-            var l_fixedES = (((((OpenGLCapabilities__uget_glVersionString(this_v) != 0ll) ? 1ll : 0ll) != 0ll) && ((((((((jm_startsWith_1__hS(OpenGLCapabilities__uget_glVersionString(this_v), jr_str(jr_lit("jls_79_112_101_110_71_76_32_69_83_45_67_77_32_49_46"))) != 0ll) || (jm_startsWith_1__hS(OpenGLCapabilities__uget_glVersionString(this_v), jr_str(jr_lit("jls_79_112_101_110_71_76_32_69_83_45_67_76_32_49_46"))) != 0ll)) ? 1ll : 0ll) != 0ll) || (jm_startsWith_1__hS(OpenGLCapabilities__uget_glVersionString(this_v), jr_str(jr_lit("jls_79_112_101_110_71_76_32_69_83_32_49_46"))) != 0ll)) ? 1ll : 0ll)) != 0ll)) ? 1ll : 0ll);
+            var l_fixedES = (((((OpenGLCapabilities__uget_glVersionString(this_v) != 0ll) ? 1ll : 0ll) != 0ll) && ((((((((jm_startsWith_1__hS(OpenGLCapabilities__uget_glVersionString(this_v), jr_str(jr_lit("jls_79_112_101_110_71_76_32_69_83_45_67_77_32_49_46"))) != 0ll) || ((jexc == 0ll) && (jm_startsWith_1__hS(OpenGLCapabilities__uget_glVersionString(this_v), jr_str(jr_lit("jls_79_112_101_110_71_76_32_69_83_45_67_76_32_49_46"))) != 0ll))) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (jm_startsWith_1__hS(OpenGLCapabilities__uget_glVersionString(this_v), jr_str(jr_lit("jls_79_112_101_110_71_76_32_69_83_32_49_46"))) != 0ll))) ? 1ll : 0ll)) != 0ll)) ? 1ll : 0ll);
             if ((jexc != 0ll)) {
                 break;
             }
@@ -199,9 +211,12 @@ def OpenGLCapabilities__m_initCapabilities_1__pO(this_v, p_gl) {
             }
             if ((((OpenGLCapabilities__uget_glShaderVersionString(this_v) == 0ll) ? 1ll : 0ll) != 0ll)) {
                 OpenGLCapabilities__uset_glShaderVersionString(this_v, jgetf_EMPTY_STRING(OpenGLCapabilities__uget_stringUtil(this_v)));
+                if ((jexc != 0ll)) {
+                    break;
+                }
             }
             while (true) {
-                if (((((((OpenGLCapabilities__uget_glShaderVersionString(this_v) != 0ll) ? 1ll : 0ll) != 0ll) && (((String__m_indexOfChar_1(OpenGLCapabilities__uget_glShaderVersionString(this_v), 46ll) >= 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+                if (((((((((OpenGLCapabilities__uget_glShaderVersionString(this_v) != 0ll) ? 1ll : 0ll) != 0ll) && (((String__m_indexOfChar_1(OpenGLCapabilities__uget_glShaderVersionString(this_v), 46ll) >= 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     var l_startIndex = String__m_lastIndexOfChar_1(OpenGLCapabilities__uget_glShaderVersionString(this_v), 32ll);
                     if ((jexc != 0ll)) {
                         break;
@@ -216,6 +231,8 @@ def OpenGLCapabilities__m_initCapabilities_1__pO(this_v, p_gl) {
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
                 break;
             }
@@ -246,22 +263,31 @@ def OpenGLCapabilities__m_initCapabilities_1__pO(this_v, p_gl) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jm_indexOf_1__hS(OpenGLCapabilities__uget_glExtensions(this_v), OpenGLCapabilities__uget_GL_EXT_GPU_SHADER_100(this_v)) >= 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_indexOf_1__hS(OpenGLCapabilities__uget_glExtensions(this_v), OpenGLCapabilities__uget_GL_EXT_GPU_SHADER_100(this_v)) >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 OpenGLCapabilities__uset_glExtensionGPUShader100(this_v, 1ll);
+            } else if ((jexc != 0ll)) {
+                break;
             } else {
                 OpenGLCapabilities__uset_glExtensionGPUShader100(this_v, 0ll);
             }
-            if ((((jm_indexOf_1__hS(OpenGLCapabilities__uget_glExtensions(this_v), OpenGLCapabilities__uget_GL_EXT_GPU_SHADER4(this_v)) >= 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_indexOf_1__hS(OpenGLCapabilities__uget_glExtensions(this_v), OpenGLCapabilities__uget_GL_EXT_GPU_SHADER4(this_v)) >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 OpenGLCapabilities__uset_glExtensionGPUShader4(this_v, 1ll);
+            } else if ((jexc != 0ll)) {
+                break;
             } else {
                 OpenGLCapabilities__uset_glExtensionGPUShader4(this_v, 0ll);
             }
             if ((((OpenGLCapabilities__uget_glRenderer(this_v) == 0ll) ? 1ll : 0ll) != 0ll)) {
                 OpenGLCapabilities__uset_glRenderer(this_v, jgetf_EMPTY_STRING(OpenGLCapabilities__uget_stringUtil(this_v)));
+                if ((jexc != 0ll)) {
+                    break;
+                }
             }
-            if ((((jm_indexOf_1__hS(jm_toLowerCase_0(OpenGLCapabilities__uget_glRenderer(this_v)), jr_str(jr_lit("jls_112_105_120_101_108_102_108_105_110_103_101_114"))) >= 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_indexOf_1__hS(jm_toLowerCase_0(OpenGLCapabilities__uget_glRenderer(this_v)), jr_str(jr_lit("jls_112_105_120_101_108_102_108_105_110_103_101_114"))) >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 OpenGLCapabilities__uset_acceleratedString(this_v, jr_concat(jr_str(jr_lit("jls_80_114_111_98_97_98_108_121_32_78_111_116_32_102_111_114_32")), OpenGLCapabilities__uget_glRenderer(this_v)));
                 OpenGLCapabilities__uset_possiblyAccelerated(this_v, 0ll);
+            } else if ((jexc != 0ll)) {
+                break;
             } else {
                 OpenGLCapabilities__uset_acceleratedString(this_v, jr_concat(jr_str(jr_lit("jls_80_114_111_98_97_98_108_121_32_102_111_114_32")), OpenGLCapabilities__uget_glRenderer(this_v)));
                 OpenGLCapabilities__uset_possiblyAccelerated(this_v, 1ll);
@@ -269,19 +295,34 @@ def OpenGLCapabilities__m_initCapabilities_1__pO(this_v, p_gl) {
             OpenGLCapabilities__uset_glExtensionDrawTexture(this_v, 0ll);
             if ((((OpenGLCapabilities__uget_glVersionString(this_v) == 0ll) ? 1ll : 0ll) != 0ll)) {
                 OpenGLCapabilities__uset_glVersionString(this_v, jgetf_EMPTY_STRING(OpenGLCapabilities__uget_stringUtil(this_v)));
+                if ((jexc != 0ll)) {
+                    break;
+                }
                 OpenGLCapabilities__uset_glVersion(this_v, OpenGLCapabilities__uget_VERSION_UNK(this_v));
-            } else if ((((jm_indexOf_1__hS(OpenGLCapabilities__uget_glVersionString(this_v), jr_str(jr_lit("jls_32_49_46_48"))) >= 0ll) ? 1ll : 0ll) != 0ll)) {
+            } else if ((((((jm_indexOf_1__hS(OpenGLCapabilities__uget_glVersionString(this_v), jr_str(jr_lit("jls_32_49_46_48"))) >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 OpenGLCapabilities__uset_glVersion(this_v, OpenGLCapabilities__uget_VERSION_1_0(this_v));
-            } else if ((((jm_indexOf_1__hS(OpenGLCapabilities__uget_glVersionString(this_v), jr_str(jr_lit("jls_32_49_46_49"))) >= 0ll) ? 1ll : 0ll) != 0ll)) {
+            } else if ((jexc != 0ll)) {
+                break;
+            } else if ((((((jm_indexOf_1__hS(OpenGLCapabilities__uget_glVersionString(this_v), jr_str(jr_lit("jls_32_49_46_49"))) >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 OpenGLCapabilities__uset_glVersion(this_v, OpenGLCapabilities__uget_VERSION_1_1(this_v));
-            } else if ((jm_startsWith_1__hS(OpenGLCapabilities__uget_glVersionString(this_v), jr_str(jr_lit("jls_79_112_101_110_71_76_32_69_83_32_50_46_48"))) != 0ll)) {
+            } else if ((jexc != 0ll)) {
+                break;
+            } else if ((((jm_startsWith_1__hS(OpenGLCapabilities__uget_glVersionString(this_v), jr_str(jr_lit("jls_79_112_101_110_71_76_32_69_83_32_50_46_48"))) != 0ll) && (jexc == 0ll)))) {
                 OpenGLCapabilities__uset_glVersion(this_v, OpenGLCapabilities__uget_VERSION_2_0(this_v));
-            } else if ((jm_startsWith_1__hS(OpenGLCapabilities__uget_glVersionString(this_v), jr_str(jr_lit("jls_79_112_101_110_71_76_32_69_83_32_51_46_48"))) != 0ll)) {
+            } else if ((jexc != 0ll)) {
+                break;
+            } else if ((((jm_startsWith_1__hS(OpenGLCapabilities__uget_glVersionString(this_v), jr_str(jr_lit("jls_79_112_101_110_71_76_32_69_83_32_51_46_48"))) != 0ll) && (jexc == 0ll)))) {
                 OpenGLCapabilities__uset_glVersion(this_v, OpenGLCapabilities__uget_VERSION_3_0(this_v));
-            } else if ((jm_startsWith_1__hS(OpenGLCapabilities__uget_glVersionString(this_v), jr_str(jr_lit("jls_79_112_101_110_71_76_32_69_83_32_51_46_49"))) != 0ll)) {
+            } else if ((jexc != 0ll)) {
+                break;
+            } else if ((((jm_startsWith_1__hS(OpenGLCapabilities__uget_glVersionString(this_v), jr_str(jr_lit("jls_79_112_101_110_71_76_32_69_83_32_51_46_49"))) != 0ll) && (jexc == 0ll)))) {
                 OpenGLCapabilities__uset_glVersion(this_v, OpenGLCapabilities__uget_VERSION_3_1(this_v));
-            } else if ((jm_startsWith_1__hS(OpenGLCapabilities__uget_glVersionString(this_v), jr_str(jr_lit("jls_79_112_101_110_71_76_32_69_83_32_51_46_50"))) != 0ll)) {
+            } else if ((jexc != 0ll)) {
+                break;
+            } else if ((((jm_startsWith_1__hS(OpenGLCapabilities__uget_glVersionString(this_v), jr_str(jr_lit("jls_79_112_101_110_71_76_32_69_83_32_51_46_50"))) != 0ll) && (jexc == 0ll)))) {
                 OpenGLCapabilities__uset_glVersion(this_v, OpenGLCapabilities__uget_VERSION_3_2(this_v));
+            } else if ((jexc != 0ll)) {
+                break;
             } else {
                 OpenGLCapabilities__uset_glVersion(this_v, OpenGLCapabilities__uget_VERSION_UNK(this_v));
             }
@@ -292,34 +333,44 @@ def OpenGLCapabilities__m_initCapabilities_1__pO(this_v, p_gl) {
             }
             if ((((OpenGLCapabilities__uget_glVendor(this_v) == 0ll) ? 1ll : 0ll) != 0ll)) {
                 OpenGLCapabilities__uset_glVendor(this_v, jgetf_EMPTY_STRING(OpenGLCapabilities__uget_stringUtil(this_v)));
+                if ((jexc != 0ll)) {
+                    break;
+                }
             }
             if ((((OpenGLCapabilities__uget_glExtensions(this_v) == 0ll) ? 1ll : 0ll) != 0ll)) {
                 OpenGLCapabilities__uset_glExtensions(this_v, jgetf_EMPTY_STRING(OpenGLCapabilities__uget_stringUtil(this_v)));
+                if ((jexc != 0ll)) {
+                    break;
+                }
             }
             if ((OpenGLCapabilities__uget_possiblyAccelerated(this_v) != 0ll)) {
                 PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_appendboolean_1__hZ(jm_append_1__hS(jm_appendboolean_1__hZ(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_86_66_79_58_63"))), (((OpenGLCapabilities__uget_glInstanceVersion(this_v) == OpenGLCapabilities__uget_VERSION_1_1(this_v)) ? 1ll : 0ll))), jr_str(jr_lit("jls_124_124"))), jm_isExtension_1__hU(this_v, jgetf_OPENGL_VERTEX_BUFFER_OBJECT(l_openGLFeatureFactory)))), this_v, l_METHOD_NAME);
                 if ((jexc != 0ll)) {
                     break;
                 }
-                if ((((((((OpenGLCapabilities__uget_glInstanceVersion(this_v) == OpenGLCapabilities__uget_VERSION_1_1(this_v)) ? 1ll : 0ll) != 0ll) || (jm_isExtension_1__hU(this_v, jgetf_OPENGL_VERTEX_BUFFER_OBJECT(l_openGLFeatureFactory)) != 0ll)) ? 1ll : 0ll)) != 0ll)) {
-                    if ((AndroidUtil__s_isAndroid_0() != 0ll)) {
+                if ((((((((((OpenGLCapabilities__uget_glInstanceVersion(this_v) == OpenGLCapabilities__uget_VERSION_1_1(this_v)) ? 1ll : 0ll) != 0ll) || (jm_isExtension_1__hU(this_v, jgetf_OPENGL_VERTEX_BUFFER_OBJECT(l_openGLFeatureFactory)) != 0ll)) ? 1ll : 0ll)) != 0ll) && (jexc == 0ll)))) {
+                    if ((((AndroidUtil__s_isAndroid_0() != 0ll) && (jexc == 0ll)))) {
                         PreLogUtil__s_put_3__hSOS(jr_str(jr_lit("jls_86_66_79_32_105_109_112_108_101_109_101_110_116_97_116_105_111_110_32_119_97_115_32_100_101_116_101_99_116_101_100_44_32_98_117_116_32_100_105_115_97_98_108_101_100_32_98_121_32_100_101_102_97_117_108_116_32_102_111_114_32_65_110_100_114_111_105_100")), this_v, l_METHOD_NAME);
                         if ((jexc != 0ll)) {
                             break;
                         }
+                    } else if ((jexc != 0ll)) {
+                        break;
                     } else {
                         PreLogUtil__s_put_3__hSOS(jr_str(jr_lit("jls_86_66_79_32_105_109_112_108_101_109_101_110_116_97_116_105_111_110_32_119_97_115_32_100_101_116_101_99_116_101_100_44_32_98_117_116_32_100_105_115_97_98_108_101_100_32_102_111_114_32_110_111_119")), this_v, l_METHOD_NAME);
                         if ((jexc != 0ll)) {
                             break;
                         }
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
             }
             var l_stringUtil = StringUtil__s_getInstance_0();
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jm_isDefault_1__hU(l_features, jgetf_OPENGL_AUTO_SELECT(l_openGLFeatureFactory)) != 0ll)) {
+            if ((((jm_isDefault_1__hU(l_features, jgetf_OPENGL_AUTO_SELECT(l_openGLFeatureFactory)) != 0ll) && (jexc == 0ll)))) {
                 if ((OpenGLCapabilities__uget_vertexBufferObjectSupport(this_v) != 0ll)) {
                     jm_setImageFactory_1__hO(l_openGLImageSpecificFactory, OpenGLESGL11VBOImageFactory__new_0());
                     if ((jexc != 0ll)) {
@@ -347,6 +398,8 @@ def OpenGLCapabilities__m_initCapabilities_1__pO(this_v, p_gl) {
                         break;
                     }
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             } else {
                 jm_append_1__hS(l_stringBuffer, jm_toString_1__hU(l_stringUtil, jgetf_OPENGL_AUTO_SELECT(l_openGLFeatureFactory)));
                 if ((jexc != 0ll)) {

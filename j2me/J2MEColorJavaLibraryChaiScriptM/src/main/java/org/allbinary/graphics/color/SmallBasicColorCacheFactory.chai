@@ -20,10 +20,16 @@ global SmallBasicColorCacheFactory__sinit = 0ll;
 global SmallBasicColorCacheFactory__sv_instance = 0ll;
 def SmallBasicColorCacheFactory__sget_instance() {
     SmallBasicColorCacheFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SmallBasicColorCacheFactory__sv_instance;
 }
 def SmallBasicColorCacheFactory__sset_instance(v) {
     SmallBasicColorCacheFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SmallBasicColorCacheFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def SmallBasicColorCacheFactory__clinit() {
     }
     SmallBasicColorCacheFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SmallBasicColorCacheFactory__sv_instance = SmallBasicColorCacheFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def SmallBasicColorCacheFactory__initFields(this_v) {
@@ -104,8 +116,10 @@ def SmallBasicColorCacheFactory__m_getAndOrCreate_1__pI(this_v, p_colorAsInt) {
                 if ((!(((l_index < SmallBasicColorCacheFactory__uget_SIZE(this_v)) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
-            if ((((jr_aget(SmallBasicColorCacheFactory__uget_INDEX_TO_COLOR(this_v), l_index) == l_colorAsInt) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jr_aget(SmallBasicColorCacheFactory__uget_INDEX_TO_COLOR(this_v), l_index) == l_colorAsInt) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 return jr_aget(SmallBasicColorCacheFactory__uget_BASIC_COLOR_ARRAY(this_v), l_index);
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }

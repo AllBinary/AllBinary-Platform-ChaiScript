@@ -23,6 +23,9 @@ def ClientInformation__clinit() {
     }
     ClientInformation__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ClientInformation__initFields(this_v) {
@@ -178,8 +181,10 @@ def ClientInformation__m_toHashtable_0(this_v) {
 }
 def ClientInformation__m_isSameId_1__pS(this_v, p_alicenseId) {
     var l_alicenseId = p_alicenseId;
-        if ((((jm_compareTo_2__hSS(ClientInformation__uget_tsUtil(this_v), jm_getLicenseId_0(this_v), l_alicenseId) == 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_compareTo_2__hSS(ClientInformation__uget_tsUtil(this_v), jm_getLicenseId_0(this_v), l_alicenseId) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return 0ll;
         }
@@ -228,8 +233,10 @@ def ClientInformation__m_isLargerOrDifferentServerList_1__pO(this_v, p_list) {
                 if ((jexc != 0ll)) {
                     break;
                 }
-                if ((((jm_compareTo_2__hSS(ClientInformation__uget_tsUtil(this_v), l_newServerName, l_nextOldServerName) != 0ll) ? 1ll : 0ll) != 0ll)) {
+                if ((((((jm_compareTo_2__hSS(ClientInformation__uget_tsUtil(this_v), l_newServerName, l_nextOldServerName) != 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     return 1ll;
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
                 }
             }

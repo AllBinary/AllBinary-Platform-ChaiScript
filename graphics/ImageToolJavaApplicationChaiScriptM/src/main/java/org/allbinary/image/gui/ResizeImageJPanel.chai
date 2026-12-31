@@ -23,6 +23,9 @@ def ResizeImageJPanel__clinit() {
     }
     ResizeImageJPanel__sinit = 1ll;
     JPanel__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ResizeImageJPanel__initFields(this_v) {
@@ -343,16 +346,20 @@ def ResizeImageJPanel_1__m_run_0(this_v) {
                         break;
                     }
                     var l_generatedBufferedImageArray = 0ll;
-                    if ((((jm_intValue_0(l_percentAsFloat) != ((0ll - 1ll))) ? 1ll : 0ll) != 0ll)) {
+                    if ((((((jm_intValue_0(l_percentAsFloat) != ((0ll - 1ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         l_generatedBufferedImageArray = jm_createBufferedImage2_3__hUOZ(l_imageUtil, jm_getBufferedImageArray_0(l_imageProcessorInput), l_percentAsFloat, 1ll);
                         if ((jexc != 0ll)) {
                             break;
                         }
-                    } else if ((((jm_intValue_0(l_percent) != ((0ll - 1ll))) ? 1ll : 0ll) != 0ll)) {
+                    } else if ((jexc != 0ll)) {
+                        break;
+                    } else if ((((((jm_intValue_0(l_percent) != ((0ll - 1ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         l_generatedBufferedImageArray = jm_createBufferedImageForResize_3__hUOZ(l_imageUtil, jm_getBufferedImageArray_0(l_imageProcessorInput), l_percent, 1ll);
                         if ((jexc != 0ll)) {
                             break;
                         }
+                    } else if ((jexc != 0ll)) {
+                        break;
                     } else {
                         var l_width = Integer__s_valueOf_1__hO__qString(jm_getText_0(ResizeImageJPanel_1__uget_jTextField1(this_v)));
                         if ((jexc != 0ll)) {
@@ -394,7 +401,7 @@ def ResizeImageJPanel_1__m_run_0(this_v) {
                                 l_index = ji((l_index + 1ll));
                             }
                             jfirst_N74331 = 0ll;
-                            if ((!(((l_index < jr_alen(l_generatedBufferedImageArray)) ? 1ll : 0ll) != 0ll))) {
+                            if ((!((((l_index < jr_alen(l_generatedBufferedImageArray)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                                 break;
                             }
                         jm_saveWithBatik_2__hUO(l_imagePersistanceUtil, FileWrapperUtil__s_wrapFile_1__hO__qU(jr_aget(l_files, l_index)), jr_aget(l_generatedBufferedImageArray, l_index));

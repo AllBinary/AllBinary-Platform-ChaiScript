@@ -19,10 +19,16 @@ global StatePaintableFactory__sinit = 0ll;
 global StatePaintableFactory__sv_instance = 0ll;
 def StatePaintableFactory__sget_instance() {
     StatePaintableFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     StatePaintableFactory__sv_instance;
 }
 def StatePaintableFactory__sset_instance(v) {
     StatePaintableFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     StatePaintableFactory__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def StatePaintableFactory__clinit() {
     }
     StatePaintableFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     StatePaintableFactory__sv_instance = StatePaintable__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def StatePaintableFactory__initFields(this_v) {

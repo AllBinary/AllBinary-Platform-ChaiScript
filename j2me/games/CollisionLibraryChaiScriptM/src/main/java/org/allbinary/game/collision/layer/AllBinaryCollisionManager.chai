@@ -19,10 +19,16 @@ global AllBinaryCollisionManager__sinit = 0ll;
 global AllBinaryCollisionManager__sv_allBinaryCollisionManager = 0ll;
 def AllBinaryCollisionManager__sget_allBinaryCollisionManager() {
     AllBinaryCollisionManager__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AllBinaryCollisionManager__sv_allBinaryCollisionManager;
 }
 def AllBinaryCollisionManager__sset_allBinaryCollisionManager(v) {
     AllBinaryCollisionManager__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AllBinaryCollisionManager__sv_allBinaryCollisionManager = v;
     v;
 }
@@ -32,7 +38,13 @@ def AllBinaryCollisionManager__clinit() {
     }
     AllBinaryCollisionManager__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AllBinaryCollisionManager__sv_allBinaryCollisionManager = AllBinaryCollisionManager__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AllBinaryCollisionManager__initFields(this_v) {
@@ -106,8 +118,8 @@ def AllBinaryCollisionManager__m_collide_3__pOOO(this_v, p_layerManager, p_colli
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isCollidable_1__hO(l_collidableBase2, l_collidableInterfaceCompositeInterface) != 0ll)) {
-            if ((jm_isCollisionInterface_2__hOO(l_collidableBase, l_collidableInterfaceCompositeInterface, l_collidableInterfaceCompositeInterface2) != 0ll)) {
+        if ((((jm_isCollidable_1__hO(l_collidableBase2, l_collidableInterfaceCompositeInterface) != 0ll) && (jexc == 0ll)))) {
+            if ((((jm_isCollisionInterface_2__hOO(l_collidableBase, l_collidableInterfaceCompositeInterface, l_collidableInterfaceCompositeInterface2) != 0ll) && (jexc == 0ll)))) {
                 jm_collideInterface_2__hOO(l_collidableBase, l_collidableInterfaceCompositeInterface, l_collidableInterfaceCompositeInterface2);
                 if ((jexc != 0ll)) {
                     return 0ll;
@@ -116,7 +128,11 @@ def AllBinaryCollisionManager__m_collide_3__pOOO(this_v, p_layerManager, p_colli
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }

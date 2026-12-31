@@ -19,20 +19,32 @@ global UserRoleB__sinit = 0ll;
 global UserRoleB__sv_CLASS_LOCK_OBJECT = 0ll;
 def UserRoleB__sget_CLASS_LOCK_OBJECT() {
     UserRoleB__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     UserRoleB__sv_CLASS_LOCK_OBJECT;
 }
 def UserRoleB__sset_CLASS_LOCK_OBJECT(v) {
     UserRoleB__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     UserRoleB__sv_CLASS_LOCK_OBJECT = v;
     v;
 }
 global UserRoleB__sv_roleVector = 0ll;
 def UserRoleB__sget_roleVector() {
     UserRoleB__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     UserRoleB__sv_roleVector;
 }
 def UserRoleB__sset_roleVector(v) {
     UserRoleB__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     UserRoleB__sv_roleVector = v;
     v;
 }
@@ -42,8 +54,17 @@ def UserRoleB__clinit() {
     }
     UserRoleB__sinit = 1ll;
     UserRole__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     UserRoleB__sv_CLASS_LOCK_OBJECT = SynchObject__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     UserRoleB__sv_roleVector = BasicArrayListD__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def UserRoleB__initFields(this_v) {
@@ -80,7 +101,7 @@ def UserRoleB__s_getRole_1__pS(p_role) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-            if ((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_role)) != 0ll)) {
+            if ((((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_role)) != 0ll) && (jexc == 0ll)))) {
                 var l_roleVector = UserRoleB__s_getAll_0();
                 if ((jexc != 0ll)) {
                     return 0ll;
@@ -104,14 +125,18 @@ def UserRoleB__s_getRole_1__pS(p_role) {
                     if ((jexc != 0ll)) {
                         break;
                     }
-                    if ((((jm_compareTo_1__hS(l_role, jm_toString_0(l_userRole)) == 0ll) ? 1ll : 0ll) != 0ll)) {
+                    if ((((((jm_compareTo_1__hS(l_role, jm_toString_0(l_userRole)) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         return l_userRole;
+                    } else if ((jexc != 0ll)) {
+                        break;
                     }
                     }
                 }
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_85_110_97_98_108_101_32_116_111_32_103_101_116_32_114_111_108_101_32_45_32_85_110_107_110_111_119_110_32_82_111_108_101_32_61_32")), l_role)));
             if ((jexc != 0ll)) {

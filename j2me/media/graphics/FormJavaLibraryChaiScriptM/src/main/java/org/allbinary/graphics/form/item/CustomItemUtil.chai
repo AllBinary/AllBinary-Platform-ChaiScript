@@ -20,10 +20,16 @@ global CustomItemUtil__sinit = 0ll;
 global CustomItemUtil__sv_instance = 0ll;
 def CustomItemUtil__sget_instance() {
     CustomItemUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     CustomItemUtil__sv_instance;
 }
 def CustomItemUtil__sset_instance(v) {
     CustomItemUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     CustomItemUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def CustomItemUtil__clinit() {
     }
     CustomItemUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     CustomItemUtil__sv_instance = CustomItemUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def CustomItemUtil__initFields(this_v) {

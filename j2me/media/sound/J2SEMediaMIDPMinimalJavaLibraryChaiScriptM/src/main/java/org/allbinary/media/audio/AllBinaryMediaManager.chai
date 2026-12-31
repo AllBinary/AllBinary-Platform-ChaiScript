@@ -19,30 +19,48 @@ global AllBinaryMediaManager__sinit = 0ll;
 global AllBinaryMediaManager__sv_CLASS_LOCK_OBJECT = 0ll;
 def AllBinaryMediaManager__sget_CLASS_LOCK_OBJECT() {
     AllBinaryMediaManager__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AllBinaryMediaManager__sv_CLASS_LOCK_OBJECT;
 }
 def AllBinaryMediaManager__sset_CLASS_LOCK_OBJECT(v) {
     AllBinaryMediaManager__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AllBinaryMediaManager__sv_CLASS_LOCK_OBJECT = v;
     v;
 }
 global AllBinaryMediaManager__sv_THIS = 0ll;
 def AllBinaryMediaManager__sget_THIS() {
     AllBinaryMediaManager__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AllBinaryMediaManager__sv_THIS;
 }
 def AllBinaryMediaManager__sset_THIS(v) {
     AllBinaryMediaManager__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AllBinaryMediaManager__sv_THIS = v;
     v;
 }
 global AllBinaryMediaManager__sv_CREATE_PLAYER = 0ll;
 def AllBinaryMediaManager__sget_CREATE_PLAYER() {
     AllBinaryMediaManager__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AllBinaryMediaManager__sv_CREATE_PLAYER;
 }
 def AllBinaryMediaManager__sset_CREATE_PLAYER(v) {
     AllBinaryMediaManager__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AllBinaryMediaManager__sv_CREATE_PLAYER = v;
     v;
 }
@@ -52,9 +70,21 @@ def AllBinaryMediaManager__clinit() {
     }
     AllBinaryMediaManager__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AllBinaryMediaManager__sv_CLASS_LOCK_OBJECT = SynchObject__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AllBinaryMediaManager__sv_THIS = jr_str(jr_lit("jls_65_108_108_66_105_110_97_114_121_77_101_100_105_97_77_97_110_97_103_101_114_80_67"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AllBinaryMediaManager__sv_CREATE_PLAYER = jr_str(jr_lit("jls_99_114_101_97_116_101_80_108_97_121_101_114"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AllBinaryMediaManager__initFields(this_v) {
@@ -137,9 +167,11 @@ def AllBinaryMediaManager__s_shutdown_1__pO(p_soundsFactoryInterface) {
 def AllBinaryMediaManager__s_createPlayer_1__pS(p_resource) {
     AllBinaryMediaManager__clinit();
     var l_resource = p_resource;
-        if ((((((((((l_resource != 0ll) ? 1ll : 0ll) != 0ll) && (((Manager__sget_TONE_DEVICE_LOCATOR() != 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jm_startsWith_1__hS(l_resource, Manager__sget_TONE_DEVICE_LOCATOR()) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((((((((l_resource != 0ll) ? 1ll : 0ll) != 0ll) && (((Manager__sget_TONE_DEVICE_LOCATOR() != 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jm_startsWith_1__hS(l_resource, Manager__sget_TONE_DEVICE_LOCATOR()) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return AllBinaryMediaManager__s_createPlayerFromInputStream_2__hOS(ByteArrayInputStream__new_1(jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0())), jm_getName_0(jgetf_MIME_AUDIO_TONE(AudioContentTypeDataFactory__s_getInstance_0())));
-        } else if ((jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_SOUND(GameFeatureFactory__s_getInstance_0())) != 0ll)) {
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        } else if ((((jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_SOUND(GameFeatureFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
             while (true) {
                 var l_inputStream = jm_getResourceAsStream_1__hS(ResourceUtil__s_getInstance_0(), l_resource);
                 if ((jexc != 0ll)) {
@@ -149,11 +181,11 @@ def AllBinaryMediaManager__s_createPlayer_1__pS(p_resource) {
                 if ((jexc != 0ll)) {
                     break;
                 }
-                var jret_N87398 = PCClipWavPlayer__new_1(l_bufferedInputStream);
+                var jret_N87769 = PCClipWavPlayer__new_1(l_bufferedInputStream);
                 if ((jexc != 0ll)) {
                     break;
                 }
-                return jret_N87398;
+                return jret_N87769;
                 break;
             }
             if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
@@ -176,6 +208,8 @@ def AllBinaryMediaManager__s_createPlayer_1__pS(p_resource) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return NoPlayer__sget_NO_PLAYER();
         }

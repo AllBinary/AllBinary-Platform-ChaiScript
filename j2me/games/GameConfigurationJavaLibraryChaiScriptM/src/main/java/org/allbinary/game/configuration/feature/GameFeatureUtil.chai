@@ -20,10 +20,16 @@ global GameFeatureUtil__sinit = 0ll;
 global GameFeatureUtil__sv_instance = 0ll;
 def GameFeatureUtil__sget_instance() {
     GameFeatureUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameFeatureUtil__sv_instance;
 }
 def GameFeatureUtil__sset_instance(v) {
     GameFeatureUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameFeatureUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def GameFeatureUtil__clinit() {
     }
     GameFeatureUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameFeatureUtil__sv_instance = GameFeatureUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GameFeatureUtil__initFields(this_v) {
@@ -121,7 +133,7 @@ def GameFeatureUtil__m_setDefault_1__pO(this_v, p_choiceGroup) {
                     l_index = ji((l_index + 1ll));
                 }
                 jfirst_N75269 = 0ll;
-                if ((!(((l_index < jr_alen(l_selectedArray_return)) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((l_index < jr_alen(l_selectedArray_return)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             var l_isSelected = jr_aget(l_selectedArray_return, l_index);
@@ -160,7 +172,7 @@ def GameFeatureUtil__m_setDefault_1__pO(this_v, p_choiceGroup) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jm_isDefault_1__hO(l_features, l_gameFeature) != 0ll)) {
+            if ((((jm_isDefault_1__hO(l_features, l_gameFeature) != 0ll) && (jexc == 0ll)))) {
                 jm_add_1__hO(l_features, l_gameFeature);
                 if ((jexc != 0ll)) {
                     break;
@@ -169,6 +181,8 @@ def GameFeatureUtil__m_setDefault_1__pO(this_v, p_choiceGroup) {
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             } else {
                 jm_remove_1__hO(l_features, l_gameFeature);
                 if ((jexc != 0ll)) {
@@ -227,7 +241,7 @@ def GameFeatureUtil__m_updateMultiple_1__pO(this_v, p_choiceGroup) {
                     l_index = ji((l_index + 1ll));
                 }
                 jfirst_N76371 = 0ll;
-                if ((!(((l_index < jr_alen(l_selectedArray_return)) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((l_index < jr_alen(l_selectedArray_return)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             var l_isSelected = jr_aget(l_selectedArray_return, l_index);
@@ -266,16 +280,20 @@ def GameFeatureUtil__m_updateMultiple_1__pO(this_v, p_choiceGroup) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if (((((jnot(l_isSelected) != 0ll) && (jm_isFeature_1__hO(l_features, l_gameFeature) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            if (((((((jnot(l_isSelected) != 0ll) && (jm_isFeature_1__hO(l_features, l_gameFeature) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jm_remove_1__hO(l_features, l_gameFeature);
                 if ((jexc != 0ll)) {
                     break;
                 }
-            } else if (((((l_isSelected != 0ll) && (jnot(jm_isFeature_1__hO(l_features, l_gameFeature)) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            } else if ((jexc != 0ll)) {
+                break;
+            } else if (((((((l_isSelected != 0ll) && (jnot(jm_isFeature_1__hO(l_features, l_gameFeature)) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jm_add_1__hO(l_features, l_gameFeature);
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }
@@ -321,7 +339,7 @@ def GameFeatureUtil__m_updateExclusiveForChoiceGroup_1__pO(this_v, p_choiceGroup
                     l_index = ji((l_index + 1ll));
                 }
                 jfirst_N77427 = 0ll;
-                if ((!(((l_index < jr_alen(l_selectedArray_return)) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((l_index < jr_alen(l_selectedArray_return)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             var l_isSelected = jr_aget(l_selectedArray_return, l_index);
@@ -376,13 +394,15 @@ def GameFeatureUtil__m_isExclusive_1__pS(this_v, p_itemLabel) {
             return 0ll;
         }
         var l_name = 0ll;
-        while ((jm_hasMoreElements_1__hO(GameFeatureUtil__uget_enumerationUtil(this_v), l_enumeration) != 0ll)) {
+        while ((((jm_hasMoreElements_1__hO(GameFeatureUtil__uget_enumerationUtil(this_v), l_enumeration) != 0ll) && (jexc == 0ll)))) {
             l_name = jm_nextElement_1__hO(GameFeatureUtil__uget_enumerationUtil(this_v), l_enumeration);
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jm_compareTo_2__hSS(GameFeatureUtil__uget_tsUtil(this_v), l_itemLabel, l_name) == 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_compareTo_2__hSS(GameFeatureUtil__uget_tsUtil(this_v), l_itemLabel, l_name) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 return 1ll;
+            } else if ((jexc != 0ll)) {
+                break;
             }
         }
         if ((jexc != 0ll)) {
@@ -412,6 +432,9 @@ def GameFeatureUtil__m_updateExclusive_1__pS(this_v, p_selectedChoiceLabel) {
         var l_basicArrayList = 0ll;
         var l_anyType = 0ll;
         var l_size = jr_alen(l_objectArray);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         if (true) {
             var l_index = 0ll;
             var jfirst_N78652 = 1ll;
@@ -445,7 +468,7 @@ def GameFeatureUtil__m_updateExclusive_1__pS(this_v, p_selectedChoiceLabel) {
 def GameFeatureUtil__m_updateExclusiveList_2__pOO(this_v, p_gameFeature, p_list) {
     var l_gameFeature = p_gameFeature;
     var l_list = p_list;
-        if ((jm_contains_1__hO(l_list, l_gameFeature) != 0ll)) {
+        if ((((jm_contains_1__hO(l_list, l_gameFeature) != 0ll) && (jexc == 0ll)))) {
             var l_features = Features__s_getInstance_0();
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -485,6 +508,8 @@ def GameFeatureUtil__m_updateExclusiveList_2__pOO(this_v, p_gameFeature, p_list)
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }

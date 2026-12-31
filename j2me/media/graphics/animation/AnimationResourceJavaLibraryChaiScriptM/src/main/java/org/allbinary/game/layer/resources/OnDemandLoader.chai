@@ -23,6 +23,9 @@ def OnDemandLoader__clinit() {
     }
     OnDemandLoader__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def OnDemandLoader__initFields(this_v) {
@@ -59,15 +62,19 @@ def OnDemandLoader__m_init_3__pOIS(this_v, p_imageCache, p_level, p_loadingStrin
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_LOAD_ALL(MainFeatureFactory__s_getInstance_0())) != 0ll)) {
-            if ((jm_isInitialized_0(OnDemandLoader__uget_resourceAnimationInterfaceFactoryInterfaceFactory(this_v)) != 0ll)) {
+        if ((((jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_LOAD_ALL(MainFeatureFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
+            if ((((jm_isInitialized_0(OnDemandLoader__uget_resourceAnimationInterfaceFactoryInterfaceFactory(this_v)) != 0ll) && (jexc == 0ll)))) {
+                return 0ll;
+            } else if ((jexc != 0ll)) {
                 return 0ll;
             }
             jm_initAll_2__hOS(this_v, l_imageCache, l_loadingString);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-        } else if ((((l_level != jm_getLevel_0(jgetf_LOAD_ALL(l_resourceLoadingLevelFactory))) ? 1ll : 0ll) != 0ll)) {
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        } else if ((((((l_level != jm_getLevel_0(jgetf_LOAD_ALL(l_resourceLoadingLevelFactory))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             var l_layerPlacementInterfaceBasicArrayListFactoryInterface = jm_getInstance_1__hI(OnDemandLoader__uget_gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory(this_v), l_level);
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -76,6 +83,8 @@ def OnDemandLoader__m_init_3__pOIS(this_v, p_imageCache, p_level, p_loadingStrin
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
@@ -87,21 +96,23 @@ def OnDemandLoader__m_initAll_2__pOS(this_v, p_imageCache, p_loadingString) {
         var l_onDemandResources = 0ll;
         if (true) {
             var l_onDemandIndex = [jm_size_0(OnDemandLoader__uget_onDemandResourcesFactory(this_v))];
-            var jfirst_N70819 = 1ll;
+            var jfirst_N71031 = 1ll;
             while (true) {
-                jfirst_N70819 = 0ll;
-                if ((!(((jr_predec(l_onDemandIndex) >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                jfirst_N71031 = 0ll;
+                if ((!((((jr_predec(l_onDemandIndex) >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             l_onDemandResources = jm_removeAt_1(OnDemandLoader__uget_onDemandResourcesFactory(this_v), l_onDemandIndex[0]);
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((l_onDemandResources != OnDemandResources__sget_NULL_ON_DEMAND_RESOURCES()) ? 1ll : 0ll) != 0ll)) {
+            if ((((((l_onDemandResources != OnDemandResources__sget_NULL_ON_DEMAND_RESOURCES()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 l_index = jm_initAt_5__hOOISI(l_onDemandResources, l_imageCache, OnDemandLoader__uget_resourceAnimationInterfaceFactoryInterfaceFactory(this_v), l_portion, l_loadingString, l_index);
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }
@@ -132,21 +143,23 @@ def OnDemandLoader__m_initLevel_4__pOOIS(this_v, p_layerPlacementInterfaceBasicA
         var l_onDemandResources = 0ll;
         if (true) {
             var l_onDemandIndex = [jr_alen(l_onDemandArray)];
-            var jfirst_N71443 = 1ll;
+            var jfirst_N71655 = 1ll;
             while (true) {
-                jfirst_N71443 = 0ll;
-                if ((!(((jr_predec(l_onDemandIndex) >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                jfirst_N71655 = 0ll;
+                if ((!((((jr_predec(l_onDemandIndex) >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             l_onDemandResources = jm_removeAt_1(OnDemandLoader__uget_onDemandResourcesFactory(this_v), jr_aget(l_onDemandArray, l_onDemandIndex[0]));
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((l_onDemandResources != OnDemandResources__sget_NULL_ON_DEMAND_RESOURCES()) ? 1ll : 0ll) != 0ll)) {
+            if ((((((l_onDemandResources != OnDemandResources__sget_NULL_ON_DEMAND_RESOURCES()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 l_index = jm_initAt_5__hOOISI(l_onDemandResources, l_imageCache, OnDemandLoader__uget_resourceAnimationInterfaceFactoryInterfaceFactory(this_v), l_portion, l_loadingString, l_index);
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }

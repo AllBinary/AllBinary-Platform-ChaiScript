@@ -19,10 +19,16 @@ global PathFindingThreadPool__sinit = 0ll;
 global PathFindingThreadPool__sv_instance = 0ll;
 def PathFindingThreadPool__sget_instance() {
     PathFindingThreadPool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PathFindingThreadPool__sv_instance;
 }
 def PathFindingThreadPool__sset_instance(v) {
     PathFindingThreadPool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PathFindingThreadPool__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def PathFindingThreadPool__clinit() {
     }
     PathFindingThreadPool__sinit = 1ll;
     ThreadPool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PathFindingThreadPool__sv_instance = PathFindingThreadPool__new_3(jr_str(jr_lit("jls_80_97_116_104_70_105_110_100_105_110_103")), 1ll, 1ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PathFindingThreadPool__initFields(this_v) {

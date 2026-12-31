@@ -20,10 +20,16 @@ global LogUtil__sinit = 0ll;
 global LogUtil__sv_instance = 0ll;
 def LogUtil__sget_instance() {
     LogUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LogUtil__sv_instance;
 }
 def LogUtil__sset_instance(v) {
     LogUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LogUtil__sv_instance = v;
     v;
 }
@@ -33,11 +39,17 @@ def LogUtil__clinit() {
     }
     LogUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LogUtil__sv_instance = LogUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def LogUtil__initFields(this_v) {
-    LogUtil__uset_logger(this_v, Logger__s_getLogger_1__hS(jm_getName_0(jr_str(jr_lit("jls_76_111_103_85_116_105_108")))));
+    LogUtil__uset_logger(this_v, Logger__s_getLogger_1__hS(jm_getName_0(jr_classLiteral(jr_str(jr_lit("jls_76_111_103_85_116_105_108"))))));
     if ((jexc != 0ll)) {
         return 0ll;
     }
@@ -127,11 +139,13 @@ def LogUtil__m_put_4__pSOSO(this_v, p_specialMessage, p_anyType, p_functionName,
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jm_getName_0(l_clazz) != 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_getName_0(l_clazz) != 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 l_className = jm_getName_0(l_clazz);
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             var l_message = jm_getS_3__hSSS(LogUtil__uget_logFormatUtil(this_v), l_className, l_functionName, l_specialMessage);
             if ((jexc != 0ll)) {

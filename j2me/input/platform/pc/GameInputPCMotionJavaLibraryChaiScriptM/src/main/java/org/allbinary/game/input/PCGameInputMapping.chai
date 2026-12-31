@@ -22,6 +22,9 @@ def PCGameInputMapping__clinit() {
     }
     PCGameInputMapping__sinit = 1ll;
     PersistentInputMapping__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PCGameInputMapping__initFields(this_v) {
@@ -70,7 +73,7 @@ def PCGameInputMapping__m_init_1__pO(this_v, p_abeClientInformation) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if (((((((jm_getTotalMapped_0(this_v) == 0ll) ? 1ll : 0ll) != 0ll) || (jm_isDefaultNew_0(this_v) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((((jm_getTotalMapped_0(this_v) == 0ll) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (jm_isDefaultNew_0(this_v) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jm_addMapping_1__hU(jm_getInputMapping_0(this_v), jm_getDefault_0(this_v));
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -79,13 +82,17 @@ def PCGameInputMapping__m_init_1__pO(this_v, p_abeClientInformation) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
 def PCGameInputMapping__m_isDelete_1__pO(this_v, p_input) {
     var l_input = p_input;
-        if ((((l_input == jgetf_DEL(PCKeyFactory__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) {
+        if ((((((l_input == jgetf_DEL(PCKeyFactory__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return 0ll;
         }

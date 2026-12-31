@@ -23,6 +23,9 @@ def HtmlTable__clinit() {
     }
     HtmlTable__sinit = 1ll;
     HtmlTag__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def HtmlTable__initFields(this_v) {
@@ -147,11 +150,13 @@ def HtmlTable__new_4(p_before, p_cellpadding, p_cellspacing, p_after) {
 }
 def HtmlTable__m_addRow_1__pO(this_v, p_htmlRow) {
     var l_htmlRow = p_htmlRow;
-        if ((((HtmlTable__uget_numberOfColumns(this_v) < jm_getNumberOfColumns_0(l_htmlRow)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((HtmlTable__uget_numberOfColumns(this_v) < jm_getNumberOfColumns_0(l_htmlRow)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             HtmlTable__uset_numberOfColumns(this_v, jm_getNumberOfColumns_0(l_htmlRow));
         if ((jexc != 0ll)) {
             return 0ll;
         }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         jm_add_1__hO(HtmlTable__uget_htmlRowsVector(this_v), l_htmlRow);
         if ((jexc != 0ll)) {
@@ -165,6 +170,9 @@ def HtmlTable__m_toString_0(this_v) {
             return 0ll;
         }
         var l_result = jgetf_EMPTY_STRING(l_stringUtil);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         var l_attributeKeys = jm_toArray_0(jm_keySet_0(HtmlTable__uget_otherAttributes(this_v)));
         if ((jexc != 0ll)) {
             return 0ll;
@@ -180,7 +188,7 @@ def HtmlTable__m_toString_0(this_v) {
                     l_i = ji((l_i + 1ll));
                 }
                 jfirst_N69573 = 0ll;
-                if ((!(((l_i < jr_alen(l_attributeKeys)) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((l_i < jr_alen(l_attributeKeys)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             var l_key = jr_aget(l_attributeKeys, l_i);
@@ -191,11 +199,13 @@ def HtmlTable__m_toString_0(this_v) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if (((((((l_value != 0ll) ? 1ll : 0ll) != 0ll) && (((jm_compareTo_1__hS(l_value, jgetf_EMPTY_STRING(l_stringUtil)) != 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            if (((((((((l_value != 0ll) ? 1ll : 0ll) != 0ll) && (((jm_compareTo_1__hS(l_value, jgetf_EMPTY_STRING(l_stringUtil)) != 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 l_result = jr_concat(l_result, l_key);
                 l_result = jr_concat(l_result, jr_str(jr_lit("jls_61_34")));
                 l_result = jr_concat(l_result, l_value);
                 l_result = jr_concat(l_result, jr_str(jr_lit("jls_34_32")));
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }

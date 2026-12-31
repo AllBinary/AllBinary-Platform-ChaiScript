@@ -20,10 +20,16 @@ global CollidableCompositeLayer__sinit = 0ll;
 global CollidableCompositeLayer__sv_NULL_COLLIDABLE_COMPOSITE_LAYER = 0ll;
 def CollidableCompositeLayer__sget_NULL_COLLIDABLE_COMPOSITE_LAYER() {
     CollidableCompositeLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     CollidableCompositeLayer__sv_NULL_COLLIDABLE_COMPOSITE_LAYER;
 }
 def CollidableCompositeLayer__sset_NULL_COLLIDABLE_COMPOSITE_LAYER(v) {
     CollidableCompositeLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     CollidableCompositeLayer__sv_NULL_COLLIDABLE_COMPOSITE_LAYER = v;
     v;
 }
@@ -33,7 +39,13 @@ def CollidableCompositeLayer__clinit() {
     }
     CollidableCompositeLayer__sinit = 1ll;
     AllBinaryGameLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     CollidableCompositeLayer__sv_NULL_COLLIDABLE_COMPOSITE_LAYER = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def CollidableCompositeLayer__initFields(this_v) {
@@ -45,11 +57,13 @@ def CollidableCompositeLayer__initFields(this_v) {
 }
 def CollidableCompositeLayer__s_getNullInstance_0() {
     CollidableCompositeLayer__clinit();
-        if ((((CollidableCompositeLayer__sget_NULL_COLLIDABLE_COMPOSITE_LAYER() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) {
+        if ((((((CollidableCompositeLayer__sget_NULL_COLLIDABLE_COMPOSITE_LAYER() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             CollidableCompositeLayer__sset_NULL_COLLIDABLE_COMPOSITE_LAYER(CollidableCompositeLayer__new_4(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), RectangleFactory__sget_SINGLETON(), ViewPositionBase__sget_NULL_VIEW_POSITION(), CollidableNeverCollideBehaviorFactory__s_getInstance_0()));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return CollidableCompositeLayer__sget_NULL_COLLIDABLE_COMPOSITE_LAYER();
     0ll;
@@ -64,11 +78,13 @@ def CollidableCompositeLayer__init_4(this_v, p_name, p_layerInfo, p_viewPosition
             return 0ll;
         }
         CollidableCompositeLayer__initFields(this_v);
-        if ((((l_collidableBaseBehaviorFactory != CollidableNeverCollideBehaviorFactory__s_getInstance_0()) ? 1ll : 0ll) != 0ll)) {
+        if ((((((l_collidableBaseBehaviorFactory != CollidableNeverCollideBehaviorFactory__s_getInstance_0()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jm_setCollidableInferface_1__hU(this_v, jm_createBehavior_0(l_collidableBaseBehaviorFactory));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }

@@ -6,10 +6,16 @@ global NullDisplayable__sinit = 0ll;
 global NullDisplayable__sv_SINGLETON = 0ll;
 def NullDisplayable__sget_SINGLETON() {
     NullDisplayable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullDisplayable__sv_SINGLETON;
 }
 def NullDisplayable__sset_SINGLETON(v) {
     NullDisplayable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullDisplayable__sv_SINGLETON = v;
     v;
 }
@@ -19,7 +25,13 @@ def NullDisplayable__clinit() {
     }
     NullDisplayable__sinit = 1ll;
     Canvas__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullDisplayable__sv_SINGLETON = NullDisplayable__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def NullDisplayable__initFields(this_v) {

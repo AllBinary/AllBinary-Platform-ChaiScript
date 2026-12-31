@@ -20,10 +20,16 @@ global SoundStrings__sinit = 0ll;
 global SoundStrings__sv_instance = 0ll;
 def SoundStrings__sget_instance() {
     SoundStrings__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SoundStrings__sv_instance;
 }
 def SoundStrings__sset_instance(v) {
     SoundStrings__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SoundStrings__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def SoundStrings__clinit() {
     }
     SoundStrings__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SoundStrings__sv_instance = SoundStrings__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def SoundStrings__initFields(this_v) {

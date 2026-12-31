@@ -20,10 +20,16 @@ global GroupFactory__sinit = 0ll;
 global GroupFactory__sv_instance = 0ll;
 def GroupFactory__sget_instance() {
     GroupFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GroupFactory__sv_instance;
 }
 def GroupFactory__sset_instance(v) {
     GroupFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GroupFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def GroupFactory__clinit() {
     }
     GroupFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GroupFactory__sv_instance = GroupFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GroupFactory__initFields(this_v) {
@@ -122,11 +134,16 @@ def GroupFactory__m_init_2__pIA(this_v, p_groups, p_nameArray) {
         var l_name = 0ll;
         while ((((l_size < l_groups) ? 1ll : 0ll) != 0ll)) {
             l_name = jgetf_EMPTY_STRING(l_stringUtil);
-            if ((((l_size < jr_alen(l_nameArray)) ? 1ll : 0ll) != 0ll)) {
+            if ((jexc != 0ll)) {
+                break;
+            }
+            if ((((((l_size < jr_alen(l_nameArray)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 l_name = jr_aget(l_nameArray, l_size);
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             } else {
                 jm_delete_2__hII(l_stringMaker, 0ll, jm_length_0(l_stringMaker));
                 if ((jexc != 0ll)) {

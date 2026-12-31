@@ -20,10 +20,16 @@ global GameConfigurationCentral__sinit = 0ll;
 global GameConfigurationCentral__sv_SINGLETON = 0ll;
 def GameConfigurationCentral__sget_SINGLETON() {
     GameConfigurationCentral__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameConfigurationCentral__sv_SINGLETON;
 }
 def GameConfigurationCentral__sset_SINGLETON(v) {
     GameConfigurationCentral__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameConfigurationCentral__sv_SINGLETON = v;
     v;
 }
@@ -33,7 +39,13 @@ def GameConfigurationCentral__clinit() {
     }
     GameConfigurationCentral__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameConfigurationCentral__sv_SINGLETON = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GameConfigurationCentral__initFields(this_v) {
@@ -49,11 +61,13 @@ def GameConfigurationCentral__initFields(this_v) {
 }
 def GameConfigurationCentral__s_getInstance_0() {
     GameConfigurationCentral__clinit();
-        if ((((GameConfigurationCentral__sget_SINGLETON() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) {
+        if ((((((GameConfigurationCentral__sget_SINGLETON() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             GameConfigurationCentral__sset_SINGLETON(GameConfigurationCentral__new_0());
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return GameConfigurationCentral__sget_SINGLETON();
     0ll;
@@ -166,7 +180,7 @@ def GameConfigurationCentral__m_load_1__pO(this_v, p_abeClientInformation) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jm_size_0(l_list) > 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_size_0(l_list) > 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 var l_hashtable = jm_get_1__hI(l_keyValuePersistance, 0ll);
                 if ((jexc != 0ll)) {
                     break;
@@ -183,6 +197,8 @@ def GameConfigurationCentral__m_load_1__pO(this_v, p_abeClientInformation) {
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             } else {
                 jm_putF_3__hSOS(GameConfigurationCentral__uget_logUtil(this_v), jr_str(jr_lit("jls_78_111_32_71_97_109_101_32_67_111_110_102_105_103_117_114_97_116_105_111_110_32_84_111_32_76_111_97_100")), this_v, jgetf_LOAD(l_commonStrings));
                 if ((jexc != 0ll)) {

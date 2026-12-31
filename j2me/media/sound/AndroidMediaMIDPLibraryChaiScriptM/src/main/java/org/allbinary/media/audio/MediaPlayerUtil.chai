@@ -20,10 +20,16 @@ global MediaPlayerUtil__sinit = 0ll;
 global MediaPlayerUtil__sv_instance = 0ll;
 def MediaPlayerUtil__sget_instance() {
     MediaPlayerUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MediaPlayerUtil__sv_instance;
 }
 def MediaPlayerUtil__sset_instance(v) {
     MediaPlayerUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MediaPlayerUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def MediaPlayerUtil__clinit() {
     }
     MediaPlayerUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MediaPlayerUtil__sv_instance = MediaPlayerUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def MediaPlayerUtil__initFields(this_v) {
@@ -69,7 +81,7 @@ def MediaPlayerUtil__m_waitForMediaPlayer_1__pO(this_v, p_mediaPlayer) {
         var l_MESSAGE = jr_str(jr_lit("jls_78_111_116_32_83_116_111_112_112_101_100_32_87_97_105_116_105_110_103"));
         var l_METHOD_NAME = jr_str(jr_lit("jls_119_97_105_116"));
         var l_index = 0ll;
-        while (((((jm_isPlaying_0(l_mediaPlayer) != 0ll) && (((l_index < 50ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        while (((((((jm_isPlaying_0(l_mediaPlayer) != 0ll) && (((l_index < 50ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jm_putF_3__hSOS(MediaPlayerUtil__uget_logUtil(this_v), l_MESSAGE, this_v, l_METHOD_NAME);
             if ((jexc != 0ll)) {
                 break;

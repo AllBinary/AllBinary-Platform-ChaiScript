@@ -23,6 +23,9 @@ def SpriteIndexedAnimationFactory__clinit() {
     }
     SpriteIndexedAnimationFactory__sinit = 1ll;
     BaseImageAnimationFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def SpriteIndexedAnimationFactory__initFields(this_v) {
@@ -103,9 +106,20 @@ def SpriteIndexedAnimationFactory__new_8(p_image, p_basicColorArray, p_sequenceA
 }
 def SpriteIndexedAnimationFactory__m_initHWH_0(this_v) {
         jsetf_dx(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor(this_v), ji((0ll - (jishr(jgetf_width(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor(this_v)), 2ll)))));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         jsetf_dy(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor(this_v), ji((0ll - (jishr(jgetf_height(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor(this_v)), 2ll)))));
-        if ((AndroidUtil__s_isAndroid_0() != 0ll)) {
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        if ((((AndroidUtil__s_isAndroid_0() != 0ll) && (jexc == 0ll)))) {
             jsetf_dx(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor(this_v), ji((jgetf_dx(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor(this_v)) + 3ll)));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
@@ -115,8 +129,10 @@ def SpriteIndexedAnimationFactory__m_getInstance_1__pI(this_v, p_instanceId) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if (((((((jgetf_dx(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor(this_v)) != 0ll) ? 1ll : 0ll) != 0ll) || (((jgetf_dy(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor(this_v)) != 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((((jgetf_dx(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor(this_v)) != 0ll) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((jgetf_dy(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor(this_v)) != 0ll) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return AdjustedSpriteIndexedAnimation__new_6(l_sprite, jm_getImage_0(this_v), SpriteIndexedAnimationFactory__uget_basicColorArray(this_v), jgetf_dx(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor(this_v)), jgetf_dy(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor(this_v)), jm_getOrCreateInstance_0(SpriteIndexedAnimationFactory__uget_animationBehaviorFactory(this_v)));
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return SpriteIndexedAnimation__new_4(l_sprite, jm_getImage_0(this_v), SpriteIndexedAnimationFactory__uget_basicColorArray(this_v), jm_getOrCreateInstance_0(SpriteIndexedAnimationFactory__uget_animationBehaviorFactory(this_v)));
         }

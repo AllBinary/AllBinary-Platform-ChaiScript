@@ -20,10 +20,16 @@ global AssignWaypointsUtil__sinit = 0ll;
 global AssignWaypointsUtil__sv_instance = 0ll;
 def AssignWaypointsUtil__sget_instance() {
     AssignWaypointsUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AssignWaypointsUtil__sv_instance;
 }
 def AssignWaypointsUtil__sset_instance(v) {
     AssignWaypointsUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AssignWaypointsUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def AssignWaypointsUtil__clinit() {
     }
     AssignWaypointsUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AssignWaypointsUtil__sv_instance = AssignWaypointsUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AssignWaypointsUtil__initFields(this_v) {
@@ -88,7 +100,7 @@ def AssignWaypointsUtil__m_set_2__pOO(this_v, p_unitLayer, p_ownerAdvancedRTSGam
                         l_index = ji((l_index - 1ll));
                     }
                     jfirst_N79252 = 0ll;
-                    if ((!(((l_index >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                    if ((!((((l_index >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         break;
                     }
                 var l_ownedWaypointLayer = jm_get_1__hI(l_list, l_index);
@@ -112,7 +124,7 @@ def AssignWaypointsUtil__m_set_2__pOO(this_v, p_unitLayer, p_ownerAdvancedRTSGam
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((l_waypointLayer != NullPathFindingLayer__sget_NULL_PATH_FINDING_LAYER()) ? 1ll : 0ll) != 0ll)) {
+            if ((((((l_waypointLayer != NullPathFindingLayer__sget_NULL_PATH_FINDING_LAYER()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jm_setRtsLayer_1__hO(AssignWaypointsUtil__uget_WAYPOINT_EVENT(this_v), l_waypointLayer);
                 if ((jexc != 0ll)) {
                     break;
@@ -121,6 +133,8 @@ def AssignWaypointsUtil__m_set_2__pOO(this_v, p_unitLayer, p_ownerAdvancedRTSGam
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             break;
         }

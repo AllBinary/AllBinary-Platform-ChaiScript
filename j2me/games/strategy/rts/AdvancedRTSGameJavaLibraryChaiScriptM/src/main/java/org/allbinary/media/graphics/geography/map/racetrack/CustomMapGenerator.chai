@@ -23,6 +23,9 @@ def CustomMapGenerator__clinit() {
     }
     CustomMapGenerator__sinit = 1ll;
     CustomMapGeneratorBase__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def CustomMapGenerator__initFields(this_v) {
@@ -56,11 +59,13 @@ def CustomMapGenerator__init_1(this_v, p_raceTrackGeographicMap) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if (((((((jr_alen(l_mapArray) != jr_alen(CustomMapGenerator__uget_customMapArray(this_v))) ? 1ll : 0ll) != 0ll) || (((jr_alen(jr_aget(l_mapArray, 0ll)) != jr_alen(jr_aget(CustomMapGenerator__uget_customMapArray(this_v), 0ll))) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((((jr_alen(l_mapArray) != jr_alen(CustomMapGenerator__uget_customMapArray(this_v))) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((jr_alen(jr_aget(l_mapArray, 0ll)) != jr_alen(jr_aget(CustomMapGenerator__uget_customMapArray(this_v), 0ll))) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jthrow(Exception__new_1(jr_str(jr_lit("jls_65_114_114_97_121_32_73_110_99_111_114_114_101_99_116"))));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
@@ -90,7 +95,7 @@ def CustomMapGenerator__m_copyMapIntoCustomMap_0(this_v) {
                     l_index = ji((l_index - 1ll));
                 }
                 jfirst_N77554 = 0ll;
-                if ((!(((l_index >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((l_index >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             if (true) {
@@ -136,18 +141,24 @@ def CustomMapGenerator__m_getCustomType_3__pIII(this_v, p_column, p_row, p_curre
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isCellPositionWithDrop_1__hO(CustomMapGenerator__uget_dropCellPositionHistory(this_v), l_cellPosition) != 0ll)) {
+        if ((((jm_isCellPositionWithDrop_1__hO(CustomMapGenerator__uget_dropCellPositionHistory(this_v), l_cellPosition) != 0ll) && (jexc == 0ll)))) {
             var l_layer = jm_getLayerInterface_1__hO(CustomMapGenerator__uget_dropCellPositionHistory(this_v), l_cellPosition);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-            if ((((l_layer == AllBinaryLayer__sget_NULL_ALLBINARY_LAYER()) ? 1ll : 0ll) != 0ll)) {
+            if ((((((l_layer == AllBinaryLayer__sget_NULL_ALLBINARY_LAYER()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 return l_emptyType;
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             var l_rtsLayer = l_layer;
-            if ((jnot((((jm_getType_0(l_rtsLayer) == WaypointLayer__s_getStaticType_0()) ? 1ll : 0ll))) != 0ll)) {
+            if ((((jnot((((jm_getType_0(l_rtsLayer) == WaypointLayer__s_getStaticType_0()) ? 1ll : 0ll))) != 0ll) && (jexc == 0ll)))) {
                 return l_emptyType;
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return l_currentType;
     0ll;

@@ -20,10 +20,16 @@ global AngleIncrementInfo__sinit = 0ll;
 global AngleIncrementInfo__sv_INCREMENT = 0ll;
 def AngleIncrementInfo__sget_INCREMENT() {
     AngleIncrementInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AngleIncrementInfo__sv_INCREMENT;
 }
 def AngleIncrementInfo__sset_INCREMENT(v) {
     AngleIncrementInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AngleIncrementInfo__sv_INCREMENT = v;
     v;
 }
@@ -33,7 +39,13 @@ def AngleIncrementInfo__clinit() {
     }
     AngleIncrementInfo__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AngleIncrementInfo__sv_INCREMENT = jr_str(jr_lit("jls_73_110_99_58_32"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AngleIncrementInfo__initFields(this_v) {
@@ -105,17 +117,25 @@ def AngleIncrementInfo__m_getClosestGeneralDirection_1__pI(this_v, p_angle) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((ji((jm_intValue_0(AngleIncrementInfo__uget_UP_FRAME(this_v)) - l_angle)) < ji((jm_intValue_0(l_closestDirection) - l_angle))) ? 1ll : 0ll) != 0ll)) {
+        if ((((((ji((jm_intValue_0(AngleIncrementInfo__uget_UP_FRAME(this_v)) - l_angle)) < ji((jm_intValue_0(l_closestDirection) - l_angle))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             l_closestDirection = AngleIncrementInfo__uget_UP_FRAME(this_v);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((((ji((jm_intValue_0(AngleIncrementInfo__uget_DOWN_FRAME(this_v)) - l_angle)) < ji((jm_intValue_0(l_closestDirection) - l_angle))) ? 1ll : 0ll) != 0ll)) {
+        if ((((((ji((jm_intValue_0(AngleIncrementInfo__uget_DOWN_FRAME(this_v)) - l_angle)) < ji((jm_intValue_0(l_closestDirection) - l_angle))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             l_closestDirection = AngleIncrementInfo__uget_DOWN_FRAME(this_v);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((((ji((jm_intValue_0(AngleIncrementInfo__uget_LEFT_FRAME(this_v)) - l_angle)) < ji((jm_intValue_0(l_closestDirection) - l_angle))) ? 1ll : 0ll) != 0ll)) {
+        if ((((((ji((jm_intValue_0(AngleIncrementInfo__uget_LEFT_FRAME(this_v)) - l_angle)) < ji((jm_intValue_0(l_closestDirection) - l_angle))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             l_closestDirection = AngleIncrementInfo__uget_LEFT_FRAME(this_v);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((((ji((jm_intValue_0(AngleIncrementInfo__uget_RIGHT_FRAME(this_v)) - l_angle)) < ji((jm_intValue_0(l_closestDirection) - l_angle))) ? 1ll : 0ll) != 0ll)) {
+        if ((((((ji((jm_intValue_0(AngleIncrementInfo__uget_RIGHT_FRAME(this_v)) - l_angle)) < ji((jm_intValue_0(l_closestDirection) - l_angle))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             l_closestDirection = AngleIncrementInfo__uget_RIGHT_FRAME(this_v);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return jm_intValue_0(l_closestDirection);
     0ll;

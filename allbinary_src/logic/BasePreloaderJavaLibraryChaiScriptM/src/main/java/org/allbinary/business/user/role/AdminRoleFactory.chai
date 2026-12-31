@@ -20,10 +20,16 @@ global AdminRoleFactory__sinit = 0ll;
 global AdminRoleFactory__sv_instance = 0ll;
 def AdminRoleFactory__sget_instance() {
     AdminRoleFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AdminRoleFactory__sv_instance;
 }
 def AdminRoleFactory__sset_instance(v) {
     AdminRoleFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AdminRoleFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def AdminRoleFactory__clinit() {
     }
     AdminRoleFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AdminRoleFactory__sv_instance = AdminRoleFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AdminRoleFactory__initFields(this_v) {

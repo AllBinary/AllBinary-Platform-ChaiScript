@@ -19,10 +19,16 @@ global DecalAnimationInterfaceFactory__sinit = 0ll;
 global DecalAnimationInterfaceFactory__sv_instance = 0ll;
 def DecalAnimationInterfaceFactory__sget_instance() {
     DecalAnimationInterfaceFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DecalAnimationInterfaceFactory__sv_instance;
 }
 def DecalAnimationInterfaceFactory__sset_instance(v) {
     DecalAnimationInterfaceFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DecalAnimationInterfaceFactory__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def DecalAnimationInterfaceFactory__clinit() {
     }
     DecalAnimationInterfaceFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DecalAnimationInterfaceFactory__sv_instance = DecalAnimationInterfaceFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def DecalAnimationInterfaceFactory__initFields(this_v) {
@@ -63,11 +75,13 @@ def DecalAnimationInterfaceFactory__m_getAnimationFactory_2__pOO(this_v, p_basic
     var l_basicGameResources = p_basicGameResources;
     var l_basicColor = p_basicColor;
         var l_animationInterfaceFactoryInterface = 0ll;
-        if ((((l_basicColor == jgetf_RED(BasicColorFactory__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) {
+        if ((((((l_basicColor == jgetf_RED(BasicColorFactory__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             l_animationInterfaceFactoryInterface = jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0(), jgetf_RESOURCE(l_basicGameResources));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             l_animationInterfaceFactoryInterface = NullRotationAnimationFactory__s_getFactoryInstance_0();
             if ((jexc != 0ll)) {

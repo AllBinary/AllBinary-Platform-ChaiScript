@@ -23,6 +23,9 @@ def MotionGestureRecognizer__clinit() {
     }
     MotionGestureRecognizer__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def MotionGestureRecognizer__initFields(this_v) {
@@ -182,8 +185,10 @@ def MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII(this_v, p_curre
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if (((((((jx_real(jm_abs_1__hD(MotionGestureRecognizer__uget_j2seMath(this_v), jr_f32(jm_getDeltaX_0(MotionGestureRecognizer__uget_line(this_v))))) < jx_real(jr_f32(l_minimumMotionGesture))) ? 1ll : 0ll) != 0ll) && (((jx_real(jm_abs_1__hD(MotionGestureRecognizer__uget_j2seMath(this_v), jr_f32(jm_getDeltaY_0(MotionGestureRecognizer__uget_line(this_v))))) < jx_real(jr_f32(l_minimumMotionGesture))) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((((jx_real(jm_abs_1__hD(MotionGestureRecognizer__uget_j2seMath(this_v), jr_f32(jm_getDeltaX_0(MotionGestureRecognizer__uget_line(this_v))))) < jx_real(jr_f32(l_minimumMotionGesture))) ? 1ll : 0ll) != 0ll) && (((jx_real(jm_abs_1__hD(MotionGestureRecognizer__uget_j2seMath(this_v), jr_f32(jm_getDeltaY_0(MotionGestureRecognizer__uget_line(this_v))))) < jx_real(jr_f32(l_minimumMotionGesture))) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             MotionGestureRecognizer__uset_intermediate(this_v, l_current);
+            return 0ll;
+        } else if ((jexc != 0ll)) {
             return 0ll;
         }
         var l_gradient = jm_getGradient_0(MotionGestureRecognizer__uget_line(this_v));
@@ -203,9 +208,12 @@ def MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII(this_v, p_curre
             return 0ll;
         }
         var l_newMotionGesture = jgetf_NO_MOTION(l_touchMotionGestureFactory);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         var l_diagonalToleranceHigher = 12.0;
         var l_diagonalToleranceLower = 12.0;
-        if ((jm_isDiagonalMotionGestureAllowed_0(l_conf) != 0ll)) {
+        if ((((jm_isDiagonalMotionGestureAllowed_0(l_conf) != 0ll) && (jexc == 0ll)))) {
             l_diagonalToleranceHigher = (ji((90ll - jm_getDiagonalTolerance_0(l_conf))));
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -214,32 +222,70 @@ def MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII(this_v, p_curre
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((((jx_real(l_absGradient) > jx_real(Math__s_tan_1(Math__s_toRadians_1(l_diagonalToleranceHigher)))) ? 1ll : 0ll) != 0ll)) {
-            if ((((jx_real(jm_getDeltaY_0(MotionGestureRecognizer__uget_line(this_v))) > jx_real(0.0)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jx_real(l_absGradient) > jx_real(Math__s_tan_1(Math__s_toRadians_1(l_diagonalToleranceHigher)))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+            if ((((((jx_real(jm_getDeltaY_0(MotionGestureRecognizer__uget_line(this_v))) > jx_real(0.0)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 l_newMotionGesture = jgetf_UP(l_touchMotionGestureFactory);
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             } else {
                 l_newMotionGesture = jgetf_DOWN(l_touchMotionGestureFactory);
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
-            if ((((jx_real(l_absGradient) < jx_real(Math__s_tan_1(Math__s_toRadians_1(l_diagonalToleranceLower)))) ? 1ll : 0ll) != 0ll)) {
-                if ((((jx_real(jm_getDeltaX_0(MotionGestureRecognizer__uget_line(this_v))) > jx_real(0.0)) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jx_real(l_absGradient) < jx_real(Math__s_tan_1(Math__s_toRadians_1(l_diagonalToleranceLower)))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+                if ((((((jx_real(jm_getDeltaX_0(MotionGestureRecognizer__uget_line(this_v))) > jx_real(0.0)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     l_newMotionGesture = jgetf_LEFT(l_touchMotionGestureFactory);
+                    if ((jexc != 0ll)) {
+                        return 0ll;
+                    }
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
                 } else {
                     l_newMotionGesture = jgetf_RIGHT(l_touchMotionGestureFactory);
+                    if ((jexc != 0ll)) {
+                        return 0ll;
+                    }
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             } else {
                 if ((((jx_real(l_gradient) > jx_real(0.0)) ? 1ll : 0ll) != 0ll)) {
-                    if ((((jx_real(jm_getDeltaX_0(MotionGestureRecognizer__uget_line(this_v))) > jx_real(0.0)) ? 1ll : 0ll) != 0ll)) {
+                    if ((((((jx_real(jm_getDeltaX_0(MotionGestureRecognizer__uget_line(this_v))) > jx_real(0.0)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         l_newMotionGesture = jgetf_DIAGONAL_UP_LEFT(l_touchMotionGestureFactory);
+                        if ((jexc != 0ll)) {
+                            return 0ll;
+                        }
+                    } else if ((jexc != 0ll)) {
+                        return 0ll;
                     } else {
                         l_newMotionGesture = jgetf_DIAGONAL_DOWN_RIGHT(l_touchMotionGestureFactory);
+                        if ((jexc != 0ll)) {
+                            return 0ll;
+                        }
                     }
                 } else {
-                    if ((((jx_real(jm_getDeltaX_0(MotionGestureRecognizer__uget_line(this_v))) > jx_real(0.0)) ? 1ll : 0ll) != 0ll)) {
+                    if ((((((jx_real(jm_getDeltaX_0(MotionGestureRecognizer__uget_line(this_v))) > jx_real(0.0)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         l_newMotionGesture = jgetf_DIAGONAL_DOWN_LEFT(l_touchMotionGestureFactory);
+                        if ((jexc != 0ll)) {
+                            return 0ll;
+                        }
+                    } else if ((jexc != 0ll)) {
+                        return 0ll;
                     } else {
                         l_newMotionGesture = jgetf_DIAGONAL_UP_RIGHT(l_touchMotionGestureFactory);
+                        if ((jexc != 0ll)) {
+                            return 0ll;
+                        }
                     }
                 }
             }
@@ -297,10 +343,19 @@ def MotionGestureRecognizer__m_processScrolledMotionEvent_3__pOII(this_v, p_curr
             return 0ll;
         }
         var l_newMotionGesture = jgetf_NO_MOTION(l_touchMotionGestureFactory);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         if ((((l_button > 0ll) ? 1ll : 0ll) != 0ll)) {
             l_newMotionGesture = jgetf_SCROLL_UP(l_touchMotionGestureFactory);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
         } else if ((((l_button < 0ll) ? 1ll : 0ll) != 0ll)) {
             l_newMotionGesture = jgetf_SCROLL_DOWN(l_touchMotionGestureFactory);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
         }
         var l_event = jm_getInstance_1__hO(MotionGestureRecognizer__uget_motionEventCircularPool(this_v), l_newMotionGesture);
         if ((jexc != 0ll)) {

@@ -20,10 +20,16 @@ global GenericProfileActions__sinit = 0ll;
 global GenericProfileActions__sv_DEFAULT_PROFILE_ACTIONS_PATH = 0ll;
 def GenericProfileActions__sget_DEFAULT_PROFILE_ACTIONS_PATH() {
     GenericProfileActions__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GenericProfileActions__sv_DEFAULT_PROFILE_ACTIONS_PATH;
 }
 def GenericProfileActions__sset_DEFAULT_PROFILE_ACTIONS_PATH(v) {
     GenericProfileActions__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GenericProfileActions__sv_DEFAULT_PROFILE_ACTIONS_PATH = v;
     v;
 }
@@ -33,7 +39,13 @@ def GenericProfileActions__clinit() {
     }
     GenericProfileActions__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GenericProfileActions__sv_DEFAULT_PROFILE_ACTIONS_PATH = jr_concat(GenericProfiles__sget_DEFAULT_PROFILES_PATH(), jr_str(jr_lit("jls_97_99_116_105_111_110_115_47")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GenericProfileActions__initFields(this_v) {
@@ -176,6 +188,9 @@ def GenericProfileActions__m_save_0(this_v) {
 def GenericProfileActions__m_getFile_1__pS(this_v, p_name) {
     var l_name = p_name;
         var l_fileName = jr_concat(jr_concat(GenericProfileActions__uget_DEFAULT_PROFILE_ACTIONS_PATH(this_v), l_name), jgetf__XML(GenericProfileActions__uget_commonFileStrings(this_v)));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         return File__new_1(l_fileName);
     0ll;
 }
@@ -184,7 +199,7 @@ def GenericProfileActions__m_load_0(this_v) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isFile_0(l_file) != 0ll)) {
+        if ((((jm_isFile_0(l_file) != 0ll) && (jexc == 0ll)))) {
             var l_idFile = FileInputStream__new_1(l_file);
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -193,6 +208,8 @@ def GenericProfileActions__m_load_0(this_v) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             jm_putF_3__hSOS(GenericProfileActions__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_78_111_32_80_114_111_102_105_108_101_58_32")), jr_strOf(jm_getAbsolutePath_0(l_file))), this_v, jr_str(jr_lit("jls_67_111_110_116_114_117_99_116_111_114")));
             if ((jexc != 0ll)) {
@@ -233,13 +250,13 @@ def GenericProfileActions__m_fileInit_1__pO(this_v, p_fileInputStream) {
         }
         if (true) {
             var l_index = 0ll;
-            var jfirst_N75463 = 1ll;
+            var jfirst_N75523 = 1ll;
             while (true) {
-                if ((!(jfirst_N75463 != 0ll))) {
+                if ((!(jfirst_N75523 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N75463 = 0ll;
-                if ((!(((l_index < jm_getLength_0(l_nameNodeList)) ? 1ll : 0ll) != 0ll))) {
+                jfirst_N75523 = 0ll;
+                if ((!((((l_index < jm_getLength_0(l_nameNodeList)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             var l_node = jm_item_1__hI(l_nameNodeList, l_index);
@@ -280,13 +297,13 @@ def GenericProfileActions__m_initActions_1__pO(this_v, p_nodeList) {
     var l_nodeList = p_nodeList;
         if (true) {
             var l_index = 0ll;
-            var jfirst_N75895 = 1ll;
+            var jfirst_N75955 = 1ll;
             while (true) {
-                if ((!(jfirst_N75895 != 0ll))) {
+                if ((!(jfirst_N75955 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N75895 = 0ll;
-                if ((!(((l_index < jm_getLength_0(l_nodeList)) ? 1ll : 0ll) != 0ll))) {
+                jfirst_N75955 = 0ll;
+                if ((!((((l_index < jm_getLength_0(l_nodeList)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             var l_actionNode = jm_item_1__hI(l_nodeList, l_index);
@@ -399,14 +416,17 @@ def GenericProfileActions__m_toXmlNode_1__pO(this_v, p_document) {
             return 0ll;
         }
         var l_size = jr_alen(l_actionNameArray);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         if (true) {
             var l_index = 0ll;
-            var jfirst_N77229 = 1ll;
+            var jfirst_N77289 = 1ll;
             while (true) {
-                if ((!(jfirst_N77229 != 0ll))) {
+                if ((!(jfirst_N77289 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N77229 = 0ll;
+                jfirst_N77289 = 0ll;
                 if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }

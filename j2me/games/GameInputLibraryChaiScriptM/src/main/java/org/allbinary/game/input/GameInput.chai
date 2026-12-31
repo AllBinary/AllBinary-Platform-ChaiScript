@@ -23,6 +23,9 @@ def GameInput__clinit() {
     }
     GameInput__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GameInput__initFields(this_v) {
@@ -68,7 +71,9 @@ def GameInput__new_2(p_gameKeyEventList, p_removalGameKeyEventList) {
 def GameInput__m_add_1__pO(this_v, p_gameKeyEvent) {
     var l_gameKeyEvent = p_gameKeyEvent;
         if (true) {
-            if (((((GameInput__uget_isRemoveDuplicateKeyPresses(this_v) != 0ll) && (jm_contains_1__hO(GameInput__uget_gameKeyEventList(this_v), l_gameKeyEvent) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            if (((((((GameInput__uget_isRemoveDuplicateKeyPresses(this_v) != 0ll) && (jm_contains_1__hO(GameInput__uget_gameKeyEventList(this_v), l_gameKeyEvent) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+                return 0ll;
+            } else if ((jexc != 0ll)) {
                 return 0ll;
             }
             if ((((l_gameKeyEvent != 0ll) ? 1ll : 0ll) != 0ll)) {
@@ -120,18 +125,20 @@ def GameInput__m_removeNonAIInputGameKeyEvents_0(this_v) {
                 var jfirst_N69210 = 1ll;
                 while (true) {
                     jfirst_N69210 = 0ll;
-                    if ((!(((jr_predec(l_index) >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                    if ((!((((jr_predec(l_index) >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         break;
                     }
                 l_gameKeyEvent = jr_aget(jgetf_objectArray(l_list), l_index[0]);
                 if ((jexc != 0ll)) {
                     break;
                 }
-                if ((((jm_getSourceId_0(l_gameKeyEvent) != 1ll) ? 1ll : 0ll) != 0ll)) {
+                if ((((((jm_getSourceId_0(l_gameKeyEvent) != 1ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     jm_removeAt_1__hI(l_list, l_index[0]);
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
                 }
             }
@@ -169,14 +176,16 @@ def GameInput__m_update_0(this_v) {
                     var jfirst_N69634 = 1ll;
                     while (true) {
                         jfirst_N69634 = 0ll;
-                        if ((!(((jr_predec(l_index2) >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                        if ((!((((jr_predec(l_index2) >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                             break;
                         }
-                    if ((((jr_aget(jgetf_objectArray(l_list), l_index2[0]) == l_anyType) ? 1ll : 0ll) != 0ll)) {
+                    if ((((((jr_aget(jgetf_objectArray(l_list), l_index2[0]) == l_anyType) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         jm_removeAt_1__hI(l_list, l_index2[0]);
                         if ((jexc != 0ll)) {
                             break;
                         }
+                    } else if ((jexc != 0ll)) {
+                        break;
                     }
                     }
                 }

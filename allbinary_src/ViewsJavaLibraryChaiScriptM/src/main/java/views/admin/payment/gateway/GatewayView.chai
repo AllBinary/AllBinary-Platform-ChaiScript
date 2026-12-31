@@ -23,6 +23,9 @@ def GatewayView__clinit() {
     }
     GatewayView__sinit = 1ll;
     PaymentGatewayViewAbstract__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GatewayView__initFields(this_v) {
@@ -56,11 +59,13 @@ def GatewayView__m_getFormData_1__pO(this_v, p_request) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), jm_getName_0(jm_getPaymentGatewayPrimaryKey_0(this_v))) != 0ll)) {
+        if ((((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), jm_getName_0(jm_getPaymentGatewayPrimaryKey_0(this_v))) != 0ll) && (jexc == 0ll)))) {
             jm_setName_1__hS(jm_getPaymentGatewayPrimaryKey_0(this_v), jm_getPaymentMethod_0(jm_getWeblisketSession_0(this_v)));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
@@ -70,21 +75,23 @@ def GatewayView__m_view_0(this_v) {
             if ((jexc != 0ll)) {
                 break;
             }
-            var jret_N71701 = jm_view_0(PaymentGatewayComponent__new_2(jm_getTransformInfoInterface_0(this_v), l_paymentGatewayInterface));
+            var jret_N71761 = jm_view_0(PaymentGatewayComponent__new_2(jm_getTransformInfoInterface_0(this_v), l_paymentGatewayInterface));
             if ((jexc != 0ll)) {
                 break;
             }
-            return jret_N71701;
+            return jret_N71761;
             break;
         }
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(GatewayView__uget_logUtil(this_v), jgetf_EXCEPTION(GatewayView__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_101_100_105_116_40_41")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             jthrow(l_e);
             if ((jexc != 0ll)) {

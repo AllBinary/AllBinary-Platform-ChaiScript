@@ -20,10 +20,16 @@ global CommonButtons__sinit = 0ll;
 global CommonButtons__sv_instance = 0ll;
 def CommonButtons__sget_instance() {
     CommonButtons__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     CommonButtons__sv_instance;
 }
 def CommonButtons__sset_instance(v) {
     CommonButtons__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     CommonButtons__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def CommonButtons__clinit() {
     }
     CommonButtons__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     CommonButtons__sv_instance = CommonButtons__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def CommonButtons__initFields(this_v) {

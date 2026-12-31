@@ -20,10 +20,16 @@ global TitleData__sinit = 0ll;
 global TitleData__sv_instance = 0ll;
 def TitleData__sget_instance() {
     TitleData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TitleData__sv_instance;
 }
 def TitleData__sset_instance(v) {
     TitleData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TitleData__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def TitleData__clinit() {
     }
     TitleData__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TitleData__sv_instance = TitleData__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def TitleData__initFields(this_v) {

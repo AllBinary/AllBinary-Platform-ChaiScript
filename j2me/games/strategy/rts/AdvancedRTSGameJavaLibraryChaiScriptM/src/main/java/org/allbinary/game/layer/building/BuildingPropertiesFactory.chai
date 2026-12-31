@@ -20,10 +20,16 @@ global BuildingPropertiesFactory__sinit = 0ll;
 global BuildingPropertiesFactory__sv_instance = 0ll;
 def BuildingPropertiesFactory__sget_instance() {
     BuildingPropertiesFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BuildingPropertiesFactory__sv_instance;
 }
 def BuildingPropertiesFactory__sset_instance(v) {
     BuildingPropertiesFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BuildingPropertiesFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def BuildingPropertiesFactory__clinit() {
     }
     BuildingPropertiesFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BuildingPropertiesFactory__sv_instance = BuildingPropertiesFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def BuildingPropertiesFactory__initFields(this_v) {
@@ -75,12 +87,14 @@ def BuildingPropertiesFactory__m_getDamageFloaters_1__pO(this_v, p_buildingLayer
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_DAMAGE_FLOATERS(GameFeatureFactory__s_getInstance_0())) != 0ll)) {
+        if ((((jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_DAMAGE_FLOATERS(GameFeatureFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
             l_damageFloaters = PtsDamageFloaters__new_1(l_buildingLayer);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
             BuildingPropertiesFactory__uset_damageFloatersPaintableInterface(this_v, l_damageFloaters);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             l_damageFloaters = DamageFloaters__new_0();
             if ((jexc != 0ll)) {
@@ -96,11 +110,13 @@ def BuildingPropertiesFactory__m_getHealthBar_1__pO(this_v, p_buildingLayer) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_HEALTH_BARS(GameFeatureFactory__s_getInstance_0())) != 0ll)) {
+        if ((((jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_HEALTH_BARS(GameFeatureFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
             l_healthBar = HealthBar__new_4(l_buildingLayer, jm_getHealthInterface_0(l_buildingLayer), HealthBarTwodAnimation__new_2(l_buildingLayer, jgetf_BOTTOMLEFT(BasicHudFactory__s_getInstance_0())), ((0ll - 1ll)));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return l_healthBar;
     0ll;

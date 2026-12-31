@@ -19,10 +19,16 @@ global ItemPaintableFactory__sinit = 0ll;
 global ItemPaintableFactory__sv_instance = 0ll;
 def ItemPaintableFactory__sget_instance() {
     ItemPaintableFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ItemPaintableFactory__sv_instance;
 }
 def ItemPaintableFactory__sset_instance(v) {
     ItemPaintableFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ItemPaintableFactory__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def ItemPaintableFactory__clinit() {
     }
     ItemPaintableFactory__sinit = 1ll;
     ItemPaintable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ItemPaintableFactory__sv_instance = ItemPaintableFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ItemPaintableFactory__initFields(this_v) {

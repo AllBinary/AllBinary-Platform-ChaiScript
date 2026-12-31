@@ -9,6 +9,9 @@ def LayerManager__clinit() {
     }
     LayerManager__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def LayerManager__initFields(this_v) {
@@ -93,12 +96,14 @@ def LayerManager__m_update_1__pO(this_v, p_layerInterface) {
                 if ((jexc != 0ll)) {
                     break;
                 }
-                if ((((jm_getZP_0(l_layerInterface) > jm_getZP_0(l_nextLayerInterface)) ? 1ll : 0ll) != 0ll)) {
+                if ((((((jm_getZP_0(l_layerInterface) > jm_getZP_0(l_nextLayerInterface)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     jm_addAt_2__hIO(LayerManager__uget_list(this_v), l_index, l_layerInterface);
                     if ((jexc != 0ll)) {
                         break;
                     }
                     return 0ll;
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
                 }
             }
@@ -134,12 +139,14 @@ def LayerManager__m_insert_1__pO(this_v, p_layerInterface) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jm_getZP_0(l_layerInterface) > jm_getZP_0(l_nextLayerInterface)) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_getZP_0(l_layerInterface) > jm_getZP_0(l_nextLayerInterface)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jm_appendAt_2__hOI(this_v, l_layerInterface, l_index);
                 if ((jexc != 0ll)) {
                     break;
                 }
                 return 0ll;
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }
@@ -236,18 +243,20 @@ def LayerManager__m_paint_3__pOII(this_v, p_g, p_x, p_y) {
                 var jfirst_N73123 = 1ll;
                 while (true) {
                     jfirst_N73123 = 0ll;
-                    if ((!(((jr_predec(l_index) >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                    if ((!((((jr_predec(l_index) >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         break;
                     }
                 l_comp = jr_aget(jgetf_objectArray(LayerManager__uget_list(this_v)), l_index[0]);
                 if ((jexc != 0ll)) {
                     break;
                 }
-                if (((((((l_comp != 0ll) ? 1ll : 0ll) != 0ll) && (jm_isVisible_0(l_comp) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+                if (((((((((l_comp != 0ll) ? 1ll : 0ll) != 0ll) && (jm_isVisible_0(l_comp) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     jm_paint_1__hO(l_comp, l_g);
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
                 }
             }

@@ -20,10 +20,16 @@ global GameKeyEventHandler__sinit = 0ll;
 global GameKeyEventHandler__sv_instance = 0ll;
 def GameKeyEventHandler__sget_instance() {
     GameKeyEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameKeyEventHandler__sv_instance;
 }
 def GameKeyEventHandler__sset_instance(v) {
     GameKeyEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameKeyEventHandler__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def GameKeyEventHandler__clinit() {
     }
     GameKeyEventHandler__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameKeyEventHandler__sv_instance = GameKeyEventHandler__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GameKeyEventHandler__initFields(this_v) {

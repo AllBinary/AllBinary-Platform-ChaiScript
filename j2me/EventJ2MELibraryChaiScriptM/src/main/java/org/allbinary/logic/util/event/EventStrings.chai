@@ -20,10 +20,16 @@ global EventStrings__sinit = 0ll;
 global EventStrings__sv_instance = 0ll;
 def EventStrings__sget_instance() {
     EventStrings__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     EventStrings__sv_instance;
 }
 def EventStrings__sset_instance(v) {
     EventStrings__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     EventStrings__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def EventStrings__clinit() {
     }
     EventStrings__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     EventStrings__sv_instance = EventStrings__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def EventStrings__initFields(this_v) {

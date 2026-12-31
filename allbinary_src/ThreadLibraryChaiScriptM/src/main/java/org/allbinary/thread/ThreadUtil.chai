@@ -20,10 +20,16 @@ global ThreadUtil__sinit = 0ll;
 global ThreadUtil__sv_instance = 0ll;
 def ThreadUtil__sget_instance() {
     ThreadUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ThreadUtil__sv_instance;
 }
 def ThreadUtil__sset_instance(v) {
     ThreadUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ThreadUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def ThreadUtil__clinit() {
     }
     ThreadUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ThreadUtil__sv_instance = ThreadUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ThreadUtil__initFields(this_v) {
@@ -70,8 +82,10 @@ def ThreadUtil__s_getInstance_0() {
 }
 def ThreadUtil__m_isRunning_1__pO(this_v, p_thread) {
     var l_thread = p_thread;
-        if (((((((l_thread != 0ll) ? 1ll : 0ll) != 0ll) && (jm_isAlive_0(l_thread) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((((l_thread != 0ll) ? 1ll : 0ll) != 0ll) && (jm_isAlive_0(l_thread) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return 0ll;
         }
@@ -79,7 +93,7 @@ def ThreadUtil__m_isRunning_1__pO(this_v, p_thread) {
 }
 def ThreadUtil__m_join_1__pO(this_v, p_thread) {
     var l_thread = p_thread;
-        if ((jm_isRunning_1__hO(ThreadUtil__s_getInstance_0(), l_thread) != 0ll)) {
+        if ((((jm_isRunning_1__hO(ThreadUtil__s_getInstance_0(), l_thread) != 0ll) && (jexc == 0ll)))) {
             jm_putF_3__hSOS(ThreadUtil__uget_logUtil(this_v), jr_str(jr_lit("jls_87_97_105_116_105_110_103_32_102_111_114_32_84_104_114_101_97_100_32_84_111_32_74_111_105_110_47_69_110_100")), this_v, ThreadUtil__uget_JOIN(this_v));
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -88,6 +102,8 @@ def ThreadUtil__m_join_1__pO(this_v, p_thread) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }

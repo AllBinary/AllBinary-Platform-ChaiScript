@@ -23,6 +23,9 @@ def DeleteCloud__clinit() {
     }
     DeleteCloud__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def DeleteCloud__initFields(this_v) {
@@ -54,7 +57,7 @@ def DeleteCloud__m_delete_3__pSII(this_v, p_prePath, p_current, p_total) {
     var l_current = p_current;
     var l_total = p_total;
         while (true) {
-            if ((jm_isType_1__hS(AbIOSystem__s_getInstance_0(), jr_str(jr_lit("jls_99_111_109_46_118_111_98_106_101_99_116_46_97_112_112_101_110_103_105_110_101_46_106_97_118_97_46_105_111"))) != 0ll)) {
+            if ((((jm_isType_1__hS(AbIOSystem__s_getInstance_0(), jr_str(jr_lit("jls_99_111_109_46_118_111_98_106_101_99_116_46_97_112_112_101_110_103_105_110_101_46_106_97_118_97_46_105_111"))) != 0ll) && (jexc == 0ll)))) {
                 var l_stringBuffer = StringMaker__new_0();
                 if ((jexc != 0ll)) {
                     break;
@@ -146,11 +149,13 @@ def DeleteCloud__m_delete_3__pSII(this_v, p_prePath, p_current, p_total) {
                         break;
                     }
                     while (true) {
-                        if ((((jm_indexOf_1__hS__qString(jm_getPath_0(l_nextFile), jgetf_FILE(FileUploadData__s_getInstance_0())) < 0ll) ? 1ll : 0ll) != 0ll)) {
+                        if ((((((jm_indexOf_1__hS__qString(jm_getPath_0(l_nextFile), jgetf_FILE(FileUploadData__s_getInstance_0())) < 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                             jm_delete_0(l_nextFile);
                             if ((jexc != 0ll)) {
                                 break;
                             }
+                        } else if ((jexc != 0ll)) {
+                            break;
                         }
                         break;
                     }
@@ -170,6 +175,8 @@ def DeleteCloud__m_delete_3__pSII(this_v, p_prePath, p_current, p_total) {
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             return 1ll;
             break;

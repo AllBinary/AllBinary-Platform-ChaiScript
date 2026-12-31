@@ -6,10 +6,16 @@ global MathUtil__sinit = 0ll;
 global MathUtil__sv_instance = 0ll;
 def MathUtil__sget_instance() {
     MathUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MathUtil__sv_instance;
 }
 def MathUtil__sset_instance(v) {
     MathUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MathUtil__sv_instance = v;
     v;
 }
@@ -19,7 +25,13 @@ def MathUtil__clinit() {
     }
     MathUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MathUtil__sv_instance = MathUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def MathUtil__initFields(this_v) {

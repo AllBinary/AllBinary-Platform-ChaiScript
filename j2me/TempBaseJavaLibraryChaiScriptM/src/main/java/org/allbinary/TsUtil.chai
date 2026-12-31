@@ -19,10 +19,16 @@ global TsUtil__sinit = 0ll;
 global TsUtil__sv_instance = 0ll;
 def TsUtil__sget_instance() {
     TsUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TsUtil__sv_instance;
 }
 def TsUtil__sset_instance(v) {
     TsUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TsUtil__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def TsUtil__clinit() {
     }
     TsUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TsUtil__sv_instance = TsUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def TsUtil__initFields(this_v) {

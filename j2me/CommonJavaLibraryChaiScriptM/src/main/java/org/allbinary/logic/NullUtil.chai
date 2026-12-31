@@ -20,10 +20,16 @@ global NullUtil__sinit = 0ll;
 global NullUtil__sv_instance = 0ll;
 def NullUtil__sget_instance() {
     NullUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullUtil__sv_instance;
 }
 def NullUtil__sset_instance(v) {
     NullUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def NullUtil__clinit() {
     }
     NullUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullUtil__sv_instance = NullUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def NullUtil__initFields(this_v) {

@@ -20,20 +20,32 @@ global LayerManagerLogging__sinit = 0ll;
 global LayerManagerLogging__sv_instance = 0ll;
 def LayerManagerLogging__sget_instance() {
     LayerManagerLogging__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LayerManagerLogging__sv_instance;
 }
 def LayerManagerLogging__sset_instance(v) {
     LayerManagerLogging__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LayerManagerLogging__sv_instance = v;
     v;
 }
 global LayerManagerLogging__sv_removeFailed = 0ll;
 def LayerManagerLogging__sget_removeFailed() {
     LayerManagerLogging__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LayerManagerLogging__sv_removeFailed;
 }
 def LayerManagerLogging__sset_removeFailed(v) {
     LayerManagerLogging__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LayerManagerLogging__sv_removeFailed = v;
     v;
 }
@@ -43,7 +55,13 @@ def LayerManagerLogging__clinit() {
     }
     LayerManagerLogging__sinit = 1ll;
     LayerManagerLoggingBase__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LayerManagerLogging__sv_instance = LayerManagerLogging__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LayerManagerLogging__sv_removeFailed = 0ll;
     0ll;
 }
@@ -173,7 +191,7 @@ def LayerManagerLogging__m_removeResult_3__pOOZ(this_v, p_layerManager, p_layerI
                 return 0ll;
             }
         } else if ((l_result != 0ll)) {
-            if ((LayerManagerLogging__sget_removeFailed() != 0ll)) {
+            if ((((LayerManagerLogging__sget_removeFailed() != 0ll) && (jexc == 0ll)))) {
                 jm_delete_2__hII(LayerManagerLogging__uget_stringBuilder(this_v), 0ll, jm_length_0(LayerManagerLogging__uget_stringBuilder(this_v)));
                 if ((jexc != 0ll)) {
                     return 0ll;
@@ -182,6 +200,8 @@ def LayerManagerLogging__m_removeResult_3__pOOZ(this_v, p_layerManager, p_layerI
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
         } else {
             jm_delete_2__hII(LayerManagerLogging__uget_stringBuilder(this_v), 0ll, jm_length_0(LayerManagerLogging__uget_stringBuilder(this_v)));
@@ -193,6 +213,9 @@ def LayerManagerLogging__m_removeResult_3__pOOZ(this_v, p_layerManager, p_layerI
                 return 0ll;
             }
             LayerManagerLogging__sset_removeFailed(1ll);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
         }
     0ll;
 }

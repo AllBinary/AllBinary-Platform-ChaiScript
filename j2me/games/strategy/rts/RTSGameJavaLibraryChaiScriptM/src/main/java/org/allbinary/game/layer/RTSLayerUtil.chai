@@ -20,10 +20,16 @@ global RTSLayerUtil__sinit = 0ll;
 global RTSLayerUtil__sv_instance = 0ll;
 def RTSLayerUtil__sget_instance() {
     RTSLayerUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     RTSLayerUtil__sv_instance;
 }
 def RTSLayerUtil__sset_instance(v) {
     RTSLayerUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     RTSLayerUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def RTSLayerUtil__clinit() {
     }
     RTSLayerUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     RTSLayerUtil__sv_instance = RTSLayerUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def RTSLayerUtil__initFields(this_v) {
@@ -103,6 +115,9 @@ def RTSLayerUtil__m_downgrade_1__pO(this_v, p_rtsLayer) {
             return 0ll;
         }
         var l_size = jr_alen(l_partInterfaceArray);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         var l_partInterface = 0ll;
         if (true) {
             var l_index = [l_size];
@@ -142,6 +157,9 @@ def RTSLayerUtil__m_upgrade_1__pO(this_v, p_rtsLayer) {
             return 0ll;
         }
         var l_size = jr_alen(l_partInterfaceArray);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         var l_partInterface = 0ll;
         if (true) {
             var l_index = [l_size];
@@ -196,6 +214,9 @@ def RTSLayerUtil__m_getCost_1__pO(this_v, p_rtsLayer) {
             return 0ll;
         }
         var l_size = jr_alen(l_partInterfaceArray);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         var l_partInterface = 0ll;
         var l_weaponProperties = 0ll;
         if (true) {
@@ -236,6 +257,9 @@ def RTSLayerUtil__m_getDowngradeCost_1__pO(this_v, p_rtsLayer) {
             return 0ll;
         }
         var l_size = jr_alen(l_partInterfaceArray);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         var l_downgradeCost = 0ll;
         var l_partInterface = 0ll;
         var l_weaponProperties = 0ll;
@@ -290,6 +314,9 @@ def RTSLayerUtil__m_getUpgradeCost_1__pO(this_v, p_rtsLayer) {
             return 0ll;
         }
         var l_size = jr_alen(l_partInterfaceArray);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         var l_partInterface = 0ll;
         var l_weaponProperties = 0ll;
         var l_upgradedWeaponCost = 0ll;
@@ -345,7 +372,7 @@ def RTSLayerUtil__m_destroyAndClear_1__pO(this_v, p_list) {
                     l_index = ji((l_index - 1ll));
                 }
                 jfirst_N84060 = 0ll;
-                if ((!(((l_index >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((l_index >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             l_rtsLayer = jm_get_1__hI(l_list, l_index);

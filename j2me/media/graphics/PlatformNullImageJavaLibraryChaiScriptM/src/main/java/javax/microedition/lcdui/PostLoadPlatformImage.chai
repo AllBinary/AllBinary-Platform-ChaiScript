@@ -19,10 +19,16 @@ global PostLoadPlatformImage__sinit = 0ll;
 global PostLoadPlatformImage__sv_instance = 0ll;
 def PostLoadPlatformImage__sget_instance() {
     PostLoadPlatformImage__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PostLoadPlatformImage__sv_instance;
 }
 def PostLoadPlatformImage__sset_instance(v) {
     PostLoadPlatformImage__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PostLoadPlatformImage__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def PostLoadPlatformImage__clinit() {
     }
     PostLoadPlatformImage__sinit = 1ll;
     PlatformImage__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PostLoadPlatformImage__sv_instance = PostLoadPlatformImage__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PostLoadPlatformImage__initFields(this_v) {

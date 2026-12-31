@@ -20,10 +20,16 @@ global CategoryProperties__sinit = 0ll;
 global CategoryProperties__sv_MAXDEPTH = 0ll;
 def CategoryProperties__sget_MAXDEPTH() {
     CategoryProperties__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     CategoryProperties__sv_MAXDEPTH;
 }
 def CategoryProperties__sset_MAXDEPTH(v) {
     CategoryProperties__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     CategoryProperties__sv_MAXDEPTH = v;
     v;
 }
@@ -33,6 +39,9 @@ def CategoryProperties__clinit() {
     }
     CategoryProperties__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     CategoryProperties__sv_MAXDEPTH = 100ll;
     0ll;
 }
@@ -140,17 +149,21 @@ def CategoryProperties__m_getPath_1__pO(this_v, p_categoryHierarchyInterface) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((this_v != jm_getProperties_0(l_nextParentCategoryInterface)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((this_v != jm_getProperties_0(l_nextParentCategoryInterface)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             var l_depthIndex = 0ll;
             while ((((l_nextParentCategoryInterface != 0ll) ? 1ll : 0ll) != 0ll)) {
-                if ((jm_isRealRoot_0(jm_getProperties_0(l_nextParentCategoryInterface)) != 0ll)) {
+                if ((((jm_isRealRoot_0(jm_getProperties_0(l_nextParentCategoryInterface)) != 0ll) && (jexc == 0ll)))) {
+                    break;
+                } else if ((jexc != 0ll)) {
                     break;
                 }
-                if ((jm_isRoot_0(jm_getProperties_0(l_nextParentCategoryInterface)) != 0ll)) {
+                if ((((jm_isRoot_0(jm_getProperties_0(l_nextParentCategoryInterface)) != 0ll) && (jexc == 0ll)))) {
                     jm_addAt_2__hIS(l_list, 0ll, jm_toString_0(jm_getPath_0(l_nextParentCategoryInterface)));
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 } else {
                     jm_delete_2__hII(l_pathStringBuffer, 0ll, jm_length_0(l_pathStringBuffer));
                     if ((jexc != 0ll)) {
@@ -161,7 +174,9 @@ def CategoryProperties__m_getPath_1__pO(this_v, p_categoryHierarchyInterface) {
                         break;
                     }
                 }
-                if ((((l_nextParentCategoryInterface == jm_getParent_0(jm_getHierarchy_0(l_nextParentCategoryInterface))) ? 1ll : 0ll) != 0ll)) {
+                if ((((((l_nextParentCategoryInterface == jm_getParent_0(jm_getHierarchy_0(l_nextParentCategoryInterface))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+                    break;
+                } else if ((jexc != 0ll)) {
                     break;
                 }
                 l_nextParentCategoryInterface = jm_getParent_0(jm_getHierarchy_0(l_nextParentCategoryInterface));
@@ -169,16 +184,20 @@ def CategoryProperties__m_getPath_1__pO(this_v, p_categoryHierarchyInterface) {
                     break;
                 }
                 l_depthIndex = ji((l_depthIndex + 1ll));
-                if ((((l_depthIndex > CategoryProperties__sget_MAXDEPTH()) ? 1ll : 0ll) != 0ll)) {
+                if ((((((l_depthIndex > CategoryProperties__sget_MAXDEPTH()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     jthrow(Exception__new_1(jr_str(jr_lit("jls_80_114_111_98_97_98_108_121_32_77_97_106_111_114_32_69_114_114_111_114"))));
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
             }
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         jm_delete_2__hII(l_pathStringBuffer, 0ll, jm_length_0(l_pathStringBuffer));
         if ((jexc != 0ll)) {
@@ -194,12 +213,12 @@ def CategoryProperties__m_getPath_1__pO(this_v, p_categoryHierarchyInterface) {
         }
         if (true) {
             var l_index = 0ll;
-            var jfirst_N73795 = 1ll;
+            var jfirst_N73855 = 1ll;
             while (true) {
-                if ((!(jfirst_N73795 != 0ll))) {
+                if ((!(jfirst_N73855 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N73795 = 0ll;
+                jfirst_N73855 = 0ll;
                 if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
@@ -216,11 +235,13 @@ def CategoryProperties__m_getPath_1__pO(this_v, p_categoryHierarchyInterface) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+        if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
             jm_putF_3__hSOS(CategoryProperties__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_112_97_116_104_32_61_32")), jm_toString_0(l_pathStringBuffer)), this_v, jr_str(jr_lit("jls_103_101_116_80_97_116_104")));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return AbPath__new_2(jm_toString_0(l_pathStringBuffer), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
     0ll;
@@ -243,8 +264,16 @@ def CategoryProperties__m_setValue_1__pS(this_v, p_value) {
 }
 def CategoryProperties__m_isValid_0(this_v) {
         var l_returnBoolean = 0ll;
-        if ((jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0(), CategoryProperties__uget_category(this_v), 1ll, AbSqlData__sget_MAXSTRING()) != 0ll)) {
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        if ((((jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0(), CategoryProperties__uget_category(this_v), 1ll, AbSqlData__sget_MAXSTRING()) != 0ll) && (jexc == 0ll)))) {
             l_returnBoolean = 1ll;
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return l_returnBoolean;
     0ll;

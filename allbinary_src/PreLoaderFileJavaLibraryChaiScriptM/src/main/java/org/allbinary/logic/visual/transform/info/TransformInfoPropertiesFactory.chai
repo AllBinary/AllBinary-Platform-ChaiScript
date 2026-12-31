@@ -20,10 +20,16 @@ global TransformInfoPropertiesFactory__sinit = 0ll;
 global TransformInfoPropertiesFactory__sv_instance = 0ll;
 def TransformInfoPropertiesFactory__sget_instance() {
     TransformInfoPropertiesFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TransformInfoPropertiesFactory__sv_instance;
 }
 def TransformInfoPropertiesFactory__sset_instance(v) {
     TransformInfoPropertiesFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TransformInfoPropertiesFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def TransformInfoPropertiesFactory__clinit() {
     }
     TransformInfoPropertiesFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TransformInfoPropertiesFactory__sv_instance = TransformInfoPropertiesFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def TransformInfoPropertiesFactory__initFields(this_v) {
@@ -87,11 +99,13 @@ def TransformInfoPropertiesFactory__m_getInstance_1__pO(this_v, p_node) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+        if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
             jm_putF_3__hSOS(TransformInfoPropertiesFactory__uget_logUtil(this_v), jr_concat(jr_concat(jgetf_NEXT(CommonLabels__s_getInstance_0()), jr_str(jr_lit("jls_32_86_105_101_119_32_78_97_109_101_58_32"))), l_name), this_v, jr_str(jr_lit("jls_116_111_84_114_97_110_115_102_111_114_109_73_110_102_111_80_114_111_112_101_114_116_105_101_115_72_97_115_104_77_97_112_40_41")));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         var l_labelNode = DomSearchHelper__s_getNodeNoThrow_2__hSO(jgetf_LABEL(l_transformInfoData), l_transformInfoChildNodeList);
         if ((jexc != 0ll)) {

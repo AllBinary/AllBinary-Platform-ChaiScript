@@ -22,6 +22,9 @@ def InterfaceUtil__clinit() {
     }
     InterfaceUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def InterfaceUtil__initFields(this_v) {
@@ -76,7 +79,7 @@ def InterfaceUtil__s_viewAll_2__pOS(p_myClass, p_lineBreak) {
                     l_index = ji((l_index + 1ll));
                 }
                 jfirst_N66867 = 0ll;
-                if ((!(((l_index < jr_alen(l_interfaces)) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((l_index < jr_alen(l_interfaces)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_73_110_116_101_114_102_97_99_101_58_32")));
@@ -103,7 +106,7 @@ def InterfaceUtil__s_getClass_2__pSA(p_interfaceName, p_interfaces) {
     InterfaceUtil__clinit();
     var l_interfaceName = p_interfaceName;
     var l_interfaces = p_interfaces;
-        if ((((((((((l_interfaceName != 0ll) ? 1ll : 0ll) != 0ll) && (((l_interfaces != 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((jr_alen(l_interfaces) > 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((((((((l_interfaceName != 0ll) ? 1ll : 0ll) != 0ll) && (((l_interfaces != 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((jr_alen(l_interfaces) > 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             if (true) {
                 var l_index = 0ll;
                 var jfirst_N67238 = 1ll;
@@ -112,17 +115,21 @@ def InterfaceUtil__s_getClass_2__pSA(p_interfaceName, p_interfaces) {
                         l_index = ji((l_index + 1ll));
                     }
                     jfirst_N67238 = 0ll;
-                    if ((!(((l_index < jr_alen(l_interfaces)) ? 1ll : 0ll) != 0ll))) {
+                    if ((!((((l_index < jr_alen(l_interfaces)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         break;
                     }
-                if ((((jm_indexOf_1__hS__qString(jm_getName_0(jr_aget(l_interfaces, l_index)), l_interfaceName) >= 0ll) ? 1ll : 0ll) != 0ll)) {
+                if ((((((jm_indexOf_1__hS__qString(jm_getName_0(jr_aget(l_interfaces, l_index)), l_interfaceName) >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     return jr_aget(l_interfaces, l_index);
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
                 }
             }
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return 0ll;
     0ll;
@@ -143,11 +150,13 @@ def InterfaceUtil__s_isImplemented_2__pOO(p_clazz, p_anyType) {
                     l_index = ji((l_index + 1ll));
                 }
                 jfirst_N67567 = 0ll;
-                if ((!(((l_index < jr_alen(l_classes)) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((l_index < jr_alen(l_classes)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
-            if ((((jm_compareTo_1__hS__qString(jm_getName_0(l_clazz), jm_getName_0(jr_aget(l_classes, l_index))) == 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_compareTo_1__hS__qString(jm_getName_0(l_clazz), jm_getName_0(jr_aget(l_classes, l_index))) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 return 1ll;
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }
@@ -173,11 +182,13 @@ def InterfaceUtil__s_isImplemented_2__pSO(p_className, p_anyType) {
                     l_index = ji((l_index + 1ll));
                 }
                 jfirst_N67856 = 0ll;
-                if ((!(((l_index < jr_alen(l_classes)) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((l_index < jr_alen(l_classes)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
-            if ((((jm_indexOf_1__hS__qString(jm_getName_0(jr_aget(l_classes, l_index)), l_className) == 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_indexOf_1__hS__qString(jm_getName_0(jr_aget(l_classes, l_index)), l_className) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 return 1ll;
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }
@@ -211,7 +222,7 @@ def InterfaceUtil__s_isImplementedView_2__pOO(p_clazz, p_anyType) {
                     l_index = ji((l_index + 1ll));
                 }
                 jfirst_N68210 = 0ll;
-                if ((!(((l_index < jr_alen(l_classes)) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((l_index < jr_alen(l_classes)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             jm_append_1__hS(l_stringBuffer, jm_getName_0(l_clazz));

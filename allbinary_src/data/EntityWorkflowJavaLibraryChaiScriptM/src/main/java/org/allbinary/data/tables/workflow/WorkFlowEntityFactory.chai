@@ -20,10 +20,16 @@ global WorkFlowEntityFactory__sinit = 0ll;
 global WorkFlowEntityFactory__sv_instance = 0ll;
 def WorkFlowEntityFactory__sget_instance() {
     WorkFlowEntityFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     WorkFlowEntityFactory__sv_instance;
 }
 def WorkFlowEntityFactory__sset_instance(v) {
     WorkFlowEntityFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     WorkFlowEntityFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def WorkFlowEntityFactory__clinit() {
     }
     WorkFlowEntityFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     WorkFlowEntityFactory__sv_instance = WorkFlowEntityFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def WorkFlowEntityFactory__initFields(this_v) {
@@ -81,11 +93,13 @@ def WorkFlowEntityFactory__m_create2_0(this_v) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(WorkFlowEntityFactory__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_GET_INSTANCE(l_commonStrings), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             return 0ll;
         }

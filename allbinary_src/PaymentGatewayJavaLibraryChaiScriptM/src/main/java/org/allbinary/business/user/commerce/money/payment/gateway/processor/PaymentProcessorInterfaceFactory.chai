@@ -20,10 +20,16 @@ global PaymentProcessorInterfaceFactory__sinit = 0ll;
 global PaymentProcessorInterfaceFactory__sv_instance = 0ll;
 def PaymentProcessorInterfaceFactory__sget_instance() {
     PaymentProcessorInterfaceFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PaymentProcessorInterfaceFactory__sv_instance;
 }
 def PaymentProcessorInterfaceFactory__sset_instance(v) {
     PaymentProcessorInterfaceFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PaymentProcessorInterfaceFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def PaymentProcessorInterfaceFactory__clinit() {
     }
     PaymentProcessorInterfaceFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PaymentProcessorInterfaceFactory__sv_instance = PaymentProcessorInterfaceFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PaymentProcessorInterfaceFactory__initFields(this_v) {
@@ -81,7 +93,7 @@ def PaymentProcessorInterfaceFactory__m_getInstance_1__pO(this_v, p_transformInf
                 if ((jexc != 0ll)) {
                     break;
                 }
-                if ((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_gatewayName)) != 0ll)) {
+                if ((((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_gatewayName)) != 0ll) && (jexc == 0ll)))) {
                     var l_paymentType = jm_get_1__hS(PaymentTypeUtil__s_getInstance_0(), l_gatewayName);
                     if ((jexc != 0ll)) {
                         break;
@@ -90,11 +102,13 @@ def PaymentProcessorInterfaceFactory__m_getInstance_1__pO(this_v, p_transformInf
                     if ((jexc != 0ll)) {
                         break;
                     }
-                    var jret_N71157 = jm_getInstance_2__hOO(l_paymentProcessorInterfaceFactoryInterface, l_transformInfoInterface, l_paymentTransactionInterface);
+                    var jret_N71217 = jm_getInstance_2__hOO(l_paymentProcessorInterfaceFactoryInterface, l_transformInfoInterface, l_paymentTransactionInterface);
                     if ((jexc != 0ll)) {
                         break;
                     }
-                    return jret_N71157;
+                    return jret_N71217;
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
                 jthrow(Exception__new_1(jr_str(jr_lit("jls_69_114_114_111_114_32_71_101_116_116_105_110_103_32_80_97_121_109_101_110_116_80_114_111_99_101_115_115_111_114_73_110_116_101_114_102_97_99_101"))));
                 if ((jexc != 0ll)) {
@@ -105,7 +119,7 @@ def PaymentProcessorInterfaceFactory__m_getInstance_1__pO(this_v, p_transformInf
             if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
                 var l_e = jexc;
                 jexc = 0ll;
-                if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+                if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                     var l_commonStrings = CommonStrings__s_getInstance_0();
                     if ((jexc != 0ll)) {
                         return 0ll;
@@ -114,6 +128,8 @@ def PaymentProcessorInterfaceFactory__m_getInstance_1__pO(this_v, p_transformInf
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
                 }
                 jthrow(l_e);
                 if ((jexc != 0ll)) {

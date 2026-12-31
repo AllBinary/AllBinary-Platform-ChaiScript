@@ -20,10 +20,16 @@ global StoreFront__sinit = 0ll;
 global StoreFront__sv_RESOURCES = 0ll;
 def StoreFront__sget_RESOURCES() {
     StoreFront__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     StoreFront__sv_RESOURCES;
 }
 def StoreFront__sset_RESOURCES(v) {
     StoreFront__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     StoreFront__sv_RESOURCES = v;
     v;
 }
@@ -33,7 +39,13 @@ def StoreFront__clinit() {
     }
     StoreFront__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     StoreFront__sv_RESOURCES = jr_concat(jr_str(jr_lit("jls_32_82_101_115_111_117_114_99_101_115")), jgetf_SEPARATOR(AbPathData__s_getInstance_0()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def StoreFront__initFields(this_v) {
@@ -219,11 +231,13 @@ def StoreFront__init_1(this_v, p_request) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+        if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
             jm_putF_3__hSOS(StoreFront__uget_logUtil(this_v), jr_str(jr_lit("jls_84_87_66_45_32_110_101_101_100_115_32_117_112_100_97_116_101_32_102_111_114_32_97_100_100_105_110_103_32_97_110_100_32_117_112_100_97_116_105_110_103_32_99_111_110_116_101_120_116_32_99_111_110_102_105_103_117_114_97_116_105_111_110_32_45_32_99_117_114_114_101_110_116_108_121_32_100_101_102_97_117_108_116_115_32_116_111_32_97_100_109_105_110_32_99_111_110_116_101_120_116_32_99_111_110_102_105_103")), this_v, jr_str(jr_lit("jls_83_116_111_114_101_70_114_111_110_116")));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         jm_setContextConfigurationInterface_1__hU(this_v, jm_getInstance_1__hS(ContextConfigurationInterfaceFactory__s_getInstance_0(), jr_str(jr_lit("jls_65_100_109_105_110"))));
         if ((jexc != 0ll)) {
@@ -278,8 +292,10 @@ def StoreFront__new_b_1(p_hashMap) {
 }
 def StoreFront__m_isColumn_1__pS(this_v, p_columnName) {
     var l_columnName = p_columnName;
-        if (((((((jm_compareTo_1__hS(l_columnName, jgetf_NAME(StoreFrontData__s_getInstance_0())) == 0ll) ? 1ll : 0ll) != 0ll) || (((jm_compareTo_1__hS(l_columnName, UserData__sget_MAINEMAIL()) == 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((((jm_compareTo_1__hS(l_columnName, jgetf_NAME(StoreFrontData__s_getInstance_0())) == 0ll) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((jm_compareTo_1__hS(l_columnName, UserData__sget_MAINEMAIL()) == 0ll) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return 0ll;
         }
@@ -312,11 +328,15 @@ def StoreFront__m_create_3__pSSO(this_v, p_append, p_key, p_hashMap) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_path) != 0ll)) {
+        if ((((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_path) != 0ll) && (jexc == 0ll)))) {
             return StoreFront__uget_EMPTY_STRING(this_v);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
-            if ((jm_isColumn_1__hS(this_v, l_path) != 0ll)) {
+            if ((((jm_isColumn_1__hS(this_v, l_path) != 0ll) && (jexc == 0ll)))) {
                 return jr_concat(jr_strOf(jm_get_1__hS(l_hashMap, l_path)), l_append);
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             } else {
                 return l_path;
             }
@@ -440,7 +460,9 @@ def StoreFront__m_getFormData_1__pO(this_v, p_storeHashMap) {
     0ll;
 }
 def StoreFront__m_isNameValid_0(this_v) {
-        if ((jnot(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0(), StoreFront__uget_name(this_v), StoreFront__uget_MINSTORENAMELENGTH(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+        if ((((jnot(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0(), StoreFront__uget_name(this_v), StoreFront__uget_MINSTORENAMELENGTH(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
+            return 0ll;
+        } else if ((jexc != 0ll)) {
             return 0ll;
         } else {
             var l_isEscapedCharactersContained = 0ll;
@@ -448,16 +470,20 @@ def StoreFront__m_isNameValid_0(this_v) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-            if ((((jm_compareTo_1__hS(StoreFront__uget_name(this_v), l_storeNameEscaped) != 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_compareTo_1__hS(StoreFront__uget_name(this_v), l_storeNameEscaped) != 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 l_isEscapedCharactersContained = 1ll;
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             var l_stringValidationUtil = StringValidationUtil__s_getInstance_0();
             if ((jexc != 0ll)) {
                 return 0ll;
             }
             var l_isSpacesContained = 0ll;
-            if ((jm_containsSpaces_1__hS(l_stringValidationUtil, StoreFront__uget_name(this_v)) != 0ll)) {
+            if ((((jm_containsSpaces_1__hS(l_stringValidationUtil, StoreFront__uget_name(this_v)) != 0ll) && (jexc == 0ll)))) {
                 l_isSpacesContained = 1ll;
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             if (((((l_isSpacesContained != 0ll) || (l_isEscapedCharactersContained != 0ll)) ? 1ll : 0ll) != 0ll)) {
                 var l_hashMap = SpecialCharacterUtil__s_getHashMap_0();
@@ -479,6 +505,9 @@ def StoreFront__m_isNameValid_0(this_v) {
 }
 def StoreFront__m_isValid_0(this_v) {
         var l_valid = 1ll;
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         l_valid = jm_isNameValid_0(this_v);
         if ((jexc != 0ll)) {
             return 0ll;
@@ -487,80 +516,202 @@ def StoreFront__m_isValid_0(this_v) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_basketName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+        if ((((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_basketName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
             l_valid = 0ll;
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_homeHostName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+        if ((((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_homeHostName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
             l_valid = 0ll;
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_homeHostNamePath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+        if ((((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_homeHostNamePath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
             l_valid = 0ll;
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_hostName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+        if ((((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_hostName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
             l_valid = 0ll;
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_hostNamePath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+        if ((((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_hostNamePath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
             l_valid = 0ll;
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testHomeHostName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+        if ((((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testHomeHostName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
             l_valid = 0ll;
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_testHomeHostNamePath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+        if ((((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_testHomeHostNamePath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
             l_valid = 0ll;
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testHostName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+        if ((((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testHostName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
             l_valid = 0ll;
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_testHostNamePath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+        if ((((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_testHostNamePath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
             l_valid = 0ll;
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_imagePath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+        if ((((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_imagePath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
             l_valid = 0ll;
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_staticPath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+        if ((((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_staticPath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
             l_valid = 0ll;
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_categoryPath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+        if ((((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_categoryPath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
             l_valid = 0ll;
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_inventoryControl(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+        if ((((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_inventoryControl(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
             l_valid = 0ll;
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_subStores(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+        if ((((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_subStores(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
             l_valid = 0ll;
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_tagLocation(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+        if ((((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_tagLocation(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
             l_valid = 0ll;
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_packageLocation(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+        if ((((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_packageLocation(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
             l_valid = 0ll;
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_ftp(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+        if ((((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_ftp(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
             l_valid = 0ll;
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_ftpPath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+        if ((((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_ftpPath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
             l_valid = 0ll;
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_ftpUserName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+        if ((((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_ftpUserName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
             l_valid = 0ll;
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_ftpPassword(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+        if ((((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_ftpPassword(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
             l_valid = 0ll;
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testFtp(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+        if ((((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testFtp(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
             l_valid = 0ll;
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_testFtpPath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+        if ((((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_testFtpPath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
             l_valid = 0ll;
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testFtpUserName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+        if ((((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testFtpUserName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
             l_valid = 0ll;
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testFtpPassword(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+        if ((((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testFtpPassword(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
             l_valid = 0ll;
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((((jm_booleanValue_0(l_valid) == 1ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_booleanValue_0(l_valid) == 1ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return 0ll;
         }
@@ -571,7 +722,7 @@ def StoreFront__m_nameValidationInfo_0(this_v) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_name(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+        if ((((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_name(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
             var l_stringBuffer = StringMaker__new_0();
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -589,6 +740,8 @@ def StoreFront__m_nameValidationInfo_0(this_v) {
                 return 0ll;
             }
             return jm_toString_0(l_stringBuffer);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return StoreFront__uget_EMPTY_STRING(this_v);
     0ll;
@@ -607,7 +760,7 @@ def StoreFront__m_validationInfo_0(this_v) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_basketName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+            if ((((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_basketName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
                 jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_66_97_115_107_101_116_32_110_97_109_101_32_105_115_32_105_110_118_97_108_105_100_46_32_77_117_115_116_32_98_101_32_60_32")));
                 if ((jexc != 0ll)) {
                     break;
@@ -620,8 +773,10 @@ def StoreFront__m_validationInfo_0(this_v) {
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
-            if ((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_homeHostName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+            if ((((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_homeHostName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
                 jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_72_111_109_101_32_104_111_115_116_32_110_97_109_101_32_105_115_32_105_110_118_97_108_105_100_46_32_77_117_115_116_32_98_101_32_60_32")));
                 if ((jexc != 0ll)) {
                     break;
@@ -634,8 +789,10 @@ def StoreFront__m_validationInfo_0(this_v) {
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
-            if ((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_homeHostNamePath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+            if ((((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_homeHostNamePath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
                 jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_72_111_109_101_32_104_111_115_116_32_110_97_109_101_32_112_97_116_104_32_105_115_32_105_110_118_97_108_105_100_46_32_77_117_115_116_32_98_101_32_60_32")));
                 if ((jexc != 0ll)) {
                     break;
@@ -648,8 +805,10 @@ def StoreFront__m_validationInfo_0(this_v) {
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
-            if ((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_hostName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+            if ((((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_hostName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
                 jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_72_111_115_116_32_110_97_109_101_32_105_115_32_105_110_118_97_108_105_100_46_32_77_117_115_116_32_98_101_32_60_32")));
                 if ((jexc != 0ll)) {
                     break;
@@ -662,8 +821,10 @@ def StoreFront__m_validationInfo_0(this_v) {
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
-            if ((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_hostNamePath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+            if ((((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_hostNamePath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
                 jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_72_111_115_116_32_110_97_109_101_32_112_97_116_104_32_105_115_32_105_110_118_97_108_105_100_46_32_77_117_115_116_32_98_101_32_60_32")));
                 if ((jexc != 0ll)) {
                     break;
@@ -676,136 +837,178 @@ def StoreFront__m_validationInfo_0(this_v) {
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
-            if ((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testHomeHostName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+            if ((((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testHomeHostName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
                 jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_84_101_115_116_32_104_111_109_101_32_104_111_115_116_32_110_97_109_101_32_105_115_32_105_110_118_97_108_105_100_46_32_77_117_115_116_32_98_101_32_60_32")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_32_97_110_100_32_62_32_48_32_99_104_97_114_97_99_116_101_114_115_46_60_98_114_62"))));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
-            if ((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_testHomeHostNamePath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+            if ((((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_testHomeHostNamePath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
                 jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_84_101_115_116_32_104_111_109_101_32_104_111_115_116_32_110_97_109_101_32_112_97_116_104_32_105_115_32_105_110_118_97_108_105_100_46_32_77_117_115_116_32_98_101_32_60_32")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_32_97_110_100_32_62_32_48_32_99_104_97_114_97_99_116_101_114_115_46_60_98_114_62"))));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
-            if ((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testHostName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+            if ((((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testHostName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
                 jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_84_101_115_116_32_104_111_115_116_32_110_97_109_101_32_105_115_32_105_110_118_97_108_105_100_46_32_77_117_115_116_32_98_101_32_60_32")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_32_97_110_100_32_62_32_48_32_99_104_97_114_97_99_116_101_114_115_46_60_98_114_62"))));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
-            if ((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_testHostNamePath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+            if ((((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_testHostNamePath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
                 jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_84_101_115_116_32_104_111_115_116_32_110_97_109_101_32_112_97_116_104_32_105_115_32_105_110_118_97_108_105_100_46_32_77_117_115_116_32_98_101_32_60_32")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_32_97_110_100_32_62_32_48_32_99_104_97_114_97_99_116_101_114_115_46_60_98_114_62"))));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
-            if ((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_imagePath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+            if ((((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_imagePath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
                 jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_73_109_97_103_101_32_112_97_116_104_32_105_115_32_105_110_118_97_108_105_100_46_32_77_117_115_116_32_98_101_32_60_32")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_32_97_110_100_32_62_32_48_32_99_104_97_114_97_99_116_101_114_115_46_60_98_114_62"))));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
-            if ((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_staticPath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+            if ((((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_staticPath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
                 jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_83_116_97_116_105_99_32_112_97_116_104_32_105_115_32_105_110_118_97_108_105_100_46_32_77_117_115_116_32_98_101_32_60_32")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_32_97_110_100_32_62_32_48_32_99_104_97_114_97_99_116_101_114_115_46_60_98_114_62"))));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
-            if ((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_categoryPath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+            if ((((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_categoryPath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
                 jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_67_97_116_101_103_111_114_121_32_112_97_116_104_32_105_115_32_105_110_118_97_108_105_100_46_32_77_117_115_116_32_98_101_32_60_32")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_32_97_110_100_32_62_32_48_32_99_104_97_114_97_99_116_101_114_115_46_60_98_114_62"))));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
-            if ((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_inventoryControl(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+            if ((((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_inventoryControl(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
                 jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_73_110_118_101_110_116_111_114_121_32_99_111_110_116_114_111_108_32_105_115_32_105_110_118_97_108_105_100_46_32_77_117_115_116_32_98_101_32_60_32")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_32_97_110_100_32_62_32_48_32_99_104_97_114_97_99_116_101_114_115_46_60_98_114_62"))));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
-            if ((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_subStores(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+            if ((((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_subStores(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
                 jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_83_117_98_32_115_116_111_114_101_115_32_105_115_32_105_110_118_97_108_105_100_46_32_77_117_115_116_32_98_101_32_60_32")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_32_97_110_100_32_62_32_48_32_99_104_97_114_97_99_116_101_114_115_46_60_98_114_62"))));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
-            if ((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_tagLocation(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+            if ((((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_tagLocation(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
                 jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_84_97_103_32_108_111_99_97_116_105_111_110_32_105_115_32_105_110_118_97_108_105_100_46_32_77_117_115_116_32_98_101_32_60_32")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_32_97_110_100_32_62_32_48_32_99_104_97_114_97_99_116_101_114_115_46_60_98_114_62"))));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
-            if ((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_packageLocation(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+            if ((((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_packageLocation(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
                 jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_80_97_99_107_97_103_101_32_108_111_99_97_116_105_111_110_32_105_115_32_105_110_118_97_108_105_100_46_32_77_117_115_116_32_98_101_32_60_32")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_32_97_110_100_32_62_32_48_32_99_104_97_114_97_99_116_101_114_115_46_60_98_114_62"))));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
-            if ((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_ftp(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+            if ((((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_ftp(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
                 jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_70_116_112_32_105_115_32_105_110_118_97_108_105_100_46_32_77_117_115_116_32_98_101_32_60_32")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_32_97_110_100_32_62_32_48_32_99_104_97_114_97_99_116_101_114_115_46_60_98_114_62"))));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
-            if ((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_ftpPath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+            if ((((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_ftpPath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
                 jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_70_116_112_32_112_97_116_104_32_105_115_32_105_110_118_97_108_105_100_46_32_77_117_115_116_32_98_101_32_60_32")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_32_97_110_100_32_62_32_48_32_99_104_97_114_97_99_116_101_114_115_46_60_98_114_62"))));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
-            if ((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_ftpUserName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+            if ((((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_ftpUserName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
                 jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_70_116_112_32_117_115_101_114_110_97_109_101_32_105_115_32_105_110_118_97_108_105_100_46_32_77_117_115_116_32_98_101_32_60_32")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_32_97_110_100_32_62_32_48_32_99_104_97_114_97_99_116_101_114_115_46_60_98_114_62"))));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
-            if ((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_ftpPassword(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+            if ((((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_ftpPassword(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
                 jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_70_116_112_32_112_97_115_115_119_111_114_100_32_105_115_32_105_110_118_97_108_105_100_46_32_77_117_115_116_32_98_101_32_60_32")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_32_97_110_100_32_62_32_48_32_99_104_97_114_97_99_116_101_114_115_46_60_98_114_62"))));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
-            if ((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testFtp(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+            if ((((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testFtp(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
                 jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_84_101_115_116_32_102_116_112_32_105_115_32_105_110_118_97_108_105_100_46_32_77_117_115_116_32_98_101_32_60_32")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_32_97_110_100_32_62_32_48_32_99_104_97_114_97_99_116_101_114_115_46_60_98_114_62"))));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
-            if ((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_testFtpPath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+            if ((((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_testFtpPath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
                 jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_84_101_115_116_32_102_116_112_32_80_97_116_104_32_105_115_32_105_110_118_97_108_105_100_46_32_77_117_115_116_32_98_101_32_60_32")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_32_97_110_100_32_62_32_48_32_99_104_97_114_97_99_116_101_114_115_46_60_98_114_62"))));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
-            if ((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testFtpUserName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+            if ((((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testFtpUserName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
                 jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_84_101_115_116_32_102_116_112_32_117_115_101_114_110_97_109_101_32_105_115_32_105_110_118_97_108_105_100_46_32_77_117_115_116_32_98_101_32_60_32")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_32_97_110_100_32_62_32_48_32_99_104_97_114_97_99_116_101_114_115_46_60_98_114_62"))));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
-            if ((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testFtpPassword(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll)) {
+            if ((((jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testFtpPassword(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0ll) && (jexc == 0ll)))) {
                 jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_84_101_115_116_32_102_116_112_32_112_97_115_115_119_111_114_100_32_105_115_32_105_110_118_97_108_105_100_46_32_77_117_115_116_32_98_101_32_60_32")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_32_97_110_100_32_62_32_48_32_99_104_97_114_97_99_116_101_114_115_46_60_98_114_62"))));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
-            var jret_N88753 = jm_toString_0(l_stringBuffer);
+            var jret_N88813 = jm_toString_0(l_stringBuffer);
             if ((jexc != 0ll)) {
                 break;
             }
-            return jret_N88753;
+            return jret_N88813;
             break;
         }
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(StoreFront__uget_logUtil(this_v), jr_str(jr_lit("jls_70_97_105_108_101_100_32_116_111_32_103_101_110_101_114_97_116_101_32_118_97_108_105_100_97_116_105_111_110_32_101_114_114_111_114_32_105_110_102_111")), this_v, jr_str(jr_lit("jls_118_97_108_105_100_97_116_105_111_110_73_110_102_111_40_41")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             return jr_str(jr_lit("jls_69_114_114_111_114_32_86_97_108_105_100_97_116_105_110_103_32_70_111_114_109"));
         }
@@ -820,11 +1023,13 @@ def StoreFront__m_getTestHtmlPath_0(this_v) {
 }
 def StoreFront__m_getCurrentHostName_0(this_v) {
         var l_location = StoreFront__uget_EMPTY_STRING(this_v);
-        if ((URLGLOBALS__s_isTestingMode_0() != 0ll)) {
+        if ((((URLGLOBALS__s_isTestingMode_0() != 0ll) && (jexc == 0ll)))) {
             l_location = jm_getTestHostName_0(this_v);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             l_location = jm_getHostName_0(this_v);
             if ((jexc != 0ll)) {
@@ -836,11 +1041,13 @@ def StoreFront__m_getCurrentHostName_0(this_v) {
 }
 def StoreFront__m_getCurrentHostNamePath_0(this_v) {
         var l_location = StoreFront__uget_EMPTY_STRING(this_v);
-        if ((URLGLOBALS__s_isTestingMode_0() != 0ll)) {
+        if ((((URLGLOBALS__s_isTestingMode_0() != 0ll) && (jexc == 0ll)))) {
             l_location = jm_getTestHostNamePath_0(this_v);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             l_location = jm_getHostNamePath_0(this_v);
             if ((jexc != 0ll)) {
@@ -852,11 +1059,13 @@ def StoreFront__m_getCurrentHostNamePath_0(this_v) {
 }
 def StoreFront__m_getCurrentHomeHostName_0(this_v) {
         var l_location = StoreFront__uget_EMPTY_STRING(this_v);
-        if ((URLGLOBALS__s_isTestingMode_0() != 0ll)) {
+        if ((((URLGLOBALS__s_isTestingMode_0() != 0ll) && (jexc == 0ll)))) {
             l_location = jm_getTestHomeHostName_0(this_v);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             l_location = jm_getHomeHostName_0(this_v);
             if ((jexc != 0ll)) {
@@ -868,11 +1077,13 @@ def StoreFront__m_getCurrentHomeHostName_0(this_v) {
 }
 def StoreFront__m_getCurrentHomeHostNamePath_0(this_v) {
         var l_location = StoreFront__uget_EMPTY_STRING(this_v);
-        if ((URLGLOBALS__s_isTestingMode_0() != 0ll)) {
+        if ((((URLGLOBALS__s_isTestingMode_0() != 0ll) && (jexc == 0ll)))) {
             l_location = jm_getTestHomeHostNamePath_0(this_v);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             l_location = jm_getHomeHostNamePath_0(this_v);
             if ((jexc != 0ll)) {
@@ -1180,13 +1391,19 @@ def StoreFront__m_createDirectories_0(this_v) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jnot(jm_create_1__hO(StoreFront__uget_directory(this_v), l_storeAbPath)) != 0ll)) {
+        if ((((jnot(jm_create_1__hO(StoreFront__uget_directory(this_v), l_storeAbPath)) != 0ll) && (jexc == 0ll)))) {
+            return 0ll;
+        } else if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jnot(jm_create_1__hO(StoreFront__uget_directory(this_v), AbPath__new_2(jr_concat(jr_strOf(l_storeAbPath), jm_getCategoryPath_0(this_v)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))) != 0ll)) {
+        if ((((jnot(jm_create_1__hO(StoreFront__uget_directory(this_v), AbPath__new_2(jr_concat(jr_strOf(l_storeAbPath), jm_getCategoryPath_0(this_v)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))) != 0ll) && (jexc == 0ll)))) {
+            return 0ll;
+        } else if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jnot(jm_create_1__hO(StoreFront__uget_directory(this_v), AbPath__new_2(jr_concat(jr_strOf(l_storeAbPath), jm_getStaticPath_0(this_v)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))) != 0ll)) {
+        if ((((jnot(jm_create_1__hO(StoreFront__uget_directory(this_v), AbPath__new_2(jr_concat(jr_strOf(l_storeAbPath), jm_getStaticPath_0(this_v)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))) != 0ll) && (jexc == 0ll)))) {
+            return 0ll;
+        } else if ((jexc != 0ll)) {
             return 0ll;
         }
         return 1ll;
@@ -1196,11 +1413,13 @@ def StoreFront__m_install_2__pII(this_v, p_current, p_total) {
     var l_current = p_current;
     var l_total = p_total;
         while (true) {
-            if ((jnot(jm_createDirectories_0(this_v)) != 0ll)) {
+            if ((((jnot(jm_createDirectories_0(this_v)) != 0ll) && (jexc == 0ll)))) {
                 jthrow(Exception__new_1(jr_str(jr_lit("jls_85_110_97_98_108_101_32_116_111_32_99_114_101_97_116_101_32_115_116_111_114_101_32_100_105_114_101_99_116_111_114_105_101_115"))));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             var l_stringBuffer = StringMaker__new_0();
             if ((jexc != 0ll)) {
@@ -1279,11 +1498,13 @@ def StoreFront__m_install_2__pII(this_v, p_current, p_total) {
                 break;
             }
             if ((((l_current == 0ll) ? 1ll : 0ll) != 0ll)) {
-                if ((jnot(jm_create_1__hO(StoreFront__uget_directory(this_v), l_toDirectoryAbPath)) != 0ll)) {
+                if ((((jnot(jm_create_1__hO(StoreFront__uget_directory(this_v), l_toDirectoryAbPath)) != 0ll) && (jexc == 0ll)))) {
                     jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_85_110_97_98_108_101_32_116_111_32_99_114_101_97_116_101_32_115_116_111_114_101_32_118_105_101_119_32_100_105_114_101_99_116_111_114_121_58_32")), jm_toString_0(l_toDirectoryAbPath))));
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
             }
             var l_viewTotal = jidiv((ji((l_total * 85ll))), 100ll);
@@ -1293,7 +1514,7 @@ def StoreFront__m_install_2__pII(this_v, p_current, p_total) {
                 if ((jexc != 0ll)) {
                     break;
                 }
-                if ((jm_isDirectory_0(l_file) != 0ll)) {
+                if ((((jm_isDirectory_0(l_file) != 0ll) && (jexc == 0ll)))) {
                     var l_halfViewTotal = jidiv(l_viewTotal, 2ll);
                     if ((((l_current < l_halfViewTotal) ? 1ll : 0ll) != 0ll)) {
                         jm_installViews_4__hOOII(this_v, l_fromSpecialDirectoryAbPath, l_toDirectoryAbPath, l_current, l_halfViewTotal);
@@ -1306,6 +1527,8 @@ def StoreFront__m_install_2__pII(this_v, p_current, p_total) {
                             break;
                         }
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 } else {
                     jm_installViews_4__hOOII(this_v, l_fromDirectoryAbPath, l_toDirectoryAbPath, l_current, l_viewTotal);
                     if ((jexc != 0ll)) {
@@ -1328,11 +1551,13 @@ def StoreFront__m_install_2__pII(this_v, p_current, p_total) {
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(StoreFront__uget_logUtil(this_v), jgetf_EXCEPTION(StoreFront__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_105_110_115_116_97_108_108_40_41")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             jthrow(l_e);
             if ((jexc != 0ll)) {

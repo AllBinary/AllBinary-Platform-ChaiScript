@@ -19,10 +19,16 @@ global PostGameCommandFactory__sinit = 0ll;
 global PostGameCommandFactory__sv_instance = 0ll;
 def PostGameCommandFactory__sget_instance() {
     PostGameCommandFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PostGameCommandFactory__sv_instance;
 }
 def PostGameCommandFactory__sset_instance(v) {
     PostGameCommandFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PostGameCommandFactory__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def PostGameCommandFactory__clinit() {
     }
     PostGameCommandFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PostGameCommandFactory__sv_instance = PostGameCommandFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PostGameCommandFactory__initFields(this_v) {
@@ -69,11 +81,13 @@ def PostGameCommandFactory__m_addCommands_1__pO(this_v, p_canvas) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jnot(jm_isOverScan_0(l_operatingSystemInterface)) != 0ll)) {
+        if ((((jnot(jm_isOverScan_0(l_operatingSystemInterface)) != 0ll) && (jexc == 0ll)))) {
             jm_addCommand_1__hU(l_canvas, jgetf_TOGGLE_KEYBOARD(l_gameCommandsFactory));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         jm_addCommands_1__hO(MultiPlayerGameFeatureFactory__s_getInstance_0(), l_canvas);
         if ((jexc != 0ll)) {

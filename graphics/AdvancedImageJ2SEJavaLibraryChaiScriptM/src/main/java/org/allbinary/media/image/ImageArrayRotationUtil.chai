@@ -20,10 +20,16 @@ global ImageArrayRotationUtil__sinit = 0ll;
 global ImageArrayRotationUtil__sv_instance = 0ll;
 def ImageArrayRotationUtil__sget_instance() {
     ImageArrayRotationUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageArrayRotationUtil__sv_instance;
 }
 def ImageArrayRotationUtil__sset_instance(v) {
     ImageArrayRotationUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageArrayRotationUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def ImageArrayRotationUtil__clinit() {
     }
     ImageArrayRotationUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageArrayRotationUtil__sv_instance = ImageArrayRotationUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ImageArrayRotationUtil__initFields(this_v) {
@@ -77,16 +89,20 @@ def ImageArrayRotationUtil__m_process_3__pOSO(this_v, p_imageProcessorInput, p_i
     var l_input = p_input;
     var l_visitor = p_visitor;
         var l_totalAngle = 0ll;
-        if ((((l_input == jgetf_UP(ImageArrayRotationUtil__uget_commonStrings(this_v))) ? 1ll : 0ll) != 0ll)) {
+        if ((((((l_input == jgetf_UP(ImageArrayRotationUtil__uget_commonStrings(this_v))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             l_totalAngle = Integer__s_valueOf_1__hI__qI(((0ll - 90ll)));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-        } else if ((((l_input == jgetf_DOWN(ImageArrayRotationUtil__uget_commonStrings(this_v))) ? 1ll : 0ll) != 0ll)) {
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        } else if ((((((l_input == jgetf_DOWN(ImageArrayRotationUtil__uget_commonStrings(this_v))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             l_totalAngle = Integer__s_valueOf_1__hI__qI(90ll);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             l_totalAngle = Integer__s_valueOfString_1(l_input);
             if ((jexc != 0ll)) {
@@ -106,7 +122,7 @@ def ImageArrayRotationUtil__m_process_3__pOSO(this_v, p_imageProcessorInput, p_i
                     l_index = ji((l_index + 1ll));
                 }
                 jfirst_N68476 = 0ll;
-                if ((!(((l_index < jr_alen(l_bufferedImageArray)) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((l_index < jr_alen(l_bufferedImageArray)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             jm_putF_3__hSOS(ImageArrayRotationUtil__uget_logUtil(this_v), jr_concat(ImageArrayRotationUtil__uget_TOTAL_ANGLE(this_v), jr_strOf(l_totalAngle)), this_v, jgetf_RUN(ImageArrayRotationUtil__uget_commonStrings(this_v)));

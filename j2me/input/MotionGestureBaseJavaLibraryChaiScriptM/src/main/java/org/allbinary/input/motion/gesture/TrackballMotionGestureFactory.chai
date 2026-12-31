@@ -20,10 +20,16 @@ global TrackballMotionGestureFactory__sinit = 0ll;
 global TrackballMotionGestureFactory__sv_instance = 0ll;
 def TrackballMotionGestureFactory__sget_instance() {
     TrackballMotionGestureFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TrackballMotionGestureFactory__sv_instance;
 }
 def TrackballMotionGestureFactory__sset_instance(v) {
     TrackballMotionGestureFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TrackballMotionGestureFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def TrackballMotionGestureFactory__clinit() {
     }
     TrackballMotionGestureFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TrackballMotionGestureFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def TrackballMotionGestureFactory__initFields(this_v) {
@@ -41,11 +53,13 @@ def TrackballMotionGestureFactory__initFields(this_v) {
 }
 def TrackballMotionGestureFactory__s_getInstance_0() {
     TrackballMotionGestureFactory__clinit();
-        if ((((TrackballMotionGestureFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) {
+        if ((((((TrackballMotionGestureFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             TrackballMotionGestureFactory__sset_instance(TrackballMotionGestureFactory__new_0());
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return TrackballMotionGestureFactory__sget_instance();
     0ll;

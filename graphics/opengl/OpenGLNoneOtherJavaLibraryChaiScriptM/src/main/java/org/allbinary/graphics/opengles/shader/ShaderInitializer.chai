@@ -20,10 +20,16 @@ global ShaderInitializer__sinit = 0ll;
 global ShaderInitializer__sv_instance = 0ll;
 def ShaderInitializer__sget_instance() {
     ShaderInitializer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ShaderInitializer__sv_instance;
 }
 def ShaderInitializer__sset_instance(v) {
     ShaderInitializer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ShaderInitializer__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def ShaderInitializer__clinit() {
     }
     ShaderInitializer__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ShaderInitializer__sv_instance = ShaderInitializer__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ShaderInitializer__initFields(this_v) {

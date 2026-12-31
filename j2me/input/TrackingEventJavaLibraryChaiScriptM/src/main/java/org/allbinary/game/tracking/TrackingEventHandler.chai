@@ -19,10 +19,16 @@ global TrackingEventHandler__sinit = 0ll;
 global TrackingEventHandler__sv_instance = 0ll;
 def TrackingEventHandler__sget_instance() {
     TrackingEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TrackingEventHandler__sv_instance;
 }
 def TrackingEventHandler__sset_instance(v) {
     TrackingEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TrackingEventHandler__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def TrackingEventHandler__clinit() {
     }
     TrackingEventHandler__sinit = 1ll;
     BasicEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TrackingEventHandler__sv_instance = TrackingEventHandler__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def TrackingEventHandler__initFields(this_v) {

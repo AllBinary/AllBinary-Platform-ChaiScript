@@ -20,10 +20,16 @@ global PrimitiveLongSingleton__sinit = 0ll;
 global PrimitiveLongSingleton__sv_instance = 0ll;
 def PrimitiveLongSingleton__sget_instance() {
     PrimitiveLongSingleton__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PrimitiveLongSingleton__sv_instance;
 }
 def PrimitiveLongSingleton__sset_instance(v) {
     PrimitiveLongSingleton__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PrimitiveLongSingleton__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def PrimitiveLongSingleton__clinit() {
     }
     PrimitiveLongSingleton__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PrimitiveLongSingleton__sv_instance = PrimitiveLongSingleton__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PrimitiveLongSingleton__initFields(this_v) {
@@ -83,6 +95,9 @@ def PrimitiveLongSingleton__s_getInstance_0() {
 def PrimitiveLongSingleton__m_getNumberFromChar_1__pC(this_v, p_numberAsChar) {
     var l_numberAsChar = p_numberAsChar;
         var l_size = jr_alen(PrimitiveLongSingleton__uget_NUMBER_CHAR_ARRAY(this_v));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         if (true) {
             var l_index = 0ll;
             var jfirst_N66717 = 1ll;
@@ -94,8 +109,10 @@ def PrimitiveLongSingleton__m_getNumberFromChar_1__pC(this_v, p_numberAsChar) {
                 if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
-            if ((((jr_aget(PrimitiveLongSingleton__uget_NUMBER_CHAR_ARRAY(this_v), l_index) == l_numberAsChar) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jr_aget(PrimitiveLongSingleton__uget_NUMBER_CHAR_ARRAY(this_v), l_index) == l_numberAsChar) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 return jr_aget(PrimitiveLongSingleton__uget_NUMBER_ARRAY(this_v), l_index);
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }

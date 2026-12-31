@@ -23,6 +23,9 @@ def BasicDirectionAIHelper__clinit() {
     }
     BasicDirectionAIHelper__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def BasicDirectionAIHelper__initFields(this_v) {
@@ -67,14 +70,26 @@ def BasicDirectionAIHelper__m_turnAI_1__pI(this_v, p_frame) {
         if ((((l_degrees < 180ll) ? 1ll : 0ll) != 0ll)) {
             if ((((l_angle > l_directionAngle) ? 1ll : 0ll) != 0ll)) {
                 l_keyDirection = Canvas__sget_LEFT();
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
             } else if ((((l_angle < l_directionAngle) ? 1ll : 0ll) != 0ll)) {
                 l_keyDirection = Canvas__sget_RIGHT();
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
             }
         } else {
             if ((((l_angle > l_directionAngle) ? 1ll : 0ll) != 0ll)) {
                 l_keyDirection = Canvas__sget_RIGHT();
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
             } else if ((((l_angle < l_directionAngle) ? 1ll : 0ll) != 0ll)) {
                 l_keyDirection = Canvas__sget_LEFT();
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
             }
         }
         return l_keyDirection;
@@ -86,8 +101,10 @@ def BasicDirectionAIHelper__m_getAIKeyPressed_1__pO(this_v, p_frame) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((jm_getAngle_0(BasicDirectionAIHelper__uget_angleInfo(this_v)) != l_angle) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_getAngle_0(BasicDirectionAIHelper__uget_angleInfo(this_v)) != l_angle) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return jm_turnAI_1__hI(this_v, jm_intValue_0(l_frame));
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return Canvas__sget_UP();
         }
@@ -104,26 +121,34 @@ def BasicDirectionAIHelper__m_getAIKeyPressedFromDirection_1__pO(this_v, p_geogr
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((l_geographicMapDirectionData == jgetf_DOWN(l_directionFactory)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((l_geographicMapDirectionData == jgetf_DOWN(l_directionFactory)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             l_keyDirection = jm_getAIKeyPressed_1__hU(this_v, jgetf_DOWN_FRAME(l_angleIncrementInfo));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-        } else if ((((l_geographicMapDirectionData == jgetf_UP(l_directionFactory)) ? 1ll : 0ll) != 0ll)) {
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        } else if ((((((l_geographicMapDirectionData == jgetf_UP(l_directionFactory)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             l_keyDirection = jm_getAIKeyPressed_1__hU(this_v, jgetf_UP_FRAME(l_angleIncrementInfo));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-        } else if ((((l_geographicMapDirectionData == jgetf_LEFT(l_directionFactory)) ? 1ll : 0ll) != 0ll)) {
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        } else if ((((((l_geographicMapDirectionData == jgetf_LEFT(l_directionFactory)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             l_keyDirection = jm_getAIKeyPressed_1__hU(this_v, jgetf_LEFT_FRAME(l_angleIncrementInfo));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-        } else if ((((l_geographicMapDirectionData == jgetf_RIGHT(l_directionFactory)) ? 1ll : 0ll) != 0ll)) {
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        } else if ((((((l_geographicMapDirectionData == jgetf_RIGHT(l_directionFactory)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             l_keyDirection = jm_getAIKeyPressed_1__hU(this_v, jgetf_RIGHT_FRAME(l_angleIncrementInfo));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return l_keyDirection;
     0ll;

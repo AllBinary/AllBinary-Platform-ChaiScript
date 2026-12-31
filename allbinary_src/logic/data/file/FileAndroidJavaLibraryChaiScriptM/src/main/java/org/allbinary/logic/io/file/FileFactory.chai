@@ -20,10 +20,16 @@ global FileFactory__sinit = 0ll;
 global FileFactory__sv_SINGLETON = 0ll;
 def FileFactory__sget_SINGLETON() {
     FileFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FileFactory__sv_SINGLETON;
 }
 def FileFactory__sset_SINGLETON(v) {
     FileFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FileFactory__sv_SINGLETON = v;
     v;
 }
@@ -33,7 +39,13 @@ def FileFactory__clinit() {
     }
     FileFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FileFactory__sv_SINGLETON = FileFactory__new_1(jm_getContext_0(ResourceUtil__s_getInstance_0()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def FileFactory__initFields(this_v) {

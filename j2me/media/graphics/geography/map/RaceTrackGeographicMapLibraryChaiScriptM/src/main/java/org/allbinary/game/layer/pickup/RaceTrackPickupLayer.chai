@@ -20,10 +20,16 @@ global RaceTrackPickupLayer__sinit = 0ll;
 global RaceTrackPickupLayer__sv_NAME = 0ll;
 def RaceTrackPickupLayer__sget_NAME() {
     RaceTrackPickupLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     RaceTrackPickupLayer__sv_NAME;
 }
 def RaceTrackPickupLayer__sset_NAME(v) {
     RaceTrackPickupLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     RaceTrackPickupLayer__sv_NAME = v;
     v;
 }
@@ -33,7 +39,13 @@ def RaceTrackPickupLayer__clinit() {
     }
     RaceTrackPickupLayer__sinit = 1ll;
     PickupLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     RaceTrackPickupLayer__sv_NAME = jr_str(jr_lit("jls_82_97_99_101_84_114_97_99_107_80_105_99_107_117_112_76_97_121_101_114"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def RaceTrackPickupLayer__initFields(this_v) {
@@ -82,11 +94,13 @@ def RaceTrackPickupLayer__m_setDestroyed_1__pZ(this_v, p_destroyed) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isDestroyed_0(this_v) != 0ll)) {
+        if ((((jm_isDestroyed_0(this_v) != 0ll) && (jexc == 0ll)))) {
             jm_removeListener_1__hO(RaceTrackPickupLayer__uget_viewPositionEventHandler(this_v), this_v);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }

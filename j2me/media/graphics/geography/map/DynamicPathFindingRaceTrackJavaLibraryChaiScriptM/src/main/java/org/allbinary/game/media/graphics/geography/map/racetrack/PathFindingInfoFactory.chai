@@ -20,10 +20,16 @@ global PathFindingInfoFactory__sinit = 0ll;
 global PathFindingInfoFactory__sv_instance = 0ll;
 def PathFindingInfoFactory__sget_instance() {
     PathFindingInfoFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PathFindingInfoFactory__sv_instance;
 }
 def PathFindingInfoFactory__sset_instance(v) {
     PathFindingInfoFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PathFindingInfoFactory__sv_instance = v;
     v;
 }
@@ -33,6 +39,9 @@ def PathFindingInfoFactory__clinit() {
     }
     PathFindingInfoFactory__sinit = 1ll;
     BasePathFindingInfoFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PathFindingInfoFactory__initFields(this_v) {
@@ -190,7 +199,7 @@ def PathFindingInfoFactory__m_buildPathFindingNodesForCellPosition_4__pOOAO(this
             if ((jexc != 0ll)) {
                 break;
             }
-            if (((((((((((((l_row < jm_getRows_0(l_allBinaryTiledLayer)) ? 1ll : 0ll) != 0ll) && (((l_column < jm_getColumns_0(l_allBinaryTiledLayer)) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((l_row >= 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((l_column >= 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            if (((((((((((((((l_row < jm_getRows_0(l_allBinaryTiledLayer)) ? 1ll : 0ll) != 0ll) && (((l_column < jm_getColumns_0(l_allBinaryTiledLayer)) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((l_row >= 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((l_column >= 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 l_goingToGeographicMapCellPosition = jm_getAt_2__hII(l_geographicMapCellPositionFactory, l_column, l_row);
                 if ((jexc != 0ll)) {
                     break;
@@ -204,6 +213,8 @@ def PathFindingInfoFactory__m_buildPathFindingNodesForCellPosition_4__pOOAO(this
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }

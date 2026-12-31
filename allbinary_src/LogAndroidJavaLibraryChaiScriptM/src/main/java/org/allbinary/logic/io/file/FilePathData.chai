@@ -20,10 +20,16 @@ global FilePathData__sinit = 0ll;
 global FilePathData__sv_instance = 0ll;
 def FilePathData__sget_instance() {
     FilePathData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FilePathData__sv_instance;
 }
 def FilePathData__sset_instance(v) {
     FilePathData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FilePathData__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def FilePathData__clinit() {
     }
     FilePathData__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FilePathData__sv_instance = FilePathData__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def FilePathData__initFields(this_v) {
@@ -58,8 +70,13 @@ def FilePathData__init_0(this_v) {
         return 0ll;
     }
     FilePathData__initFields(this_v);
-        if ((((File__sget_separatorChar() == 92ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((File__sget_separatorChar() == 92ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             FilePathData__uset_PATH_START(this_v, jr_concat(File__sget_separator(), File__sget_separator()));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }

@@ -23,6 +23,9 @@ def AbEmail__clinit() {
     }
     AbEmail__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AbEmail__initFields(this_v) {
@@ -41,11 +44,13 @@ def AbEmail__init_7(this_v, p_server, p_from, p_to, p_subject, p_textBody, p_htm
         return 0ll;
     }
     AbEmail__initFields(this_v);
-        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+        if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
             AbEmail__uset_email(this_v, Email__new_8(l_from, l_to, l_subject, l_server, l_textBody, l_htmlAttachment, l_contentBase, 1ll));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             AbEmail__uset_email(this_v, Email__new_7(l_from, l_to, l_subject, l_server, l_textBody, l_htmlAttachment, l_contentBase));
             if ((jexc != 0ll)) {

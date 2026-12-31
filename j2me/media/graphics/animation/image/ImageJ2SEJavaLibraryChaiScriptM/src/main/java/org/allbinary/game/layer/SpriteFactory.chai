@@ -20,10 +20,16 @@ global SpriteFactory__sinit = 0ll;
 global SpriteFactory__sv_instance = 0ll;
 def SpriteFactory__sget_instance() {
     SpriteFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SpriteFactory__sv_instance;
 }
 def SpriteFactory__sset_instance(v) {
     SpriteFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SpriteFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def SpriteFactory__clinit() {
     }
     SpriteFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SpriteFactory__sv_instance = SpriteFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def SpriteFactory__initFields(this_v) {

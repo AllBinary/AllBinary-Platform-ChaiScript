@@ -20,10 +20,16 @@ global AbFile__sinit = 0ll;
 global AbFile__sv_NULL_FILE = 0ll;
 def AbFile__sget_NULL_FILE() {
     AbFile__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AbFile__sv_NULL_FILE;
 }
 def AbFile__sset_NULL_FILE(v) {
     AbFile__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AbFile__sv_NULL_FILE = v;
     v;
 }
@@ -33,7 +39,13 @@ def AbFile__clinit() {
     }
     AbFile__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AbFile__sv_NULL_FILE = AbFile__s_createAbFileFromRawPath_1__hS(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AbFile__initFields(this_v) {

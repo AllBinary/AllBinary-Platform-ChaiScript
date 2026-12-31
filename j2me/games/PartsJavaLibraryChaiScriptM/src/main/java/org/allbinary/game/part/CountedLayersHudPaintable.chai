@@ -20,10 +20,16 @@ global CountedLayersHudPaintable__sinit = 0ll;
 global CountedLayersHudPaintable__sv_XXStringWidth = 0ll;
 def CountedLayersHudPaintable__sget_XXStringWidth() {
     CountedLayersHudPaintable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     CountedLayersHudPaintable__sv_XXStringWidth;
 }
 def CountedLayersHudPaintable__sset_XXStringWidth(v) {
     CountedLayersHudPaintable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     CountedLayersHudPaintable__sv_XXStringWidth = v;
     v;
 }
@@ -33,6 +39,9 @@ def CountedLayersHudPaintable__clinit() {
     }
     CountedLayersHudPaintable__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     CountedLayersHudPaintable__sv_XXStringWidth = 0ll;
     0ll;
 }
@@ -84,15 +93,19 @@ def CountedLayersHudPaintable__m_updateMeasurement_1__pO(this_v, p_graphics) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((CountedLayersHudPaintable__uget_dropSize(this_v) > jm_getHeight_0(l_font)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((CountedLayersHudPaintable__uget_dropSize(this_v) > jm_getHeight_0(l_font)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             CountedLayersHudPaintable__uset_height(this_v, CountedLayersHudPaintable__uget_dropSize(this_v));
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((((CountedLayersHudPaintable__sget_XXStringWidth() == 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((CountedLayersHudPaintable__sget_XXStringWidth() == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             var l_XXString = jr_str(jr_lit("jls_88_88"));
             CountedLayersHudPaintable__sset_XXStringWidth(jm_stringWidth_1__hS(l_font, l_XXString));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         CountedLayersHudPaintable__uset_myFontProcessor(this_v, MyFontProcessor__s_getInstance_0());
         if ((jexc != 0ll)) {
@@ -112,6 +125,9 @@ def CountedLayersHudPaintable__m_paint_1__pO(this_v, p_graphics) {
         }
         var l_widthEdge = ji((l_lastWidth - CountedLayersHudPaintable__uget_dropSize(this_v)));
         var l_size = jr_alen(CountedLayersHudPaintable__uget_partInterfaceArray(this_v));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         var l_count = 0ll;
         var l_y = 0ll;
         var l_countedLayerInterfaceFactory = 0ll;
@@ -133,7 +149,7 @@ def CountedLayersHudPaintable__m_paint_1__pO(this_v, p_graphics) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jm_getTotal_0(l_countedLayerInterfaceFactory) > 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_getTotal_0(l_countedLayerInterfaceFactory) > 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 l_pickedUpLayerInterfaceFactoryInterface = jm_getCountedPickedUpLayerInterfaceFactory_0(l_countedLayerInterfaceFactory);
                 if ((jexc != 0ll)) {
                     break;
@@ -168,6 +184,8 @@ def CountedLayersHudPaintable__m_paint_1__pO(this_v, p_graphics) {
                     break;
                 }
                 l_count = ji((l_count + 1ll));
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }

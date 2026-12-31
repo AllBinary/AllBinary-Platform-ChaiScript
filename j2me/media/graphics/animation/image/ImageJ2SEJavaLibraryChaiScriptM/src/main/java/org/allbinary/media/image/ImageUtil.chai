@@ -20,10 +20,16 @@ global ImageUtil__sinit = 0ll;
 global ImageUtil__sv_instance = 0ll;
 def ImageUtil__sget_instance() {
     ImageUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageUtil__sv_instance;
 }
 def ImageUtil__sset_instance(v) {
     ImageUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def ImageUtil__clinit() {
     }
     ImageUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageUtil__sv_instance = ImageUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ImageUtil__initFields(this_v) {
@@ -104,6 +116,9 @@ def ImageUtil__m_createBufferedImageForResize_3__pAIZ(this_v, p_bufferedImageArr
     var l_percent = p_percent;
     var l_scale = p_scale;
         var l_size = jr_alen(l_bufferedImageArray);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         var l_scaledBufferedImageArray = jr_newArray(l_size);
         if ((jexc != 0ll)) {
             return 0ll;
@@ -111,12 +126,12 @@ def ImageUtil__m_createBufferedImageForResize_3__pAIZ(this_v, p_bufferedImageArr
         var l_bufferedImage = 0ll;
         if (true) {
             var l_index = 0ll;
-            var jfirst_N72312 = 1ll;
+            var jfirst_N72524 = 1ll;
             while (true) {
-                if ((!(jfirst_N72312 != 0ll))) {
+                if ((!(jfirst_N72524 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N72312 = 0ll;
+                jfirst_N72524 = 0ll;
                 if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
@@ -149,6 +164,9 @@ def ImageUtil__m_createBufferedImage2_3__pADZ(this_v, p_bufferedImageArray, p_pe
     var l_percent = p_percent;
     var l_scale = p_scale;
         var l_size = jr_alen(l_bufferedImageArray);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         var l_scaledBufferedImageArray = jr_newArray(l_size);
         if ((jexc != 0ll)) {
             return 0ll;
@@ -156,12 +174,12 @@ def ImageUtil__m_createBufferedImage2_3__pADZ(this_v, p_bufferedImageArray, p_pe
         var l_bufferedImage = 0ll;
         if (true) {
             var l_index = 0ll;
-            var jfirst_N72927 = 1ll;
+            var jfirst_N73139 = 1ll;
             while (true) {
-                if ((!(jfirst_N72927 != 0ll))) {
+                if ((!(jfirst_N73139 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N72927 = 0ll;
+                jfirst_N73139 = 0ll;
                 if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
@@ -195,18 +213,21 @@ def ImageUtil__m_createBufferedImage3_4__pAIIZ(this_v, p_bufferedImageArray, p_w
     var l_height = p_height;
     var l_scale = p_scale;
         var l_size = jr_alen(l_bufferedImageArray);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         var l_scaledBufferedImageArray = jr_newArray(l_size);
         if ((jexc != 0ll)) {
             return 0ll;
         }
         if (true) {
             var l_index = 0ll;
-            var jfirst_N73497 = 1ll;
+            var jfirst_N73709 = 1ll;
             while (true) {
-                if ((!(jfirst_N73497 != 0ll))) {
+                if ((!(jfirst_N73709 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N73497 = 0ll;
+                jfirst_N73709 = 0ll;
                 if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
@@ -352,12 +373,14 @@ def ImageUtil__m_convertToBufferedImage_1__pO(this_v, p_toolkitImage) {
 def ImageUtil__m_getBufferedImage_1__pO(this_v, p_image) {
     var l_image = p_image;
         var l_bufferedImage = 0ll;
-        if ((jm_isMutable_0(l_image) != 0ll)) {
+        if ((((jm_isMutable_0(l_image) != 0ll) && (jexc == 0ll)))) {
             var l_j2seImage = l_image;
             l_bufferedImage = jm_getImage_0(l_j2seImage);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             var l_j2seImage = l_image;
             l_bufferedImage = jm_getImage_0(l_j2seImage);
@@ -402,7 +425,7 @@ def ImageUtil__m_toString_1__pO(this_v, p_bufferedImage) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        jm_appendint_1__hI(l_stringBuffer, jm_getType_0(l_bufferedImage));
+        jm_appendint_1__hU(l_stringBuffer, ji(jm_getType_0(l_bufferedImage)));
         if ((jexc != 0ll)) {
             return 0ll;
         }

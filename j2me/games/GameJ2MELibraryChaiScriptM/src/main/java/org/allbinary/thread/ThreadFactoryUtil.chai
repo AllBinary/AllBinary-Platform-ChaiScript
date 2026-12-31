@@ -20,10 +20,16 @@ global ThreadFactoryUtil__sinit = 0ll;
 global ThreadFactoryUtil__sv_instance = 0ll;
 def ThreadFactoryUtil__sget_instance() {
     ThreadFactoryUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ThreadFactoryUtil__sv_instance;
 }
 def ThreadFactoryUtil__sset_instance(v) {
     ThreadFactoryUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ThreadFactoryUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def ThreadFactoryUtil__clinit() {
     }
     ThreadFactoryUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ThreadFactoryUtil__sv_instance = ThreadFactoryUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ThreadFactoryUtil__initFields(this_v) {
@@ -81,8 +93,8 @@ def ThreadFactoryUtil__m_getInstanceType_2__pOI(this_v, p_runnable, p_type) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((J2MEUtil__s_isHTML_0() != 0ll)) {
-            if (((((((l_type == DemoCanvas__sget_TYPE()) ? 1ll : 0ll) != 0ll) || (((l_type == AllBinaryGameCanvas__sget_TYPE()) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if ((((J2MEUtil__s_isHTML_0() != 0ll) && (jexc == 0ll)))) {
+            if (((((((((l_type == DemoCanvas__sget_TYPE()) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((l_type == AllBinaryGameCanvas__sget_TYPE()) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 var l_demoGameSingleThreadStartRunnable = RunnableCanvasSingleThreadStartRunnable__new_1(l_runnable);
                 if ((jexc != 0ll)) {
                     return 0ll;
@@ -99,6 +111,8 @@ def ThreadFactoryUtil__m_getInstanceType_2__pOI(this_v, p_runnable, p_type) {
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             } else {
                 PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_85_115_105_110_103_32_80_115_101_117_100_111_32_84_104_114_101_97_100_32_102_111_114_32_82_117_110_110_97_98_108_101_32_117_110_100_101_114_32_80_108_97_121_78_47_72_84_77_76_53_58_32"))), jm_toString_1__hO(StringUtil__s_getInstance_0(), l_runnable))), this_v, jgetf_CONSTRUCTOR(l_commonStrings));
                 if ((jexc != 0ll)) {
@@ -113,6 +127,8 @@ def ThreadFactoryUtil__m_getInstanceType_2__pOI(this_v, p_runnable, p_type) {
                     return 0ll;
                 }
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         var l_thread = Thread__new_2(l_runnable, jm_toString_0(l_runnable));
         if ((jexc != 0ll)) {

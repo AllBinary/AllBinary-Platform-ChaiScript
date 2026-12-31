@@ -20,10 +20,16 @@ global ImageRotationUtil__sinit = 0ll;
 global ImageRotationUtil__sv_instance = 0ll;
 def ImageRotationUtil__sget_instance() {
     ImageRotationUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageRotationUtil__sv_instance;
 }
 def ImageRotationUtil__sset_instance(v) {
     ImageRotationUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageRotationUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def ImageRotationUtil__clinit() {
     }
     ImageRotationUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageRotationUtil__sv_instance = ImageRotationUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ImageRotationUtil__initFields(this_v) {
@@ -69,19 +81,21 @@ def ImageRotationUtil__m_rotateImage_3__pOOI(this_v, p_originalImage, p_image, p
     var l_originalImage = p_originalImage;
     var l_image = p_image;
     var l_totalAngle = p_totalAngle;
-        if ((jm_isMutable_0(l_image) != 0ll)) {
+        if ((((jm_isMutable_0(l_image) != 0ll) && (jexc == 0ll)))) {
             var l_j2seImage = l_image;
             var l_newBufferedImage = jm_getImage_0(l_j2seImage);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
             var l_originalAwtImage = 0ll;
-            if ((jm_isMutable_0(l_originalImage) != 0ll)) {
+            if ((((jm_isMutable_0(l_originalImage) != 0ll) && (jexc == 0ll)))) {
                 var l_originalJ2SEImage = l_originalImage;
                 l_originalAwtImage = jm_getImage_0(l_originalJ2SEImage);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             } else {
                 var l_originalJ2SEImage = l_originalImage;
                 l_originalAwtImage = jm_getImage_0(l_originalJ2SEImage);
@@ -93,6 +107,8 @@ def ImageRotationUtil__m_rotateImage_3__pOOI(this_v, p_originalImage, p_image, p
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             PreLogUtil__s_putOE_4__hSOSO(jr_str(jr_lit("jls_78_111_116_32_77_117_116_97_98_108_101")), this_v, jr_str(jr_lit("jls_103_101_116_82_111_116_97_116_101_100_73_109_97_103_101")), Exception__new_0());
             if ((jexc != 0ll)) {
@@ -108,14 +124,16 @@ def ImageRotationUtil__m_createRotatedImage_2__pOI(this_v, p_originalImage, p_ro
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isMutable_0(l_image) != 0ll)) {
+        if ((((jm_isMutable_0(l_image) != 0ll) && (jexc == 0ll)))) {
             var l_originalAwtImage = 0ll;
-            if ((jm_isMutable_0(l_originalImage) != 0ll)) {
+            if ((((jm_isMutable_0(l_originalImage) != 0ll) && (jexc == 0ll)))) {
                 var l_originalJ2SEImage = l_originalImage;
                 l_originalAwtImage = jm_getImage_0(l_originalJ2SEImage);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             } else {
                 var l_originalJ2SEImage = l_originalImage;
                 l_originalAwtImage = jm_getImage_0(l_originalJ2SEImage);
@@ -133,6 +151,8 @@ def ImageRotationUtil__m_createRotatedImage_2__pOI(this_v, p_originalImage, p_ro
                 return 0ll;
             }
             return l_image;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             jthrow(Exception__new_1(jr_str(jr_lit("jls_78_111_116_32_77_117_116_97_98_108_101"))));
             if ((jexc != 0ll)) {

@@ -23,6 +23,9 @@ def BasePathFinderGraphVisitor__clinit() {
     }
     BasePathFinderGraphVisitor__sinit = 1ll;
     PathFinderGraphVisitorBase__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def BasePathFinderGraphVisitor__initFields(this_v) {
@@ -71,7 +74,7 @@ def BasePathFinderGraphVisitor__m_fixPath_3__pOOO(this_v, p_startPathFindingNode
                     l_index = ji((l_index - 1ll));
                 }
                 jfirst_N70319 = 0ll;
-                if ((!(((l_index >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((l_index >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             var l_startPathFindingNode = jm_get_1__hI(l_startPathFindingNodeList, l_index);
@@ -95,8 +98,10 @@ def BasePathFinderGraphVisitor__m_fixPath_3__pOOO(this_v, p_startPathFindingNode
 }
 def BasePathFinderGraphVisitor__m_isValid_1__pO(this_v, p_graphPath) {
     var l_graphPath = p_graphPath;
-        if ((((((((((jm_size_0(jm_getEdgeList_0(l_graphPath)) > BasePathFinderGraphVisitor__uget_edgeMinimum(this_v)) ? 1ll : 0ll) != 0ll) && (((jm_getWeight_0(l_graphPath) < BasePathFinderGraphVisitor__uget_maxPathWeight(this_v)) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((jm_getWeight_0(l_graphPath) > BasePathFinderGraphVisitor__uget_minPathWeight(this_v)) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((((((((jm_size_0(jm_getEdgeList_0(l_graphPath)) > BasePathFinderGraphVisitor__uget_edgeMinimum(this_v)) ? 1ll : 0ll) != 0ll) && (((jm_getWeight_0(l_graphPath) < BasePathFinderGraphVisitor__uget_maxPathWeight(this_v)) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((jm_getWeight_0(l_graphPath) > BasePathFinderGraphVisitor__uget_minPathWeight(this_v)) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return 0ll;
         }
@@ -108,23 +113,29 @@ def BasePathFinderGraphVisitor__m_getInvalidReason_1__pO(this_v, p_graphPath) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((jm_size_0(jm_getEdgeList_0(l_graphPath)) < BasePathFinderGraphVisitor__uget_edgeMinimum(this_v)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_size_0(jm_getEdgeList_0(l_graphPath)) < BasePathFinderGraphVisitor__uget_edgeMinimum(this_v)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jm_append_1__hS(l_stringBuffer, jr_concat(jr_str(jr_lit("jls_73_103_110_111_114_105_110_103_32_83_109_97_108_108_58_32")), jr_strOfLong(jm_size_0(jm_getEdgeList_0(l_graphPath)))));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((((jm_getWeight_0(l_graphPath) <= BasePathFinderGraphVisitor__uget_minPathWeight(this_v)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_getWeight_0(l_graphPath) <= BasePathFinderGraphVisitor__uget_minPathWeight(this_v)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jm_append_1__hS(l_stringBuffer, jr_concat(jr_str(jr_lit("jls_32_76_111_119_32_87_101_105_103_104_116_101_100_32_80_97_116_104_58_32")), jr_strOfLong(jm_getWeight_0(l_graphPath))));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((((jm_getWeight_0(l_graphPath) >= BasePathFinderGraphVisitor__uget_maxPathWeight(this_v)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_getWeight_0(l_graphPath) >= BasePathFinderGraphVisitor__uget_maxPathWeight(this_v)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jm_append_1__hS(l_stringBuffer, jr_concat(jr_str(jr_lit("jls_32_84_111_32_72_105_103_104_32_87_101_105_103_104_116_101_100_32_80_97_116_104_58_32")), jr_strOfLong(jm_getWeight_0(l_graphPath))));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return jm_toString_0(l_stringBuffer);
     0ll;

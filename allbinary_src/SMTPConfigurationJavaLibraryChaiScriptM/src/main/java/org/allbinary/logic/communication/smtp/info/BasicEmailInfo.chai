@@ -23,6 +23,9 @@ def BasicEmailInfo__clinit() {
     }
     BasicEmailInfo__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def BasicEmailInfo__initFields(this_v) {
@@ -40,7 +43,7 @@ def BasicEmailInfo__init_2(this_v, p_subject, p_textBody) {
         return 0ll;
     }
     BasicEmailInfo__initFields(this_v);
-        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+        if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
             var l_commonStrings = CommonStrings__s_getInstance_0();
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -49,6 +52,8 @@ def BasicEmailInfo__init_2(this_v, p_subject, p_textBody) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         BasicEmailInfo__uset_subject(this_v, l_subject);
         BasicEmailInfo__uset_textBody(this_v, l_textBody);

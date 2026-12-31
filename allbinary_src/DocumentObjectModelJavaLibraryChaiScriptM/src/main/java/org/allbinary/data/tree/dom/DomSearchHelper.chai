@@ -22,6 +22,9 @@ def DomSearchHelper__clinit() {
     }
     DomSearchHelper__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def DomSearchHelper__initFields(this_v) {
@@ -54,12 +57,12 @@ def DomSearchHelper__s_getNodeNoThrow_2__pSO(p_nodeName, p_nodeList) {
         }
         if (true) {
             var l_index = 0ll;
-            var jfirst_N68262 = 1ll;
+            var jfirst_N68322 = 1ll;
             while (true) {
-                if ((!(jfirst_N68262 != 0ll))) {
+                if ((!(jfirst_N68322 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N68262 = 0ll;
+                jfirst_N68322 = 0ll;
                 if ((!(((l_index < l_numberOfNodes) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
@@ -67,8 +70,10 @@ def DomSearchHelper__s_getNodeNoThrow_2__pSO(p_nodeName, p_nodeList) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jm_compareTo_1__hS__qString(jm_getNodeName_0(l_node), l_nodeName) == 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_compareTo_1__hS__qString(jm_getNodeName_0(l_node), l_nodeName) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 return l_node;
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }
@@ -139,12 +144,12 @@ def DomSearchHelper__s_getAllNodesNoThrow_2__pSO(p_nodeName, p_nodeList) {
         }
         if (true) {
             var l_index = 0ll;
-            var jfirst_N69248 = 1ll;
+            var jfirst_N69308 = 1ll;
             while (true) {
-                if ((!(jfirst_N69248 != 0ll))) {
+                if ((!(jfirst_N69308 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N69248 = 0ll;
+                jfirst_N69308 = 0ll;
                 if ((!(((l_index < l_numberOfNodes) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
@@ -152,11 +157,13 @@ def DomSearchHelper__s_getAllNodesNoThrow_2__pSO(p_nodeName, p_nodeList) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jm_compareTo_1__hS__qString(jm_getNodeName_0(l_node), l_nodeName) == 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_compareTo_1__hS__qString(jm_getNodeName_0(l_node), l_nodeName) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jm_add_1__hO(l_nodeVector, l_node);
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }

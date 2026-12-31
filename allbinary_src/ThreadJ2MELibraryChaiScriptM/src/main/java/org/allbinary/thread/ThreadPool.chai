@@ -20,20 +20,32 @@ global ThreadPool__sinit = 0ll;
 global ThreadPool__sv_ROOT_NAME = 0ll;
 def ThreadPool__sget_ROOT_NAME() {
     ThreadPool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ThreadPool__sv_ROOT_NAME;
 }
 def ThreadPool__sset_ROOT_NAME(v) {
     ThreadPool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ThreadPool__sv_ROOT_NAME = v;
     v;
 }
 global ThreadPool__sv_NORMAL_PRIORITY = 0ll;
 def ThreadPool__sget_NORMAL_PRIORITY() {
     ThreadPool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ThreadPool__sv_NORMAL_PRIORITY;
 }
 def ThreadPool__sset_NORMAL_PRIORITY(v) {
     ThreadPool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ThreadPool__sv_NORMAL_PRIORITY = v;
     v;
 }
@@ -43,8 +55,17 @@ def ThreadPool__clinit() {
     }
     ThreadPool__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ThreadPool__sv_ROOT_NAME = jr_str(jr_lit("jls_45_80_111_111_108_101_100_84_104_114_101_97_100_45"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ThreadPool__sv_NORMAL_PRIORITY = Thread__sget_NORM_PRIORITY();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ThreadPool__initFields(this_v) {
@@ -167,6 +188,9 @@ def ThreadPool__m_runTaskWithPriority_1__pO(this_v, p_task) {
                 }
                 var l_runnable = 0ll;
                 var l_lowerPriorityRunnable = jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil(this_v));
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
                 if (true) {
                     var l_index = 0ll;
                     var jfirst_N71289 = 1ll;
@@ -182,8 +206,10 @@ def ThreadPool__m_runTaskWithPriority_1__pO(this_v, p_task) {
                     if ((jexc != 0ll)) {
                         break;
                     }
-                    if ((((jm_getPriority_0(l_runnable) > jm_getPriority_0(l_task)) ? 1ll : 0ll) != 0ll)) {
+                    if ((((((jm_getPriority_0(l_runnable) > jm_getPriority_0(l_task)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         l_lowerPriorityRunnable = l_runnable;
+                        break;
+                    } else if ((jexc != 0ll)) {
                         break;
                     }
                     }
@@ -191,11 +217,13 @@ def ThreadPool__m_runTaskWithPriority_1__pO(this_v, p_task) {
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
-                if ((((l_lowerPriorityRunnable == jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil(this_v))) ? 1ll : 0ll) != 0ll)) {
+                if ((((((l_lowerPriorityRunnable == jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil(this_v))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     jm_add_1__hO(ThreadPool__uget_taskQueue(this_v), l_task);
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
                 } else {
                     var l_index = jm_indexOf_1__hO(ThreadPool__uget_taskQueue(this_v), l_lowerPriorityRunnable);
                     if ((jexc != 0ll)) {
@@ -238,7 +266,7 @@ def ThreadPool__m_runTask_1__pO(this_v, p_task) {
 }
 def ThreadPool__m_getTask_0(this_v) {
         if (true) {
-            while ((((jm_size_0(ThreadPool__uget_taskQueue(this_v)) == 0ll) ? 1ll : 0ll) != 0ll)) {
+            while ((((((jm_size_0(ThreadPool__uget_taskQueue(this_v)) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 if ((jnot(ThreadPool__uget_isAlive(this_v)) != 0ll)) {
                     return ThreadPool__uget_NULL_RUNNABLE(this_v);
                 }
@@ -303,8 +331,10 @@ def ThreadPool__m_isBusy_0(this_v) {
         if ((jnot(ThreadPool__uget_isAlive(this_v)) != 0ll)) {
             return 0ll;
         }
-        if ((((jm_size_0(ThreadPool__uget_taskQueue(this_v)) > 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_size_0(ThreadPool__uget_taskQueue(this_v)) > 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         if ((ThreadPool__uget_runningTask(this_v) != 0ll)) {
             return 1ll;

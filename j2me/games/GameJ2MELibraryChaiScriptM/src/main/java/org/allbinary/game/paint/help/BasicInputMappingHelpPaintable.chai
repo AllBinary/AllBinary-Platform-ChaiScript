@@ -23,6 +23,9 @@ def BasicInputMappingHelpPaintable__clinit() {
     }
     BasicInputMappingHelpPaintable__sinit = 1ll;
     HelpPaintable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def BasicInputMappingHelpPaintable__initFields(this_v) {
@@ -69,6 +72,9 @@ def BasicInputMappingHelpPaintable__m_update_2__pOO(this_v, p_selectedGameKey, p
             return 0ll;
         }
         var l_size = jr_alen(BasicInputMappingHelpPaintable__uget_gameInputMappingArray(this_v));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         var l_keyInfo = jr_newArray(l_size);
         if ((jexc != 0ll)) {
             return 0ll;
@@ -153,14 +159,16 @@ def BasicInputMappingHelpPaintable__m_get_1__pO(this_v, p_keyList) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((ji((l_index + 1ll)) < jm_size_0(l_keyList)) ? 1ll : 0ll) != 0ll)) {
-                if ((((jm_size_0(l_keyList) == 2ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((ji((l_index + 1ll)) < jm_size_0(l_keyList)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+                if ((((((jm_size_0(l_keyList) == 2ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     jm_append_1__hS(jm_append_1__hS(l_stringBuffer, jgetf_SPACE(l_commonSeps)), l_AND);
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 } else {
-                    if ((((ji((l_index + 2ll)) == jm_size_0(l_keyList)) ? 1ll : 0ll) != 0ll)) {
+                    if ((((((ji((l_index + 2ll)) == jm_size_0(l_keyList)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         jm_append_1__hS(l_stringBuffer, jgetf_COMMA_SEP(l_commonSeps));
                         if ((jexc != 0ll)) {
                             break;
@@ -169,6 +177,8 @@ def BasicInputMappingHelpPaintable__m_get_1__pO(this_v, p_keyList) {
                         if ((jexc != 0ll)) {
                             break;
                         }
+                    } else if ((jexc != 0ll)) {
+                        break;
                     } else {
                         jm_append_1__hS(l_stringBuffer, jgetf_COMMA_SEP(l_commonSeps));
                         if ((jexc != 0ll)) {
@@ -176,6 +186,8 @@ def BasicInputMappingHelpPaintable__m_get_1__pO(this_v, p_keyList) {
                         }
                     }
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }

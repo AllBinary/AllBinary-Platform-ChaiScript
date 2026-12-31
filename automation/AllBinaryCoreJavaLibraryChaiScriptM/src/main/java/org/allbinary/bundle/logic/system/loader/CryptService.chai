@@ -23,6 +23,9 @@ def CryptService__clinit() {
     }
     CryptService__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def CryptService__initFields(this_v) {
@@ -123,13 +126,17 @@ def CryptService__m_showLicenseDialog_2__pOO(this_v, p_abeClientInformation, p_e
                 if ((jexc != 0ll)) {
                     break;
                 }
-                if ((((l_abeLicenseInterface != AbeNoLicense__s_getInstance_0()) ? 1ll : 0ll) != 0ll)) {
-                    if ((jm_isValid_0(l_abeLicenseInterface) != 0ll)) {
+                if ((((((l_abeLicenseInterface != AbeNoLicense__s_getInstance_0()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+                    if ((((jm_isValid_0(l_abeLicenseInterface) != 0ll) && (jexc == 0ll)))) {
                         jm_setText_1__hS(l_basicTextJDialog, jr_str(jr_lit("jls_83_117_98_115_99_114_105_112_116_105_111_110_32_73_110_118_97_108_105_100")));
                         if ((jexc != 0ll)) {
                             break;
                         }
+                    } else if ((jexc != 0ll)) {
+                        break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
                 break;
             }

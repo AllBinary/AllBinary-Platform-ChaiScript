@@ -20,10 +20,16 @@ global AngleFactory__sinit = 0ll;
 global AngleFactory__sv_instance = 0ll;
 def AngleFactory__sget_instance() {
     AngleFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AngleFactory__sv_instance;
 }
 def AngleFactory__sset_instance(v) {
     AngleFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AngleFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def AngleFactory__clinit() {
     }
     AngleFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AngleFactory__sv_instance = AngleFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AngleFactory__initFields(this_v) {
@@ -83,6 +95,9 @@ def AngleFactory__init_0(this_v) {
             return 0ll;
         }
         var l_total = jr_i16(jr_alen(AngleFactory__uget_angleArray(this_v)));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         AngleFactory__uset_UP(this_v, NamedAngle__new_2(jr_i16(0ll), jgetf_UP(l_commonPhoneStrings)));
         if ((jexc != 0ll)) {
             return 0ll;

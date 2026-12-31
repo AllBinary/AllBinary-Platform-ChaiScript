@@ -20,10 +20,16 @@ global ThreadPool__sinit = 0ll;
 global ThreadPool__sv_NORMAL_PRIORITY = 0ll;
 def ThreadPool__sget_NORMAL_PRIORITY() {
     ThreadPool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ThreadPool__sv_NORMAL_PRIORITY;
 }
 def ThreadPool__sset_NORMAL_PRIORITY(v) {
     ThreadPool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ThreadPool__sv_NORMAL_PRIORITY = v;
     v;
 }
@@ -33,6 +39,9 @@ def ThreadPool__clinit() {
     }
     ThreadPool__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ThreadPool__sv_NORMAL_PRIORITY = 5ll;
     0ll;
 }
@@ -92,11 +101,13 @@ def ThreadPool__new_3(p_poolName, p_numThreads, p_priority) {
     this_v;
 }
 def ThreadPool__m_runAPriorityTask_0(this_v) {
-        if ((jnot(jm_isDone_0(ThreadPool__uget_currentPriorityRunnable(this_v))) != 0ll)) {
+        if ((((jnot(jm_isDone_0(ThreadPool__uget_currentPriorityRunnable(this_v))) != 0ll) && (jexc == 0ll)))) {
             jm_run_0(ThreadPool__uget_currentPriorityRunnable(this_v));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             var l_runnable = jm_getTask_0(this_v);
             if ((jexc != 0ll)) {
@@ -106,7 +117,7 @@ def ThreadPool__m_runAPriorityTask_0(this_v) {
                 return 0ll;
             }
             ThreadPool__uset_currentPriorityRunnable(this_v, l_runnable);
-            if ((jnot((((ThreadPool__uget_currentPriorityRunnable(this_v) == jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil(this_v))) ? 1ll : 0ll))) != 0ll)) {
+            if ((((jnot((((ThreadPool__uget_currentPriorityRunnable(this_v) == jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil(this_v))) ? 1ll : 0ll))) != 0ll) && (jexc == 0ll)))) {
                 jm_reset_0(ThreadPool__uget_currentPriorityRunnable(this_v));
                 if ((jexc != 0ll)) {
                     return 0ll;
@@ -115,6 +126,8 @@ def ThreadPool__m_runAPriorityTask_0(this_v) {
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
         }
     0ll;
@@ -158,6 +171,9 @@ def ThreadPool__m_runTaskWithPriority_1__pO(this_v, p_task) {
                 }
                 var l_runnable = 0ll;
                 var l_lowerPriorityRunnable = jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil(this_v));
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
                 if (true) {
                     var l_index = 0ll;
                     var jfirst_N69411 = 1ll;
@@ -173,8 +189,10 @@ def ThreadPool__m_runTaskWithPriority_1__pO(this_v, p_task) {
                     if ((jexc != 0ll)) {
                         break;
                     }
-                    if ((((jm_getPriority_0(l_runnable) > jm_getPriority_0(l_task)) ? 1ll : 0ll) != 0ll)) {
+                    if ((((((jm_getPriority_0(l_runnable) > jm_getPriority_0(l_task)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         l_lowerPriorityRunnable = l_runnable;
+                        break;
+                    } else if ((jexc != 0ll)) {
                         break;
                     }
                     }
@@ -182,11 +200,13 @@ def ThreadPool__m_runTaskWithPriority_1__pO(this_v, p_task) {
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
-                if ((((l_lowerPriorityRunnable == jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil(this_v))) ? 1ll : 0ll) != 0ll)) {
+                if ((((((l_lowerPriorityRunnable == jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil(this_v))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     jm_add_1__hO(ThreadPool__uget_taskQueue(this_v), l_task);
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
                 } else {
                     var l_index = jm_indexOf_1__hO(ThreadPool__uget_taskQueue(this_v), l_lowerPriorityRunnable);
                     if ((jexc != 0ll)) {
@@ -221,8 +241,10 @@ def ThreadPool__m_runTask_1__pO(this_v, p_task) {
 }
 def ThreadPool__m_getTask_0(this_v) {
         if (true) {
-            if ((jm_isEmpty_0(ThreadPool__uget_taskQueue(this_v)) != 0ll)) {
+            if ((((jm_isEmpty_0(ThreadPool__uget_taskQueue(this_v)) != 0ll) && (jexc == 0ll)))) {
                 return ThreadPool__uget_NULL_RUNNABLE(this_v);
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             return jm_removeAt_1__hI(ThreadPool__uget_taskQueue(this_v), 0ll);
         }
@@ -246,6 +268,9 @@ def ThreadPool__m_close_0(this_v) {
                     return 0ll;
                 }
                 ThreadPool__uset_currentPriorityRunnable(this_v, jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil(this_v)));
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
             }
         }
     0ll;
@@ -257,14 +282,19 @@ def ThreadPool__m_join_0(this_v) {
             return 0ll;
         }
         ThreadPool__uset_currentPriorityRunnable(this_v, jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil(this_v)));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
     0ll;
 }
 def ThreadPool__m_isBusy_0(this_v) {
         if ((jnot(ThreadPool__uget_isAlive(this_v)) != 0ll)) {
             return 0ll;
         }
-        if ((((jm_size_0(ThreadPool__uget_taskQueue(this_v)) > 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_size_0(ThreadPool__uget_taskQueue(this_v)) > 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         if ((ThreadPool__uget_runningTask(this_v) != 0ll)) {
             return 1ll;
@@ -283,6 +313,9 @@ def ThreadPool__m_threadStopped_0(this_v) {
                 return 0ll;
             }
             ThreadPool__uset_currentPriorityRunnable(this_v, jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil(this_v)));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
         }
     0ll;
 }

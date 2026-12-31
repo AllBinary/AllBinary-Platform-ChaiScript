@@ -19,10 +19,16 @@ global LogConfigTypes__sinit = 0ll;
 global LogConfigTypes__sv_LOGGING = 0ll;
 def LogConfigTypes__sget_LOGGING() {
     LogConfigTypes__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LogConfigTypes__sv_LOGGING;
 }
 def LogConfigTypes__sset_LOGGING(v) {
     LogConfigTypes__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LogConfigTypes__sv_LOGGING = v;
     v;
 }
@@ -32,7 +38,13 @@ def LogConfigTypes__clinit() {
     }
     LogConfigTypes__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LogConfigTypes__sv_LOGGING = BasicArrayListD__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def LogConfigTypes__initFields(this_v) {

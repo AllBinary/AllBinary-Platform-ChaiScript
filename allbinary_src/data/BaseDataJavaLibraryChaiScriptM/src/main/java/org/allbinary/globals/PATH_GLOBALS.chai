@@ -20,10 +20,16 @@ global PATH_GLOBALS__sinit = 0ll;
 global PATH_GLOBALS__sv_instance = 0ll;
 def PATH_GLOBALS__sget_instance() {
     PATH_GLOBALS__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PATH_GLOBALS__sv_instance;
 }
 def PATH_GLOBALS__sset_instance(v) {
     PATH_GLOBALS__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PATH_GLOBALS__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def PATH_GLOBALS__clinit() {
     }
     PATH_GLOBALS__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PATH_GLOBALS__sv_instance = PATH_GLOBALS__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PATH_GLOBALS__initFields(this_v) {

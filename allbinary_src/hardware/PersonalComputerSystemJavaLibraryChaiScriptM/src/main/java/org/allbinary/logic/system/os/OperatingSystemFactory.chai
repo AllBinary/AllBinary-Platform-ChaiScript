@@ -20,10 +20,16 @@ global OperatingSystemFactory__sinit = 0ll;
 global OperatingSystemFactory__sv_instance = 0ll;
 def OperatingSystemFactory__sget_instance() {
     OperatingSystemFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OperatingSystemFactory__sv_instance;
 }
 def OperatingSystemFactory__sset_instance(v) {
     OperatingSystemFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OperatingSystemFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def OperatingSystemFactory__clinit() {
     }
     OperatingSystemFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OperatingSystemFactory__sv_instance = OperatingSystemFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def OperatingSystemFactory__initFields(this_v) {
@@ -110,39 +122,51 @@ def OperatingSystemFactory__m_getOperatingSystemInstance_0(this_v) {
                         break;
                     }
                     OperatingSystemFactory__uset_hasDetected(this_v, 1ll);
-                    if ((((jm_indexOf_1__hS(l_osName, jgetf_LINUX(l_operatingSystems)) >= 0ll) ? 1ll : 0ll) != 0ll)) {
-                        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+                    if ((((((jm_indexOf_1__hS(l_osName, jgetf_LINUX(l_operatingSystems)) >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+                        if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                             jm_putF_3__hSOS(OperatingSystemFactory__uget_logUtil(this_v), jr_str(jr_lit("jls_70_111_117_110_100_32_97_32_76_105_110_117_120_32_79_83")), this_v, jgetf_GET_INSTANCE(OperatingSystemFactory__uget_commonStrings(this_v)));
                             if ((jexc != 0ll)) {
                                 break;
                             }
+                        } else if ((jexc != 0ll)) {
+                            break;
                         }
                         OperatingSystemFactory__uset_genericOperatingSystem(this_v, jm_getOperatingSystemInstance_0(LinuxOperatingSystemFactory__s_getInstance_0()));
                         if ((jexc != 0ll)) {
                             break;
                         }
-                    } else if ((((jm_indexOf_1__hS(l_osName, jgetf_WINDOWS(l_operatingSystems)) >= 0ll) ? 1ll : 0ll) != 0ll)) {
-                        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+                    } else if ((jexc != 0ll)) {
+                        break;
+                    } else if ((((((jm_indexOf_1__hS(l_osName, jgetf_WINDOWS(l_operatingSystems)) >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+                        if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                             jm_putF_3__hSOS(OperatingSystemFactory__uget_logUtil(this_v), jr_str(jr_lit("jls_70_111_117_110_100_32_97_32_87_105_110_100_111_119_115_32_79_83")), this_v, jgetf_GET_INSTANCE(OperatingSystemFactory__uget_commonStrings(this_v)));
                             if ((jexc != 0ll)) {
                                 break;
                             }
+                        } else if ((jexc != 0ll)) {
+                            break;
                         }
                         OperatingSystemFactory__uset_genericOperatingSystem(this_v, jm_getOperatingSystemInstance_0(WindowsOperatingSystemFactory__s_getInstance_0()));
                         if ((jexc != 0ll)) {
                             break;
                         }
-                    } else if ((((jm_indexOf_1__hS(l_osName, jgetf_SOLARIS(l_operatingSystems)) >= 0ll) ? 1ll : 0ll) != 0ll)) {
-                        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+                    } else if ((jexc != 0ll)) {
+                        break;
+                    } else if ((((((jm_indexOf_1__hS(l_osName, jgetf_SOLARIS(l_operatingSystems)) >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+                        if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                             jm_putF_3__hSOS(OperatingSystemFactory__uget_logUtil(this_v), jr_str(jr_lit("jls_70_111_117_110_100_32_97_32_83_111_108_97_114_105_115_32_79_83")), this_v, jgetf_GET_INSTANCE(OperatingSystemFactory__uget_commonStrings(this_v)));
                             if ((jexc != 0ll)) {
                                 break;
                             }
+                        } else if ((jexc != 0ll)) {
+                            break;
                         }
                         OperatingSystemFactory__uset_genericOperatingSystem(this_v, jm_getOperatingSystemInstance_0(SolarisOperatingSystemFactory__s_getInstance_0()));
                         if ((jexc != 0ll)) {
                             break;
                         }
+                    } else if ((jexc != 0ll)) {
+                        break;
                     } else {
                         jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_79_83_32_78_111_116_32_83_117_112_112_111_114_116_101_100_58_32"))), l_osName))));
                         if ((jexc != 0ll)) {
@@ -168,11 +192,13 @@ def OperatingSystemFactory__m_getOperatingSystemInstance_0(this_v) {
             if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
                 var l_e = jexc;
                 jexc = 0ll;
-                if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+                if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                     jm_put_4__hSOSU(OperatingSystemFactory__uget_logUtil(this_v), jgetf_EXCEPTION(OperatingSystemFactory__uget_commonStrings(this_v)), this_v, jgetf_GET_INSTANCE(OperatingSystemFactory__uget_commonStrings(this_v)), l_e);
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
                 }
                 return NoOperatingSystem__sget_NO_OPERATING_SYSTEM();
             }

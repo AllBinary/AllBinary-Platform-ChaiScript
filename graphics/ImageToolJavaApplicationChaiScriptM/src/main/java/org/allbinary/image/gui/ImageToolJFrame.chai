@@ -20,10 +20,16 @@ global ImageToolJFrame__sinit = 0ll;
 global ImageToolJFrame__sv_imageProcessorInputCompositeInterface = 0ll;
 def ImageToolJFrame__sget_imageProcessorInputCompositeInterface() {
     ImageToolJFrame__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageToolJFrame__sv_imageProcessorInputCompositeInterface;
 }
 def ImageToolJFrame__sset_imageProcessorInputCompositeInterface(v) {
     ImageToolJFrame__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageToolJFrame__sv_imageProcessorInputCompositeInterface = v;
     v;
 }
@@ -33,6 +39,9 @@ def ImageToolJFrame__clinit() {
     }
     ImageToolJFrame__sinit = 1ll;
     JFrame__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ImageToolJFrame__initFields(this_v) {
@@ -486,6 +495,9 @@ def ImageToolJFrame__m_createStripImageJMenuItemActionPerformed_1__pO(this_v, p_
                 break;
             }
             ImageToolJFrame__sset_imageProcessorInputCompositeInterface(l_imageUnifierJPanel);
+            if ((jexc != 0ll)) {
+                break;
+            }
             break;
         }
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
@@ -529,6 +541,9 @@ def ImageToolJFrame__m_okJButtonActionPerformed_1__pO(this_v, p_evt) {
                 break;
             }
             ImageToolJFrame__sset_imageProcessorInputCompositeInterface(0ll);
+            if ((jexc != 0ll)) {
+                break;
+            }
             break;
         }
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
@@ -597,18 +612,20 @@ def ImageToolJFrame__m_onFiles_1__pA(this_v, p_files) {
                         l_index = ji((l_index + 1ll));
                     }
                     jfirst_N80769 = 0ll;
-                    if ((!(((l_index < jr_alen(l_files)) ? 1ll : 0ll) != 0ll))) {
+                    if ((!((((l_index < jr_alen(l_files)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         break;
                     }
                 jr_aset(l_bufferedImageArray, l_index, ImageIO__s_read_1__hO(jr_aget(l_files, l_index)));
                 if ((jexc != 0ll)) {
                     break;
                 }
-                if ((((jr_aget(l_bufferedImageArray, l_index) == 0ll) ? 1ll : 0ll) != 0ll)) {
+                if ((((((jr_aget(l_bufferedImageArray, l_index) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_85_110_97_98_108_101_32_116_111_32_114_101_97_100_32_102_105_108_101_58_32")), jr_strOf(jm_getPath_0(jr_aget(l_files, l_index))))));
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
                 }
             }
@@ -623,11 +640,13 @@ def ImageToolJFrame__m_onFiles_1__pA(this_v, p_files) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((ImageToolJFrame__sget_imageProcessorInputCompositeInterface() != 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((ImageToolJFrame__sget_imageProcessorInputCompositeInterface() != 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jm_setImageProcessorInput_1__hO(ImageToolJFrame__sget_imageProcessorInputCompositeInterface(), ImageToolJFrame__uget_imageProcessorInput(this_v));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             break;
         }
@@ -698,6 +717,9 @@ def ImageToolJFrame__m_generateRotationSpriteJMenuItemActionPerformed_1__pO(this
                 break;
             }
             ImageToolJFrame__sset_imageProcessorInputCompositeInterface(l_spriteImageJPanel);
+            if ((jexc != 0ll)) {
+                break;
+            }
             break;
         }
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
@@ -737,6 +759,9 @@ def ImageToolJFrame__m_generateSpriteSplitterMenuItemActionPerformed_1__pO(this_
                 break;
             }
             ImageToolJFrame__sset_imageProcessorInputCompositeInterface(l_imageJPanel);
+            if ((jexc != 0ll)) {
+                break;
+            }
             break;
         }
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
@@ -776,6 +801,9 @@ def ImageToolJFrame__m_generateRotationMenuItemActionPerformed_1__pO(this_v, p_e
                 break;
             }
             ImageToolJFrame__sset_imageProcessorInputCompositeInterface(l_rotationImageJPanel);
+            if ((jexc != 0ll)) {
+                break;
+            }
             break;
         }
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
@@ -815,6 +843,9 @@ def ImageToolJFrame__m_scaleImagesJMenuItemActionPerformed_1__pO(this_v, p_evt) 
                 break;
             }
             ImageToolJFrame__sset_imageProcessorInputCompositeInterface(l_resizeImageJPanel);
+            if ((jexc != 0ll)) {
+                break;
+            }
             break;
         }
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
@@ -854,6 +885,9 @@ def ImageToolJFrame__m_createIconsJMenuItemActionPerformed_1__pO(this_v, p_evt) 
                 break;
             }
             ImageToolJFrame__sset_imageProcessorInputCompositeInterface(l_createIconImagesJPanel);
+            if ((jexc != 0ll)) {
+                break;
+            }
             break;
         }
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
@@ -893,6 +927,9 @@ def ImageToolJFrame__m_canvasImagesJMenuItemActionPerformed_1__pO(this_v, p_evt)
                 break;
             }
             ImageToolJFrame__sset_imageProcessorInputCompositeInterface(l_resizeImageJPanel);
+            if ((jexc != 0ll)) {
+                break;
+            }
             break;
         }
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
@@ -932,6 +969,9 @@ def ImageToolJFrame__m_generateMirrorSpriteMenuItemActionPerformed_1__pO(this_v,
                 break;
             }
             ImageToolJFrame__sset_imageProcessorInputCompositeInterface(l_spriteImageJPanel);
+            if ((jexc != 0ll)) {
+                break;
+            }
             break;
         }
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
@@ -971,6 +1011,9 @@ def ImageToolJFrame__m_mirrorJMenuItemActionPerformed_1__pO(this_v, p_evt) {
                 break;
             }
             ImageToolJFrame__sset_imageProcessorInputCompositeInterface(l_mirrorImageJPanel);
+            if ((jexc != 0ll)) {
+                break;
+            }
             break;
         }
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {

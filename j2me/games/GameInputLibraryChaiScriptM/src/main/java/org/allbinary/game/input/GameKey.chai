@@ -19,10 +19,16 @@ global GameKey__sinit = 0ll;
 global GameKey__sv_NULL_GAME_KEY = 0ll;
 def GameKey__sget_NULL_GAME_KEY() {
     GameKey__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameKey__sv_NULL_GAME_KEY;
 }
 def GameKey__sset_NULL_GAME_KEY(v) {
     GameKey__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameKey__sv_NULL_GAME_KEY = v;
     v;
 }
@@ -32,7 +38,13 @@ def GameKey__clinit() {
     }
     GameKey__sinit = 1ll;
     Input__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameKey__sv_NULL_GAME_KEY = GameKey__new_2(((0ll - 1ll)), jgetf_NULL_STRING(StringUtil__s_getInstance_0()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GameKey__initFields(this_v) {

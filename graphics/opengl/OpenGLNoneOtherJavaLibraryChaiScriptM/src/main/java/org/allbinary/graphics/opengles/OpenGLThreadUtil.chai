@@ -5,10 +5,16 @@ global OpenGLThreadUtil__sinit = 0ll;
 global OpenGLThreadUtil__sv_instance = 0ll;
 def OpenGLThreadUtil__sget_instance() {
     OpenGLThreadUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLThreadUtil__sv_instance;
 }
 def OpenGLThreadUtil__sset_instance(v) {
     OpenGLThreadUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLThreadUtil__sv_instance = v;
     v;
 }
@@ -18,7 +24,13 @@ def OpenGLThreadUtil__clinit() {
     }
     OpenGLThreadUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLThreadUtil__sv_instance = OpenGLThreadUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def OpenGLThreadUtil__initFields(this_v) {

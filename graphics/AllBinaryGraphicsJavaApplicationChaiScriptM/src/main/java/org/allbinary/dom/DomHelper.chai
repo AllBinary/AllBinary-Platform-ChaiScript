@@ -20,10 +20,16 @@ global DomHelper__sinit = 0ll;
 global DomHelper__sv_instance = 0ll;
 def DomHelper__sget_instance() {
     DomHelper__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DomHelper__sv_instance;
 }
 def DomHelper__sset_instance(v) {
     DomHelper__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DomHelper__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def DomHelper__clinit() {
     }
     DomHelper__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DomHelper__sv_instance = DomHelper__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def DomHelper__initFields(this_v) {
@@ -150,11 +162,11 @@ def DomHelper__m_toString_1__pO(this_v, p_document) {
             if ((jexc != 0ll)) {
                 break;
             }
-            var jret_N70976 = jm_toString_0(l_byteArrayOutputStream);
+            var jret_N71036 = jm_toString_0(l_byteArrayOutputStream);
             if ((jexc != 0ll)) {
                 break;
             }
-            return jret_N70976;
+            return jret_N71036;
             break;
         }
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
@@ -222,12 +234,12 @@ def DomHelper__m_getChildNodeList_2__pSO(this_v, p_nodeName, p_nodeList) {
         }
         if (true) {
             var l_index = 0ll;
-            var jfirst_N71514 = 1ll;
+            var jfirst_N71574 = 1ll;
             while (true) {
-                if ((!(jfirst_N71514 != 0ll))) {
+                if ((!(jfirst_N71574 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N71514 = 0ll;
+                jfirst_N71574 = 0ll;
                 if ((!(((l_index < l_numberOfNodes) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
@@ -235,8 +247,10 @@ def DomHelper__m_getChildNodeList_2__pSO(this_v, p_nodeName, p_nodeList) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jm_compareTo_1__hS__qString(jm_getNodeName_0(l_node), l_nodeName) == 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_compareTo_1__hS__qString(jm_getNodeName_0(l_node), l_nodeName) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 return jm_getChildNodes_0(l_node);
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }
@@ -266,12 +280,12 @@ def DomHelper__m_getChildrenWithoutTextNodes_2__pSO(this_v, p_nodeName, p_nodeLi
         }
         if (true) {
             var l_index = 0ll;
-            var jfirst_N71966 = 1ll;
+            var jfirst_N72026 = 1ll;
             while (true) {
-                if ((!(jfirst_N71966 != 0ll))) {
+                if ((!(jfirst_N72026 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N71966 = 0ll;
+                jfirst_N72026 = 0ll;
                 if ((!(((l_index < l_numberOfChildren) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
@@ -279,11 +293,13 @@ def DomHelper__m_getChildrenWithoutTextNodes_2__pSO(this_v, p_nodeName, p_nodeLi
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jm_getNodeType_0(l_node) != Node__sget_TEXT_NODE()) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_getNodeType_0(l_node) != Node__sget_TEXT_NODE()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jm_add_1__hO(l_list, l_node);
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }
@@ -305,12 +321,12 @@ def DomHelper__m_getWithoutTextNodes_1__pO(this_v, p_nodeList) {
         }
         if (true) {
             var l_index = 0ll;
-            var jfirst_N72341 = 1ll;
+            var jfirst_N72401 = 1ll;
             while (true) {
-                if ((!(jfirst_N72341 != 0ll))) {
+                if ((!(jfirst_N72401 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N72341 = 0ll;
+                jfirst_N72401 = 0ll;
                 if ((!(((l_index < l_numberOfChildren) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
@@ -318,11 +334,13 @@ def DomHelper__m_getWithoutTextNodes_1__pO(this_v, p_nodeList) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jm_getNodeType_0(l_node) != Node__sget_TEXT_NODE()) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_getNodeType_0(l_node) != Node__sget_TEXT_NODE()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jm_add_1__hO(l_list, l_node);
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }
@@ -341,12 +359,12 @@ def DomHelper__m_searchNodeList_2__pSO__qString_NodeList(this_v, p_nodeName, p_n
         }
         if (true) {
             var l_index = 0ll;
-            var jfirst_N72660 = 1ll;
+            var jfirst_N72720 = 1ll;
             while (true) {
-                if ((!(jfirst_N72660 != 0ll))) {
+                if ((!(jfirst_N72720 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N72660 = 0ll;
+                jfirst_N72720 = 0ll;
                 if ((!(((l_index < l_numberOfNodes) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
@@ -358,8 +376,10 @@ def DomHelper__m_searchNodeList_2__pSO__qString_NodeList(this_v, p_nodeName, p_n
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jm_compareTo_1__hS__qString(jm_getNodeName_0(l_node), l_nodeName) == 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_compareTo_1__hS__qString(jm_getNodeName_0(l_node), l_nodeName) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 return l_node;
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }
@@ -381,12 +401,12 @@ def DomHelper__m_searchNodeList_2__pSO__qString_BasicArrayList(this_v, p_nodeNam
         }
         if (true) {
             var l_index = 0ll;
-            var jfirst_N73066 = 1ll;
+            var jfirst_N73126 = 1ll;
             while (true) {
-                if ((!(jfirst_N73066 != 0ll))) {
+                if ((!(jfirst_N73126 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N73066 = 0ll;
+                jfirst_N73126 = 0ll;
                 if ((!(((l_index < l_numberOfNodes) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
@@ -398,8 +418,10 @@ def DomHelper__m_searchNodeList_2__pSO__qString_BasicArrayList(this_v, p_nodeNam
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jm_compareTo_1__hS__qString(jm_getNodeName_0(l_node), l_nodeName) == 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_compareTo_1__hS__qString(jm_getNodeName_0(l_node), l_nodeName) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 return l_node;
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }

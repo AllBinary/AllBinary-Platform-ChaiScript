@@ -22,6 +22,9 @@ def ValidationView__clinit() {
     }
     ValidationView__sinit = 1ll;
     BillingAddressesView__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ValidationView__initFields(this_v) {
@@ -57,7 +60,9 @@ def ValidationView__m_isValid_0(this_v) {
         if ((((ValidationView__uget_streetAddresses(this_v) == 0ll) ? 1ll : 0ll) != 0ll)) {
             return 0ll;
         }
-        if ((((jm_size_0(ValidationView__uget_streetAddresses(this_v)) < 1ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_size_0(ValidationView__uget_streetAddresses(this_v)) < 1ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+            return 0ll;
+        } else if ((jexc != 0ll)) {
             return 0ll;
         }
         return 1ll;

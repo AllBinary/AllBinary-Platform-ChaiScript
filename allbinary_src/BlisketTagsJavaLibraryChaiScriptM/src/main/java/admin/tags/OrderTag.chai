@@ -23,6 +23,9 @@ def OrderTag__clinit() {
     }
     OrderTag__sinit = 1ll;
     CustomTagSupport__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def OrderTag__initFields(this_v) {
@@ -91,11 +94,13 @@ def OrderTag__m_process_0(this_v) {
             var l_e = jexc;
             jexc = 0ll;
             var l_error = jr_str(jr_lit("jls_70_97_105_108_101_100_32_116_111_32_80_114_111_99_101_115_115_32_79_114_100_101_114_58_32"));
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(OrderTag__uget_logUtil(this_v), jgetf_EXCEPTION(OrderTag__uget_commonStrings(this_v)), this_v, jgetf_PROCESS(OrderTag__uget_commonStrings(this_v)), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             return l_error;
         }
@@ -136,11 +141,13 @@ def OrderTag__m_setPaymentGateway_0(this_v) {
             var l_e = jexc;
             jexc = 0ll;
             var l_error = jr_str(jr_lit("jls_70_97_105_108_101_100_32_116_111_32_115_101_116_80_97_121_109_101_110_116_71_97_116_101_119_97_121_32_102_111_114_32_79_114_100_101_114"));
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(OrderTag__uget_logUtil(this_v), jgetf_EXCEPTION(OrderTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_115_101_116_80_97_121_109_101_110_116_71_97_116_101_119_97_121_40_41")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             return 0ll;
         }
@@ -160,15 +167,21 @@ def OrderTag__m_doStartTag_0(this_v) {
                 if ((jexc != 0ll)) {
                     break;
                 }
-                if ((((jm_compareTo_1__hS(OrderTag__uget_command(this_v), GLOBALS2__sget_PROCESS()) == 0ll) ? 1ll : 0ll) != 0ll)) {
+                if ((((((jm_compareTo_1__hS(OrderTag__uget_command(this_v), GLOBALS2__sget_PROCESS()) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     jm_process_0(this_v);
                     if ((jexc != 0ll)) {
                         break;
                     }
-                } else if ((((jm_compareTo_1__hS(OrderTag__uget_command(this_v), jm_toString_0(PaymentGatewayData__sget_NAME())) == 0ll) ? 1ll : 0ll) != 0ll)) {
-                    if ((((jm_setPaymentGateway_0(this_v) == 1ll) ? 1ll : 0ll) != 0ll)) {
+                } else if ((jexc != 0ll)) {
+                    break;
+                } else if ((((((jm_compareTo_1__hS(OrderTag__uget_command(this_v), jm_toString_0(PaymentGatewayData__sget_NAME())) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+                    if ((((((jm_setPaymentGateway_0(this_v) == 1ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         return TagSupport__sget_EVAL_BODY_INCLUDE();
+                    } else if ((jexc != 0ll)) {
+                        break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
             }
             return TagSupport__sget_SKIP_BODY();

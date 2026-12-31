@@ -23,6 +23,9 @@ def DestroyableSimpleBehavior__clinit() {
     }
     DestroyableSimpleBehavior__sinit = 1ll;
     DestroyableBaseBehavior__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def DestroyableSimpleBehavior__initFields(this_v) {
@@ -58,11 +61,13 @@ def DestroyableSimpleBehavior__m_isDestroyed_0(this_v) {
 def DestroyableSimpleBehavior__m_setDestroyed_1__pZ(this_v, p_destroyed) {
     var l_destroyed = p_destroyed;
         DestroyableSimpleBehavior__uset_destroyed(this_v, l_destroyed);
-        if ((jm_isDestroyed_0(this_v) != 0ll)) {
+        if ((((jm_isDestroyed_0(this_v) != 0ll) && (jexc == 0ll)))) {
             jm_add_1__hO(DestroyedLayerProcessor__s_getInstance_0(), DestroyableSimpleBehavior__uget_ownerLayer(this_v));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }

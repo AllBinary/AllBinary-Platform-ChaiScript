@@ -22,6 +22,9 @@ def TaxValidationView__clinit() {
     }
     TaxValidationView__sinit = 1ll;
     ShippingAddressView__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def TaxValidationView__initFields(this_v) {
@@ -63,12 +66,12 @@ def TaxValidationView__m_isValid_0(this_v) {
         }
         if (true) {
             var l_index = 0ll;
-            var jfirst_N73717 = 1ll;
+            var jfirst_N73777 = 1ll;
             while (true) {
-                if ((!(jfirst_N73717 != 0ll))) {
+                if ((!(jfirst_N73777 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N73717 = 0ll;
+                jfirst_N73777 = 0ll;
                 if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
@@ -76,9 +79,11 @@ def TaxValidationView__m_isValid_0(this_v) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jm_compareTo_1__hS__qString(jm_getName_0(l_aStreetAddress), ShippingAddressData__sget_TAX()) == 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_compareTo_1__hS__qString(jm_getName_0(l_aStreetAddress), ShippingAddressData__sget_TAX()) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 TaxValidationView__uset_streetAddress(this_v, l_aStreetAddress);
                 return 1ll;
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }

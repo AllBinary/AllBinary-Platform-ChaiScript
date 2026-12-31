@@ -20,10 +20,16 @@ global NoHighScoresFactory__sinit = 0ll;
 global NoHighScoresFactory__sv_instance = 0ll;
 def NoHighScoresFactory__sget_instance() {
     NoHighScoresFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NoHighScoresFactory__sv_instance;
 }
 def NoHighScoresFactory__sset_instance(v) {
     NoHighScoresFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NoHighScoresFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def NoHighScoresFactory__clinit() {
     }
     NoHighScoresFactory__sinit = 1ll;
     HighScoresBase__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NoHighScoresFactory__sv_instance = NoHighScoresFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def NoHighScoresFactory__initFields(this_v) {

@@ -19,10 +19,16 @@ global GraphicsAnalysisUtil__sinit = 0ll;
 global GraphicsAnalysisUtil__sv_MAX = 0ll;
 def GraphicsAnalysisUtil__sget_MAX() {
     GraphicsAnalysisUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GraphicsAnalysisUtil__sv_MAX;
 }
 def GraphicsAnalysisUtil__sset_MAX(v) {
     GraphicsAnalysisUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GraphicsAnalysisUtil__sv_MAX = v;
     v;
 }
@@ -32,6 +38,9 @@ def GraphicsAnalysisUtil__clinit() {
     }
     GraphicsAnalysisUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GraphicsAnalysisUtil__sv_MAX = 122ll;
     0ll;
 }
@@ -69,7 +78,7 @@ def GraphicsAnalysisUtil__s_getNominator_4__pOOOO(p_bufferedImage, p_min_x, p_ma
                     l_index = ji((l_index - 1ll));
                 }
                 jfirst_N67176 = 0ll;
-                if ((!(((l_index > jm_intValue_0(l_min_x)) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((l_index > jm_intValue_0(l_min_x)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             var l_colorInteger = Integer__s_valueOf_1__hU__qU(jm_getRGB_2__hII(l_bufferedImage, l_index, jm_intValue_0(l_y)));
@@ -88,7 +97,9 @@ def GraphicsAnalysisUtil__s_getNominator_4__pOOOO(p_bufferedImage, p_min_x, p_ma
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((((((((jm_getRed_0(l_color) < GraphicsAnalysisUtil__sget_MAX()) ? 1ll : 0ll) != 0ll) && (((jm_getGreen_0(l_color) < GraphicsAnalysisUtil__sget_MAX()) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((jm_getBlue_0(l_color) < GraphicsAnalysisUtil__sget_MAX()) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            if ((((((((((((jm_getRed_0(l_color) < GraphicsAnalysisUtil__sget_MAX()) ? 1ll : 0ll) != 0ll) && (((jm_getGreen_0(l_color) < GraphicsAnalysisUtil__sget_MAX()) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (((jm_getBlue_0(l_color) < GraphicsAnalysisUtil__sget_MAX()) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+            } else if ((jexc != 0ll)) {
+                break;
             } else {
                 return ji((l_index - jm_intValue_0(l_min_x)));
             }

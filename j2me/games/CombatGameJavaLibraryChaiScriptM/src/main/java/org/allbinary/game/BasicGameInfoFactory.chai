@@ -6,10 +6,16 @@ global BasicGameInfoFactory__sinit = 0ll;
 global BasicGameInfoFactory__sv_SINGLETON = 0ll;
 def BasicGameInfoFactory__sget_SINGLETON() {
     BasicGameInfoFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicGameInfoFactory__sv_SINGLETON;
 }
 def BasicGameInfoFactory__sset_SINGLETON(v) {
     BasicGameInfoFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicGameInfoFactory__sv_SINGLETON = v;
     v;
 }
@@ -19,7 +25,13 @@ def BasicGameInfoFactory__clinit() {
     }
     BasicGameInfoFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicGameInfoFactory__sv_SINGLETON = BasicGameInfoFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def BasicGameInfoFactory__initFields(this_v) {

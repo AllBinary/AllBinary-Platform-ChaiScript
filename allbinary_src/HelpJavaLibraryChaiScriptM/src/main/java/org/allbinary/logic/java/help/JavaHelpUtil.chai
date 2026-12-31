@@ -20,10 +20,16 @@ global JavaHelpUtil__sinit = 0ll;
 global JavaHelpUtil__sv_instance = 0ll;
 def JavaHelpUtil__sget_instance() {
     JavaHelpUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     JavaHelpUtil__sv_instance;
 }
 def JavaHelpUtil__sset_instance(v) {
     JavaHelpUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     JavaHelpUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def JavaHelpUtil__clinit() {
     }
     JavaHelpUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     JavaHelpUtil__sv_instance = JavaHelpUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def JavaHelpUtil__initFields(this_v) {

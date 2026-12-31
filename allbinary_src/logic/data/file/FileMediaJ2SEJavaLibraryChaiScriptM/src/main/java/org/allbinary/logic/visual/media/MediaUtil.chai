@@ -6,10 +6,16 @@ global MediaUtil__sinit = 0ll;
 global MediaUtil__sv_instance = 0ll;
 def MediaUtil__sget_instance() {
     MediaUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MediaUtil__sv_instance;
 }
 def MediaUtil__sset_instance(v) {
     MediaUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MediaUtil__sv_instance = v;
     v;
 }
@@ -19,7 +25,13 @@ def MediaUtil__clinit() {
     }
     MediaUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MediaUtil__sv_instance = MediaUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def MediaUtil__initFields(this_v) {
@@ -58,11 +70,13 @@ def MediaUtil__m_saveImageFile_6__pOSSOII(this_v, p_originalImageFile, p_newImag
     var l_mediaData = p_mediaData;
     var l_newWidth = p_newWidth;
     var l_newHeight = p_newHeight;
-        if (((((((l_originalImageFile == 0ll) ? 1ll : 0ll) != 0ll) || (jnot(jm_isFile_0(l_originalImageFile)) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((((l_originalImageFile == 0ll) ? 1ll : 0ll) != 0ll) || (jnot(jm_isFile_0(l_originalImageFile)) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jthrow(Exception__new_1(jr_str(jr_lit("jls_79_114_105_103_105_110_97_108_32_73_109_97_103_101_32_70_105_108_101_32_68_111_101_115_32_78_111_116_32_69_120_105_115_116_46"))));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         var l_bufferedImage = ImageIOUtil__s_read_1__hO(l_originalImageFile);
         if ((jexc != 0ll)) {
@@ -74,7 +88,7 @@ def MediaUtil__m_saveImageFile_6__pOSSOII(this_v, p_originalImageFile, p_newImag
                 return 0ll;
             }
         }
-        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+        if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
             var l_hashMap = jm_getImageBufferPropertyHashMap_1__hO(this_v, l_bufferedImage);
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -83,6 +97,8 @@ def MediaUtil__m_saveImageFile_6__pOSSOII(this_v, p_originalImageFile, p_newImag
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         var l_imageFile = AbFile__s_createAbFile_1__hS(jr_concat(l_category, l_newImageFileName));
         if ((jexc != 0ll)) {
@@ -110,7 +126,7 @@ def MediaUtil__m_saveImageFile_6__pOSSOII(this_v, p_originalImageFile, p_newImag
                 return 0ll;
             }
         }
-        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+        if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
             var l_commonLabels = CommonLabels__s_getInstance_0();
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -187,6 +203,8 @@ def MediaUtil__m_saveImageFile_6__pOSSOII(this_v, p_originalImageFile, p_newImag
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
@@ -210,7 +228,7 @@ def MediaUtil__s_getImageBufferPropertyHashMap_1__pO(p_bufferedImage) {
                         l_index = ji((l_index + 1ll));
                     }
                     jfirst_N73792 = 0ll;
-                    if ((!(((l_index < jr_alen(l_propertyStringArray)) ? 1ll : 0ll) != 0ll))) {
+                    if ((!((((l_index < jr_alen(l_propertyStringArray)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         break;
                     }
                 var l_propertyObject = jm_getProperty_1__hS(l_bufferedImage, jr_aget(l_propertyStringArray, l_index));

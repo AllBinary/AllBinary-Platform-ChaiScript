@@ -20,10 +20,16 @@ global PlatformFormInputMappingFactory__sinit = 0ll;
 global PlatformFormInputMappingFactory__sv_instance = 0ll;
 def PlatformFormInputMappingFactory__sget_instance() {
     PlatformFormInputMappingFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PlatformFormInputMappingFactory__sv_instance;
 }
 def PlatformFormInputMappingFactory__sset_instance(v) {
     PlatformFormInputMappingFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PlatformFormInputMappingFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def PlatformFormInputMappingFactory__clinit() {
     }
     PlatformFormInputMappingFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PlatformFormInputMappingFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PlatformFormInputMappingFactory__initFields(this_v) {
@@ -65,18 +77,20 @@ def PlatformFormInputMappingFactory__new_0() {
 }
 def PlatformFormInputMappingFactory__s_getInstance_0() {
     PlatformFormInputMappingFactory__clinit();
-        if ((((PlatformFormInputMappingFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) {
+        if ((((((PlatformFormInputMappingFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             PlatformFormInputMappingFactory__sset_instance(PlatformFormInputMappingFactory__new_0());
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return PlatformFormInputMappingFactory__sget_instance();
     0ll;
 }
 def PlatformFormInputMappingFactory__m_getOrCreate_0(this_v) {
         while (true) {
-            if ((((PlatformFormInputMappingFactory__uget_inputToGameKeyMapping(this_v) == InputToGameKeyMapping__s_getNullInstance_0()) ? 1ll : 0ll) != 0ll)) {
+            if ((((((PlatformFormInputMappingFactory__uget_inputToGameKeyMapping(this_v) == InputToGameKeyMapping__s_getNullInstance_0()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 var l_pcKeyFactory = PCKeyFactory__s_getInstance_0();
                 if ((jexc != 0ll)) {
                     break;
@@ -110,6 +124,8 @@ def PlatformFormInputMappingFactory__m_getOrCreate_0(this_v) {
                     break;
                 }
                 PlatformFormInputMappingFactory__uset_inputToGameKeyMapping(this_v, l_inputToGameKeyMapping);
+            } else if ((jexc != 0ll)) {
+                break;
             }
             break;
         }

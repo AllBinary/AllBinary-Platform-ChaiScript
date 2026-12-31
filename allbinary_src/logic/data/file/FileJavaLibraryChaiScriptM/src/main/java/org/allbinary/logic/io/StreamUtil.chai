@@ -20,10 +20,16 @@ global StreamUtil__sinit = 0ll;
 global StreamUtil__sv_instance = 0ll;
 def StreamUtil__sget_instance() {
     StreamUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     StreamUtil__sv_instance;
 }
 def StreamUtil__sset_instance(v) {
     StreamUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     StreamUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def StreamUtil__clinit() {
     }
     StreamUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     StreamUtil__sv_instance = StreamUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def StreamUtil__initFields(this_v) {

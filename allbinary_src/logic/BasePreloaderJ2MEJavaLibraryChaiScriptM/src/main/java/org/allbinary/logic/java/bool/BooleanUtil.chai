@@ -20,10 +20,16 @@ global BooleanUtil__sinit = 0ll;
 global BooleanUtil__sv_instance = 0ll;
 def BooleanUtil__sget_instance() {
     BooleanUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BooleanUtil__sv_instance;
 }
 def BooleanUtil__sset_instance(v) {
     BooleanUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BooleanUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def BooleanUtil__clinit() {
     }
     BooleanUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BooleanUtil__sv_instance = BooleanUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def BooleanUtil__initFields(this_v) {
@@ -75,16 +87,22 @@ def BooleanUtil__m_getFromString_1__pS(this_v, p_booleanString) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isEmpty_1__hS(l_stringValidationUtil, l_booleanString) != 0ll)) {
+        if ((((jm_isEmpty_1__hS(l_stringValidationUtil, l_booleanString) != 0ll) && (jexc == 0ll)))) {
+            return 0ll;
+        } else if ((jexc != 0ll)) {
             return 0ll;
         }
         var l_booleanStringLowerCase = jm_toLowerCase_0(l_booleanString);
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((jm_compareTo_2__hSS(BooleanUtil__uget_tsUtil(this_v), l_booleanStringLowerCase, jgetf_TRUE_STRING(l_booleanFactory)) == 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_compareTo_2__hSS(BooleanUtil__uget_tsUtil(this_v), l_booleanStringLowerCase, jgetf_TRUE_STRING(l_booleanFactory)) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
-        } else if ((((jm_compareTo_2__hSS(BooleanUtil__uget_tsUtil(this_v), l_booleanStringLowerCase, jgetf_FALSE_STRING(l_booleanFactory)) == 0ll) ? 1ll : 0ll) != 0ll)) {
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        } else if ((((((jm_compareTo_2__hSS(BooleanUtil__uget_tsUtil(this_v), l_booleanStringLowerCase, jgetf_FALSE_STRING(l_booleanFactory)) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+            return 0ll;
+        } else if ((jexc != 0ll)) {
             return 0ll;
         } else {
             jthrow(Exception__new_1(jr_str(jr_lit("jls_73_110_118_97_108_105_100_32_98_111_111_108_101_97_110_83_116_114_105_110_103_32_45_32_77_117_115_116_32_98_101_32_116_114_117_101_32_111_114_32_102_97_108_115_101"))));
@@ -104,8 +122,10 @@ def BooleanUtil__m_isStringBoolean_1__pS(this_v, p_booleanString) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if (((((((jm_compareTo_1__hS(l_booleanStringLowerCase, jgetf_TRUE_STRING(l_booleanFactory)) == 0ll) ? 1ll : 0ll) != 0ll) || (((jm_compareTo_1__hS(l_booleanStringLowerCase, jgetf_FALSE_STRING(l_booleanFactory)) == 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((((jm_compareTo_1__hS(l_booleanStringLowerCase, jgetf_TRUE_STRING(l_booleanFactory)) == 0ll) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((jm_compareTo_1__hS(l_booleanStringLowerCase, jgetf_FALSE_STRING(l_booleanFactory)) == 0ll) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return 0ll;
     0ll;
@@ -117,6 +137,9 @@ def BooleanUtil__m_toStringFromBooleanArray_1__pA(this_v, p_booleanArray) {
             return 0ll;
         }
         var l_size = jr_alen(l_booleanArray);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         if (true) {
             var l_index = 0ll;
             var jfirst_N67537 = 1ll;

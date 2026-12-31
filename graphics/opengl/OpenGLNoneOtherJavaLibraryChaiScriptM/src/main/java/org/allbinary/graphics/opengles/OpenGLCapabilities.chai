@@ -20,10 +20,16 @@ global OpenGLCapabilities__sinit = 0ll;
 global OpenGLCapabilities__sv_instance = 0ll;
 def OpenGLCapabilities__sget_instance() {
     OpenGLCapabilities__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLCapabilities__sv_instance;
 }
 def OpenGLCapabilities__sset_instance(v) {
     OpenGLCapabilities__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLCapabilities__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def OpenGLCapabilities__clinit() {
     }
     OpenGLCapabilities__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLCapabilities__sv_instance = OpenGLCapabilities__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def OpenGLCapabilities__initFields(this_v) {

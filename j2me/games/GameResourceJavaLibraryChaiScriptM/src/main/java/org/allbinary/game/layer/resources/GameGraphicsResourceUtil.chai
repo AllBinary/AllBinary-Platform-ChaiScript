@@ -20,10 +20,16 @@ global GameGraphicsResourceUtil__sinit = 0ll;
 global GameGraphicsResourceUtil__sv_instance = 0ll;
 def GameGraphicsResourceUtil__sget_instance() {
     GameGraphicsResourceUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameGraphicsResourceUtil__sv_instance;
 }
 def GameGraphicsResourceUtil__sset_instance(v) {
     GameGraphicsResourceUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameGraphicsResourceUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def GameGraphicsResourceUtil__clinit() {
     }
     GameGraphicsResourceUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameGraphicsResourceUtil__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GameGraphicsResourceUtil__initFields(this_v) {
@@ -57,11 +69,13 @@ def GameGraphicsResourceUtil__initFields(this_v) {
 }
 def GameGraphicsResourceUtil__s_getInstance_0() {
     GameGraphicsResourceUtil__clinit();
-        if ((((GameGraphicsResourceUtil__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) {
+        if ((((((GameGraphicsResourceUtil__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             GameGraphicsResourceUtil__sset_instance(GameGraphicsResourceUtil__new_0());
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return GameGraphicsResourceUtil__sget_instance();
     0ll;
@@ -111,18 +125,41 @@ def GameGraphicsResourceUtil__m_getString_0(this_v) {
             return 0ll;
         }
         var l_graphicsFeature = jgetf_NONE(l_graphicsFeatureFactory);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         var l_features = Features__s_getInstance_0();
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isFeature_1__hU(l_features, jgetf_IMAGE_TO_ARRAY_GRAPHICS(l_graphicsFeatureFactory)) != 0ll)) {
+        if ((((jm_isFeature_1__hU(l_features, jgetf_IMAGE_TO_ARRAY_GRAPHICS(l_graphicsFeatureFactory)) != 0ll) && (jexc == 0ll)))) {
             l_graphicsFeature = jgetf_IMAGE_TO_ARRAY_GRAPHICS(l_graphicsFeatureFactory);
-        } else if ((jm_isFeature_1__hU(l_features, jgetf_SPRITE_FULL_GRAPHICS(l_graphicsFeatureFactory)) != 0ll)) {
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        } else if ((((jm_isFeature_1__hU(l_features, jgetf_SPRITE_FULL_GRAPHICS(l_graphicsFeatureFactory)) != 0ll) && (jexc == 0ll)))) {
             l_graphicsFeature = jgetf_SPRITE_FULL_GRAPHICS(l_graphicsFeatureFactory);
-        } else if ((jm_isFeature_1__hU(l_features, jgetf_SPRITE_QUARTER_ROTATION_GRAPHICS(l_graphicsFeatureFactory)) != 0ll)) {
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        } else if ((((jm_isFeature_1__hU(l_features, jgetf_SPRITE_QUARTER_ROTATION_GRAPHICS(l_graphicsFeatureFactory)) != 0ll) && (jexc == 0ll)))) {
             l_graphicsFeature = jgetf_SPRITE_QUARTER_ROTATION_GRAPHICS(l_graphicsFeatureFactory);
-        } else if ((jm_isFeature_1__hU(l_features, jgetf_IMAGE_ROTATION_ON_THE_FLY(l_graphicsFeatureFactory)) != 0ll)) {
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        } else if ((((jm_isFeature_1__hU(l_features, jgetf_IMAGE_ROTATION_ON_THE_FLY(l_graphicsFeatureFactory)) != 0ll) && (jexc == 0ll)))) {
             l_graphicsFeature = jgetf_IMAGE_ROTATION_ON_THE_FLY(l_graphicsFeatureFactory);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return jm_getStringForFeature_1__hO(this_v, l_graphicsFeature);
     0ll;
@@ -145,15 +182,21 @@ def GameGraphicsResourceUtil__m_getStringForFeature_1__pO(this_v, p_graphicsFeat
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isFeature_1__hU(l_features, jgetf_VECTOR_GRAPHICS(l_graphicsFeatureFactory)) != 0ll)) {
-        } else if ((jm_isFeature_1__hU(l_features, jgetf_IMAGE_GRAPHICS(l_graphicsFeatureFactory)) != 0ll)) {
-            if (((((((l_graphicsFeature == jgetf_IMAGE_TO_ARRAY_GRAPHICS(l_graphicsFeatureFactory)) ? 1ll : 0ll) != 0ll) || (((l_graphicsFeature == jgetf_IMAGE_ROTATION_ON_THE_FLY(l_graphicsFeatureFactory)) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
-            } else if ((((l_graphicsFeature == jgetf_SPRITE_FULL_GRAPHICS(l_graphicsFeatureFactory)) ? 1ll : 0ll) != 0ll)) {
+        if ((((jm_isFeature_1__hU(l_features, jgetf_VECTOR_GRAPHICS(l_graphicsFeatureFactory)) != 0ll) && (jexc == 0ll)))) {
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        } else if ((((jm_isFeature_1__hU(l_features, jgetf_IMAGE_GRAPHICS(l_graphicsFeatureFactory)) != 0ll) && (jexc == 0ll)))) {
+            if (((((((((l_graphicsFeature == jgetf_IMAGE_TO_ARRAY_GRAPHICS(l_graphicsFeatureFactory)) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((l_graphicsFeature == jgetf_IMAGE_ROTATION_ON_THE_FLY(l_graphicsFeatureFactory)) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+            } else if ((jexc != 0ll)) {
+                return 0ll;
+            } else if ((((((l_graphicsFeature == jgetf_SPRITE_FULL_GRAPHICS(l_graphicsFeatureFactory)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jm_append_1__hS(l_stringBuffer, GameGraphicsResourceUtil__uget_SPRITE(this_v));
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
-            } else if ((((l_graphicsFeature == jgetf_SPRITE_QUARTER_ROTATION_GRAPHICS(l_graphicsFeatureFactory)) ? 1ll : 0ll) != 0ll)) {
+            } else if ((jexc != 0ll)) {
+                return 0ll;
+            } else if ((((((l_graphicsFeature == jgetf_SPRITE_QUARTER_ROTATION_GRAPHICS(l_graphicsFeatureFactory)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jm_append_1__hS(l_stringBuffer, GameGraphicsResourceUtil__uget_QUARTER(this_v));
                 if ((jexc != 0ll)) {
                     return 0ll;
@@ -162,17 +205,23 @@ def GameGraphicsResourceUtil__m_getStringForFeature_1__pO(this_v, p_graphicsFeat
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             } else {
                 jthrow(Exception__new_1(jr_str(jr_lit("jls_78_111_110_101_47_85_110_107_110_111_119_110_32_83_117_98_32_73_109_97_103_101_32_82_101_115_111_117_114_99_101_32_84_121_112_101_32_83_112_101_99_105_102_105_101_100"))));
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
             }
-        } else if ((jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0()) != 0ll)) {
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        } else if ((((jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0()) != 0ll) && (jexc == 0ll)))) {
             jm_append_1__hS(l_stringBuffer, jgetf_OBJ_MODEL(CanvasStrings__s_getInstance_0()));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             jthrow(Exception__new_1(jr_str(jr_lit("jls_78_111_110_101_47_85_110_107_110_111_119_110_32_77_97_105_110_32_73_109_97_103_101_32_82_101_115_111_117_114_99_101_32_84_121_112_101_32_83_112_101_99_105_102_105_101_100"))));
             if ((jexc != 0ll)) {

@@ -19,10 +19,16 @@ global PlatformAssetManager__sinit = 0ll;
 global PlatformAssetManager__sv_instance = 0ll;
 def PlatformAssetManager__sget_instance() {
     PlatformAssetManager__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PlatformAssetManager__sv_instance;
 }
 def PlatformAssetManager__sset_instance(v) {
     PlatformAssetManager__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PlatformAssetManager__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def PlatformAssetManager__clinit() {
     }
     PlatformAssetManager__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PlatformAssetManager__sv_instance = PlatformAssetManager__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PlatformAssetManager__initFields(this_v) {

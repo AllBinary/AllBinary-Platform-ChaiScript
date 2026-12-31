@@ -19,10 +19,16 @@ global AccelerometerSensorFactory__sinit = 0ll;
 global AccelerometerSensorFactory__sv_allBinaryAccelerometerSensor = 0ll;
 def AccelerometerSensorFactory__sget_allBinaryAccelerometerSensor() {
     AccelerometerSensorFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AccelerometerSensorFactory__sv_allBinaryAccelerometerSensor;
 }
 def AccelerometerSensorFactory__sset_allBinaryAccelerometerSensor(v) {
     AccelerometerSensorFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AccelerometerSensorFactory__sv_allBinaryAccelerometerSensor = v;
     v;
 }
@@ -32,7 +38,13 @@ def AccelerometerSensorFactory__clinit() {
     }
     AccelerometerSensorFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AccelerometerSensorFactory__sv_allBinaryAccelerometerSensor = AllBinaryOrientationSensor__sget_NULL_ALLBINARY_ORIENTATION_SENSOR();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AccelerometerSensorFactory__initFields(this_v) {
@@ -64,21 +76,27 @@ def AccelerometerSensorFactory__s_init_0() {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isFeature_1__hU(l_features, jgetf_ORIENTATION_SENSORS(l_sensorFeatureFactory)) != 0ll)) {
+        if ((((jm_isFeature_1__hU(l_features, jgetf_ORIENTATION_SENSORS(l_sensorFeatureFactory)) != 0ll) && (jexc == 0ll)))) {
             jthrow(Exception__new_1(jr_str(jr_lit("jls_78_111_32_79_114_105_101_110_116_97_116_105_111_110_32_83_101_110_115_111_114_115"))));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-        } else if ((jm_isFeature_1__hU(l_features, jgetf_SIMULATED_ORIENTATION_SENSORS(l_sensorFeatureFactory)) != 0ll)) {
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        } else if ((((jm_isFeature_1__hU(l_features, jgetf_SIMULATED_ORIENTATION_SENSORS(l_sensorFeatureFactory)) != 0ll) && (jexc == 0ll)))) {
             jthrow(Exception__new_1(jr_str(jr_lit("jls_78_111_32_83_105_109_117_108_97_116_105_111_110_32_83_101_110_115_111_114_115"))));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-        } else if ((jm_isFeature_1__hU(l_features, jgetf_NO_ORIENTATION(l_sensorFeatureFactory)) != 0ll)) {
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        } else if ((((jm_isFeature_1__hU(l_features, jgetf_NO_ORIENTATION(l_sensorFeatureFactory)) != 0ll) && (jexc == 0ll)))) {
             AccelerometerSensorFactory__sset_allBinaryAccelerometerSensor(NoAccelerometerSensor__new_0());
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             jthrow(Exception__new_1(jr_str(jr_lit("jls_78_111_116_32_83_117_99_104_32_83_101_110_115_111_114_70_101_97_116_117_114_101"))));
             if ((jexc != 0ll)) {

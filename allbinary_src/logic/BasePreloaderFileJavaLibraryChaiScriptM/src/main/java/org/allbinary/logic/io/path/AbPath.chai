@@ -20,10 +20,16 @@ global AbPath__sinit = 0ll;
 global AbPath__sv_NETWORK_SEP = 0ll;
 def AbPath__sget_NETWORK_SEP() {
     AbPath__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AbPath__sv_NETWORK_SEP;
 }
 def AbPath__sset_NETWORK_SEP(v) {
     AbPath__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AbPath__sv_NETWORK_SEP = v;
     v;
 }
@@ -33,7 +39,13 @@ def AbPath__clinit() {
     }
     AbPath__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AbPath__sv_NETWORK_SEP = jr_str(jr_lit("jls_58_47"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AbPath__initFields(this_v) {
@@ -114,7 +126,7 @@ def AbPath__init_2(this_v, p_aPath, p_name) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_aPath)) != 0ll)) {
+        if ((((jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_aPath)) != 0ll) && (jexc == 0ll)))) {
             AbPath__uset_schema(this_v, jm_getSchema_1__hS(this_v, l_aPath));
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -124,13 +136,17 @@ def AbPath__init_2(this_v, p_aPath, p_name) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             jm_init_0(this_v);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-            if ((jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_name)) != 0ll)) {
+            if ((((jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_name)) != 0ll) && (jexc == 0ll)))) {
                 AbPath__uset_nameP(this_v, l_name);
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
         }
     0ll;
@@ -178,11 +194,13 @@ def AbPath__m_getPathFromPath_1__pS(this_v, p_aPath) {
             return 0ll;
         }
         var l_tempPath = l_aPath;
-        if ((jnot(jm_hasSchema_0(this_v)) != 0ll)) {
+        if ((((jnot(jm_hasSchema_0(this_v)) != 0ll) && (jexc == 0ll)))) {
             l_tempPath = jm_adjustStart_1__hS(AbPath__uget_abPathUtil(this_v), l_tempPath);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             var l_beginIndex = jm_indexOf_1__hS(l_tempPath, jgetf_COLON(AbPath__uget_commonSeps(this_v)));
             if ((jexc != 0ll)) {
@@ -190,7 +208,7 @@ def AbPath__m_getPathFromPath_1__pS(this_v, p_aPath) {
             }
             if ((((l_beginIndex >= 0ll) ? 1ll : 0ll) != 0ll)) {
                 l_beginIndex = ji((l_beginIndex + 1ll));
-                while (((((((jm_charAt_1__hI(l_tempPath, l_beginIndex) == jgetf_SEPARATORCHAR(AbPath__uget_abPathData(this_v))) ? 1ll : 0ll) != 0ll) || (((jm_charAt_1__hI(l_tempPath, l_beginIndex) == jgetf_SEPARATORCHAR(l_filePathData)) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+                while (((((((((jm_charAt_1__hI(l_tempPath, l_beginIndex) == jgetf_SEPARATORCHAR(AbPath__uget_abPathData(this_v))) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((jm_charAt_1__hI(l_tempPath, l_beginIndex) == jgetf_SEPARATORCHAR(l_filePathData)) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     l_beginIndex = ji((l_beginIndex + 1ll));
                     AbPath__uset_numberOfSeps(this_v, ji((AbPath__uget_numberOfSeps(this_v) + 1ll)));
                     if ((((AbPath__uget_numberOfSeps(this_v) > 2ll) ? 1ll : 0ll) != 0ll)) {
@@ -226,7 +244,7 @@ def AbPath__m_toString_0(this_v) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_hasSchema_0(this_v) != 0ll)) {
+        if ((((jm_hasSchema_0(this_v) != 0ll) && (jexc == 0ll)))) {
             jm_append_1__hS(l_stringBuffer, AbPath__uget_schema(this_v));
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -235,6 +253,8 @@ def AbPath__m_toString_0(this_v) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         jm_append_1__hS(l_stringBuffer, jm_getPath_0(this_v));
         if ((jexc != 0ll)) {
@@ -248,7 +268,7 @@ def AbPath__m_toString_0(this_v) {
     0ll;
 }
 def AbPath__m_toFileSystemString_0(this_v) {
-        if ((jm_hasSchema_0(this_v) != 0ll)) {
+        if ((((jm_hasSchema_0(this_v) != 0ll) && (jexc == 0ll)))) {
             var l_filePathData = FilePathData__s_getInstance_0();
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -278,6 +298,8 @@ def AbPath__m_toFileSystemString_0(this_v) {
                 return 0ll;
             }
             return jm_toString_0(l_stringBuffer);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return jr_concat(FilePathUtil__s_adjust_1__hS(jm_getPath_0(this_v)), AbPath__uget_nameP(this_v));
         }

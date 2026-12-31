@@ -5,10 +5,16 @@ global MediaIOUtil__sinit = 0ll;
 global MediaIOUtil__sv_instance = 0ll;
 def MediaIOUtil__sget_instance() {
     MediaIOUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MediaIOUtil__sv_instance;
 }
 def MediaIOUtil__sset_instance(v) {
     MediaIOUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MediaIOUtil__sv_instance = v;
     v;
 }
@@ -18,7 +24,13 @@ def MediaIOUtil__clinit() {
     }
     MediaIOUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MediaIOUtil__sv_instance = MediaIOUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def MediaIOUtil__initFields(this_v) {

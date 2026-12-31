@@ -23,6 +23,9 @@ def RequestHandler__clinit() {
     }
     RequestHandler__sinit = 1ll;
     HttpServlet__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def RequestHandler__initFields(this_v) {
@@ -94,11 +97,13 @@ def RequestHandler__m_processRequest_2__pOO(this_v, p_request, p_response) {
         if (((jexc != 0ll) && ((jr_catch(jcid_LicensingException)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SERVLETERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SERVLETERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(RequestHandler__uget_logUtil(this_v), jr_str(jr_lit("jls_83_101_114_118_108_101_116_32_76_105_99_101_110_115_105_110_103_69_120_99_101_112_116_105_111_110")), this_v, jr_str(jr_lit("jls_112_114_111_99_101_115_115_82_101_113_117_101_115_116_40_41")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             jm_sendRedirect_1__hU(l_response, URLGLOBALS__sget_LICENSEERRORPAGE());
             if ((jexc != 0ll)) {
@@ -107,11 +112,13 @@ def RequestHandler__m_processRequest_2__pOO(this_v, p_request, p_response) {
         } else if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SERVLETERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SERVLETERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(RequestHandler__uget_logUtil(this_v), jr_str(jr_lit("jls_83_101_114_118_108_101_116_32_69_120_99_101_112_116_105_111_110")), this_v, jr_str(jr_lit("jls_112_114_111_99_101_115_115_82_101_113_117_101_115_116_40_41")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             jm_sendRedirect_1__hU(l_response, URLGLOBALS__sget_ERRORPAGE());
             if ((jexc != 0ll)) {

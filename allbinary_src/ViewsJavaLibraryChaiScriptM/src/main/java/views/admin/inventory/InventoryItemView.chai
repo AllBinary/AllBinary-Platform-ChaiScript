@@ -20,10 +20,16 @@ global InventoryItemView__sinit = 0ll;
 global InventoryItemView__sv_TYPE_ID = 0ll;
 def InventoryItemView__sget_TYPE_ID() {
     InventoryItemView__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InventoryItemView__sv_TYPE_ID;
 }
 def InventoryItemView__sset_TYPE_ID(v) {
     InventoryItemView__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InventoryItemView__sv_TYPE_ID = v;
     v;
 }
@@ -33,6 +39,9 @@ def InventoryItemView__clinit() {
     }
     InventoryItemView__sinit = 1ll;
     HttpStoreComponentView__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InventoryItemView__sv_TYPE_ID = 10ll;
     0ll;
 }
@@ -109,9 +118,9 @@ def InventoryItemView__m_getFormData_0(this_v) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isValid_1__hO(HttpFileUploadUtil__s_getInstance_0(), l_imageFileItemObject) != 0ll)) {
+        if ((((jm_isValid_1__hO(HttpFileUploadUtil__s_getInstance_0(), l_imageFileItemObject) != 0ll) && (jexc == 0ll)))) {
             var l_fileItem = l_imageFileItemObject;
-            if (((((((l_fileItem != 0ll) ? 1ll : 0ll) != 0ll) && (((jm_getSize_0(l_fileItem) > 1ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            if (((((((((l_fileItem != 0ll) ? 1ll : 0ll) != 0ll) && (((jm_getSize_0(l_fileItem) > 1ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 InventoryItemView__uset_imageFileName(this_v, jm_generateFileName_1__hS(HttpRequestUtil__s_getInstance_0(), jm_getName_0(l_fileItem)));
                 if ((jexc != 0ll)) {
                     return 0ll;
@@ -132,7 +141,7 @@ def InventoryItemView__m_getFormData_0(this_v) {
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
-                if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+                if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                     var l_stringBuffer = StringMaker__new_0();
                     if ((jexc != 0ll)) {
                         return 0ll;
@@ -157,8 +166,14 @@ def InventoryItemView__m_getFormData_0(this_v) {
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         InventoryItemView__uset_itemInterface(this_v, BasicItem__new_1(jm_getRequestHashMap_0(this_v)));
         if ((jexc != 0ll)) {
@@ -178,12 +193,12 @@ def InventoryItemView__m_addDomNodeInterfaces_0(this_v) {
         }
         if (true) {
             var l_index = 0ll;
-            var jfirst_N76646 = 1ll;
+            var jfirst_N76706 = 1ll;
             while (true) {
-                if ((!(jfirst_N76646 != 0ll))) {
+                if ((!(jfirst_N76706 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N76646 = 0ll;
+                jfirst_N76706 = 0ll;
                 if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
@@ -216,21 +231,23 @@ def InventoryItemView__m_view_0(this_v) {
             if ((jexc != 0ll)) {
                 break;
             }
-            var jret_N76970 = HttpStoreComponentView__m_view_0(this_v);
+            var jret_N77030 = HttpStoreComponentView__m_view_0(this_v);
             if ((jexc != 0ll)) {
                 break;
             }
-            return jret_N76970;
+            return jret_N77030;
             break;
         }
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(InventoryItemView__uget_logUtil(this_v), jgetf_EXCEPTION(InventoryItemView__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_118_105_101_119_40_41")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             jthrow(l_e);
             if ((jexc != 0ll)) {
@@ -252,14 +269,17 @@ def InventoryItemView__m_processImageFiles_0(this_v) {
             return 0ll;
         }
         var l_size = jr_alen(l_fieldNameArray);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         if (true) {
             var l_index = 0ll;
-            var jfirst_N77345 = 1ll;
+            var jfirst_N77405 = 1ll;
             while (true) {
-                if ((!(jfirst_N77345 != 0ll))) {
+                if ((!(jfirst_N77405 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N77345 = 0ll;
+                jfirst_N77405 = 0ll;
                 if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
@@ -267,7 +287,7 @@ def InventoryItemView__m_processImageFiles_0(this_v) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jm_compareTo_1__hS(l_fieldName, jgetf_IMAGE(InventoryItemView__uget_basicItemData(this_v))) == 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_compareTo_1__hS(l_fieldName, jgetf_IMAGE(InventoryItemView__uget_basicItemData(this_v))) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 var l_storeFrontInterface = StoreFrontFactory__s_getInstance_1__hS__qString(jm_getStoreName_0(jm_getWeblisketSession_0(this_v)));
                 if ((jexc != 0ll)) {
                     break;
@@ -284,6 +304,8 @@ def InventoryItemView__m_processImageFiles_0(this_v) {
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }

@@ -23,6 +23,9 @@ def CustomTextBox__clinit() {
     }
     CustomTextBox__sinit = 1ll;
     GameCommandCanvas__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def CustomTextBox__initFields(this_v) {
@@ -131,11 +134,13 @@ def CustomTextBox__m_keyPressedByDevice_2__pII(this_v, p_keyCode, p_deviceId) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jm_isSubmission_1__hO(l_platformKeyFactory, l_input) != 0ll)) {
+            if ((((jm_isSubmission_1__hO(l_platformKeyFactory, l_input) != 0ll) && (jexc == 0ll)))) {
                 jm_submit_0(this_v);
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             } else {
                 jm_keyPressed_1__hI(CustomTextBox__uget_textFieldItem(this_v), l_keyCode);
                 if ((jexc != 0ll)) {
@@ -176,11 +181,13 @@ def CustomTextBox__m_paint_1__pO(this_v, p_graphics) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jnot(J2MEUtil__s_isJ2ME_0()) != 0ll)) {
+        if ((((jnot(J2MEUtil__s_isJ2ME_0()) != 0ll) && (jexc == 0ll)))) {
             jm_drawString_4__hUIII(l_graphics, jm_getTitle_0(this_v), 8ll, 1ll, 0ll);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         jm_paintXY_3__hOII(this_v, l_graphics, 8ll, ji((jm_getHeight_0(jm_getFont_0(l_graphics)) + 2ll)));
         if ((jexc != 0ll)) {

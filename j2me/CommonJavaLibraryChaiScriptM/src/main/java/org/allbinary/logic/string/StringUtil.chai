@@ -20,10 +20,16 @@ global StringUtil__sinit = 0ll;
 global StringUtil__sv_instance = 0ll;
 def StringUtil__sget_instance() {
     StringUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     StringUtil__sv_instance;
 }
 def StringUtil__sset_instance(v) {
     StringUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     StringUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def StringUtil__clinit() {
     }
     StringUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     StringUtil__sv_instance = StringUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def StringUtil__initFields(this_v) {
@@ -113,8 +125,10 @@ def StringUtil__m_count_2__pSC(this_v, p_string, p_aChar) {
                 if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
-            if ((((jm_charAt_1__hI(l_string, l_index) == l_aChar) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_charAt_1__hI(l_string, l_index) == l_aChar) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 l_count = ji((l_count + 1ll));
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }

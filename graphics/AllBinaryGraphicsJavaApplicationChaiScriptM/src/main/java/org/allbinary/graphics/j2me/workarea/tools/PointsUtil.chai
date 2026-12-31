@@ -19,10 +19,16 @@ global PointsUtil__sinit = 0ll;
 global PointsUtil__sv_instance = 0ll;
 def PointsUtil__sget_instance() {
     PointsUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PointsUtil__sv_instance;
 }
 def PointsUtil__sset_instance(v) {
     PointsUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PointsUtil__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def PointsUtil__clinit() {
     }
     PointsUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PointsUtil__sv_instance = PointsUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PointsUtil__initFields(this_v) {

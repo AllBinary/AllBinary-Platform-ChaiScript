@@ -20,10 +20,16 @@ global TouchMotionGestureFactory__sinit = 0ll;
 global TouchMotionGestureFactory__sv_instance = 0ll;
 def TouchMotionGestureFactory__sget_instance() {
     TouchMotionGestureFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TouchMotionGestureFactory__sv_instance;
 }
 def TouchMotionGestureFactory__sset_instance(v) {
     TouchMotionGestureFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TouchMotionGestureFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def TouchMotionGestureFactory__clinit() {
     }
     TouchMotionGestureFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TouchMotionGestureFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def TouchMotionGestureFactory__initFields(this_v) {
@@ -41,11 +53,13 @@ def TouchMotionGestureFactory__initFields(this_v) {
 }
 def TouchMotionGestureFactory__s_getInstance_0() {
     TouchMotionGestureFactory__clinit();
-        if ((((TouchMotionGestureFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) {
+        if ((((((TouchMotionGestureFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             TouchMotionGestureFactory__sset_instance(TouchMotionGestureFactory__new_0());
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return TouchMotionGestureFactory__sget_instance();
     0ll;

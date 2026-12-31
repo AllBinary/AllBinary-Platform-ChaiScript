@@ -23,6 +23,9 @@ def Basket__clinit() {
     }
     Basket__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def Basket__initFields(this_v) {
@@ -52,7 +55,7 @@ def Basket__new_0() {
 def Basket__m_addItem_2__pSS(this_v, p_id, p_num) {
     var l_id = p_id;
     var l_num = p_num;
-        if ((jm_containsKey_1__hS(Basket__uget_items(this_v), l_id) != 0ll)) {
+        if ((((jm_containsKey_1__hS(Basket__uget_items(this_v), l_id) != 0ll) && (jexc == 0ll)))) {
             var l_oldNumStr = jr_newString1(jm_get_1__hS(Basket__uget_items(this_v), l_id));
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -73,6 +76,8 @@ def Basket__m_addItem_2__pSS(this_v, p_id, p_num) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             jm_put_2__hSS(Basket__uget_items(this_v), l_id, l_num);
             if ((jexc != 0ll)) {
@@ -92,11 +97,13 @@ def Basket__m_removeItem_1__pS(this_v, p_id) {
 def Basket__m_adjustItem_2__pSS(this_v, p_id, p_num) {
     var l_id = p_id;
     var l_num = p_num;
-        if ((((jm_intValue_0(Integer__s_valueOfString_1(l_num)) > 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_intValue_0(Integer__s_valueOfString_1(l_num)) > 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jm_put_2__hSS(Basket__uget_items(this_v), l_id, l_num);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             jm_remove_1__hS(Basket__uget_items(this_v), l_id);
             if ((jexc != 0ll)) {
@@ -114,7 +121,7 @@ def Basket__m_getTotalWeight_0(this_v) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((jm_size_0(l_itemsAndNumberInBasket) > 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_size_0(l_itemsAndNumberInBasket) > 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             var l_items = jm_keySet_0(l_itemsAndNumberInBasket);
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -126,6 +133,9 @@ def Basket__m_getTotalWeight_0(this_v) {
                 return 0ll;
             }
             var l_size = jr_alen(l_itemArray);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
             if (true) {
                 var l_index = 0ll;
                 var jfirst_N73239 = 1ll;
@@ -158,6 +168,8 @@ def Basket__m_getTotalWeight_0(this_v) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return jm_toString_0(l_totalWeight);
     0ll;
@@ -196,7 +208,7 @@ def Basket__m_getSubTotal_0(this_v) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((jm_size_0(l_itemsAndNumberInBasket) > 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_size_0(l_itemsAndNumberInBasket) > 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             var l_items = jm_keySet_0(l_itemsAndNumberInBasket);
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -214,6 +226,9 @@ def Basket__m_getSubTotal_0(this_v) {
                 return 0ll;
             }
             var l_size = jr_alen(l_itemArray);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
             if (true) {
                 var l_index = 0ll;
                 var jfirst_N74315 = 1ll;
@@ -250,6 +265,8 @@ def Basket__m_getSubTotal_0(this_v) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return l_subTotal;
     0ll;

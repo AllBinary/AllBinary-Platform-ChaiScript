@@ -20,10 +20,16 @@ global PaymentEntityFactory__sinit = 0ll;
 global PaymentEntityFactory__sv_instance = 0ll;
 def PaymentEntityFactory__sget_instance() {
     PaymentEntityFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PaymentEntityFactory__sv_instance;
 }
 def PaymentEntityFactory__sset_instance(v) {
     PaymentEntityFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PaymentEntityFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def PaymentEntityFactory__clinit() {
     }
     PaymentEntityFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PaymentEntityFactory__sv_instance = PaymentEntityFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PaymentEntityFactory__initFields(this_v) {
@@ -81,11 +93,13 @@ def PaymentEntityFactory__m_getPaymentEntityInstance_0(this_v) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(PaymentEntityFactory__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_GET_INSTANCE(l_commonStrings), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             return 0ll;
         }

@@ -20,10 +20,16 @@ global LinuxHardware__sinit = 0ll;
 global LinuxHardware__sv_PCIFILE = 0ll;
 def LinuxHardware__sget_PCIFILE() {
     LinuxHardware__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LinuxHardware__sv_PCIFILE;
 }
 def LinuxHardware__sset_PCIFILE(v) {
     LinuxHardware__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LinuxHardware__sv_PCIFILE = v;
     v;
 }
@@ -33,7 +39,13 @@ def LinuxHardware__clinit() {
     }
     LinuxHardware__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LinuxHardware__sv_PCIFILE = jr_str(jr_lit("jls_47_112_114_111_99_47_112_99_105"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def LinuxHardware__initFields(this_v) {
@@ -87,11 +99,13 @@ def LinuxHardware__init_0(this_v) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((jm_size_0(LinuxHardware__uget_componentInterfaceVector(this_v)) < LinuxHardware__uget_MINHARDWARE(this_v)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_size_0(LinuxHardware__uget_componentInterfaceVector(this_v)) < LinuxHardware__uget_MINHARDWARE(this_v)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jthrow(Exception__new_1(jr_str(jr_lit("jls_78_111_116_32_69_110_111_117_103_104_32_68_97_116_97_32_70_111_114_32_65_32_86_97_108_105_100_32_76_105_99_101_110_115_101_32_79_110_32_76_105_110_117_120"))));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         var l_cpu = Cpu__new_0();
         if ((jexc != 0ll)) {
@@ -107,11 +121,13 @@ def LinuxHardware__init_0(this_v) {
                 return 0ll;
             }
         }
-        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OS(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+        if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OS(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
             jm_putF_3__hSOS(LinuxHardware__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_72_97_114_100_119_97_114_101_32_68_97_116_97_58_32")), jm_toString_0(this_v)), this_v, jgetf_CONSTRUCTOR(LinuxHardware__uget_commonStrings(this_v)));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
@@ -137,11 +153,13 @@ def LinuxHardware__m_init_1__pS(this_v, p_filePath) {
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OS(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OS(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(LinuxHardware__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_72_97_114_100_119_97_114_101_32_68_97_116_97_58_32")), jm_toString_0(this_v)), this_v, jgetf_CONSTRUCTOR(LinuxHardware__uget_commonStrings(this_v)), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             jthrow(l_e);
             if ((jexc != 0ll)) {
@@ -218,7 +236,7 @@ def LinuxHardware__m_init_2__pOS(this_v, p_lineNumberReader, p_filePath) {
                 if ((jexc != 0ll)) {
                     break;
                 }
-                if ((jnot(jm_isEmpty_0(l_fileVector)) != 0ll)) {
+                if ((((jnot(jm_isEmpty_0(l_fileVector)) != 0ll) && (jexc == 0ll)))) {
                     var l_file = jm_get_1__hI(l_fileVector, 0ll);
                     if ((jexc != 0ll)) {
                         break;
@@ -227,6 +245,8 @@ def LinuxHardware__m_init_2__pOS(this_v, p_lineNumberReader, p_filePath) {
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
                 if ((((l_lineNumberReader == 0ll) ? 1ll : 0ll) != 0ll)) {
                     jthrow(Exception__new_1(jr_str(jr_lit("jls_78_111_32_76_105_110_117_120_32_70_105_108_101_32_68_97_116_97"))));
@@ -236,18 +256,22 @@ def LinuxHardware__m_init_2__pOS(this_v, p_lineNumberReader, p_filePath) {
                 }
             }
             if ((((l_lineNumberReader != 0ll) ? 1ll : 0ll) != 0ll)) {
-                if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OS(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+                if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OS(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                     jm_putF_3__hSOS(LinuxHardware__uget_logUtil(this_v), jr_str(jr_lit("jls_80_67_73_32_70_105_108_101_32_70_111_117_110_100")), this_v, jgetf_CONSTRUCTOR(LinuxHardware__uget_commonStrings(this_v)));
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
                 var l_nextLine = jm_readLine_0(l_lineNumberReader);
                 if ((jexc != 0ll)) {
                     break;
                 }
                 while ((((l_nextLine != 0ll) ? 1ll : 0ll) != 0ll)) {
-                    if ((jm_isNextHardware_1__hS(this_v, l_nextLine) != 0ll)) {
+                    if ((((jm_isNextHardware_1__hS(this_v, l_nextLine) != 0ll) && (jexc == 0ll)))) {
+                        break;
+                    } else if ((jexc != 0ll)) {
                         break;
                     }
                     l_nextLine = jm_readLine_0(l_lineNumberReader);
@@ -258,16 +282,18 @@ def LinuxHardware__m_init_2__pOS(this_v, p_lineNumberReader, p_filePath) {
                 if ((jexc != 0ll)) {
                     break;
                 }
-                while ((jm_isNextHardware_1__hS(this_v, l_nextLine) != 0ll)) {
+                while ((((jm_isNextHardware_1__hS(this_v, l_nextLine) != 0ll) && (jexc == 0ll)))) {
                     var l_componentData = StringMaker__new_0();
                     if ((jexc != 0ll)) {
                         break;
                     }
-                    if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OS(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+                    if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OS(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                         jm_putF_3__hSOS(LinuxHardware__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_70_111_117_110_100_32_72_97_114_100_119_97_114_101_32_68_101_118_105_99_101_58_32")), jr_strOfLong(jm_size_0(LinuxHardware__uget_componentInterfaceVector(this_v)))), this_v, jgetf_CONSTRUCTOR(LinuxHardware__uget_commonStrings(this_v)));
                         if ((jexc != 0ll)) {
                             break;
                         }
+                    } else if ((jexc != 0ll)) {
+                        break;
                     }
                     jm_append_1__hS(l_componentData, l_nextLine);
                     if ((jexc != 0ll)) {
@@ -298,7 +324,9 @@ def LinuxHardware__m_init_2__pOS(this_v, p_lineNumberReader, p_filePath) {
                         if ((jexc != 0ll)) {
                             break;
                         }
-                        if (((((((l_nextLine == 0ll) ? 1ll : 0ll) != 0ll) || (jm_isNextHardware_1__hS(this_v, l_nextLine) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+                        if (((((((((l_nextLine == 0ll) ? 1ll : 0ll) != 0ll) || (jm_isNextHardware_1__hS(this_v, l_nextLine) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+                            break;
+                        } else if ((jexc != 0ll)) {
                             break;
                         }
                     }
@@ -320,11 +348,13 @@ def LinuxHardware__m_init_2__pOS(this_v, p_lineNumberReader, p_filePath) {
                     break;
                 }
             } else {
-                if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OS(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+                if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OS(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                     jm_putF_3__hSOS(LinuxHardware__uget_logUtil(this_v), jr_str(jr_lit("jls_67_111_117_108_100_32_110_111_116_32_108_111_97_100_32_80_67_73_32_70_105_108_101")), this_v, jgetf_CONSTRUCTOR(LinuxHardware__uget_commonStrings(this_v)));
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
             }
             jm_close_0(l_lineNumberReader);

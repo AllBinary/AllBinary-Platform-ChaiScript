@@ -20,10 +20,16 @@ global UnitItemArrayFactory__sinit = 0ll;
 global UnitItemArrayFactory__sv_ITEMS = 0ll;
 def UnitItemArrayFactory__sget_ITEMS() {
     UnitItemArrayFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     UnitItemArrayFactory__sv_ITEMS;
 }
 def UnitItemArrayFactory__sset_ITEMS(v) {
     UnitItemArrayFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     UnitItemArrayFactory__sv_ITEMS = v;
     v;
 }
@@ -33,7 +39,13 @@ def UnitItemArrayFactory__clinit() {
     }
     UnitItemArrayFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     UnitItemArrayFactory__sv_ITEMS = jgetf_CUSTOM_ITEM_ARRAY(CustomItemUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def UnitItemArrayFactory__initFields(this_v) {
@@ -70,6 +82,9 @@ def UnitItemArrayFactory__m_createFlagItem_2__pOO(this_v, p_flagResources, p_lay
     var l_flagResources = p_flagResources;
     var l_layerInterfaceFactoryInterface = p_layerInterfaceFactoryInterface;
         var l_name = jgetf_NAME(l_flagResources);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         var l_index = jm_indexOf_1__hS(l_name, jgetf_SPACE(UnitItemArrayFactory__uget_commonSeps(this_v)));
         if ((jexc != 0ll)) {
             return 0ll;
@@ -114,17 +129,19 @@ def UnitItemArrayFactory__m_indexOf_1__pO(this_v, p_basicGameResources) {
     var l_basicGameResources = p_basicGameResources;
         if (true) {
             var l_index = ji((jr_alen(UnitItemArrayFactory__uget_resources(this_v)) - 1ll));
-            var jfirst_N79102 = 1ll;
+            var jfirst_N79314 = 1ll;
             while (true) {
-                if ((!(jfirst_N79102 != 0ll))) {
+                if ((!(jfirst_N79314 != 0ll))) {
                     l_index = ji((l_index - 1ll));
                 }
-                jfirst_N79102 = 0ll;
-                if ((!(((l_index >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                jfirst_N79314 = 0ll;
+                if ((!((((l_index >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
-            if ((((jr_aget(UnitItemArrayFactory__uget_resources(this_v), l_index) == l_basicGameResources) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jr_aget(UnitItemArrayFactory__uget_resources(this_v), l_index) == l_basicGameResources) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 return l_index;
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }

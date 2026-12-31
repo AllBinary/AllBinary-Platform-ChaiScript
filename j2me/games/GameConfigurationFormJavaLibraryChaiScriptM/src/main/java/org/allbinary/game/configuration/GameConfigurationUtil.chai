@@ -20,10 +20,16 @@ global GameConfigurationUtil__sinit = 0ll;
 global GameConfigurationUtil__sv_instance = 0ll;
 def GameConfigurationUtil__sget_instance() {
     GameConfigurationUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameConfigurationUtil__sv_instance;
 }
 def GameConfigurationUtil__sset_instance(v) {
     GameConfigurationUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameConfigurationUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def GameConfigurationUtil__clinit() {
     }
     GameConfigurationUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameConfigurationUtil__sv_instance = GameConfigurationUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GameConfigurationUtil__initFields(this_v) {
@@ -216,7 +228,7 @@ def GameConfigurationUtil__m_updateChallange_2__pOO(this_v, p_gameOptionsForm, p
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((l_gameConfiguration == jgetf_CHALLENGE_LEVEL(l_gameConfigurationCentral)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((l_gameConfiguration == jgetf_CHALLENGE_LEVEL(l_gameConfigurationCentral)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jm_putF_3__hSOS(GameConfigurationUtil__uget_logUtil(this_v), jgetf_START(GameConfigurationUtil__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_117_112_100_97_116_101_67_104_97_108_108_97_110_103_101")));
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -266,26 +278,34 @@ def GameConfigurationUtil__m_updateChallange_2__pOO(this_v, p_gameOptionsForm, p
                     if ((jexc != 0ll)) {
                         break;
                     }
-                    if ((((l_nextGameConfiguration == jgetf_COLLIDE_DAMAGE(l_gameConfigurationCentral)) ? 1ll : 0ll) != 0ll)) {
+                    if ((((((l_nextGameConfiguration == jgetf_COLLIDE_DAMAGE(l_gameConfigurationCentral)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         jm_setValue_1__hI(l_gauge, ji((jm_intValue_0(jm_getValue_0(jgetf_COLLIDE_DAMAGE(l_gameConfigurationCentral))) - jm_intValue_0(jm_getMinValue_0(l_gameConfiguration)))));
                         if ((jexc != 0ll)) {
                             break;
                         }
-                    } else if ((((l_nextGameConfiguration == jgetf_DURABILITY_CHALLENGE_LEVEL(l_gameConfigurationCentral)) ? 1ll : 0ll) != 0ll)) {
+                    } else if ((jexc != 0ll)) {
+                        break;
+                    } else if ((((((l_nextGameConfiguration == jgetf_DURABILITY_CHALLENGE_LEVEL(l_gameConfigurationCentral)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         jm_setValue_1__hI(l_gauge, ji((jm_intValue_0(jm_getValue_0(jgetf_DURABILITY_CHALLENGE_LEVEL(l_gameConfigurationCentral))) - jm_intValue_0(jm_getMinValue_0(l_gameConfiguration)))));
                         if ((jexc != 0ll)) {
                             break;
                         }
-                    } else if ((((l_nextGameConfiguration == jgetf_ATTACK_CHALLENGE_LEVEL(l_gameConfigurationCentral)) ? 1ll : 0ll) != 0ll)) {
+                    } else if ((jexc != 0ll)) {
+                        break;
+                    } else if ((((((l_nextGameConfiguration == jgetf_ATTACK_CHALLENGE_LEVEL(l_gameConfigurationCentral)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         jm_setValue_1__hI(l_gauge, ji((jm_intValue_0(jm_getValue_0(jgetf_ATTACK_CHALLENGE_LEVEL(l_gameConfigurationCentral))) - jm_intValue_0(jm_getMinValue_0(l_gameConfiguration)))));
                         if ((jexc != 0ll)) {
                             break;
                         }
-                    } else if ((((l_nextGameConfiguration == jgetf_SPEED_CHALLENGE_LEVEL(l_gameConfigurationCentral)) ? 1ll : 0ll) != 0ll)) {
+                    } else if ((jexc != 0ll)) {
+                        break;
+                    } else if ((((((l_nextGameConfiguration == jgetf_SPEED_CHALLENGE_LEVEL(l_gameConfigurationCentral)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         jm_setValue_1__hI(l_gauge, ji((jm_intValue_0(jm_getValue_0(jgetf_SPEED_CHALLENGE_LEVEL(l_gameConfigurationCentral))) - jm_intValue_0(jm_getMinValue_0(l_gameConfiguration)))));
                         if ((jexc != 0ll)) {
                             break;
                         }
+                    } else if ((jexc != 0ll)) {
+                        break;
                     }
                 }
                 }
@@ -293,6 +313,8 @@ def GameConfigurationUtil__m_updateChallange_2__pOO(this_v, p_gameOptionsForm, p
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }

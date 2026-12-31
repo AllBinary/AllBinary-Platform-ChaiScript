@@ -20,10 +20,16 @@ global TextAnimation__sinit = 0ll;
 global TextAnimation__sv_fontTextureOffset = 0ll;
 def TextAnimation__sget_fontTextureOffset() {
     TextAnimation__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TextAnimation__sv_fontTextureOffset;
 }
 def TextAnimation__sset_fontTextureOffset(v) {
     TextAnimation__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TextAnimation__sv_fontTextureOffset = v;
     v;
 }
@@ -33,6 +39,9 @@ def TextAnimation__clinit() {
     }
     TextAnimation__sinit = 1ll;
     IndexedAnimation__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TextAnimation__sv_fontTextureOffset = 1ll;
     0ll;
 }
@@ -76,6 +85,9 @@ def TextAnimation__s_setFontTextureOffset_1__pZ(p_fontTextureOffset) {
     TextAnimation__clinit();
     var l_fontTextureOffset = p_fontTextureOffset;
         TextAnimation__sset_fontTextureOffset(l_fontTextureOffset);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
     0ll;
 }
 def TextAnimation__init_2(this_v, p_text, p_animationBehavior) {
@@ -112,7 +124,7 @@ def TextAnimation__m_updateMeasurement_1__pO(this_v, p_graphics) {
             return 0ll;
         }
         var l_adjustedFontHeight = jr_d2i((0.0 - jx_real(((jx_real(TextAnimation__uget_fontHeight(this_v)) * jx_real(2.0))))));
-        TextAnimation__uset_offsetY(this_v, (((((TextAnimation__sget_fontTextureOffset() != 0ll) && (jm_isJOGL_0(SWTJOGLProcessor__s_getInstance_0()) != 0ll)) ? 1ll : 0ll) != 0ll) ? l_adjustedFontHeight : 0ll));
+        TextAnimation__uset_offsetY(this_v, ((((((TextAnimation__sget_fontTextureOffset() != 0ll) && (jm_isJOGL_0(SWTJOGLProcessor__s_getInstance_0()) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)) ? l_adjustedFontHeight : ((jexc != 0ll) ? 0ll : 0ll)));
         if ((jexc != 0ll)) {
             return 0ll;
         }
@@ -211,6 +223,9 @@ def TextAnimation__m_drawLines_3__pOII(this_v, p_graphics, p_x, p_y) {
     var l_x = p_x;
     var l_y = p_y;
         var l_size = jr_alen(TextAnimation__uget_textArrayP(this_v));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         if (true) {
             var l_index = 0ll;
             var jfirst_N78479 = 1ll;
@@ -249,7 +264,7 @@ def TextAnimation__m_setText_1__pS(this_v, p_text) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((jm_length_0(l_text) > 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_length_0(l_text) > 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             var l_index = 0ll;
             var l_startIndex = 0ll;
             var l_endIndex = 0ll;
@@ -278,8 +293,10 @@ def TextAnimation__m_setText_1__pS(this_v, p_text) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((((jm_size_0(l_list) > 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_size_0(l_list) > 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             var l_textArray = jr_newArray(jm_size_0(l_list));
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -309,6 +326,8 @@ def TextAnimation__m_setText_1__pS(this_v, p_text) {
                 return 0ll;
             }
             TextAnimation__uset_textArrayP(this_v, l_textArray);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             TextAnimation__uset_textArrayP(this_v, jgetf_ONE_EMPTY_STRING_ARRAY(StringUtil__s_getInstance_0()));
             if ((jexc != 0ll)) {

@@ -19,10 +19,16 @@ global Anchor__sinit = 0ll;
 global Anchor__sv_TOP_LEFT = 0ll;
 def Anchor__sget_TOP_LEFT() {
     Anchor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Anchor__sv_TOP_LEFT;
 }
 def Anchor__sset_TOP_LEFT(v) {
     Anchor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Anchor__sv_TOP_LEFT = v;
     v;
 }
@@ -32,7 +38,13 @@ def Anchor__clinit() {
     }
     Anchor__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Anchor__sv_TOP_LEFT = ((Graphics__sget_TOP() & Graphics__sget_LEFT()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def Anchor__initFields(this_v) {

@@ -6,10 +6,16 @@ global ArrayUtil__sinit = 0ll;
 global ArrayUtil__sv_instance = 0ll;
 def ArrayUtil__sget_instance() {
     ArrayUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ArrayUtil__sv_instance;
 }
 def ArrayUtil__sset_instance(v) {
     ArrayUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ArrayUtil__sv_instance = v;
     v;
 }
@@ -19,7 +25,13 @@ def ArrayUtil__clinit() {
     }
     ArrayUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ArrayUtil__sv_instance = ArrayUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ArrayUtil__initFields(this_v) {
@@ -186,6 +198,9 @@ def ArrayUtil__m_copyOfboolean_2__pAI(this_v, p_original, p_newLength) {
 def ArrayUtil__m_reverse_1__pA(this_v, p_intArray) {
     var l_intArray = p_intArray;
         var l_length = ji((jr_alen(l_intArray) - 1ll));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         var l_temp = 0ll;
         var l_size = jidiv(l_length, 2ll);
         if (true) {
@@ -285,6 +300,9 @@ def ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA(this_v, p_twoDimensionalIn
             return 0ll;
         }
         var l_endIndex = jr_alen(l_twoDimensionalIntArray);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         var l_endIndex2 = jr_alen(jr_aget(l_twoDimensionalIntArray, 0ll));
         if ((jexc != 0ll)) {
             return 0ll;
@@ -362,7 +380,7 @@ def ArrayUtil__m_toStringFromObjectArray_1__pA(this_v, p_objectArray) {
                     l_index = ji((l_index + 1ll));
                 }
                 jfirst_N71693 = 0ll;
-                if ((!(((l_index < jr_alen(l_objectArray)) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((l_index < jr_alen(l_objectArray)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(StringUtil__s_getInstance_0(), jr_aget(l_objectArray, l_index)));
@@ -399,7 +417,7 @@ def ArrayUtil__m_toStringFromByteArray_1__pA(this_v, p_byteArray) {
                     l_index = ji((l_index + 1ll));
                 }
                 jfirst_N72073 = 0ll;
-                if ((!(((l_index < jr_alen(l_byteArray)) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((l_index < jr_alen(l_byteArray)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             jm_appendbyte_1__hI(l_stringBuffer, jr_aget(l_byteArray, l_index));

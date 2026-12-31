@@ -20,10 +20,16 @@ global LayerInterfaceFactory__sinit = 0ll;
 global LayerInterfaceFactory__sv_SINGLETON = 0ll;
 def LayerInterfaceFactory__sget_SINGLETON() {
     LayerInterfaceFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LayerInterfaceFactory__sv_SINGLETON;
 }
 def LayerInterfaceFactory__sset_SINGLETON(v) {
     LayerInterfaceFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LayerInterfaceFactory__sv_SINGLETON = v;
     v;
 }
@@ -33,7 +39,13 @@ def LayerInterfaceFactory__clinit() {
     }
     LayerInterfaceFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LayerInterfaceFactory__sv_SINGLETON = LayerInterfaceFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def LayerInterfaceFactory__initFields(this_v) {

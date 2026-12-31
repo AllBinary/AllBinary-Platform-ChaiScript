@@ -23,6 +23,9 @@ def StoreEmailInfo__clinit() {
     }
     StoreEmailInfo__sinit = 1ll;
     BasicEmailInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def StoreEmailInfo__initFields(this_v) {
@@ -41,7 +44,7 @@ def StoreEmailInfo__init_3(this_v, p_storeFrontInterface, p_subject, p_textBody)
             return 0ll;
         }
         StoreEmailInfo__initFields(this_v);
-        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+        if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
             var l_commonStrings = CommonStrings__s_getInstance_0();
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -50,6 +53,8 @@ def StoreEmailInfo__init_3(this_v, p_storeFrontInterface, p_subject, p_textBody)
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         StoreEmailInfo__uset_storeFrontInterface(this_v, l_storeFrontInterface);
         jm_init_0(this_v);

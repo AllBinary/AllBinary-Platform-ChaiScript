@@ -6,10 +6,16 @@ global OpenGLBitmapFactory__sinit = 0ll;
 global OpenGLBitmapFactory__sv_instance = 0ll;
 def OpenGLBitmapFactory__sget_instance() {
     OpenGLBitmapFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLBitmapFactory__sv_instance;
 }
 def OpenGLBitmapFactory__sset_instance(v) {
     OpenGLBitmapFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLBitmapFactory__sv_instance = v;
     v;
 }
@@ -19,7 +25,13 @@ def OpenGLBitmapFactory__clinit() {
     }
     OpenGLBitmapFactory__sinit = 1ll;
     PlatformBitmapBaseFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLBitmapFactory__sv_instance = OpenGLBitmapFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def OpenGLBitmapFactory__initFields(this_v) {

@@ -20,30 +20,48 @@ global RTSLayer__sinit = 0ll;
 global RTSLayer__sv_id = 0ll;
 def RTSLayer__sget_id() {
     RTSLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     RTSLayer__sv_id;
 }
 def RTSLayer__sset_id(v) {
     RTSLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     RTSLayer__sv_id = v;
     v;
 }
 global RTSLayer__sv_MAIN_INDEX = 0ll;
 def RTSLayer__sget_MAIN_INDEX() {
     RTSLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     RTSLayer__sv_MAIN_INDEX;
 }
 def RTSLayer__sset_MAIN_INDEX(v) {
     RTSLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     RTSLayer__sv_MAIN_INDEX = v;
     v;
 }
 global RTSLayer__sv_SECONDARY_INDEX = 0ll;
 def RTSLayer__sget_SECONDARY_INDEX() {
     RTSLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     RTSLayer__sv_SECONDARY_INDEX;
 }
 def RTSLayer__sset_SECONDARY_INDEX(v) {
     RTSLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     RTSLayer__sv_SECONDARY_INDEX = v;
     v;
 }
@@ -53,6 +71,9 @@ def RTSLayer__clinit() {
     }
     RTSLayer__sinit = 1ll;
     MultiPlayerGameLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     RTSLayer__sv_id = 0ll;
     RTSLayer__sv_MAIN_INDEX = 0ll;
     RTSLayer__sv_SECONDARY_INDEX = 1ll;
@@ -338,11 +359,13 @@ def RTSLayer__m_processBuiltTick_1__pO(this_v, p_allBinaryLayerManager) {
 def RTSLayer__m_processTick_1__pO(this_v, p_allBinaryLayerManager) {
     var l_allBinaryLayerManager = p_allBinaryLayerManager;
         while (true) {
-            if ((jm_isCompleted_0(this_v) != 0ll)) {
+            if ((((jm_isCompleted_0(this_v) != 0ll) && (jexc == 0ll)))) {
                 jm_processBuiltTick_1__hO(this_v, l_allBinaryLayerManager);
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             } else {
                 jm_build_0(this_v);
                 if ((jexc != 0ll)) {
@@ -435,13 +458,15 @@ def RTSLayer__m_isCompleted_0(this_v) {
     0ll;
 }
 def RTSLayer__m_build_0(this_v) {
-        if ((jm_isTimeTNT_0(RTSLayer__uget_buildFrameTimeHelper(this_v)) != 0ll)) {
+        if ((((jm_isTimeTNT_0(RTSLayer__uget_buildFrameTimeHelper(this_v)) != 0ll) && (jexc == 0ll)))) {
             RTSLayer__uset_animationInterface(this_v, RTSLayer__uget_buildAnimationInterface(this_v));
             jm_nextFrame_0(RTSLayer__uget_verticleBuildAnimationInterface(this_v));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
             RTSLayer__uset_hackVerticleBuild(this_v, ji((RTSLayer__uget_hackVerticleBuild(this_v) + 1ll)));
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         RTSLayer__uset_percentCompleteP(this_v, jidiv(ji((100ll * RTSLayer__uget_hackVerticleBuild(this_v))), RTSLayer__uget_BUILD_VALUE(this_v)));
         jm_updateInfo_0(jm_getHudPaintable_0(this_v));
@@ -467,16 +492,20 @@ def RTSLayer__m_getUpgradeCost_0(this_v) {
     0ll;
 }
 def RTSLayer__m_isUpgradeable_0(this_v) {
-        if ((((jm_getLevel_0(this_v) < jm_getMaxLevel_0(this_v)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_getLevel_0(this_v) < jm_getMaxLevel_0(this_v)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return 0ll;
         }
     0ll;
 }
 def RTSLayer__m_isDowngradeable_0(this_v) {
-        if ((((jm_getLevel_0(this_v) > 1ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_getLevel_0(this_v) > 1ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return 0ll;
         }
@@ -563,7 +592,7 @@ def RTSLayer__m_isDestroyed_0(this_v) {
 def RTSLayer__m_setDestroyed_1__pZ(this_v, p_destroyed) {
     var l_destroyed = p_destroyed;
         RTSLayer__uset_destroyed(this_v, l_destroyed);
-        if ((jm_isDestroyed_0(this_v) != 0ll)) {
+        if ((((jm_isDestroyed_0(this_v) != 0ll) && (jexc == 0ll)))) {
             jm_add_1__hO(DestroyedLayerProcessor__s_getInstance_0(), this_v);
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -572,6 +601,8 @@ def RTSLayer__m_setDestroyed_1__pZ(this_v, p_destroyed) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
@@ -724,8 +755,10 @@ def RTSLayer__s_getMaxStaticType_0() {
 def RTSLayer__s_isRTSLayer_1__pO(p_layerInterface) {
     RTSLayer__clinit();
     var l_layerInterface = p_layerInterface;
-        if (((((((jm_getType_0(l_layerInterface) >= RTSLayer__s_getMinStaticType_0()) ? 1ll : 0ll) != 0ll) && (((jm_getType_0(l_layerInterface) <= RTSLayer__s_getMaxStaticType_0()) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((((jm_getType_0(l_layerInterface) >= RTSLayer__s_getMinStaticType_0()) ? 1ll : 0ll) != 0ll) && (((jm_getType_0(l_layerInterface) <= RTSLayer__s_getMaxStaticType_0()) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return 0ll;
     0ll;

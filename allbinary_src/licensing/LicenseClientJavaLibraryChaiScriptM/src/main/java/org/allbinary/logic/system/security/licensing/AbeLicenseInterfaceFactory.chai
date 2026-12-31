@@ -20,10 +20,16 @@ global AbeLicenseInterfaceFactory__sinit = 0ll;
 global AbeLicenseInterfaceFactory__sv_SINGLETON = 0ll;
 def AbeLicenseInterfaceFactory__sget_SINGLETON() {
     AbeLicenseInterfaceFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AbeLicenseInterfaceFactory__sv_SINGLETON;
 }
 def AbeLicenseInterfaceFactory__sset_SINGLETON(v) {
     AbeLicenseInterfaceFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AbeLicenseInterfaceFactory__sv_SINGLETON = v;
     v;
 }
@@ -33,7 +39,13 @@ def AbeLicenseInterfaceFactory__clinit() {
     }
     AbeLicenseInterfaceFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AbeLicenseInterfaceFactory__sv_SINGLETON = AbeLicenseInterfaceFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AbeLicenseInterfaceFactory__initFields(this_v) {
@@ -87,8 +99,10 @@ def AbeLicenseInterfaceFactory__new_0() {
 }
 def AbeLicenseInterfaceFactory__m_getLicenseInstance_1__pO(this_v, p_abeClientInformation) {
     var l_abeClientInformation = p_abeClientInformation;
-        if ((AbeLicenseInterfaceFactory__u_isTimeToGetKey_0(this_v) != 0ll)) {
+        if ((((AbeLicenseInterfaceFactory__u_isTimeToGetKey_0(this_v) != 0ll) && (jexc == 0ll)))) {
             return jm_get_1__hO(this_v, l_abeClientInformation);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return AbeLicenseInterfaceFactory__uget_abeLicenseInterface(this_v);
         }
@@ -159,10 +173,12 @@ def AbeLicenseInterfaceFactory__m_isTimeToGetKey_0(this_v) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((((((((((((((AbeLicenseInterfaceFactory__uget_abeLicenseInterface(this_v) == 0ll) ? 1ll : 0ll) != 0ll) || (((AbeLicenseInterfaceFactory__uget_abeLicenseInterface(this_v) == AbeNoLicense__s_getInstance_0()) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) || (jnot(jm_hasKey_0(AbeLicenseInterfaceFactory__uget_abeLicenseInterface(this_v))) != 0ll)) ? 1ll : 0ll) != 0ll) || (AbeLicenseInterfaceFactory__u_isCheck_0(this_v) != 0ll)) ? 1ll : 0ll) != 0ll) || (((jlsub(l_currentTime, AbeLicenseInterfaceFactory__uget_checkPeriod(this_v)) > AbeLicenseInterfaceFactory__uget_time(this_v)) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((((((((((((((AbeLicenseInterfaceFactory__uget_abeLicenseInterface(this_v) == 0ll) ? 1ll : 0ll) != 0ll) || (((AbeLicenseInterfaceFactory__uget_abeLicenseInterface(this_v) == AbeNoLicense__s_getInstance_0()) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (jnot(jm_hasKey_0(AbeLicenseInterfaceFactory__uget_abeLicenseInterface(this_v))) != 0ll))) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (AbeLicenseInterfaceFactory__u_isCheck_0(this_v) != 0ll))) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((jlsub(l_currentTime, AbeLicenseInterfaceFactory__uget_checkPeriod(this_v)) > AbeLicenseInterfaceFactory__uget_time(this_v)) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             AbeLicenseInterfaceFactory__uset_abeLicenseInterface(this_v, 0ll);
             AbeLicenseInterfaceFactory__uset_time(this_v, l_currentTime);
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return 0ll;
         }

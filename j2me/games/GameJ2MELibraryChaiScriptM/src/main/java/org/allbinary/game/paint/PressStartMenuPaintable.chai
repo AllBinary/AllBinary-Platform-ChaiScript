@@ -23,6 +23,9 @@ def PressStartMenuPaintable__clinit() {
     }
     PressStartMenuPaintable__sinit = 1ll;
     Paintable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PressStartMenuPaintable__initFields(this_v) {
@@ -66,10 +69,14 @@ def PressStartMenuPaintable__init_0(this_v) {
         return 0ll;
     }
     PressStartMenuPaintable__initFields(this_v);
-        if ((jm_isTouch_0(TouchScreenFactory__s_getInstance_0()) != 0ll)) {
+        if ((((jm_isTouch_0(TouchScreenFactory__s_getInstance_0()) != 0ll) && (jexc == 0ll)))) {
             PressStartMenuPaintable__uset_startString(this_v, PressStartMenuPaintable__uget_PRESS_START(this_v));
-        } else if ((AppletUtil__s_isAppletLoader_1__hO(this_v) != 0ll)) {
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        } else if ((((AppletUtil__s_isAppletLoader_1__hO(this_v) != 0ll) && (jexc == 0ll)))) {
             PressStartMenuPaintable__uset_startString(this_v, PressStartMenuPaintable__uget_KEY_START(this_v));
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             PressStartMenuPaintable__uset_startString(this_v, PressStartMenuPaintable__uget_MENU_START(this_v));
         }
@@ -106,20 +113,24 @@ def PressStartMenuPaintable__m_updateMeasurement_1__pO(this_v, p_graphics) {
 }
 def PressStartMenuPaintable__m_paint_1__pO(this_v, p_graphics) {
     var l_graphics = p_graphics;
-        if ((jm_isTimeTNT_0(PressStartMenuPaintable__uget_timeDelayHelper(this_v)) != 0ll)) {
-            if ((jm_isFlash_0(this_v) != 0ll)) {
+        if ((((jm_isTimeTNT_0(PressStartMenuPaintable__uget_timeDelayHelper(this_v)) != 0ll) && (jexc == 0ll)))) {
+            if ((((jm_isFlash_0(this_v) != 0ll) && (jexc == 0ll)))) {
                 jm_setFlash_1__hZ(this_v, 0ll);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             } else {
                 jm_setFlash_1__hZ(this_v, 1ll);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((jm_isFlash_0(this_v) != 0ll)) {
+        if ((((jm_isFlash_0(this_v) != 0ll) && (jexc == 0ll)))) {
             jm_process_1__hO(PressStartMenuPaintable__uget_myFontProcessor(this_v), l_graphics);
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -128,6 +139,8 @@ def PressStartMenuPaintable__m_paint_1__pO(this_v, p_graphics) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }

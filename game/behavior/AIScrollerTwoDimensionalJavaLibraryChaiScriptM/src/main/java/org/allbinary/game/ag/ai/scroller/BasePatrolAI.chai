@@ -20,40 +20,64 @@ global BasePatrolAI__sinit = 0ll;
 global BasePatrolAI__sv_MAX_DISTANCE = 0ll;
 def BasePatrolAI__sget_MAX_DISTANCE() {
     BasePatrolAI__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasePatrolAI__sv_MAX_DISTANCE;
 }
 def BasePatrolAI__sset_MAX_DISTANCE(v) {
     BasePatrolAI__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasePatrolAI__sv_MAX_DISTANCE = v;
     v;
 }
 global BasePatrolAI__sv_DIRECTION_ARRAY = 0ll;
 def BasePatrolAI__sget_DIRECTION_ARRAY() {
     BasePatrolAI__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasePatrolAI__sv_DIRECTION_ARRAY;
 }
 def BasePatrolAI__sset_DIRECTION_ARRAY(v) {
     BasePatrolAI__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasePatrolAI__sv_DIRECTION_ARRAY = v;
     v;
 }
 global BasePatrolAI__sv_FIRING_DISTANCE = 0ll;
 def BasePatrolAI__sget_FIRING_DISTANCE() {
     BasePatrolAI__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasePatrolAI__sv_FIRING_DISTANCE;
 }
 def BasePatrolAI__sset_FIRING_DISTANCE(v) {
     BasePatrolAI__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasePatrolAI__sv_FIRING_DISTANCE = v;
     v;
 }
 global BasePatrolAI__sv_SPEED = 0ll;
 def BasePatrolAI__sget_SPEED() {
     BasePatrolAI__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasePatrolAI__sv_SPEED;
 }
 def BasePatrolAI__sset_SPEED(v) {
     BasePatrolAI__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasePatrolAI__sv_SPEED = v;
     v;
 }
@@ -63,10 +87,25 @@ def BasePatrolAI__clinit() {
     }
     BasePatrolAI__sinit = 1ll;
     BasicAI__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasePatrolAI__sv_MAX_DISTANCE = jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 2ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasePatrolAI__sv_DIRECTION_ARRAY = jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 3ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasePatrolAI__sv_FIRING_DISTANCE = jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 4ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasePatrolAI__sv_SPEED = jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 5ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def BasePatrolAI__initFields(this_v) {
@@ -152,14 +191,24 @@ def BasePatrolAI__m_changeDirectionIfReachedPacingAreaMax_0(this_v) {
     0ll;
 }
 def BasePatrolAI__m_nextDirection_0(this_v) {
-        if ((((BasePatrolAI__uget_lastKeyDirection(this_v) == Canvas__sget_LEFT()) ? 1ll : 0ll) != 0ll)) {
+        if ((((((BasePatrolAI__uget_lastKeyDirection(this_v) == Canvas__sget_LEFT()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             BasePatrolAI__uset_keyDirection(this_v, Canvas__sget_RIGHT());
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
             BasePatrolAI__uset_lastKeyDirection(this_v, BasePatrolAI__uget_keyDirection(this_v));
             BasePatrolAI__uset_xTotalDistance(this_v, 0ll);
-        } else if ((((BasePatrolAI__uget_lastKeyDirection(this_v) == Canvas__sget_RIGHT()) ? 1ll : 0ll) != 0ll)) {
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        } else if ((((((BasePatrolAI__uget_lastKeyDirection(this_v) == Canvas__sget_RIGHT()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             BasePatrolAI__uset_keyDirection(this_v, Canvas__sget_LEFT());
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
             BasePatrolAI__uset_lastKeyDirection(this_v, BasePatrolAI__uget_keyDirection(this_v));
             BasePatrolAI__uset_xTotalDistance(this_v, 0ll);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }

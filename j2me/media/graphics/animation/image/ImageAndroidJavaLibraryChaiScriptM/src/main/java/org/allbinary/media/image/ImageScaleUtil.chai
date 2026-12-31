@@ -20,10 +20,16 @@ global ImageScaleUtil__sinit = 0ll;
 global ImageScaleUtil__sv_instance = 0ll;
 def ImageScaleUtil__sget_instance() {
     ImageScaleUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageScaleUtil__sv_instance;
 }
 def ImageScaleUtil__sset_instance(v) {
     ImageScaleUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageScaleUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def ImageScaleUtil__clinit() {
     }
     ImageScaleUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageScaleUtil__sv_instance = ImageScaleUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ImageScaleUtil__initFields(this_v) {
@@ -195,6 +207,9 @@ def ImageScaleUtil__m_getScaledImage_7__pOODDIIZ(this_v, p_imageCache, p_origina
     var l_height = p_height;
     var l_cached = p_cached;
         var l_image = NullImage__sget_NULL_IMAGE();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         if ((l_cached != 0ll)) {
             l_image = jm_get_3__hSII(l_imageCache, jr_classNameOf(this_v), l_width, l_height);
             if ((jexc != 0ll)) {
@@ -206,7 +221,7 @@ def ImageScaleUtil__m_getScaledImage_7__pOODDIIZ(this_v, p_imageCache, p_origina
                 return 0ll;
             }
         }
-        if ((jm_isMutable_0(l_image) != 0ll)) {
+        if ((((jm_isMutable_0(l_image) != 0ll) && (jexc == 0ll)))) {
             var l_matrix = Matrix__new_0();
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -220,6 +235,8 @@ def ImageScaleUtil__m_getScaledImage_7__pOODDIIZ(this_v, p_imageCache, p_origina
                 return 0ll;
             }
             return l_image;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             jthrow(Exception__new_1(jr_str(jr_lit("jls_78_111_116_32_77_117_116_97_98_108_101"))));
             if ((jexc != 0ll)) {

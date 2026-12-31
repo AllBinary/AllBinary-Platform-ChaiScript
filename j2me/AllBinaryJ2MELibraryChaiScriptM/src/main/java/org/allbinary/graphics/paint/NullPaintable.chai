@@ -19,10 +19,16 @@ global NullPaintable__sinit = 0ll;
 global NullPaintable__sv_SINGLETON = 0ll;
 def NullPaintable__sget_SINGLETON() {
     NullPaintable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullPaintable__sv_SINGLETON;
 }
 def NullPaintable__sset_SINGLETON(v) {
     NullPaintable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullPaintable__sv_SINGLETON = v;
     v;
 }
@@ -32,7 +38,13 @@ def NullPaintable__clinit() {
     }
     NullPaintable__sinit = 1ll;
     Paintable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullPaintable__sv_SINGLETON = NullPaintable__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def NullPaintable__initFields(this_v) {

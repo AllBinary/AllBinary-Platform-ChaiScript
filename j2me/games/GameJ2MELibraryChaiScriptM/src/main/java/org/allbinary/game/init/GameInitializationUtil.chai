@@ -20,10 +20,16 @@ global GameInitializationUtil__sinit = 0ll;
 global GameInitializationUtil__sv_instance = 0ll;
 def GameInitializationUtil__sget_instance() {
     GameInitializationUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameInitializationUtil__sv_instance;
 }
 def GameInitializationUtil__sset_instance(v) {
     GameInitializationUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameInitializationUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def GameInitializationUtil__clinit() {
     }
     GameInitializationUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameInitializationUtil__sv_instance = GameInitializationUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GameInitializationUtil__initFields(this_v) {
@@ -67,7 +79,7 @@ def GameInitializationUtil__m_initDemo_3__pOOO(this_v, p_abeClientInformation, p
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isChangedFeature_1__hU(ChangedGameFeatureListener__s_getInstance_0(), jgetf_STATIC(l_mainFeatureFactory)) != 0ll)) {
+        if ((((jm_isChangedFeature_1__hU(ChangedGameFeatureListener__s_getInstance_0(), jgetf_STATIC(l_mainFeatureFactory)) != 0ll) && (jexc == 0ll)))) {
             var l_gameInitializationInterface = jm_getInstance_0(l_gameInitializationInterfaceFactoryInterface);
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -76,12 +88,14 @@ def GameInitializationUtil__m_initDemo_3__pOOO(this_v, p_abeClientInformation, p
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-            if ((jm_isFeature_1__hU(l_features, jgetf_LOAD_ALL(l_mainFeatureFactory)) != 0ll)) {
+            if ((((jm_isFeature_1__hU(l_features, jgetf_LOAD_ALL(l_mainFeatureFactory)) != 0ll) && (jexc == 0ll)))) {
                 jm_initGame_3__hOOO(this_v, l_abeClientInformation, l_canvas, l_gameInitializationInterfaceFactoryInterface);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
-            } else if ((jm_isFeature_1__hU(l_features, jgetf_LOAD_ONDEMAND(l_mainFeatureFactory)) != 0ll)) {
+            } else if ((jexc != 0ll)) {
+                return 0ll;
+            } else if ((((jm_isFeature_1__hU(l_features, jgetf_LOAD_ONDEMAND(l_mainFeatureFactory)) != 0ll) && (jexc == 0ll)))) {
                 var l_resourceLoadingLevelFactory = ResourceLoadingLevelFactory__s_getInstance_0();
                 if ((jexc != 0ll)) {
                     return 0ll;
@@ -94,6 +108,8 @@ def GameInitializationUtil__m_initDemo_3__pOOO(this_v, p_abeClientInformation, p
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             } else {
                 jthrow(Exception__new_1(jr_str(jr_lit("jls_78_111_32_76_111_97_100_105_110_103_32_70_101_97_116_117_114_101_32_65_118_97_105_108_97_98_108_101"))));
                 if ((jexc != 0ll)) {
@@ -104,6 +120,8 @@ def GameInitializationUtil__m_initDemo_3__pOOO(this_v, p_abeClientInformation, p
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
@@ -111,7 +129,7 @@ def GameInitializationUtil__m_initGame_3__pOOO(this_v, p_abeClientInformation, p
     var l_abeClientInformation = p_abeClientInformation;
     var l_canvas = p_canvas;
     var l_gameInitializationInterfaceFactoryInterface = p_gameInitializationInterfaceFactoryInterface;
-        if ((jm_isChangedFeature_1__hU(ChangedGameFeatureListener__s_getInstance_0(), jgetf_STATIC(MainFeatureFactory__s_getInstance_0())) != 0ll)) {
+        if ((((jm_isChangedFeature_1__hU(ChangedGameFeatureListener__s_getInstance_0(), jgetf_STATIC(MainFeatureFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
             var l_gameInitializationInterface = jm_getInstance_0(l_gameInitializationInterfaceFactoryInterface);
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -136,6 +154,8 @@ def GameInitializationUtil__m_initGame_3__pOOO(this_v, p_abeClientInformation, p
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }

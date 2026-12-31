@@ -20,10 +20,16 @@ global LifeResources__sinit = 0ll;
 global LifeResources__sv_SINGLETON = 0ll;
 def LifeResources__sget_SINGLETON() {
     LifeResources__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LifeResources__sv_SINGLETON;
 }
 def LifeResources__sset_SINGLETON(v) {
     LifeResources__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LifeResources__sv_SINGLETON = v;
     v;
 }
@@ -33,7 +39,13 @@ def LifeResources__clinit() {
     }
     LifeResources__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LifeResources__sv_SINGLETON = LifeResources__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def LifeResources__initFields(this_v) {

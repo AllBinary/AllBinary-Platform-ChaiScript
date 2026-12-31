@@ -19,10 +19,16 @@ global NullRunnable__sinit = 0ll;
 global NullRunnable__sv_instance = 0ll;
 def NullRunnable__sget_instance() {
     NullRunnable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullRunnable__sv_instance;
 }
 def NullRunnable__sset_instance(v) {
     NullRunnable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullRunnable__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def NullRunnable__clinit() {
     }
     NullRunnable__sinit = 1ll;
     ARunnable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullRunnable__sv_instance = NullRunnable__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def NullRunnable__initFields(this_v) {

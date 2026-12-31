@@ -23,6 +23,9 @@ def ConcurrentImageLoadingProcessor__clinit() {
     }
     ConcurrentImageLoadingProcessor__sinit = 1ll;
     BaseImageLoadingProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ConcurrentImageLoadingProcessor__initFields(this_v) {
@@ -55,11 +58,13 @@ def ConcurrentImageLoadingProcessor__new_1(p_imageCache) {
     this_v;
 }
 def ConcurrentImageLoadingProcessor__m_runTask_0(this_v) {
-        if ((jnot(jm_isRunning_0(ConcurrentImageLoadingProcessor__uget_runnable(this_v))) != 0ll)) {
+        if ((((jnot(jm_isRunning_0(ConcurrentImageLoadingProcessor__uget_runnable(this_v))) != 0ll) && (jexc == 0ll)))) {
             jm_runTask_1__hO(ImageThreadPool__s_getInstance_0(), ConcurrentImageLoadingProcessor__uget_runnable(this_v));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
@@ -73,6 +78,9 @@ def ImageCacheRunnable__clinit() {
     }
     ImageCacheRunnable__sinit = 1ll;
     ABRunnable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ImageCacheRunnable__initFields(this_v) {
@@ -128,11 +136,13 @@ def ImageCacheRunnable__m_run_0(this_v) {
                 if ((jexc != 0ll)) {
                     break;
                 }
-                if ((jnot(jgetf_inProgress(l_progressCanvas)) != 0ll)) {
+                if ((((jnot(jgetf_inProgress(l_progressCanvas)) != 0ll) && (jexc == 0ll)))) {
                     jm_endFromInitialLazyLoadingComplete_0(l_progressCanvas);
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
                 break;
             }

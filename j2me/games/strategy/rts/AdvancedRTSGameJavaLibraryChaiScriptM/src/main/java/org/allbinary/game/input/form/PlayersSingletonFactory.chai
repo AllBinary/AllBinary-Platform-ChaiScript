@@ -19,10 +19,16 @@ global PlayersSingletonFactory__sinit = 0ll;
 global PlayersSingletonFactory__sv_total = 0ll;
 def PlayersSingletonFactory__sget_total() {
     PlayersSingletonFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PlayersSingletonFactory__sv_total;
 }
 def PlayersSingletonFactory__sset_total(v) {
     PlayersSingletonFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PlayersSingletonFactory__sv_total = v;
     v;
 }
@@ -32,6 +38,9 @@ def PlayersSingletonFactory__clinit() {
     }
     PlayersSingletonFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PlayersSingletonFactory__initFields(this_v) {

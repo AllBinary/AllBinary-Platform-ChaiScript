@@ -20,10 +20,16 @@ global ComponentFactory__sinit = 0ll;
 global ComponentFactory__sv_instance = 0ll;
 def ComponentFactory__sget_instance() {
     ComponentFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ComponentFactory__sv_instance;
 }
 def ComponentFactory__sset_instance(v) {
     ComponentFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ComponentFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def ComponentFactory__clinit() {
     }
     ComponentFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ComponentFactory__sv_instance = ComponentFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ComponentFactory__initFields(this_v) {

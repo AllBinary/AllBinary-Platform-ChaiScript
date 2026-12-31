@@ -19,10 +19,16 @@ global DropWeaponSound__sinit = 0ll;
 global DropWeaponSound__sv_soundInterface = 0ll;
 def DropWeaponSound__sget_soundInterface() {
     DropWeaponSound__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DropWeaponSound__sv_soundInterface;
 }
 def DropWeaponSound__sset_soundInterface(v) {
     DropWeaponSound__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DropWeaponSound__sv_soundInterface = v;
     v;
 }
@@ -32,7 +38,13 @@ def DropWeaponSound__clinit() {
     }
     DropWeaponSound__sinit = 1ll;
     CompositeSound__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DropWeaponSound__sv_soundInterface = DropWeaponSound__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def DropWeaponSound__initFields(this_v) {

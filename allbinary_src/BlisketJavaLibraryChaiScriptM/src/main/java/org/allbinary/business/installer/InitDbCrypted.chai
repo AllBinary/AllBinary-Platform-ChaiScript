@@ -23,6 +23,9 @@ def InitDbCrypted__clinit() {
     }
     InitDbCrypted__sinit = 1ll;
     AbDatabaseManagement__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def InitDbCrypted__initFields(this_v) {
@@ -92,12 +95,14 @@ def InitDbCrypted__m_addUsers_0(this_v) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jnot(jm_addDbUser_3__hSSS(this_v, l_CUSTOMERDB, l_CUSTOMERDBUSER, l_CUSTOMERDBPASSWORD)) != 0ll)) {
+            if ((((jnot(jm_addDbUser_3__hSSS(this_v, l_CUSTOMERDB, l_CUSTOMERDBUSER, l_CUSTOMERDBPASSWORD)) != 0ll) && (jexc == 0ll)))) {
                 jm_putF_3__hSOU(InitDbCrypted__uget_logUtil(this_v), jr_concat(jr_strOf(InitDbCrypted__uget_UNABLE_TO_CREATE_USER(this_v)), l_CUSTOMERDBUSER), this_v, InitDbCrypted__uget_METHOD_ADD_USERS(this_v));
                 if ((jexc != 0ll)) {
                     break;
                 }
                 return 0ll;
+            } else if ((jexc != 0ll)) {
+                break;
             }
             var l_INVENTORYDB = jm_getName_0(InitDbCrypted__uget_inventoryDbInitInfo(this_v));
             if ((jexc != 0ll)) {
@@ -111,12 +116,14 @@ def InitDbCrypted__m_addUsers_0(this_v) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jnot(jm_addDbUser_3__hSSS(this_v, l_INVENTORYDB, l_INVENTORYDBUSER, l_INVENTORYDBPASSWORD)) != 0ll)) {
+            if ((((jnot(jm_addDbUser_3__hSSS(this_v, l_INVENTORYDB, l_INVENTORYDBUSER, l_INVENTORYDBPASSWORD)) != 0ll) && (jexc == 0ll)))) {
                 jm_putF_3__hSOU(InitDbCrypted__uget_logUtil(this_v), jr_concat(jr_strOf(InitDbCrypted__uget_UNABLE_TO_CREATE_USER(this_v)), l_INVENTORYDBUSER), this_v, InitDbCrypted__uget_METHOD_ADD_USERS(this_v));
                 if ((jexc != 0ll)) {
                     break;
                 }
                 return 0ll;
+            } else if ((jexc != 0ll)) {
+                break;
             }
             var l_HISTORYDB = jm_getName_0(InitDbCrypted__uget_historyDbInitInfo(this_v));
             if ((jexc != 0ll)) {
@@ -130,12 +137,14 @@ def InitDbCrypted__m_addUsers_0(this_v) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jnot(jm_addDbUser_3__hSSS(this_v, l_HISTORYDB, l_HISTORYDBUSER, l_HISTORYDBPASSWORD)) != 0ll)) {
+            if ((((jnot(jm_addDbUser_3__hSSS(this_v, l_HISTORYDB, l_HISTORYDBUSER, l_HISTORYDBPASSWORD)) != 0ll) && (jexc == 0ll)))) {
                 jm_putF_3__hSOU(InitDbCrypted__uget_logUtil(this_v), jr_concat(jr_strOf(InitDbCrypted__uget_UNABLE_TO_CREATE_USER(this_v)), l_HISTORYDBUSER), this_v, InitDbCrypted__uget_METHOD_ADD_USERS(this_v));
                 if ((jexc != 0ll)) {
                     break;
                 }
                 return 0ll;
+            } else if ((jexc != 0ll)) {
+                break;
             }
             var l_STATICPAGESDB = jm_getName_0(InitDbCrypted__uget_staticpagesDbInitInfo(this_v));
             if ((jexc != 0ll)) {
@@ -149,12 +158,14 @@ def InitDbCrypted__m_addUsers_0(this_v) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jnot(jm_addDbUser_3__hSSS(this_v, l_STATICPAGESDB, l_STATICPAGESDBUSER, l_STATICPAGESDBPASSWORD)) != 0ll)) {
+            if ((((jnot(jm_addDbUser_3__hSSS(this_v, l_STATICPAGESDB, l_STATICPAGESDBUSER, l_STATICPAGESDBPASSWORD)) != 0ll) && (jexc == 0ll)))) {
                 jm_putF_3__hSOU(InitDbCrypted__uget_logUtil(this_v), jr_concat(jr_strOf(InitDbCrypted__uget_UNABLE_TO_CREATE_USER(this_v)), l_STATICPAGESDBUSER), this_v, InitDbCrypted__uget_METHOD_ADD_USERS(this_v));
                 if ((jexc != 0ll)) {
                     break;
                 }
                 return 0ll;
+            } else if ((jexc != 0ll)) {
+                break;
             }
             var l_LOGDB = jm_getName_0(InitDbCrypted__uget_logDbInitInfo(this_v));
             if ((jexc != 0ll)) {
@@ -168,12 +179,14 @@ def InitDbCrypted__m_addUsers_0(this_v) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jnot(jm_addDbUser_3__hSSS(this_v, l_LOGDB, l_LOGDBUSER, l_LOGDBPASSWORD)) != 0ll)) {
+            if ((((jnot(jm_addDbUser_3__hSSS(this_v, l_LOGDB, l_LOGDBUSER, l_LOGDBPASSWORD)) != 0ll) && (jexc == 0ll)))) {
                 jm_putF_3__hSOU(InitDbCrypted__uget_logUtil(this_v), jr_concat(jr_strOf(InitDbCrypted__uget_UNABLE_TO_CREATE_USER(this_v)), l_LOGDBUSER), this_v, InitDbCrypted__uget_METHOD_ADD_USERS(this_v));
                 if ((jexc != 0ll)) {
                     break;
                 }
                 return 0ll;
+            } else if ((jexc != 0ll)) {
+                break;
             }
             jm_putF_3__hSOU(InitDbCrypted__uget_logUtil(this_v), jgetf_END(InitDbCrypted__uget_commonStrings(this_v)), this_v, InitDbCrypted__uget_METHOD_ADD_USERS(this_v));
             if ((jexc != 0ll)) {
@@ -226,56 +239,66 @@ def InitDbCrypted__m_addDatabases_0(this_v) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jnot(jm_addDb_1__hS(this_v, l_CUSTOMERDB)) != 0ll)) {
+            if ((((jnot(jm_addDb_1__hS(this_v, l_CUSTOMERDB)) != 0ll) && (jexc == 0ll)))) {
                 jm_putF_3__hSOU(InitDbCrypted__uget_logUtil(this_v), jr_concat(jr_strOf(InitDbCrypted__uget_UNABLE_TO_CREATE_DATABASE(this_v)), l_CUSTOMERDB), this_v, InitDbCrypted__uget_METHOD_ADD_DATABASES(this_v));
                 if ((jexc != 0ll)) {
                     break;
                 }
                 return 0ll;
+            } else if ((jexc != 0ll)) {
+                break;
             }
             var l_INVENTORYDB = jm_getName_0(InitDbCrypted__uget_inventoryDbInitInfo(this_v));
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jnot(jm_addDb_1__hS(this_v, l_INVENTORYDB)) != 0ll)) {
+            if ((((jnot(jm_addDb_1__hS(this_v, l_INVENTORYDB)) != 0ll) && (jexc == 0ll)))) {
                 jm_putF_3__hSOU(InitDbCrypted__uget_logUtil(this_v), jr_concat(jr_strOf(InitDbCrypted__uget_UNABLE_TO_CREATE_DATABASE(this_v)), l_INVENTORYDB), this_v, InitDbCrypted__uget_METHOD_ADD_DATABASES(this_v));
                 if ((jexc != 0ll)) {
                     break;
                 }
                 return 0ll;
+            } else if ((jexc != 0ll)) {
+                break;
             }
             var l_HISTORYDB = jm_getName_0(InitDbCrypted__uget_historyDbInitInfo(this_v));
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jnot(jm_addDb_1__hS(this_v, l_HISTORYDB)) != 0ll)) {
+            if ((((jnot(jm_addDb_1__hS(this_v, l_HISTORYDB)) != 0ll) && (jexc == 0ll)))) {
                 jm_putF_3__hSOU(InitDbCrypted__uget_logUtil(this_v), jr_concat(jr_strOf(InitDbCrypted__uget_UNABLE_TO_CREATE_DATABASE(this_v)), l_HISTORYDB), this_v, InitDbCrypted__uget_METHOD_ADD_DATABASES(this_v));
                 if ((jexc != 0ll)) {
                     break;
                 }
                 return 0ll;
+            } else if ((jexc != 0ll)) {
+                break;
             }
             var l_STATICPAGESDB = jm_getName_0(InitDbCrypted__uget_staticpagesDbInitInfo(this_v));
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jnot(jm_addDb_1__hS(this_v, l_STATICPAGESDB)) != 0ll)) {
+            if ((((jnot(jm_addDb_1__hS(this_v, l_STATICPAGESDB)) != 0ll) && (jexc == 0ll)))) {
                 jm_putF_3__hSOU(InitDbCrypted__uget_logUtil(this_v), jr_concat(jr_strOf(InitDbCrypted__uget_UNABLE_TO_CREATE_DATABASE(this_v)), l_STATICPAGESDB), this_v, InitDbCrypted__uget_METHOD_ADD_DATABASES(this_v));
                 if ((jexc != 0ll)) {
                     break;
                 }
                 return 0ll;
+            } else if ((jexc != 0ll)) {
+                break;
             }
             var l_LOGDB = jm_getName_0(InitDbCrypted__uget_logDbInitInfo(this_v));
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jnot(jm_addDb_1__hS(this_v, l_LOGDB)) != 0ll)) {
+            if ((((jnot(jm_addDb_1__hS(this_v, l_LOGDB)) != 0ll) && (jexc == 0ll)))) {
                 jm_putF_3__hSOU(InitDbCrypted__uget_logUtil(this_v), jr_concat(jr_strOf(InitDbCrypted__uget_UNABLE_TO_CREATE_DATABASE(this_v)), l_LOGDB), this_v, InitDbCrypted__uget_METHOD_ADD_DATABASES(this_v));
                 if ((jexc != 0ll)) {
                     break;
                 }
                 return 0ll;
+            } else if ((jexc != 0ll)) {
+                break;
             }
             var l_file = jm_getInstance_1__hS(FileFactory__s_getInstance_0(), InitDbCrypted__uget_SQL_FILE(this_v));
             if ((jexc != 0ll)) {

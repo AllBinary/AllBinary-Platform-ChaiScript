@@ -19,10 +19,16 @@ global J2SEMath__sinit = 0ll;
 global J2SEMath__sv_instance = 0ll;
 def J2SEMath__sget_instance() {
     J2SEMath__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     J2SEMath__sv_instance;
 }
 def J2SEMath__sset_instance(v) {
     J2SEMath__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     J2SEMath__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def J2SEMath__clinit() {
     }
     J2SEMath__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     J2SEMath__sv_instance = J2SEMath__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def J2SEMath__initFields(this_v) {

@@ -20,10 +20,16 @@ global SetLicenseInitInfo__sinit = 0ll;
 global SetLicenseInitInfo__sv_stdinput = 0ll;
 def SetLicenseInitInfo__sget_stdinput() {
     SetLicenseInitInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SetLicenseInitInfo__sv_stdinput;
 }
 def SetLicenseInitInfo__sset_stdinput(v) {
     SetLicenseInitInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SetLicenseInitInfo__sv_stdinput = v;
     v;
 }
@@ -33,7 +39,13 @@ def SetLicenseInitInfo__clinit() {
     }
     SetLicenseInitInfo__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SetLicenseInitInfo__sv_stdinput = BufferedReader__new_1(InputStreamReader__new_1(System__sget_in()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def SetLicenseInitInfo__initFields(this_v) {
@@ -56,13 +68,13 @@ def SetLicenseInitInfo__init_1(this_v, p_options) {
         }
         if (true) {
             var l_index = 1ll;
-            var jfirst_N70452 = 1ll;
+            var jfirst_N70512 = 1ll;
             while (true) {
-                if ((!(jfirst_N70452 != 0ll))) {
+                if ((!(jfirst_N70512 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N70452 = 0ll;
-                if ((!(((l_index < jr_alen(l_options)) ? 1ll : 0ll) != 0ll))) {
+                jfirst_N70512 = 0ll;
+                if ((!((((l_index < jr_alen(l_options)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             jm_add_1__hS(SetLicenseInitInfo__uget_vector(this_v), jr_aget(l_options, l_index));
@@ -90,8 +102,10 @@ def SetLicenseInitInfo__m_getLicenseInitInfo_0(this_v) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isFile_1__hS(FileFactory__s_getInstance_0(), jgetf_INITFILENAME(l_licenseInitInfoUtil)) != 0ll)) {
+        if ((((jm_isFile_1__hS(FileFactory__s_getInstance_0(), jgetf_INITFILENAME(l_licenseInitInfoUtil)) != 0ll) && (jexc == 0ll)))) {
             return jm_read_0(l_licenseInitInfoUtil);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return LicenseInitInfo__new_0();
         }
@@ -130,7 +144,7 @@ def SetLicenseInitInfo__m_createNewLicenseInitInfo_1__pO(this_v, p_licenceServer
             if ((jexc != 0ll)) {
                 break;
             }
-            while ((jm_ready_0(l_lineNumberReader) != 0ll)) {
+            while ((((jm_ready_0(l_lineNumberReader) != 0ll) && (jexc == 0ll)))) {
                 jm_addServer_1__hU(l_licenseInitInfo, jm_readLine_0(l_lineNumberReader));
                 if ((jexc != 0ll)) {
                     break;

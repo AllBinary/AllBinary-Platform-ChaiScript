@@ -20,40 +20,64 @@ global Health__sinit = 0ll;
 global Health__sv_NULL_HEALTH = 0ll;
 def Health__sget_NULL_HEALTH() {
     Health__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Health__sv_NULL_HEALTH;
 }
 def Health__sset_NULL_HEALTH(v) {
     Health__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Health__sv_NULL_HEALTH = v;
     v;
 }
 global Health__sv_NAME = 0ll;
 def Health__sget_NAME() {
     Health__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Health__sv_NAME;
 }
 def Health__sset_NAME(v) {
     Health__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Health__sv_NAME = v;
     v;
 }
 global Health__sv_HEALTH_LABEL = 0ll;
 def Health__sget_HEALTH_LABEL() {
     Health__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Health__sv_HEALTH_LABEL;
 }
 def Health__sset_HEALTH_LABEL(v) {
     Health__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Health__sv_HEALTH_LABEL = v;
     v;
 }
 global Health__sv_MAX_HEALTH_LABEL = 0ll;
 def Health__sget_MAX_HEALTH_LABEL() {
     Health__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Health__sv_MAX_HEALTH_LABEL;
 }
 def Health__sset_MAX_HEALTH_LABEL(v) {
     Health__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Health__sv_MAX_HEALTH_LABEL = v;
     v;
 }
@@ -63,10 +87,25 @@ def Health__clinit() {
     }
     Health__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Health__sv_NULL_HEALTH = Health__new_1(0ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Health__sv_NAME = jr_str(jr_lit("jls_72_101_97_108_116_104_32_82_101_115_111_117_114_99_101"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Health__sv_HEALTH_LABEL = jr_str(jr_lit("jls_72_101_97_108_116_104_58_32"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Health__sv_MAX_HEALTH_LABEL = jr_str(jr_lit("jls_32_77_97_120_58_32"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def Health__initFields(this_v) {
@@ -108,11 +147,13 @@ def Health__m_heal_1__pI(this_v, p_ahealth) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((l_newHealth > jm_getMaxHealth_0(this_v)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((l_newHealth > jm_getMaxHealth_0(this_v)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jm_setHealth_1__hI(this_v, jm_getMaxHealth_0(this_v));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             jm_setHealth_1__hI(this_v, l_newHealth);
             if ((jexc != 0ll)) {
@@ -129,8 +170,10 @@ def Health__m_healMax_0(this_v) {
     0ll;
 }
 def Health__m_isDamaged_0(this_v) {
-        if ((((jm_getHealth_0(this_v) != jm_getMaxHealth_0(this_v)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_getHealth_0(this_v) != jm_getMaxHealth_0(this_v)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return 0ll;
         }
@@ -176,7 +219,9 @@ def Health__m_damage_1__pI(this_v, p_ahealth) {
     0ll;
 }
 def Health__m_isAlive_0(this_v) {
-        if ((((jm_getHealth_0(this_v) <= 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_getHealth_0(this_v) <= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+            return 0ll;
+        } else if ((jexc != 0ll)) {
             return 0ll;
         } else {
             return 1ll;
@@ -194,11 +239,13 @@ def Health__m_setMaxHealth_1__pI(this_v, p_maxHealth) {
 }
 def Health__m_setHealth_1__pI(this_v, p_health) {
     var l_health = p_health;
-        if ((((l_health > jm_getMaxHealth_0(this_v)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((l_health > jm_getMaxHealth_0(this_v)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             Health__uset_health(this_v, jm_getMaxHealth_0(this_v));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else if ((((l_health < 0ll) ? 1ll : 0ll) != 0ll)) {
             Health__uset_health(this_v, 0ll);
         } else {

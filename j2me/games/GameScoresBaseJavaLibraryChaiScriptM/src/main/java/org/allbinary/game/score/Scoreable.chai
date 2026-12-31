@@ -20,10 +20,16 @@ global Scoreable__sinit = 0ll;
 global Scoreable__sv_ID = 0ll;
 def Scoreable__sget_ID() {
     Scoreable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Scoreable__sv_ID;
 }
 def Scoreable__sset_ID(v) {
     Scoreable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Scoreable__sv_ID = v;
     v;
 }
@@ -33,7 +39,13 @@ def Scoreable__clinit() {
     }
     Scoreable__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     Scoreable__sv_ID = jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 3ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def Scoreable__initFields(this_v) {

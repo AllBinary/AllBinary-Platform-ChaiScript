@@ -20,10 +20,16 @@ global ImageRotationUtil__sinit = 0ll;
 global ImageRotationUtil__sv_instance = 0ll;
 def ImageRotationUtil__sget_instance() {
     ImageRotationUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageRotationUtil__sv_instance;
 }
 def ImageRotationUtil__sset_instance(v) {
     ImageRotationUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageRotationUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def ImageRotationUtil__clinit() {
     }
     ImageRotationUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageRotationUtil__sv_instance = ImageRotationUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ImageRotationUtil__initFields(this_v) {
@@ -76,7 +88,7 @@ def ImageRotationUtil__m_createRotatedImage_2__pOI(this_v, p_originalImage, p_ro
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isMutable_0(l_image) != 0ll)) {
+        if ((((jm_isMutable_0(l_image) != 0ll) && (jexc == 0ll)))) {
             var l_bitmap = jm_getBitmap_0((l_image));
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -106,6 +118,8 @@ def ImageRotationUtil__m_createRotatedImage_2__pOI(this_v, p_originalImage, p_ro
                 return 0ll;
             }
             return l_image;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             jthrow(Exception__new_1(jr_str(jr_lit("jls_78_111_116_32_77_117_116_97_98_108_101"))));
             if ((jexc != 0ll)) {

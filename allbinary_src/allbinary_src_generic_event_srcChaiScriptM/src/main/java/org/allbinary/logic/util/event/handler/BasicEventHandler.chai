@@ -20,10 +20,16 @@ global BasicEventHandler__sinit = 0ll;
 global BasicEventHandler__sv_PERFORMANCE_MESSAGE = 0ll;
 def BasicEventHandler__sget_PERFORMANCE_MESSAGE() {
     BasicEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicEventHandler__sv_PERFORMANCE_MESSAGE;
 }
 def BasicEventHandler__sset_PERFORMANCE_MESSAGE(v) {
     BasicEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicEventHandler__sv_PERFORMANCE_MESSAGE = v;
     v;
 }
@@ -33,7 +39,13 @@ def BasicEventHandler__clinit() {
     }
     BasicEventHandler__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicEventHandler__sv_PERFORMANCE_MESSAGE = jr_str(jr_lit("jls_85_115_101_32_67_117_115_116_111_109_32_111_110_69_118_101_110_116_32_77_101_116_104_111_100_115_32_102_111_114_32_110_101_101_100_101_100_32_111_112_116_105_109_105_122_97_116_105_111_110"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def BasicEventHandler__initFields(this_v) {
@@ -84,7 +96,7 @@ def BasicEventHandler__m_toString_0(this_v) {
         }
         var l_eventListenerInterface = 0ll;
         var l_index = 0ll;
-        while ((((l_index < jm_size_0(BasicEventHandler__uget_eventListenerInterfaceList(this_v))) ? 1ll : 0ll) != 0ll)) {
+        while ((((((l_index < jm_size_0(BasicEventHandler__uget_eventListenerInterfaceList(this_v))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             while (true) {
                 l_eventListenerInterface = jr_aget(jgetf_objectArray(BasicEventHandler__uget_eventListenerInterfaceList(this_v)), l_index);
                 if ((jexc != 0ll)) {
@@ -134,22 +146,26 @@ def BasicEventHandler__m_removeAllListeners_0(this_v) {
 }
 def BasicEventHandler__m_addListenerSingleThreaded_1__pO(this_v, p_eventListenerInterface) {
     var l_eventListenerInterface = p_eventListenerInterface;
-        if ((jnot(jm_contains_1__hO(BasicEventHandler__uget_eventListenerInterfaceList(this_v), l_eventListenerInterface)) != 0ll)) {
+        if ((((jnot(jm_contains_1__hO(BasicEventHandler__uget_eventListenerInterfaceList(this_v), l_eventListenerInterface)) != 0ll) && (jexc == 0ll)))) {
             jm_add_1__hO(BasicEventHandler__uget_eventListenerInterfaceList(this_v), l_eventListenerInterface);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
 def BasicEventHandler__m_addListenerInterface_1__pO(this_v, p_eventListenerInterface) {
     var l_eventListenerInterface = p_eventListenerInterface;
         if (true) {
-            if ((jnot(jm_contains_1__hO(BasicEventHandler__uget_eventListenerInterfaceList(this_v), l_eventListenerInterface)) != 0ll)) {
+            if ((((jnot(jm_contains_1__hO(BasicEventHandler__uget_eventListenerInterfaceList(this_v), l_eventListenerInterface)) != 0ll) && (jexc == 0ll)))) {
                 jm_add_1__hO(BasicEventHandler__uget_eventListenerInterfaceList(this_v), l_eventListenerInterface);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
         }
     0ll;
@@ -177,7 +193,7 @@ def BasicEventHandler__m_fireEvent_1__pO(this_v, p_eventObject) {
         if (true) {
             var l_index = 0ll;
             var l_eventListenerInterface = 0ll;
-            while ((((l_index < jm_size_0(BasicEventHandler__uget_eventListenerInterfaceList(this_v))) ? 1ll : 0ll) != 0ll)) {
+            while ((((((l_index < jm_size_0(BasicEventHandler__uget_eventListenerInterfaceList(this_v))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 while (true) {
                     l_eventListenerInterface = jr_aget(jgetf_objectArray(BasicEventHandler__uget_eventListenerInterfaceList(this_v)), l_index);
                     if ((jexc != 0ll)) {

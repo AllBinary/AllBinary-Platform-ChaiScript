@@ -20,10 +20,16 @@ global DirectionFactory__sinit = 0ll;
 global DirectionFactory__sv_instance = 0ll;
 def DirectionFactory__sget_instance() {
     DirectionFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DirectionFactory__sv_instance;
 }
 def DirectionFactory__sset_instance(v) {
     DirectionFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DirectionFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def DirectionFactory__clinit() {
     }
     DirectionFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DirectionFactory__sv_instance = DirectionFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def DirectionFactory__initFields(this_v) {

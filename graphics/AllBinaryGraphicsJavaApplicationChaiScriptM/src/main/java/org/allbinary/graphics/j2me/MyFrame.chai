@@ -20,60 +20,96 @@ global MyFrame__sinit = 0ll;
 global MyFrame__sv_MAXWORKAREAS = 0ll;
 def MyFrame__sget_MAXWORKAREAS() {
     MyFrame__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MyFrame__sv_MAXWORKAREAS;
 }
 def MyFrame__sset_MAXWORKAREAS(v) {
     MyFrame__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MyFrame__sv_MAXWORKAREAS = v;
     v;
 }
 global MyFrame__sv_numberOfWorkAreas = 0ll;
 def MyFrame__sget_numberOfWorkAreas() {
     MyFrame__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MyFrame__sv_numberOfWorkAreas;
 }
 def MyFrame__sset_numberOfWorkAreas(v) {
     MyFrame__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MyFrame__sv_numberOfWorkAreas = v;
     v;
 }
 global MyFrame__sv_PATH = 0ll;
 def MyFrame__sget_PATH() {
     MyFrame__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MyFrame__sv_PATH;
 }
 def MyFrame__sset_PATH(v) {
     MyFrame__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MyFrame__sv_PATH = v;
     v;
 }
 global MyFrame__sv_SAVE_PATH = 0ll;
 def MyFrame__sget_SAVE_PATH() {
     MyFrame__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MyFrame__sv_SAVE_PATH;
 }
 def MyFrame__sset_SAVE_PATH(v) {
     MyFrame__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MyFrame__sv_SAVE_PATH = v;
     v;
 }
 global MyFrame__sv_TEMPLATE_EXPORT_PATH = 0ll;
 def MyFrame__sget_TEMPLATE_EXPORT_PATH() {
     MyFrame__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MyFrame__sv_TEMPLATE_EXPORT_PATH;
 }
 def MyFrame__sset_TEMPLATE_EXPORT_PATH(v) {
     MyFrame__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MyFrame__sv_TEMPLATE_EXPORT_PATH = v;
     v;
 }
 global MyFrame__sv_statusJLabel = 0ll;
 def MyFrame__sget_statusJLabel() {
     MyFrame__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MyFrame__sv_statusJLabel;
 }
 def MyFrame__sset_statusJLabel(v) {
     MyFrame__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MyFrame__sv_statusJLabel = v;
     v;
 }
@@ -83,11 +119,23 @@ def MyFrame__clinit() {
     }
     MyFrame__sinit = 1ll;
     JFrame__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MyFrame__sv_MAXWORKAREAS = 10ll;
     MyFrame__sv_numberOfWorkAreas = 0ll;
     MyFrame__sv_PATH = jr_str(jr_lit("jls_71_58_47_109_110_116_47_98_99_47_109_121_100_101_118_47_119_111_114_107_47_103_114_97_112_104_105_99_115_47_65_108_108_66_105_110_97_114_121_71_114_97_112_104_105_99_115_74_97_118_97_65_112_112_108_105_99_97_116_105_111_110"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MyFrame__sv_SAVE_PATH = jr_concat(MyFrame__sget_PATH(), jr_str(jr_lit("jls_47_115_97_118_101")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MyFrame__sv_TEMPLATE_EXPORT_PATH = jr_concat(MyFrame__sget_PATH(), jr_str(jr_lit("jls_47_116_101_109_112_108_97_116_101_115_47_101_120_112_111_114_116")));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def MyFrame__initFields(this_v) {
@@ -1050,13 +1098,13 @@ def MyFrame__m_onFiles_1__pA(this_v, p_files) {
             }
             if (true) {
                 var l_index = 0ll;
-                var jfirst_N89394 = 1ll;
+                var jfirst_N89454 = 1ll;
                 while (true) {
-                    if ((!(jfirst_N89394 != 0ll))) {
+                    if ((!(jfirst_N89454 != 0ll))) {
                         l_index = ji((l_index + 1ll));
                     }
-                    jfirst_N89394 = 0ll;
-                    if ((!(((l_index < jr_alen(l_files)) ? 1ll : 0ll) != 0ll))) {
+                    jfirst_N89454 = 0ll;
+                    if ((!((((l_index < jr_alen(l_files)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         break;
                     }
                 var l_document = jm_createDocument_1__hO(DomHelper__s_getInstance_0(), jr_aget(l_files, l_index));
@@ -1102,6 +1150,9 @@ def MyFrame__m_onFiles_1__pA(this_v, p_files) {
 def MyFrame__m_newGraphics_0(this_v) {
         while (true) {
             var l_newName = jr_concat(jr_str(jr_lit("jls_103_114_97_112_104_105_99")), jr_strOfLong(MyFrame__sget_numberOfWorkAreas()));
+            if ((jexc != 0ll)) {
+                break;
+            }
             var l_dim = jm_getSize_0(this_v);
             if ((jexc != 0ll)) {
                 break;
@@ -1115,11 +1166,13 @@ def MyFrame__m_newGraphics_0(this_v) {
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT()) != 0ll)) {
+            if ((((LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT()) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(MyFrame__uget_guiLog(this_v), jgetf_EXCEPTION(MyFrame__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_110_101_119_74_77_101_110_117_73_116_101_109_65_99_116_105_111_110_80_101_114_102_111_114_109_101_100")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
         }
         if ((jexc != 0ll)) {
@@ -1142,11 +1195,13 @@ def MyFrame__m_openGraphics_0(this_v) {
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT()) != 0ll)) {
+            if ((((LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT()) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(MyFrame__uget_guiLog(this_v), jgetf_EXCEPTION(MyFrame__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_111_112_101_110")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
         }
         if ((jexc != 0ll)) {
@@ -1181,11 +1236,13 @@ def MyFrame__m_export_0(this_v) {
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT()) != 0ll)) {
+            if ((((LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT()) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(MyFrame__uget_guiLog(this_v), jgetf_EXCEPTION(MyFrame__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_101_120_112_111_114_116")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
         }
         if ((jexc != 0ll)) {
@@ -1208,11 +1265,13 @@ def MyFrame__m_save_0(this_v) {
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT()) != 0ll)) {
+            if ((((LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT()) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(MyFrame__uget_guiLog(this_v), jgetf_EXCEPTION(MyFrame__uget_commonStrings(this_v)), this_v, jgetf_SAVE(MyFrame__uget_commonStrings(this_v)), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
         }
         if ((jexc != 0ll)) {
@@ -1247,12 +1306,12 @@ def MyFrame__m_updateSelectedWorkArea_0(this_v) {
         }
         if (true) {
             var l_index = 0ll;
-            var jfirst_N91737 = 1ll;
+            var jfirst_N91797 = 1ll;
             while (true) {
-                if ((!(jfirst_N91737 != 0ll))) {
+                if ((!(jfirst_N91797 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N91737 = 0ll;
+                jfirst_N91797 = 0ll;
                 if ((!(((l_index < l_numberOfTabs) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
@@ -1285,11 +1344,13 @@ def MyFrame__m_add_1__pO(this_v, p_newCanvasInterface) {
     var l_newCanvasInterface = p_newCanvasInterface;
         while (true) {
             MyFrame__uset_numberOfWorkAreas(this_v, ji((MyFrame__uget_numberOfWorkAreas(this_v) + 1ll)));
-            if ((((MyFrame__uget_numberOfWorkAreas(this_v) == MyFrame__sget_MAXWORKAREAS()) ? 1ll : 0ll) != 0ll)) {
+            if ((((((MyFrame__uget_numberOfWorkAreas(this_v) == MyFrame__sget_MAXWORKAREAS()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jthrow(Exception__new_0());
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             jm_addTab_2__hSO(MyFrame__uget_jTabbedPane(this_v), jm_getName_0(l_newCanvasInterface), l_newCanvasInterface);
             if ((jexc != 0ll)) {
@@ -1316,11 +1377,13 @@ def MyFrame__m_add_1__pO(this_v, p_newCanvasInterface) {
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((LOGGING__s_contains_1__hU(LOGGING__sget_GRAPHICSCREATION()) != 0ll)) {
+            if ((((LOGGING__s_contains_1__hU(LOGGING__sget_GRAPHICSCREATION()) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(MyFrame__uget_guiLog(this_v), jgetf_EXCEPTION(MyFrame__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_97_100_100_78_101_119_67_97_110_118_97_115")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
         }
         if ((jexc != 0ll)) {

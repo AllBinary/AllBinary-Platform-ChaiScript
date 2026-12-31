@@ -19,30 +19,48 @@ global LogConfigTypes__sinit = 0ll;
 global LogConfigTypes__sv_CLASS_LOCK_OBJECT = 0ll;
 def LogConfigTypes__sget_CLASS_LOCK_OBJECT() {
     LogConfigTypes__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LogConfigTypes__sv_CLASS_LOCK_OBJECT;
 }
 def LogConfigTypes__sset_CLASS_LOCK_OBJECT(v) {
     LogConfigTypes__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LogConfigTypes__sv_CLASS_LOCK_OBJECT = v;
     v;
 }
 global LogConfigTypes__sv_JSP_ERROR_NO_FUNCTION = 0ll;
 def LogConfigTypes__sget_JSP_ERROR_NO_FUNCTION() {
     LogConfigTypes__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LogConfigTypes__sv_JSP_ERROR_NO_FUNCTION;
 }
 def LogConfigTypes__sset_JSP_ERROR_NO_FUNCTION(v) {
     LogConfigTypes__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LogConfigTypes__sv_JSP_ERROR_NO_FUNCTION = v;
     v;
 }
 global LogConfigTypes__sv_LOGGING = 0ll;
 def LogConfigTypes__sget_LOGGING() {
     LogConfigTypes__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LogConfigTypes__sv_LOGGING;
 }
 def LogConfigTypes__sset_LOGGING(v) {
     LogConfigTypes__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LogConfigTypes__sv_LOGGING = v;
     v;
 }
@@ -52,9 +70,21 @@ def LogConfigTypes__clinit() {
     }
     LogConfigTypes__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LogConfigTypes__sv_CLASS_LOCK_OBJECT = Object__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LogConfigTypes__sv_JSP_ERROR_NO_FUNCTION = jr_str(jr_lit("jls_105_110_32_74_83_80_32_78_111_116_32_73_110_32_70_117_110_99_116_105_111_110"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LogConfigTypes__sv_LOGGING = BasicArrayListD__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
         LogConfigTypes__s_init_0();
         if ((jexc != 0ll)) {
             return 0ll;
@@ -155,6 +185,9 @@ def LogConfigTypes__s_getInstance_1__pO(p_node) {
             }
         }
         var l_availableLogConfigTypes = LogConfigType__sget_availableLogConfigTypes();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         var l_size = jm_size_0(l_availableLogConfigTypes);
         if ((jexc != 0ll)) {
             return 0ll;
@@ -162,12 +195,12 @@ def LogConfigTypes__s_getInstance_1__pO(p_node) {
         var l_logConfigType = 0ll;
         if (true) {
             var l_index = 0ll;
-            var jfirst_N70551 = 1ll;
+            var jfirst_N70611 = 1ll;
             while (true) {
-                if ((!(jfirst_N70551 != 0ll))) {
+                if ((!(jfirst_N70611 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N70551 = 0ll;
+                jfirst_N70611 = 0ll;
                 if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
@@ -175,8 +208,10 @@ def LogConfigTypes__s_getInstance_1__pO(p_node) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jm_compareTo_1__hS__qString(jm_getName_0(l_logConfigType), l_name) == 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_compareTo_1__hS__qString(jm_getName_0(l_logConfigType), l_name) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 return l_logConfigType;
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }

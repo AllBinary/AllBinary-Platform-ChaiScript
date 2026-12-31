@@ -20,10 +20,16 @@ global FileLockUtil__sinit = 0ll;
 global FileLockUtil__sv_instance = 0ll;
 def FileLockUtil__sget_instance() {
     FileLockUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FileLockUtil__sv_instance;
 }
 def FileLockUtil__sset_instance(v) {
     FileLockUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FileLockUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def FileLockUtil__clinit() {
     }
     FileLockUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FileLockUtil__sv_instance = FileLockUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def FileLockUtil__initFields(this_v) {
@@ -134,8 +146,10 @@ def FileLockUtil__m_getAllOrNone_1__pO(this_v, p_vector) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((jm_size_0(l_vector) != jm_size_0(l_fileLockVector)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_size_0(l_vector) != jm_size_0(l_fileLockVector)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return BasicArrayListD__new_0();
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return l_fileLockVector;
         }

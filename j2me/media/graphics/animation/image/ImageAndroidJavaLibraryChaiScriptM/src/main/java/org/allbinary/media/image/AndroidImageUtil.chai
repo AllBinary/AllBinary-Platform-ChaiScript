@@ -19,10 +19,16 @@ global AndroidImageUtil__sinit = 0ll;
 global AndroidImageUtil__sv_instance = 0ll;
 def AndroidImageUtil__sget_instance() {
     AndroidImageUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AndroidImageUtil__sv_instance;
 }
 def AndroidImageUtil__sset_instance(v) {
     AndroidImageUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AndroidImageUtil__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def AndroidImageUtil__clinit() {
     }
     AndroidImageUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AndroidImageUtil__sv_instance = AndroidImageUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AndroidImageUtil__initFields(this_v) {

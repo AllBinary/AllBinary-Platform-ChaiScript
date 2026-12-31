@@ -23,6 +23,9 @@ def AbeLicenseClient__clinit() {
     }
     AbeLicenseClient__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AbeLicenseClient__initFields(this_v) {
@@ -91,11 +94,15 @@ def AbeLicenseClient__m_get_1__pO(this_v, p_abeClientInformation) {
                 if ((jexc != 0ll)) {
                     break;
                 }
-                if (((((jm_isEmpty_1__hS(l_stringValidationUtil, jm_getLicenseId_0(l_abeClientInformation)) != 0ll) && (jnot(jm_isSameId_1__hS(l_abeClientInformation, l_licenseId)) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+                if (((((((jm_isEmpty_1__hS(l_stringValidationUtil, jm_getLicenseId_0(l_abeClientInformation)) != 0ll) && (jnot(jm_isSameId_1__hS(l_abeClientInformation, l_licenseId)) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     l_isNewLicenseId = 1ll;
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
-                if (((((((jm_size_0(l_servers) >= AbeLicenseClient__uget_MINSERVERS(this_v)) ? 1ll : 0ll) != 0ll) && (jm_isLargerOrDifferentServerList_1__hO(l_abeClientInformation, l_servers) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+                if (((((((((jm_size_0(l_servers) >= AbeLicenseClient__uget_MINSERVERS(this_v)) ? 1ll : 0ll) != 0ll) && (jm_isLargerOrDifferentServerList_1__hO(l_abeClientInformation, l_servers) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     l_isBetterServerList = 1ll;
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
                 if (((((l_isBetterServerList != 0ll) || (l_isNewLicenseId != 0ll)) ? 1ll : 0ll) != 0ll)) {
                     var l_initInfo = jm_read_0(LicenseInitInfoUtil__s_getInstance_0());

@@ -20,10 +20,16 @@ global AnimationFactorySpriteScaleUtil__sinit = 0ll;
 global AnimationFactorySpriteScaleUtil__sv_instance = 0ll;
 def AnimationFactorySpriteScaleUtil__sget_instance() {
     AnimationFactorySpriteScaleUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AnimationFactorySpriteScaleUtil__sv_instance;
 }
 def AnimationFactorySpriteScaleUtil__sset_instance(v) {
     AnimationFactorySpriteScaleUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AnimationFactorySpriteScaleUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def AnimationFactorySpriteScaleUtil__clinit() {
     }
     AnimationFactorySpriteScaleUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AnimationFactorySpriteScaleUtil__sv_instance = AnimationFactorySpriteScaleUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AnimationFactorySpriteScaleUtil__initFields(this_v) {
@@ -105,7 +117,7 @@ def AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII(this_v, p_image, p_
                     return 0ll;
                 }
             } else {
-                if ((jm_isCustomScaling_1__hO(AnimationFactorySpriteScaleUtil__uget_openGLESImageExclusionUtil(this_v), l_image) != 0ll)) {
+                if ((((jm_isCustomScaling_1__hO(AnimationFactorySpriteScaleUtil__uget_openGLESImageExclusionUtil(this_v), l_image) != 0ll) && (jexc == 0ll)))) {
                     var l_width2 = jm_round_1__hD(AnimationFactorySpriteScaleUtil__uget_j2seMath(this_v), jr_f32((jx_real(jr_f32((l_scaleWidth))) - jx_real(jdl_3fe0000000000000))));
                     if ((jexc != 0ll)) {
                         return 0ll;
@@ -126,6 +138,8 @@ def AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII(this_v, p_image, p_
                     if ((((l_scaleHeight < l_height) ? 1ll : 0ll) != 0ll)) {
                         l_scaleY = jr_f32((jx_real(l_scaleY) * jx_real(jdl_4002cccccccccccd)));
                     }
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
                 }
                 l_scaledImage = jm_createImage2_7__hOODDDDZ(AnimationFactorySpriteScaleUtil__uget_imageScaleUtil(this_v), AnimationFactorySpriteScaleUtil__uget_imageCache(this_v), l_image, l_scaleX, 1.0, l_scaleY, 1.0, 1ll);
                 if ((jexc != 0ll)) {

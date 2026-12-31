@@ -23,6 +23,9 @@ def LockablePaintable__clinit() {
     }
     LockablePaintable__sinit = 1ll;
     ItemPaintable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def LockablePaintable__initFields(this_v) {
@@ -56,11 +59,13 @@ def LockablePaintable__m_paint_4__pOIII(this_v, p_graphics, p_currentIndex, p_x,
     var l_currentIndex = p_currentIndex;
     var l_x = p_x;
     var l_y = p_y;
-        if (((((jm_isLocked_0(LockedUtil__s_getInstance_0()) != 0ll) && (((l_currentIndex >= jm_getLockedIndex_0(this_v)) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((jm_isLocked_0(LockedUtil__s_getInstance_0()) != 0ll) && (((l_currentIndex >= jm_getLockedIndex_0(this_v)) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jm_paintXY_3__hOII(jm_getAnimation_0(this_v), l_graphics, l_x, l_y);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }

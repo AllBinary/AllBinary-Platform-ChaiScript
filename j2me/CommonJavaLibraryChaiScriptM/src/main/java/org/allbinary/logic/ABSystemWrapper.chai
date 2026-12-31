@@ -19,10 +19,16 @@ global ABSystemWrapper__sinit = 0ll;
 global ABSystemWrapper__sv_instance = 0ll;
 def ABSystemWrapper__sget_instance() {
     ABSystemWrapper__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ABSystemWrapper__sv_instance;
 }
 def ABSystemWrapper__sset_instance(v) {
     ABSystemWrapper__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ABSystemWrapper__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def ABSystemWrapper__clinit() {
     }
     ABSystemWrapper__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ABSystemWrapper__sv_instance = ABSystemWrapper__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ABSystemWrapper__initFields(this_v) {

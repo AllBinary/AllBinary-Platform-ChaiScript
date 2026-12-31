@@ -20,10 +20,16 @@ global WebCommandProcessor__sinit = 0ll;
 global WebCommandProcessor__sv_instance = 0ll;
 def WebCommandProcessor__sget_instance() {
     WebCommandProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     WebCommandProcessor__sv_instance;
 }
 def WebCommandProcessor__sset_instance(v) {
     WebCommandProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     WebCommandProcessor__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def WebCommandProcessor__clinit() {
     }
     WebCommandProcessor__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     WebCommandProcessor__sv_instance = WebCommandProcessor__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def WebCommandProcessor__initFields(this_v) {

@@ -19,10 +19,16 @@ global ItemIndexDx__sinit = 0ll;
 global ItemIndexDx__sv_instance = 0ll;
 def ItemIndexDx__sget_instance() {
     ItemIndexDx__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ItemIndexDx__sv_instance;
 }
 def ItemIndexDx__sset_instance(v) {
     ItemIndexDx__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ItemIndexDx__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def ItemIndexDx__clinit() {
     }
     ItemIndexDx__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ItemIndexDx__sv_instance = ItemIndexDx__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ItemIndexDx__initFields(this_v) {

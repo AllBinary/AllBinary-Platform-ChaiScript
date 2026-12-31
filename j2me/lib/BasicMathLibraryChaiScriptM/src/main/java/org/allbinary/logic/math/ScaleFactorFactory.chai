@@ -20,10 +20,16 @@ global ScaleFactorFactory__sinit = 0ll;
 global ScaleFactorFactory__sv_instance = 0ll;
 def ScaleFactorFactory__sget_instance() {
     ScaleFactorFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ScaleFactorFactory__sv_instance;
 }
 def ScaleFactorFactory__sset_instance(v) {
     ScaleFactorFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ScaleFactorFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def ScaleFactorFactory__clinit() {
     }
     ScaleFactorFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ScaleFactorFactory__sv_instance = ScaleFactorFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ScaleFactorFactory__initFields(this_v) {

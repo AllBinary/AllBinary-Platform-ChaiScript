@@ -19,10 +19,16 @@ global NoPlayerGameInput__sinit = 0ll;
 global NoPlayerGameInput__sv_SINGLETON = 0ll;
 def NoPlayerGameInput__sget_SINGLETON() {
     NoPlayerGameInput__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NoPlayerGameInput__sv_SINGLETON;
 }
 def NoPlayerGameInput__sset_SINGLETON(v) {
     NoPlayerGameInput__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NoPlayerGameInput__sv_SINGLETON = v;
     v;
 }
@@ -32,7 +38,13 @@ def NoPlayerGameInput__clinit() {
     }
     NoPlayerGameInput__sinit = 1ll;
     PlayerGameInput__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NoPlayerGameInput__sv_SINGLETON = NoPlayerGameInput__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def NoPlayerGameInput__initFields(this_v) {

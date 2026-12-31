@@ -20,10 +20,16 @@ global ImageScaleUtil__sinit = 0ll;
 global ImageScaleUtil__sv_instance = 0ll;
 def ImageScaleUtil__sget_instance() {
     ImageScaleUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageScaleUtil__sv_instance;
 }
 def ImageScaleUtil__sset_instance(v) {
     ImageScaleUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageScaleUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def ImageScaleUtil__clinit() {
     }
     ImageScaleUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageScaleUtil__sv_instance = ImageScaleUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ImageScaleUtil__initFields(this_v) {
@@ -131,11 +143,13 @@ def ImageScaleUtil__m_scale2_8__pOAAIDDDD(this_v, p_originalImage, p_originalIma
     var l_scaleY = p_scaleY;
     var l_maxScaleX = p_maxScaleX;
     var l_maxScaleY = p_maxScaleY;
-        if (((((((jx_real(jr_f32((jx_real(l_maxScaleX) * jx_real(jr_f32(jm_getWidth_0(l_originalImage)))))) > jx_real(jr_f32(jm_getWidth_0(jr_aget(l_originalImageArray, 0ll))))) ? 1ll : 0ll) != 0ll) || (((jx_real(jr_f32((jx_real(l_maxScaleY) * jx_real(jr_f32(jm_getHeight_0(l_originalImage)))))) > jx_real(jr_f32(jm_getHeight_0(jr_aget(l_originalImageArray, 0ll))))) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((((jx_real(jr_f32((jx_real(l_maxScaleX) * jx_real(jr_f32(jm_getWidth_0(l_originalImage)))))) > jx_real(jr_f32(jm_getWidth_0(jr_aget(l_originalImageArray, 0ll))))) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((jx_real(jr_f32((jx_real(l_maxScaleY) * jx_real(jr_f32(jm_getHeight_0(l_originalImage)))))) > jx_real(jr_f32(jm_getHeight_0(jr_aget(l_originalImageArray, 0ll))))) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jr_aset(l_originalImageArray, 0ll, jm_createImage_4__hIIDD(ImageScaleUtil__uget_imageCreationUtil(this_v), jm_getWidth_0(l_originalImage), jm_getHeight_0(l_originalImage), l_maxScaleX, l_maxScaleY));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         jm_scale_5__hOODDZ(this_v, l_originalImage, jr_aget(l_originalImageArray, 0ll), l_scaleX, l_scaleY, 0ll);
         if ((jexc != 0ll)) {

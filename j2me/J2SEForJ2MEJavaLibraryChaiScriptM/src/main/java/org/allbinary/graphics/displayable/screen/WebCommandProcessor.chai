@@ -20,10 +20,16 @@ global WebCommandProcessor__sinit = 0ll;
 global WebCommandProcessor__sv_instance = 0ll;
 def WebCommandProcessor__sget_instance() {
     WebCommandProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     WebCommandProcessor__sv_instance;
 }
 def WebCommandProcessor__sset_instance(v) {
     WebCommandProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     WebCommandProcessor__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def WebCommandProcessor__clinit() {
     }
     WebCommandProcessor__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     WebCommandProcessor__sv_instance = WebCommandProcessor__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def WebCommandProcessor__initFields(this_v) {
@@ -77,11 +89,13 @@ def WebCommandProcessor__m_process_3__pOOO(this_v, p_midletCommandListener, p_co
     var l_command = p_command;
     var l_canvas = p_canvas;
         while (true) {
-            if (((((Desktop__s_isDesktopSupported_0() != 0ll) && (jm_isSupported_1__hU(Desktop__s_getDesktop_0(), jgetf_BROWSE(Desktop__sget_Action())) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            if (((((((Desktop__s_isDesktopSupported_0() != 0ll) && (jm_isSupported_1__hU(Desktop__s_getDesktop_0(), jgetf_BROWSE(Desktop__sget_Action())) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jm_browse_1__hO(Desktop__s_getDesktop_0(), URI__new_1(jm_removeAt_1__hI(WebCommandProcessor__uget_list(this_v), 0ll)));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             break;
         }

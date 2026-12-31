@@ -20,10 +20,16 @@ global ABToGBUtil__sinit = 0ll;
 global ABToGBUtil__sv_instance = 0ll;
 def ABToGBUtil__sget_instance() {
     ABToGBUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ABToGBUtil__sv_instance;
 }
 def ABToGBUtil__sset_instance(v) {
     ABToGBUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ABToGBUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def ABToGBUtil__clinit() {
     }
     ABToGBUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ABToGBUtil__sv_instance = ABToGBUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ABToGBUtil__initFields(this_v) {

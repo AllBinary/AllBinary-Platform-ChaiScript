@@ -19,10 +19,16 @@ global ExplosionBasicSound__sinit = 0ll;
 global ExplosionBasicSound__sv_soundInterface = 0ll;
 def ExplosionBasicSound__sget_soundInterface() {
     ExplosionBasicSound__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ExplosionBasicSound__sv_soundInterface;
 }
 def ExplosionBasicSound__sset_soundInterface(v) {
     ExplosionBasicSound__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ExplosionBasicSound__sv_soundInterface = v;
     v;
 }
@@ -32,7 +38,13 @@ def ExplosionBasicSound__clinit() {
     }
     ExplosionBasicSound__sinit = 1ll;
     CompositeSound__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ExplosionBasicSound__sv_soundInterface = ExplosionBasicSound__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ExplosionBasicSound__initFields(this_v) {

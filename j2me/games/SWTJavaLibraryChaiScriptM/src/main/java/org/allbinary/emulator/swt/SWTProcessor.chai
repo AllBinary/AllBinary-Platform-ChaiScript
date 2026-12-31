@@ -20,10 +20,16 @@ global SWTProcessor__sinit = 0ll;
 global SWTProcessor__sv_instance = 0ll;
 def SWTProcessor__sget_instance() {
     SWTProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SWTProcessor__sv_instance;
 }
 def SWTProcessor__sset_instance(v) {
     SWTProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SWTProcessor__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def SWTProcessor__clinit() {
     }
     SWTProcessor__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SWTProcessor__sv_instance = SWTProcessor__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def SWTProcessor__initFields(this_v) {

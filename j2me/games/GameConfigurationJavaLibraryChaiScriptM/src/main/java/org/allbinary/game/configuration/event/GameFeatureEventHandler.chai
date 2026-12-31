@@ -19,10 +19,16 @@ global GameFeatureEventHandler__sinit = 0ll;
 global GameFeatureEventHandler__sv_gameKeyEventHandler = 0ll;
 def GameFeatureEventHandler__sget_gameKeyEventHandler() {
     GameFeatureEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameFeatureEventHandler__sv_gameKeyEventHandler;
 }
 def GameFeatureEventHandler__sset_gameKeyEventHandler(v) {
     GameFeatureEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameFeatureEventHandler__sv_gameKeyEventHandler = v;
     v;
 }
@@ -32,7 +38,13 @@ def GameFeatureEventHandler__clinit() {
     }
     GameFeatureEventHandler__sinit = 1ll;
     BasicEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameFeatureEventHandler__sv_gameKeyEventHandler = GameFeatureEventHandler__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GameFeatureEventHandler__initFields(this_v) {

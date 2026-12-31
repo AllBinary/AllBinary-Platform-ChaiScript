@@ -23,6 +23,9 @@ def WorkAreaJTreeJPanel__clinit() {
     }
     WorkAreaJTreeJPanel__sinit = 1ll;
     JPanel__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def WorkAreaJTreeJPanel__initFields(this_v) {
@@ -116,7 +119,7 @@ def WorkAreaJTreeJPanel__m_getNode_1__pA(this_v, p_treePathArray) {
                         l_index = ji((l_index + 1ll));
                     }
                     jfirst_N73791 = 0ll;
-                    if ((!(((l_index < jr_alen(l_treePathArray)) ? 1ll : 0ll) != 0ll))) {
+                    if ((!((((l_index < jr_alen(l_treePathArray)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         break;
                     }
                 jm_add_1__hO(l_basicArrayList, jm_getNode_1__hO(this_v, jr_aget(l_treePathArray, l_index)));
@@ -224,11 +227,13 @@ def WorkAreaJTreeJPanel__m_remove_1__pO(this_v, p_treePath) {
             return 0ll;
         }
         if ((((l_node != 0ll) ? 1ll : 0ll) != 0ll)) {
-            if ((jisa(jclass(jm_getUserObject_0(l_node)), jcid_CanvasTreeLabel) != 0ll)) {
+            if ((((jisa(jclass(jm_getUserObject_0(l_node)), jcid_CanvasTreeLabel) != 0ll) && (jexc == 0ll)))) {
                 jm_removeCanvas_1__hO(this_v, l_node);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             } else {
                 jm_removeGraphicItem_1__hO(this_v, l_node);
                 if ((jexc != 0ll)) {
@@ -276,11 +281,13 @@ def WorkAreaJTreeJPanel__m_copy_1__pO(this_v, p_treePath) {
             return 0ll;
         }
         if ((((l_node != 0ll) ? 1ll : 0ll) != 0ll)) {
-            if ((jisa(jclass(jm_getUserObject_0(l_node)), jcid_CanvasTreeLabel) != 0ll)) {
+            if ((((jisa(jclass(jm_getUserObject_0(l_node)), jcid_CanvasTreeLabel) != 0ll) && (jexc == 0ll)))) {
                 MyCanvasEventService__s_fire_1__hO(MyCanvasEvent__new_1(MyCanvasEventSource__new_2(MyCanvasEventService__sget_DUPLICATE(), l_node)));
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             } else {
                 MyGraphicItemEventService__s_fire_1__hO(MyGraphicItemEvent__new_1(MyGraphicItemEventSource__new_2(MyGraphicItemEventService__sget_DUPLICATE(), l_node)));
                 if ((jexc != 0ll)) {
@@ -298,11 +305,13 @@ def WorkAreaJTreeJPanel__m_rotate_2__pOD(this_v, p_treePath, p_angle) {
             return 0ll;
         }
         if ((((l_node != 0ll) ? 1ll : 0ll) != 0ll)) {
-            if ((jisa(jclass(jm_getUserObject_0(l_node)), jcid_CanvasTreeLabel) != 0ll)) {
+            if ((((jisa(jclass(jm_getUserObject_0(l_node)), jcid_CanvasTreeLabel) != 0ll) && (jexc == 0ll)))) {
                 MyCanvasEventService__s_fire_1__hO(MyCanvasEvent__new_1(MyCanvasEventSource__new_3(MyCanvasEventService__sget_ROTATE(), l_angle, l_node)));
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             } else {
                 MyGraphicItemEventService__s_fire_1__hO(MyGraphicItemEvent__new_1(MyGraphicItemEventSource__new_3(MyGraphicItemEventService__sget_ROTATE(), l_angle, l_node)));
                 if ((jexc != 0ll)) {
@@ -471,8 +480,8 @@ def WorkAreaJTreeJPanel__m_workAreaJTreeMousePressed_1__pO(this_v, p_evt) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jm_size_0(l_list) > 0ll) ? 1ll : 0ll) != 0ll)) {
-                if (((((((jm_getModifiers_0(l_evt) & jgetf_BUTTON3_MASK(l_evt)))) == jgetf_BUTTON3_MASK(l_evt)) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_size_0(l_list) > 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+                if (((((((((jm_getModifiers_0(l_evt) & jgetf_BUTTON3_MASK(l_evt)))) == jgetf_BUTTON3_MASK(l_evt)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     if (true) {
                         var l_index = 0ll;
                         var jfirst_N78239 = 1ll;
@@ -481,18 +490,20 @@ def WorkAreaJTreeJPanel__m_workAreaJTreeMousePressed_1__pO(this_v, p_evt) {
                                 l_index = ji((l_index + 1ll));
                             }
                             jfirst_N78239 = 0ll;
-                            if ((!(((l_index < jr_alen(l_selectedTreePathArray)) ? 1ll : 0ll) != 0ll))) {
+                            if ((!((((l_index < jr_alen(l_selectedTreePathArray)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                                 break;
                             }
                         var l_defaultMutableTreeNode = jm_get_1__hI(l_list, l_index);
                         if ((jexc != 0ll)) {
                             break;
                         }
-                        if ((jisa(jclass(jm_getUserObject_0(l_defaultMutableTreeNode)), jcid_CanvasTreeLabel) != 0ll)) {
+                        if ((((jisa(jclass(jm_getUserObject_0(l_defaultMutableTreeNode)), jcid_CanvasTreeLabel) != 0ll) && (jexc == 0ll)))) {
                             jm_show_3__hOUU(WorkAreaJTreeJPanel__uget_itemJPopupMenu(this_v), this_v, jm_getX_0(l_evt), jm_getY_0(l_evt));
                             if ((jexc != 0ll)) {
                                 break;
                             }
+                        } else if ((jexc != 0ll)) {
+                            break;
                         } else {
                             jm_show_3__hOUU(WorkAreaJTreeJPanel__uget_itemJPopupMenu(this_v), this_v, jm_getX_0(l_evt), jm_getY_0(l_evt));
                             if ((jexc != 0ll)) {
@@ -504,8 +515,10 @@ def WorkAreaJTreeJPanel__m_workAreaJTreeMousePressed_1__pO(this_v, p_evt) {
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
-                if (((((((jm_getModifiers_0(l_evt) & jgetf_BUTTON1_MASK(l_evt)))) == jgetf_BUTTON1_MASK(l_evt)) ? 1ll : 0ll) != 0ll)) {
+                if (((((((((jm_getModifiers_0(l_evt) & jgetf_BUTTON1_MASK(l_evt)))) == jgetf_BUTTON1_MASK(l_evt)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     jm_deselectAll_0(this_v);
                     if ((jexc != 0ll)) {
                         break;
@@ -518,18 +531,20 @@ def WorkAreaJTreeJPanel__m_workAreaJTreeMousePressed_1__pO(this_v, p_evt) {
                                 l_index = ji((l_index + 1ll));
                             }
                             jfirst_N78643 = 0ll;
-                            if ((!(((l_index < jr_alen(l_selectedTreePathArray)) ? 1ll : 0ll) != 0ll))) {
+                            if ((!((((l_index < jr_alen(l_selectedTreePathArray)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                                 break;
                             }
                         var l_defaultMutableTreeNode = jm_get_1__hI(l_list, l_index);
                         if ((jexc != 0ll)) {
                             break;
                         }
-                        if ((jisa(jclass(jm_getUserObject_0(l_defaultMutableTreeNode)), jcid_CanvasTreeLabel) != 0ll)) {
+                        if ((((jisa(jclass(jm_getUserObject_0(l_defaultMutableTreeNode)), jcid_CanvasTreeLabel) != 0ll) && (jexc == 0ll)))) {
                             MyCanvasEventService__s_fire_1__hO(MyCanvasEvent__new_1(MyCanvasEventSource__new_2(MyCanvasEventService__sget_SELECT(), l_defaultMutableTreeNode)));
                             if ((jexc != 0ll)) {
                                 break;
                             }
+                        } else if ((jexc != 0ll)) {
+                            break;
                         } else {
                             jm_selectGraphicItem_1__hO(this_v, l_defaultMutableTreeNode);
                             if ((jexc != 0ll)) {
@@ -541,7 +556,11 @@ def WorkAreaJTreeJPanel__m_workAreaJTreeMousePressed_1__pO(this_v, p_evt) {
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             break;
         }
@@ -603,7 +622,7 @@ def WorkAreaJTreeJPanel__m_deleteJMenuItemMousePressed_1__pO(this_v, p_evt) {
                         l_index = ji((l_index + 1ll));
                     }
                     jfirst_N79480 = 0ll;
-                    if ((!(((l_index < jr_alen(l_selectedTreePathArray)) ? 1ll : 0ll) != 0ll))) {
+                    if ((!((((l_index < jr_alen(l_selectedTreePathArray)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         break;
                     }
                 var l_treePath = jr_aget(l_selectedTreePathArray, l_index);

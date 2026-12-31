@@ -20,10 +20,16 @@ global ImageUnifierUtil__sinit = 0ll;
 global ImageUnifierUtil__sv_instance = 0ll;
 def ImageUnifierUtil__sget_instance() {
     ImageUnifierUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageUnifierUtil__sv_instance;
 }
 def ImageUnifierUtil__sset_instance(v) {
     ImageUnifierUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageUnifierUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def ImageUnifierUtil__clinit() {
     }
     ImageUnifierUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageUnifierUtil__sv_instance = ImageUnifierUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ImageUnifierUtil__initFields(this_v) {
@@ -110,7 +122,7 @@ def ImageUnifierUtil__m_getImage_2__pAO(this_v, p_bufferedImageArray, p_imageUni
                     l_index = ji((l_index + 1ll));
                 }
                 jfirst_N69965 = 0ll;
-                if ((!(((l_index < jr_alen(l_bufferedImageArray)) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((l_index < jr_alen(l_bufferedImageArray)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             var l_x = ji((jm_intValue_0(jm_getWidth_0(jm_getImageUnifierCell_0(l_imageUnifierProperties))) * jr_postinc(l_columnIndex)));

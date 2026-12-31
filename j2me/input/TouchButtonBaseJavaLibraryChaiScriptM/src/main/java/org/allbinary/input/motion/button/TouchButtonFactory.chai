@@ -20,10 +20,16 @@ global TouchButtonFactory__sinit = 0ll;
 global TouchButtonFactory__sv_SINGLETON = 0ll;
 def TouchButtonFactory__sget_SINGLETON() {
     TouchButtonFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TouchButtonFactory__sv_SINGLETON;
 }
 def TouchButtonFactory__sset_SINGLETON(v) {
     TouchButtonFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TouchButtonFactory__sv_SINGLETON = v;
     v;
 }
@@ -33,7 +39,13 @@ def TouchButtonFactory__clinit() {
     }
     TouchButtonFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TouchButtonFactory__sv_SINGLETON = TouchButtonFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def TouchButtonFactory__initFields(this_v) {
@@ -93,11 +105,13 @@ def TouchButtonFactory__m_toggle_2__pZO(this_v, p_save, p_list) {
     var l_save = p_save;
     var l_list = p_list;
         if (true) {
-            if ((((l_list != jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) {
+            if ((((((l_list != jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 TouchButtonFactory__uset_savedList(this_v, l_list);
                 if ((jnot(TouchButtonFactory__uget_saved(this_v)) != 0ll)) {
                     TouchButtonFactory__uset_list(this_v, TouchButtonFactory__uget_savedList(this_v));
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             } else {
                 if ((l_save != 0ll)) {
                     if ((jnot(TouchButtonFactory__uget_saved(this_v)) != 0ll)) {

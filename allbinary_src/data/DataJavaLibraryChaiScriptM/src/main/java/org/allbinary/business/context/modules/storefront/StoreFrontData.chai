@@ -20,10 +20,16 @@ global StoreFrontData__sinit = 0ll;
 global StoreFrontData__sv_instance = 0ll;
 def StoreFrontData__sget_instance() {
     StoreFrontData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     StoreFrontData__sv_instance;
 }
 def StoreFrontData__sset_instance(v) {
     StoreFrontData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     StoreFrontData__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def StoreFrontData__clinit() {
     }
     StoreFrontData__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     StoreFrontData__sv_instance = StoreFrontData__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def StoreFrontData__initFields(this_v) {

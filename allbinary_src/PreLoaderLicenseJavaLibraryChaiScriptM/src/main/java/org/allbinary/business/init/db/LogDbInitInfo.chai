@@ -19,10 +19,16 @@ global LogDbInitInfo__sinit = 0ll;
 global LogDbInitInfo__sv_INITFILE = 0ll;
 def LogDbInitInfo__sget_INITFILE() {
     LogDbInitInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LogDbInitInfo__sv_INITFILE;
 }
 def LogDbInitInfo__sset_INITFILE(v) {
     LogDbInitInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LogDbInitInfo__sv_INITFILE = v;
     v;
 }
@@ -32,7 +38,13 @@ def LogDbInitInfo__clinit() {
     }
     LogDbInitInfo__sinit = 1ll;
     DbInitInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LogDbInitInfo__sv_INITFILE = jr_str(jr_lit("jls_108_111_103_100_98_105_110_105_116_100_97_116_97_46_100_97_116"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def LogDbInitInfo__initFields(this_v) {

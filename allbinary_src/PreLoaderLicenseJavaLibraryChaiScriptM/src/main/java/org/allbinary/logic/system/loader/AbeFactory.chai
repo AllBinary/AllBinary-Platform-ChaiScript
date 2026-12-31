@@ -20,10 +20,16 @@ global AbeFactory__sinit = 0ll;
 global AbeFactory__sv_instance = 0ll;
 def AbeFactory__sget_instance() {
     AbeFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AbeFactory__sv_instance;
 }
 def AbeFactory__sset_instance(v) {
     AbeFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AbeFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def AbeFactory__clinit() {
     }
     AbeFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AbeFactory__sv_instance = AbeFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AbeFactory__initFields(this_v) {
@@ -88,11 +100,13 @@ def AbeFactory__m_getInstance_2__pOS(this_v, p_abeClientInformation, p_className
             if (((jexc != 0ll) && ((jr_catch(jcid_LicensingException)) != 0ll))) {
                 var l_e = jexc;
                 jexc = 0ll;
-                if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+                if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                     jm_put_4__hSOSU(AbeFactory__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_70_97_105_108_117_114_101_32_102_111_114_58_32")), l_className), this_v, jr_str(jr_lit("jls_103_101_116_73_110_115_116_97_110_99_101_40_99_108_97_115_115_110_97_109_101_41")), l_e);
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
                 }
                 jthrow(l_e);
                 if ((jexc != 0ll)) {
@@ -101,11 +115,13 @@ def AbeFactory__m_getInstance_2__pOS(this_v, p_abeClientInformation, p_className
             } else if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
                 var l_e = jexc;
                 jexc = 0ll;
-                if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+                if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                     jm_put_4__hSOSU(AbeFactory__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_70_97_105_108_117_114_101_32_102_111_114_58_32")), l_className), this_v, jr_str(jr_lit("jls_103_101_116_73_110_115_116_97_110_99_101_40_99_108_97_115_115_110_97_109_101_41")), l_e);
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
                 }
                 return 0ll;
             }
@@ -165,7 +181,7 @@ def AbeFactory__m_getInstance_4__pOSAA(this_v, p_abeClientInformation, p_classNa
             if (((jexc != 0ll) && ((jr_catch(jcid_LicensingException)) != 0ll))) {
                 var l_e = jexc;
                 jexc = 0ll;
-                if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+                if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                     var l_stringBuffer = StringMaker__new_0();
                     if ((jexc != 0ll)) {
                         return 0ll;
@@ -190,6 +206,8 @@ def AbeFactory__m_getInstance_4__pOSAA(this_v, p_abeClientInformation, p_classNa
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
                 }
                 jthrow(l_e);
                 if ((jexc != 0ll)) {
@@ -198,7 +216,7 @@ def AbeFactory__m_getInstance_4__pOSAA(this_v, p_abeClientInformation, p_classNa
             } else if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
                 var l_e = jexc;
                 jexc = 0ll;
-                if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+                if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                     var l_stringBuffer = StringMaker__new_0();
                     if ((jexc != 0ll)) {
                         return 0ll;
@@ -223,6 +241,8 @@ def AbeFactory__m_getInstance_4__pOSAA(this_v, p_abeClientInformation, p_classNa
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
                 }
                 return 0ll;
             }
@@ -263,11 +283,13 @@ def AbeFactory__m_getClass_2__pOS(this_v, p_abeClientInformation, p_className) {
             if (((jexc != 0ll) && ((jr_catch(jcid_LicensingException)) != 0ll))) {
                 var l_e = jexc;
                 jexc = 0ll;
-                if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+                if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                     jm_put_4__hSOSU(AbeFactory__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_70_97_105_108_117_114_101_32_102_111_114_58_32")), l_className), this_v, jr_str(jr_lit("jls_103_101_116_67_108_97_115_115_40_99_108_97_115_115_78_97_109_101_41")), l_e);
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
                 }
                 jthrow(l_e);
                 if ((jexc != 0ll)) {
@@ -276,11 +298,13 @@ def AbeFactory__m_getClass_2__pOS(this_v, p_abeClientInformation, p_className) {
             } else if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
                 var l_e = jexc;
                 jexc = 0ll;
-                if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+                if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                     jm_put_4__hSOSU(AbeFactory__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_70_97_105_108_117_114_101_32_102_111_114_58_32")), l_className), this_v, jr_str(jr_lit("jls_103_101_116_67_108_97_115_115_40_99_108_97_115_115_78_97_109_101_41")), l_e);
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
                 }
                 return 0ll;
             }

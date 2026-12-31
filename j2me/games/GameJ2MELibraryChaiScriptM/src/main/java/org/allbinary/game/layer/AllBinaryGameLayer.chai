@@ -23,6 +23,9 @@ def AllBinaryGameLayer__clinit() {
     }
     AllBinaryGameLayer__sinit = 1ll;
     AllBinaryLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AllBinaryGameLayer__initFields(this_v) {
@@ -50,8 +53,10 @@ def AllBinaryGameLayer__initFields(this_v) {
 }
 def AllBinaryGameLayer__s_createPaintable_0() {
     AllBinaryGameLayer__clinit();
-        if ((SWTUtil__sget_isSWT() != 0ll)) {
+        if ((((SWTUtil__sget_isSWT() != 0ll) && (jexc == 0ll)))) {
             return SWTBlackPaintable__new_0();
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return NullPaintable__s_getInstance_0();
     0ll;
@@ -124,11 +129,13 @@ def AllBinaryGameLayer__m_onViewPositionChangeEvent_0(this_v) {
 }
 def AllBinaryGameLayer__m_onChangeEvent_1__pO(this_v, p_layerManagerEvent) {
     var l_layerManagerEvent = p_layerManagerEvent;
-        if ((GameLayerUtil__s_isOnScreen_1__hO(this_v) != 0ll)) {
+        if ((((GameLayerUtil__s_isOnScreen_1__hO(this_v) != 0ll) && (jexc == 0ll)))) {
             jm_setVisible_1__hZ(this_v, 1ll);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             jm_setVisible_1__hZ(this_v, 0ll);
             if ((jexc != 0ll)) {

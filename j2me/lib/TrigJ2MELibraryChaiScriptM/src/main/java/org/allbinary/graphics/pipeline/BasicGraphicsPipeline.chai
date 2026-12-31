@@ -23,6 +23,9 @@ def BasicGraphicsPipeline__clinit() {
     }
     BasicGraphicsPipeline__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def BasicGraphicsPipeline__initFields(this_v) {
@@ -90,11 +93,13 @@ def BasicGraphicsPipeline__m_translate_2__pII(this_v, p_x, p_y) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jm_getX_0(l_secondPoint) != 1000ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_getX_0(l_secondPoint) != 1000ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jm_add_1__hU(l_newBasicArrayList, jm_createXY_2__hII(l_pointFactory, ji((jm_getX_0(l_secondPoint) + l_x)), ji((jm_getY_0(l_secondPoint) + l_y))));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             } else {
                 jm_add_1__hO(l_newBasicArrayList, l_secondPoint);
                 if ((jexc != 0ll)) {
@@ -153,7 +158,7 @@ def BasicGraphicsPipeline__m_rotate_1__pI(this_v, p_angle) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jm_getX_0(l_secondPoint) != 1000ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_getX_0(l_secondPoint) != 1000ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 l_sin = jm_sin_1__hI(BasicGraphicsPipeline__uget_noDecimalTrigTable(this_v), l_angle);
                 if ((jexc != 0ll)) {
                     break;
@@ -182,6 +187,8 @@ def BasicGraphicsPipeline__m_rotate_1__pI(this_v, p_angle) {
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             } else {
                 jm_add_1__hO(l_newBasicArrayList, l_secondPoint);
                 if ((jexc != 0ll)) {
@@ -229,13 +236,15 @@ def BasicGraphicsPipeline__m_mirror_1__pI(this_v, p_width) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jm_getX_0(l_secondPoint) != 1000ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_getX_0(l_secondPoint) != 1000ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 l_newX = 0ll;
-                if ((((jm_getX_0(l_secondPoint) > l_halfWidth) ? 1ll : 0ll) != 0ll)) {
+                if ((((((jm_getX_0(l_secondPoint) > l_halfWidth) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     l_newX = ji((l_halfWidth - (ji((jm_getX_0(l_secondPoint) - l_halfWidth)))));
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 } else {
                     l_newX = ji((l_halfWidth + (ji((l_halfWidth - jm_getX_0(l_secondPoint))))));
                     if ((jexc != 0ll)) {
@@ -250,6 +259,8 @@ def BasicGraphicsPipeline__m_mirror_1__pI(this_v, p_width) {
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             } else {
                 jm_add_1__hO(l_newBasicArrayList, l_secondPoint);
                 if ((jexc != 0ll)) {

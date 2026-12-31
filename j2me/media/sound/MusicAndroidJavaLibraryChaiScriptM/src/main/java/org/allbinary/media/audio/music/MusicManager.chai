@@ -9,6 +9,9 @@ def MusicManager__clinit() {
     }
     MusicManager__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def MusicManager__initFields(this_v) {
@@ -124,27 +127,38 @@ def MusicManager__m_nextSong_3__pOII(this_v, p_nextSongSound, p_leftVolume, p_ri
 }
 def MusicManager__m_reset_0(this_v) {
         jsetf_delay(MusicManager__uget_timeDelayHelper(this_v), 0ll);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
     0ll;
 }
 def MusicManager__m_process_0(this_v) {
-        if ((((jm_size_0(MusicManager__uget_songList(this_v)) == 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_size_0(MusicManager__uget_songList(this_v)) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+            return 0ll;
+        } else if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isTime_1__hL(MusicManager__uget_timeDelayHelper(this_v), jgetf_startTime(MusicManager__uget_gameTickTimeDelayHelper(this_v))) != 0ll)) {
+        if ((((jm_isTime_1__hL(MusicManager__uget_timeDelayHelper(this_v), jgetf_startTime(MusicManager__uget_gameTickTimeDelayHelper(this_v))) != 0ll) && (jexc == 0ll)))) {
             jm_startNewSong_0(this_v);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
             return 0ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((jm_isTime_1__hL(MusicManager__uget_timeDelayHelper2(this_v), jgetf_startTime(MusicManager__uget_gameTickTimeDelayHelper(this_v))) != 0ll)) {
-            if ((jm_isServiceRunning_1__hS(MusicManager__uget_androidServicesUtil(this_v), jm_getName_0(MusicManager__uget_musicServiceClass(this_v))) != 0ll)) {
+        if ((((jm_isTime_1__hL(MusicManager__uget_timeDelayHelper2(this_v), jgetf_startTime(MusicManager__uget_gameTickTimeDelayHelper(this_v))) != 0ll) && (jexc == 0ll)))) {
+            if ((((jm_isServiceRunning_1__hS(MusicManager__uget_androidServicesUtil(this_v), jm_getName_0(MusicManager__uget_musicServiceClass(this_v))) != 0ll) && (jexc == 0ll)))) {
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             } else {
                 jm_startNewSong_0(this_v);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
@@ -154,7 +168,7 @@ def MusicManager__m_show_0(this_v) {
             var jfirst_N72810 = 1ll;
             while (true) {
                 jfirst_N72810 = 0ll;
-                if ((!(((jr_predec(l_index) >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((jr_predec(l_index) >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             var l_sound = jm_get_1__hI(MusicManager__uget_songList(this_v), l_index[0]);
@@ -182,11 +196,13 @@ def MusicManager__m_startNewSong_0(this_v) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((MusicManager__uget_nextSongSound(this_v) == NoSound__s_getInstance_0()) ? 1ll : 0ll) != 0ll)) {
+            if ((((((MusicManager__uget_nextSongSound(this_v) == NoSound__s_getInstance_0()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 MusicManager__uset_currentSongSound(this_v, jm_getRandom_1__hO(MusicManager__uget_basicArrayListUtil(this_v), MusicManager__uget_songList(this_v)));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             } else {
                 MusicManager__uset_currentSongSound(this_v, MusicManager__uget_nextSongSound(this_v));
                 MusicManager__uset_nextSongSound(this_v, NoSound__s_getInstance_0());
@@ -203,6 +219,9 @@ def MusicManager__m_startNewSong_0(this_v) {
                 break;
             }
             jsetf_delay(MusicManager__uget_timeDelayHelper(this_v), ji(l_duration));
+            if ((jexc != 0ll)) {
+                break;
+            }
             jm_putExtra_2__hSI(MusicManager__uget_currentIntent(this_v), jgetf_SONG_EXTRA(MusicManager__uget_musicStrings(this_v)), jm_intValue_0(jm_getResourceId_1__hS(MusicManager__uget_resourceUtil(this_v), jm_getResource_0(MusicManager__uget_currentSongSound(this_v)))));
             if ((jexc != 0ll)) {
                 break;
@@ -277,7 +296,7 @@ def MusicManager__s_resume_2__pOO(p_activity, p_musicServiceClass) {
     MusicManager__clinit();
     var l_activity = p_activity;
     var l_musicServiceClass = p_musicServiceClass;
-        if ((jm_isServiceRunning_1__hS(AndroidServicesUtil__s_getInstance_0(), jm_getName_0(l_musicServiceClass)) != 0ll)) {
+        if ((((jm_isServiceRunning_1__hS(AndroidServicesUtil__s_getInstance_0(), jm_getName_0(l_musicServiceClass)) != 0ll) && (jexc == 0ll)))) {
             var l_commonStateStrings = CommonStateStrings__s_getInstance_0();
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -294,6 +313,8 @@ def MusicManager__s_resume_2__pOO(p_activity, p_musicServiceClass) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }

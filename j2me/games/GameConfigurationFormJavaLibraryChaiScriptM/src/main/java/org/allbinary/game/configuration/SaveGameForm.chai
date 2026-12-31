@@ -20,10 +20,16 @@ global SaveGameForm__sinit = 0ll;
 global SaveGameForm__sv_FORM = 0ll;
 def SaveGameForm__sget_FORM() {
     SaveGameForm__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SaveGameForm__sv_FORM;
 }
 def SaveGameForm__sset_FORM(v) {
     SaveGameForm__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SaveGameForm__sv_FORM = v;
     v;
 }
@@ -33,7 +39,13 @@ def SaveGameForm__clinit() {
     }
     SaveGameForm__sinit = 1ll;
     CommandForm__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SaveGameForm__sv_FORM = CommandForm__s_getNullCommandForm_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def SaveGameForm__initFields(this_v) {

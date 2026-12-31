@@ -20,10 +20,16 @@ global LicenseTypeFactory__sinit = 0ll;
 global LicenseTypeFactory__sv_instance = 0ll;
 def LicenseTypeFactory__sget_instance() {
     LicenseTypeFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LicenseTypeFactory__sv_instance;
 }
 def LicenseTypeFactory__sset_instance(v) {
     LicenseTypeFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LicenseTypeFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def LicenseTypeFactory__clinit() {
     }
     LicenseTypeFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LicenseTypeFactory__sv_instance = LicenseTypeFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def LicenseTypeFactory__initFields(this_v) {
@@ -74,10 +86,14 @@ def LicenseTypeFactory__s_getInstance_0() {
 }
 def LicenseTypeFactory__m_getInstance_1__pS(this_v, p_name) {
     var l_name = p_name;
-        if ((((jm_compareTo_1__hS__qString(jm_getName_0(LicenseTypeFactory__uget_DEMO(this_v)), l_name) == 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_compareTo_1__hS__qString(jm_getName_0(LicenseTypeFactory__uget_DEMO(this_v)), l_name) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return LicenseTypeFactory__uget_DEMO(this_v);
-        } else if ((((jm_compareTo_1__hS__qString(jm_getName_0(LicenseTypeFactory__uget_NORMAL(this_v)), l_name) == 0ll) ? 1ll : 0ll) != 0ll)) {
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        } else if ((((((jm_compareTo_1__hS__qString(jm_getName_0(LicenseTypeFactory__uget_NORMAL(this_v)), l_name) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return LicenseTypeFactory__uget_NORMAL(this_v);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return LicenseTypeFactory__uget_UNKNOWN(this_v);
     0ll;

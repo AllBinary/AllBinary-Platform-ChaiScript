@@ -20,10 +20,16 @@ global LicenseInitInfoUtil__sinit = 0ll;
 global LicenseInitInfoUtil__sv_instance = 0ll;
 def LicenseInitInfoUtil__sget_instance() {
     LicenseInitInfoUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LicenseInitInfoUtil__sv_instance;
 }
 def LicenseInitInfoUtil__sset_instance(v) {
     LicenseInitInfoUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LicenseInitInfoUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def LicenseInitInfoUtil__clinit() {
     }
     LicenseInitInfoUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LicenseInitInfoUtil__sv_instance = LicenseInitInfoUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def LicenseInitInfoUtil__initFields(this_v) {
@@ -98,11 +110,13 @@ def LicenseInitInfoUtil__m_setFilePath_1__pS(this_v, p_filePath) {
 def LicenseInitInfoUtil__m_write_1__pO(this_v, p_initData) {
     var l_initData = p_initData;
         if (true) {
-            if ((((LicenseInitInfoUtil__uget_filePath(this_v) == jgetf_EMPTY_STRING(LicenseInitInfoUtil__uget_stringUtil(this_v))) ? 1ll : 0ll) != 0ll)) {
+            if ((((((LicenseInitInfoUtil__uget_filePath(this_v) == jgetf_EMPTY_STRING(LicenseInitInfoUtil__uget_stringUtil(this_v))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 LicenseInitInfoUtil__uset_filePath(this_v, jr_concat(URLGLOBALS__s_getMainPath_0(), jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0())));
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             while (true) {
                 var l_tsUtil = TsUtil__s_getInstance_0();
@@ -188,11 +202,13 @@ def LicenseInitInfoUtil__m_readAgain_1__pI(this_v, p_initializeCounter) {
     var l_initializeCounter = p_initializeCounter;
         if (true) {
             var l_METHOD_NAME = jr_str(jr_lit("jls_114_101_97_100_65_103_97_105_110"));
-            if ((((LicenseInitInfoUtil__uget_filePath(this_v) == jgetf_EMPTY_STRING(LicenseInitInfoUtil__uget_stringUtil(this_v))) ? 1ll : 0ll) != 0ll)) {
+            if ((((((LicenseInitInfoUtil__uget_filePath(this_v) == jgetf_EMPTY_STRING(LicenseInitInfoUtil__uget_stringUtil(this_v))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 LicenseInitInfoUtil__uset_filePath(this_v, jr_concat(URLGLOBALS__s_getMainPath_0(), jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0())));
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             while (true) {
                 jm_putF_3__hSOS(LicenseInitInfoUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_76_105_99_101_110_115_101_73_110_105_116_73_110_102_111_32_70_105_108_101_58_32")), LicenseInitInfoUtil__uget_INITFILENAME(this_v)), this_v, l_METHOD_NAME);

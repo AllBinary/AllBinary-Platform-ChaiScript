@@ -20,10 +20,16 @@ global PointFactory__sinit = 0ll;
 global PointFactory__sv_instance = 0ll;
 def PointFactory__sget_instance() {
     PointFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PointFactory__sv_instance;
 }
 def PointFactory__sset_instance(v) {
     PointFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PointFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def PointFactory__clinit() {
     }
     PointFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PointFactory__sv_instance = PointFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PointFactory__initFields(this_v) {

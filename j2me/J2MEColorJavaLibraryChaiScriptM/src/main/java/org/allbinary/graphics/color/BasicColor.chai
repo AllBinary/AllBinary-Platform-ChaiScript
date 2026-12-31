@@ -23,6 +23,9 @@ def BasicColor__clinit() {
     }
     BasicColor__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def BasicColor__initFields(this_v) {
@@ -43,12 +46,16 @@ def BasicColor__init_3(this_v, p_alphaValue, p_value, p_name) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jgetf_isAlpha(l_basicColorUtil) != 0ll)) {
-            if ((jgetf_ffOpaque(l_basicColorUtil) != 0ll)) {
+        if ((((jgetf_isAlpha(l_basicColorUtil) != 0ll) && (jexc == 0ll)))) {
+            if ((((jgetf_ffOpaque(l_basicColorUtil) != 0ll) && (jexc == 0ll)))) {
                 l_tempValue = ((l_alphaValue | l_value));
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             } else {
                 l_tempValue = ((0ll | l_value));
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             l_tempValue = l_value;
         }

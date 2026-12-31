@@ -23,6 +23,9 @@ def TitleAnimation__clinit() {
     }
     TitleAnimation__sinit = 1ll;
     SpecialAnimation__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def TitleAnimation__initFields(this_v) {
@@ -70,6 +73,9 @@ def TitleAnimation__init_7(this_v, p_animationInterfaceArray, p_basicColorArray,
         }
         TitleAnimation__uset_animationInterfaceArray(this_v, l_animationInterfaceArray);
         TitleAnimation__uset_sizeP(this_v, jr_alen(TitleAnimation__uget_animationInterfaceArray(this_v)));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         TitleAnimation__uset_basicColorArray(this_v, l_basicColorArray);
         TitleAnimation__uset_dxArray(this_v, l_dxArray);
         TitleAnimation__uset_dyArray(this_v, l_dyArray);
@@ -100,15 +106,22 @@ def TitleAnimation__m_nextFrame_0(this_v) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((l_totalTimeElapsed > jgetf_frameDelayTime(l_indexedAnimationBehavior)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((l_totalTimeElapsed > jgetf_frameDelayTime(l_indexedAnimationBehavior)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jm_previousFrame_0(this_v);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
             TitleAnimation__uset_lastFrameStartTime(this_v, l_currentTime);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((((jm_getFrame_0(jr_aget(TitleAnimation__uget_animationInterfaceArray(this_v), 0ll)) == 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_getFrame_0(jr_aget(TitleAnimation__uget_animationInterfaceArray(this_v), 0ll)) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jsetf_loopIndex(l_indexedAnimationBehavior, ji((jgetf_loopIndex(l_indexedAnimationBehavior) + 1ll)));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
@@ -117,7 +130,9 @@ def TitleAnimation__m_isComplete_0(this_v) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((((((((jgetf_loopTotal(l_indexedAnimationBehavior) == ((0ll - 1ll))) ? 1ll : 0ll) != 0ll) || (((jgetf_loopIndex(l_indexedAnimationBehavior) < jgetf_loopTotal(l_indexedAnimationBehavior)) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) || (((jm_getFrame_0(this_v) != 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((((((((jgetf_loopTotal(l_indexedAnimationBehavior) == ((0ll - 1ll))) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((jgetf_loopIndex(l_indexedAnimationBehavior) < jgetf_loopTotal(l_indexedAnimationBehavior)) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((jm_getFrame_0(this_v) != 0ll) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+            return 0ll;
+        } else if ((jexc != 0ll)) {
             return 0ll;
         } else {
             return 1ll;
@@ -229,11 +244,13 @@ def TitleAnimation__m_paintXY_3__pOII(this_v, p_graphics, p_ax, p_ay) {
     var l_ax = p_ax;
     var l_ay = p_ay;
         var l_x = 0ll;
-        if ((((TitleAnimation__uget_widthP(this_v) != Integer__sget_MIN_VALUE()) ? 1ll : 0ll) != 0ll)) {
+        if ((((((TitleAnimation__uget_widthP(this_v) != Integer__sget_MIN_VALUE()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             l_x = (jidiv((ji((jm_getLastWidth_0(TitleAnimation__uget_displayInfoSingleton(this_v)) - TitleAnimation__uget_widthP(this_v)))), 2ll));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         var l_deltaX = 0ll;
         var l_deltaY = 0ll;
@@ -256,11 +273,13 @@ def TitleAnimation__m_paintXY_3__pOII(this_v, p_graphics, p_ax, p_ay) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jr_aget(TitleAnimation__uget_basicColorArray(this_v), l_index) != TitleAnimation__uget_CLEAR_COLOR(this_v)) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jr_aget(TitleAnimation__uget_basicColorArray(this_v), l_index) != TitleAnimation__uget_CLEAR_COLOR(this_v)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jm_setBasicColorP_2__hOO(TitleAnimation__uget_basicSetColorUtil(this_v), l_graphics, jr_aget(TitleAnimation__uget_basicColorArray(this_v), l_index));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             jm_paintXY_3__hOII(jr_aget(TitleAnimation__uget_animationInterfaceArray(this_v), l_index), l_graphics, l_deltaX, l_deltaY);
             if ((jexc != 0ll)) {

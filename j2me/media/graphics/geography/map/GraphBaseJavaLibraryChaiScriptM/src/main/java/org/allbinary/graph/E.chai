@@ -5,10 +5,16 @@ global E__sinit = 0ll;
 global E__sv_e = 0ll;
 def E__sget_e() {
     E__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     E__sv_e;
 }
 def E__sset_e(v) {
     E__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     E__sv_e = v;
     v;
 }
@@ -18,7 +24,13 @@ def E__clinit() {
     }
     E__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     E__sv_e = E__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def E__initFields(this_v) {

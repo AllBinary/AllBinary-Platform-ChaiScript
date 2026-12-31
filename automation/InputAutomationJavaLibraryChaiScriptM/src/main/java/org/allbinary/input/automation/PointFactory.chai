@@ -19,10 +19,16 @@ global PointFactory__sinit = 0ll;
 global PointFactory__sv_pointArray = 0ll;
 def PointFactory__sget_pointArray() {
     PointFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PointFactory__sv_pointArray;
 }
 def PointFactory__sset_pointArray(v) {
     PointFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PointFactory__sv_pointArray = v;
     v;
 }
@@ -32,7 +38,13 @@ def PointFactory__clinit() {
     }
     PointFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PointFactory__sv_pointArray = jr_newArray2(3000ll, 3000ll);
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PointFactory__initFields(this_v) {

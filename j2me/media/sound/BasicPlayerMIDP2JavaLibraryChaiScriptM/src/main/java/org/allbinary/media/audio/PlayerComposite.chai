@@ -23,6 +23,9 @@ def PlayerComposite__clinit() {
     }
     PlayerComposite__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PlayerComposite__initFields(this_v) {
@@ -58,6 +61,9 @@ def PlayerComposite__init_2(this_v, p_player, p_repeatTime) {
     PlayerComposite__initFields(this_v);
         PlayerComposite__uset_player(this_v, l_player);
         jsetf_delay(PlayerComposite__uget_timeElapsedHelper(this_v), l_repeatTime);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
     0ll;
 }
 def PlayerComposite__new_2(p_player, p_repeatTime) {
@@ -184,11 +190,11 @@ def PlayerComposite__m_setLoopCount_1__pI(this_v, p_count) {
 def PlayerComposite__m_setMediaTime_1__pL(this_v, p_now) {
     var l_now = p_now;
         while (true) {
-            var jret_N81383 = jm_setMediaTime_1__hL(PlayerComposite__uget_player(this_v), l_now);
+            var jret_N81754 = jm_setMediaTime_1__hL(PlayerComposite__uget_player(this_v), l_now);
             if ((jexc != 0ll)) {
                 break;
             }
-            return jret_N81383;
+            return jret_N81754;
             break;
         }
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
@@ -207,11 +213,13 @@ def PlayerComposite__m_setMediaTime_1__pL(this_v, p_now) {
 }
 def PlayerComposite__m_start_0(this_v) {
         while (true) {
-            if ((jm_isTime_1__hL(PlayerComposite__uget_timeElapsedHelper(this_v), jgetf_startTime(PlayerComposite__uget_gameTickTimeDelayHelper(this_v))) != 0ll)) {
+            if ((((jm_isTime_1__hL(PlayerComposite__uget_timeElapsedHelper(this_v), jgetf_startTime(PlayerComposite__uget_gameTickTimeDelayHelper(this_v))) != 0ll) && (jexc == 0ll)))) {
                 jm_start_0(PlayerComposite__uget_player(this_v));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             break;
         }

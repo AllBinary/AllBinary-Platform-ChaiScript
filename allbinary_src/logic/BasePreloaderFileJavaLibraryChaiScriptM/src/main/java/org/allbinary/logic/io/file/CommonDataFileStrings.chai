@@ -20,10 +20,16 @@ global CommonDataFileStrings__sinit = 0ll;
 global CommonDataFileStrings__sv_instance = 0ll;
 def CommonDataFileStrings__sget_instance() {
     CommonDataFileStrings__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     CommonDataFileStrings__sv_instance;
 }
 def CommonDataFileStrings__sset_instance(v) {
     CommonDataFileStrings__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     CommonDataFileStrings__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def CommonDataFileStrings__clinit() {
     }
     CommonDataFileStrings__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     CommonDataFileStrings__sv_instance = CommonDataFileStrings__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def CommonDataFileStrings__initFields(this_v) {

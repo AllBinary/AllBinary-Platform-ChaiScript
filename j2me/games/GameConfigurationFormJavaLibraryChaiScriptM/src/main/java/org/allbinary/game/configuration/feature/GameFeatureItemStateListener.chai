@@ -20,10 +20,16 @@ global GameFeatureItemStateListener__sinit = 0ll;
 global GameFeatureItemStateListener__sv_toggleList = 0ll;
 def GameFeatureItemStateListener__sget_toggleList() {
     GameFeatureItemStateListener__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameFeatureItemStateListener__sv_toggleList;
 }
 def GameFeatureItemStateListener__sset_toggleList(v) {
     GameFeatureItemStateListener__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameFeatureItemStateListener__sv_toggleList = v;
     v;
 }
@@ -33,7 +39,13 @@ def GameFeatureItemStateListener__clinit() {
     }
     GameFeatureItemStateListener__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameFeatureItemStateListener__sv_toggleList = BasicArrayListD__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GameFeatureItemStateListener__initFields(this_v) {
@@ -101,11 +113,13 @@ def GameFeatureItemStateListener__new_1(p_gameOptionsForm) {
 def GameFeatureItemStateListener__s_add_1__pO(p_gameFeature) {
     GameFeatureItemStateListener__clinit();
     var l_gameFeature = p_gameFeature;
-        if ((jnot(jm_contains_1__hO(GameFeatureItemStateListener__sget_toggleList(), l_gameFeature)) != 0ll)) {
+        if ((((jnot(jm_contains_1__hO(GameFeatureItemStateListener__sget_toggleList(), l_gameFeature)) != 0ll) && (jexc == 0ll)))) {
             jm_add_1__hO__qGameFeature(GameFeatureItemStateListener__sget_toggleList(), l_gameFeature);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
@@ -130,11 +144,13 @@ def GameFeatureItemStateListener__m_itemStateChanged_1__pO(this_v, p_item) {
                 if ((jexc != 0ll)) {
                     break;
                 }
-                if ((jm_isExclusive_1__hS(l_gameFeatureUtil, l_itemLabel) != 0ll)) {
+                if ((((jm_isExclusive_1__hS(l_gameFeatureUtil, l_itemLabel) != 0ll) && (jexc == 0ll)))) {
                     jm_updateExclusiveForChoiceGroup_1__hO(l_gameFeatureUtil, l_item);
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 } else {
                     jm_updateMultiple_1__hO(l_gameFeatureUtil, l_item);
                     if ((jexc != 0ll)) {

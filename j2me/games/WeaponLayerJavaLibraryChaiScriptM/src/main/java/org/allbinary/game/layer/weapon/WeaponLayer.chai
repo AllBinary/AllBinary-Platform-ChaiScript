@@ -23,6 +23,9 @@ def WeaponLayer__clinit() {
     }
     WeaponLayer__sinit = 1ll;
     MultiPlayerGameLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def WeaponLayer__initFields(this_v) {
@@ -159,11 +162,13 @@ def WeaponLayer__m_setGroupInterfaces_0(this_v) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((jr_aget(jm_getGroupInterface_0(WeaponLayer__uget_sourceLayerInterface(this_v)), 0ll) == jgetf_ENEMY(l_basicGroupFactory)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jr_aget(jm_getGroupInterface_0(WeaponLayer__uget_sourceLayerInterface(this_v)), 0ll) == jgetf_ENEMY(l_basicGroupFactory)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jm_setGroupInterface_1__hU(this_v, jgetf_ENEMY_ARRAY(l_basicGroupFactory));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             jm_setGroupInterface_1__hU(this_v, jm_getGroupInterface_0(WeaponLayer__uget_sourceLayerInterface(this_v)));
             if ((jexc != 0ll)) {
@@ -174,8 +179,8 @@ def WeaponLayer__m_setGroupInterfaces_0(this_v) {
 }
 def WeaponLayer__m_processTick_1__pO(this_v, p_allBinaryLayerManager) {
     var l_allBinaryLayerManager = p_allBinaryLayerManager;
-        if (((((jm_isExhausted_0(this_v) != 0ll) && (jnot(jm_isDestroyed_0(this_v)) != 0ll)) ? 1ll : 0ll) != 0ll)) {
-            if ((jm_isReadyForExplosion_0(this_v) != 0ll)) {
+        if (((((((jm_isExhausted_0(this_v) != 0ll) && (jnot(jm_isDestroyed_0(this_v)) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+            if ((((jm_isReadyForExplosion_0(this_v) != 0ll) && (jexc == 0ll)))) {
                 var l_indexedAnimationInterface = jm_getAnimationInterface_0(this_v);
                 if ((jexc != 0ll)) {
                     return 0ll;
@@ -184,23 +189,27 @@ def WeaponLayer__m_processTick_1__pO(this_v, p_allBinaryLayerManager) {
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
-                if ((((l_currentFrame < ji((jm_getAnimationSize_0(l_indexedAnimationInterface) - 1ll))) ? 1ll : 0ll) != 0ll)) {
+                if ((((((l_currentFrame < ji((jm_getAnimationSize_0(l_indexedAnimationInterface) - 1ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     jm_nextFrame_0(l_indexedAnimationInterface);
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
                 } else {
                     jm_setDestroyed_1__hZ(this_v, 1ll);
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             } else {
                 var l_collidableWeaponBehavior = jm_getCollidableInferface_0(this_v);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
-                if ((jm_isCollided_0(l_collidableWeaponBehavior) != 0ll)) {
+                if ((((jm_isCollided_0(l_collidableWeaponBehavior) != 0ll) && (jexc == 0ll)))) {
                     jm_setAnimationInterface_1__hO(this_v, WeaponLayer__uget_destroyedAnimationInterface(this_v));
                     if ((jexc != 0ll)) {
                         return 0ll;
@@ -213,6 +222,8 @@ def WeaponLayer__m_processTick_1__pO(this_v, p_allBinaryLayerManager) {
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
                 } else {
                     jm_setDestroyed_1__hZ(this_v, 1ll);
                     if ((jexc != 0ll)) {
@@ -220,6 +231,8 @@ def WeaponLayer__m_processTick_1__pO(this_v, p_allBinaryLayerManager) {
                     }
                 }
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         jm_process_1__hO(WeaponLayer__uget_movement(this_v), this_v);
         if ((jexc != 0ll)) {
@@ -250,8 +263,10 @@ def WeaponLayer__m_givePoints_1__pI(this_v, p_total) {
     0ll;
 }
 def WeaponLayer__m_isExhausted_0(this_v) {
-        if (((((((WeaponLayer__uget_totalDamage(this_v) > jm_getInitDamage_0(this_v)) ? 1ll : 0ll) != 0ll) || (((WeaponLayer__uget_totalDamage(this_v) < 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((((WeaponLayer__uget_totalDamage(this_v) > jm_getInitDamage_0(this_v)) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((WeaponLayer__uget_totalDamage(this_v) < 0ll) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return 0ll;
         }
@@ -259,7 +274,7 @@ def WeaponLayer__m_isExhausted_0(this_v) {
 }
 def WeaponLayer__m_getDamage_1__pI(this_v, p_damageType) {
     var l_damageType = p_damageType;
-        if ((jnot(jm_isExhausted_0(this_v)) != 0ll)) {
+        if ((((jnot(jm_isExhausted_0(this_v)) != 0ll) && (jexc == 0ll)))) {
             var l_total = ji((jm_getInitDamage_0(this_v) - WeaponLayer__uget_totalDamage(this_v)));
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -269,6 +284,8 @@ def WeaponLayer__m_getDamage_1__pI(this_v, p_damageType) {
                 return 0ll;
             }
             return l_total;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return 0ll;
     0ll;
@@ -276,7 +293,7 @@ def WeaponLayer__m_getDamage_1__pI(this_v, p_damageType) {
 def WeaponLayer__m_setDestroyed_1__pZ(this_v, p_destroyed) {
     var l_destroyed = p_destroyed;
         WeaponLayer__uset_destroyed(this_v, l_destroyed);
-        if ((jm_isDestroyed_0(this_v) != 0ll)) {
+        if ((((jm_isDestroyed_0(this_v) != 0ll) && (jexc == 0ll)))) {
             WeaponLayer__uset_scoreableInterface(this_v, NoScoreable__s_getInstance_0());
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -285,6 +302,8 @@ def WeaponLayer__m_setDestroyed_1__pZ(this_v, p_destroyed) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
@@ -329,7 +348,7 @@ def WeaponLayer__m_paint_1__pO(this_v, p_graphics) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        jm_paintXY_3__hOII(WeaponLayer__uget_animationInterface(this_v), l_graphics, ji((jm_getX_0(l_viewPosition) - jm_getHalfWidth_0(this_v))), ji((jm_getY_0(l_viewPosition) - jm_getHalfHeight_0(this_v))));
+        jm_paintXY_3__hOUU(WeaponLayer__uget_animationInterface(this_v), l_graphics, ji((jm_getX_0(l_viewPosition) - jm_getHalfWidth_0(this_v))), ji((jm_getY_0(l_viewPosition) - jm_getHalfHeight_0(this_v))));
         if ((jexc != 0ll)) {
             return 0ll;
         }
@@ -341,7 +360,7 @@ def WeaponLayer__m_paintThreed_1__pO(this_v, p_graphics) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        jm_paintThreedXYZ_4__hOIII(WeaponLayer__uget_animationInterface(this_v), l_graphics, ji((jm_getX_0(l_viewPosition) - jm_getHalfWidth_0(this_v))), ji((jm_getY_0(l_viewPosition) - jm_getHalfHeight_0(this_v))), ji((jm_getZ_0(l_viewPosition) - jm_getHalfDepth_0(this_v))));
+        jm_paintThreedXYZ_4__hOUUU(WeaponLayer__uget_animationInterface(this_v), l_graphics, ji((jm_getX_0(l_viewPosition) - jm_getHalfWidth_0(this_v))), ji((jm_getY_0(l_viewPosition) - jm_getHalfHeight_0(this_v))), ji((jm_getZ_0(l_viewPosition) - jm_getHalfDepth_0(this_v))));
         if ((jexc != 0ll)) {
             return 0ll;
         }

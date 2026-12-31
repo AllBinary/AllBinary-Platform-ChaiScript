@@ -18,10 +18,16 @@ global AttackSound__sinit = 0ll;
 global AttackSound__sv_soundInterface = 0ll;
 def AttackSound__sget_soundInterface() {
     AttackSound__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AttackSound__sv_soundInterface;
 }
 def AttackSound__sset_soundInterface(v) {
     AttackSound__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AttackSound__sv_soundInterface = v;
     v;
 }
@@ -31,7 +37,13 @@ def AttackSound__clinit() {
     }
     AttackSound__sinit = 1ll;
     CompositeSound__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AttackSound__sv_soundInterface = AttackSound__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AttackSound__initFields(this_v) {

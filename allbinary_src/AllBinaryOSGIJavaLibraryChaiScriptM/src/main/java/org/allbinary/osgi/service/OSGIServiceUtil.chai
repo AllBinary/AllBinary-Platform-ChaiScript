@@ -20,10 +20,16 @@ global OSGIServiceUtil__sinit = 0ll;
 global OSGIServiceUtil__sv_instance = 0ll;
 def OSGIServiceUtil__sget_instance() {
     OSGIServiceUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OSGIServiceUtil__sv_instance;
 }
 def OSGIServiceUtil__sset_instance(v) {
     OSGIServiceUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OSGIServiceUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def OSGIServiceUtil__clinit() {
     }
     OSGIServiceUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OSGIServiceUtil__sv_instance = OSGIServiceUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def OSGIServiceUtil__initFields(this_v) {
@@ -74,6 +86,9 @@ def OSGIServiceUtil__m_getServicesObjectVector_2__pOA(this_v, p_bundleContext, p
         }
         if ((((l_serviceReferences != 0ll) ? 1ll : 0ll) != 0ll)) {
             var l_size = jr_alen(l_serviceReferences);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
             jm_putF_3__hSOS(OSGIServiceUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_83_101_114_118_105_99_101_32_82_101_102_101_114_101_110_99_101_115_58_32")), jr_strOfLong(l_size)), this_v, jr_str(jr_lit("jls_103_101_116_83_101_114_118_105_99_101_115_79_98_106_101_99_116_86_101_99_116_111_114")));
             if ((jexc != 0ll)) {
                 return 0ll;

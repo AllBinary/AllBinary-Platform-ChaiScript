@@ -19,10 +19,16 @@ global LongData__sinit = 0ll;
 global LongData__sv_MAX_LONG_LENGTH = 0ll;
 def LongData__sget_MAX_LONG_LENGTH() {
     LongData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LongData__sv_MAX_LONG_LENGTH;
 }
 def LongData__sset_MAX_LONG_LENGTH(v) {
     LongData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LongData__sv_MAX_LONG_LENGTH = v;
     v;
 }
@@ -32,7 +38,13 @@ def LongData__clinit() {
     }
     LongData__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LongData__sv_MAX_LONG_LENGTH = jm_length_0(jm_toString_0(Long__new_1(Long__sget_MAX_VALUE())));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def LongData__initFields(this_v) {

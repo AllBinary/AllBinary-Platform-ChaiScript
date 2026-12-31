@@ -23,6 +23,9 @@ def TimeDelayHelper__clinit() {
     }
     TimeDelayHelper__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def TimeDelayHelper__initFields(this_v) {
@@ -123,8 +126,10 @@ def TimeDelayHelper__m_getElapsed_1__pL(this_v, p_currentTime) {
 def TimeDelayHelper__m_isElapsed_2__pLL(this_v, p_currentTime, p_time) {
     var l_currentTime = p_currentTime;
     var l_time = p_time;
-        if ((((jm_getElapsed_1__hL(this_v, l_currentTime) > l_time) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_getElapsed_1__hL(this_v, l_currentTime) > l_time) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return 0ll;
         }
@@ -132,8 +137,10 @@ def TimeDelayHelper__m_isElapsed_2__pLL(this_v, p_currentTime, p_time) {
 }
 def TimeDelayHelper__m_isElapsedTNT_1__pL(this_v, p_time) {
     var l_time = p_time;
-        if ((((jm_getElapsedTNT_0(this_v) > l_time) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_getElapsedTNT_0(this_v) > l_time) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return 0ll;
         }
@@ -161,20 +168,28 @@ def TimeDelayHelper__m_pause_0(this_v) {
             return 0ll;
         }
         TimeDelayHelper__uset_startTime(this_v, Long__sget_MAX_VALUE());
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
     0ll;
 }
 def TimeDelayHelper__m_resume_0(this_v) {
-        if ((((TimeDelayHelper__uget_elapsedTimeAtPause(this_v) != Long__sget_MIN_VALUE()) ? 1ll : 0ll) != 0ll)) {
+        if ((((((TimeDelayHelper__uget_elapsedTimeAtPause(this_v) != Long__sget_MIN_VALUE()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             TimeDelayHelper__uset_startTime(this_v, jladd(System__s_currentTimeMillis_0(), TimeDelayHelper__uget_elapsedTimeAtPause(this_v)));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
             TimeDelayHelper__uset_elapsedTimeAtPause(this_v, Long__sget_MIN_VALUE());
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
             jm_setStartTimeTNT_0(this_v);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return 0ll;
     0ll;

@@ -23,6 +23,9 @@ def CommandTextItemArrayFactory__clinit() {
     }
     CommandTextItemArrayFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def CommandTextItemArrayFactory__initFields(this_v) {
@@ -73,7 +76,7 @@ def CommandTextItemArrayFactory__m_getInstance_3__pOOO(this_v, p_vector, p_backg
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        var l_isLargeEnoughDisplayForBigMenu = (((((((jm_isPortrait_0(l_displayInfo) != 0ll) && (((jm_getLastHeight_0(l_displayInfo) >= jgetf_MEDIUM_WIDTH(ScreenInfo__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll)) != 0ll) || (((((jnot(jm_isPortrait_0(l_displayInfo)) != 0ll) && (((jm_getLastWidth_0(l_displayInfo) >= jgetf_MEDIUM_WIDTH(ScreenInfo__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll)) != 0ll)) ? 1ll : 0ll);
+        var l_isLargeEnoughDisplayForBigMenu = (((((((jm_isPortrait_0(l_displayInfo) != 0ll) && (((jm_getLastHeight_0(l_displayInfo) >= jgetf_MEDIUM_WIDTH(ScreenInfo__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll)) != 0ll) || ((jexc == 0ll) && (((((jnot(jm_isPortrait_0(l_displayInfo)) != 0ll) && (((jm_getLastWidth_0(l_displayInfo) >= jgetf_MEDIUM_WIDTH(ScreenInfo__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll)) != 0ll))) ? 1ll : 0ll);
         if ((jexc != 0ll)) {
             return 0ll;
         }
@@ -96,12 +99,12 @@ def CommandTextItemArrayFactory__m_getInstance_3__pOOO(this_v, p_vector, p_backg
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jm_getPriority_0(l_command) < l_priorityLimit) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_getPriority_0(l_command) < l_priorityLimit) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 var l_aBoolean = jm_visit_1__hO(CommandTextItemArrayFactory__uget_visitorInterface(this_v), l_command);
                 if ((jexc != 0ll)) {
                     break;
                 }
-                if ((jm_booleanValue_0(l_aBoolean) != 0ll)) {
+                if ((((jm_booleanValue_0(l_aBoolean) != 0ll) && (jexc == 0ll)))) {
                     l_textItem = CommandTextItem__new_5(l_command, LcduiImageItem__sget_LAYOUT_DEFAULT(), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), l_backgroundBasicColor, l_foregroundBasicColor);
                     if ((jexc != 0ll)) {
                         break;
@@ -110,7 +113,11 @@ def CommandTextItemArrayFactory__m_getInstance_3__pOOO(this_v, p_vector, p_backg
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }
@@ -122,6 +129,9 @@ def CommandTextItemArrayFactory__m_getInstance_3__pOOO(this_v, p_vector, p_backg
             return 0ll;
         }
         var l_size2 = jr_alen(l_textItemArray);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         if (true) {
             var l_index = 0ll;
             var jfirst_N74451 = 1ll;

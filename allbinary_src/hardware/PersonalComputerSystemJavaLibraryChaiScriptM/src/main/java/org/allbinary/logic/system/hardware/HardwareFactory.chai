@@ -19,10 +19,16 @@ global HardwareFactory__sinit = 0ll;
 global HardwareFactory__sv_instance = 0ll;
 def HardwareFactory__sget_instance() {
     HardwareFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     HardwareFactory__sv_instance;
 }
 def HardwareFactory__sset_instance(v) {
     HardwareFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     HardwareFactory__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def HardwareFactory__clinit() {
     }
     HardwareFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     HardwareFactory__sv_instance = HardwareFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def HardwareFactory__initFields(this_v) {
@@ -68,18 +80,22 @@ def HardwareFactory__s_getInstance_1__pO(p_os) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jm_compareTo_1__hS__qString(jm_getName_0(l_os), jgetf_LINUX(l_operatingSystems)) == 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_compareTo_1__hS__qString(jm_getName_0(l_os), jgetf_LINUX(l_operatingSystems)) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 var jret_N68407 = LinuxHardware__new_0();
                 if ((jexc != 0ll)) {
                     break;
                 }
                 return jret_N68407;
-            } else if ((((jm_indexOf_1__hS__qString(jm_getName_0(l_os), jgetf_WINDOWS(l_operatingSystems)) >= 0ll) ? 1ll : 0ll) != 0ll)) {
+            } else if ((jexc != 0ll)) {
+                break;
+            } else if ((((((jm_indexOf_1__hS__qString(jm_getName_0(l_os), jgetf_WINDOWS(l_operatingSystems)) >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 var jret_N68371 = WindowsHardware__new_0();
                 if ((jexc != 0ll)) {
                     break;
                 }
                 return jret_N68371;
+            } else if ((jexc != 0ll)) {
+                break;
             }
             jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_78_111_32_72_97_114_100_119_97_114_101_32_73_109_112_32_102_111_114_58_32")), jm_getName_0(l_os))));
             if ((jexc != 0ll)) {

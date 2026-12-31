@@ -20,10 +20,16 @@ global SystemHardwareFactory__sinit = 0ll;
 global SystemHardwareFactory__sv_instance = 0ll;
 def SystemHardwareFactory__sget_instance() {
     SystemHardwareFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SystemHardwareFactory__sv_instance;
 }
 def SystemHardwareFactory__sset_instance(v) {
     SystemHardwareFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SystemHardwareFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def SystemHardwareFactory__clinit() {
     }
     SystemHardwareFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SystemHardwareFactory__sv_instance = SystemHardwareFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def SystemHardwareFactory__initFields(this_v) {
@@ -76,11 +88,13 @@ def SystemHardwareFactory__new_0() {
 def SystemHardwareFactory__m_getInstance_1__pO(this_v, p_operatingSystemInterface) {
     var l_operatingSystemInterface = p_operatingSystemInterface;
         while (true) {
-            if ((((SystemHardwareFactory__uget_hardwareInterface(this_v) == NoHardware__s_getInstance_0()) ? 1ll : 0ll) != 0ll)) {
+            if ((((((SystemHardwareFactory__uget_hardwareInterface(this_v) == NoHardware__s_getInstance_0()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 SystemHardwareFactory__uset_hardwareInterface(this_v, jm_getInstance_1__hO(HardwareFactory__s_getInstance_0(), l_operatingSystemInterface));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             jm_putF_3__hSOS(SystemHardwareFactory__uget_logUtil(this_v), jr_str(jr_lit("jls_70_111_117_110_100_32_72_97_114_100_119_97_114_101")), this_v, jgetf_CONSTRUCTOR(SystemHardwareFactory__uget_commonStrings(this_v)));
             if ((jexc != 0ll)) {
@@ -116,11 +130,13 @@ def SystemHardwareFactory__s_static_toString_0() {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((jgetf_hardwareInterface(l_systemHardwareFactory) != 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jgetf_hardwareInterface(l_systemHardwareFactory) != 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             jm_append_1__hS(l_osBuffer, jm_toString_0(jgetf_hardwareInterface(l_systemHardwareFactory)));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             jm_append_1__hS(l_osBuffer, jgetf_NULL_STRING(StringUtil__s_getInstance_0()));
             if ((jexc != 0ll)) {

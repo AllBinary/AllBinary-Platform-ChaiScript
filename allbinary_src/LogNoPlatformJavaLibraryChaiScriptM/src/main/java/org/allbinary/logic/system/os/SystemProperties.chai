@@ -19,10 +19,16 @@ global SystemProperties__sinit = 0ll;
 global SystemProperties__sv_instance = 0ll;
 def SystemProperties__sget_instance() {
     SystemProperties__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SystemProperties__sv_instance;
 }
 def SystemProperties__sset_instance(v) {
     SystemProperties__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SystemProperties__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def SystemProperties__clinit() {
     }
     SystemProperties__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SystemProperties__sv_instance = SystemProperties__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def SystemProperties__initFields(this_v) {

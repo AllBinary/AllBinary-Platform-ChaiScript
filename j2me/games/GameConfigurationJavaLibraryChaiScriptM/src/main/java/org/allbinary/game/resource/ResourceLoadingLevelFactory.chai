@@ -20,10 +20,16 @@ global ResourceLoadingLevelFactory__sinit = 0ll;
 global ResourceLoadingLevelFactory__sv_instance = 0ll;
 def ResourceLoadingLevelFactory__sget_instance() {
     ResourceLoadingLevelFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ResourceLoadingLevelFactory__sv_instance;
 }
 def ResourceLoadingLevelFactory__sset_instance(v) {
     ResourceLoadingLevelFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ResourceLoadingLevelFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def ResourceLoadingLevelFactory__clinit() {
     }
     ResourceLoadingLevelFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ResourceLoadingLevelFactory__sv_instance = ResourceLoadingLevelFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ResourceLoadingLevelFactory__initFields(this_v) {
@@ -98,11 +110,13 @@ def ResourceLoadingLevelFactory__m_getLevelString_1__pI(this_v, p_level) {
                     l_index = ji((l_index + 1ll));
                 }
                 jfirst_N66737 = 0ll;
-                if ((!(((l_index < jr_alen(ResourceLoadingLevelFactory__uget_RESOURCE_LOADING_LEVEL_ARRAY(this_v))) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((l_index < jr_alen(ResourceLoadingLevelFactory__uget_RESOURCE_LOADING_LEVEL_ARRAY(this_v))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
-            if ((((l_level == jm_getLevel_0(jr_aget(ResourceLoadingLevelFactory__uget_RESOURCE_LOADING_LEVEL_ARRAY(this_v), l_index))) ? 1ll : 0ll) != 0ll)) {
+            if ((((((l_level == jm_getLevel_0(jr_aget(ResourceLoadingLevelFactory__uget_RESOURCE_LOADING_LEVEL_ARRAY(this_v), l_index))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 return jm_getName_0(jr_aget(ResourceLoadingLevelFactory__uget_RESOURCE_LOADING_LEVEL_ARRAY(this_v), l_index));
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }

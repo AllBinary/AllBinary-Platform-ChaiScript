@@ -23,6 +23,9 @@ def StoreWorkFlowWrapper__clinit() {
     }
     StoreWorkFlowWrapper__sinit = 1ll;
     WorkFlowWrapper__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def StoreWorkFlowWrapper__initFields(this_v) {
@@ -71,7 +74,7 @@ def StoreWorkFlowWrapper__m_getStoreName_0(this_v) {
             var l_e = jexc;
             jexc = 0ll;
             var l_error = jr_str(jr_lit("jls_82_101_102_108_101_99_116_105_111_110_32_69_120_99_101_112_116_105_111_110"));
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 var l_commonStrings = CommonStrings__s_getInstance_0();
                 if ((jexc != 0ll)) {
                     return 0ll;
@@ -80,6 +83,8 @@ def StoreWorkFlowWrapper__m_getStoreName_0(this_v) {
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             jthrow(Exception__new_1(l_error));
             if ((jexc != 0ll)) {

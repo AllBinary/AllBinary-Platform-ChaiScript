@@ -20,10 +20,16 @@ global GameFeatureFormUtil__sinit = 0ll;
 global GameFeatureFormUtil__sv_instance = 0ll;
 def GameFeatureFormUtil__sget_instance() {
     GameFeatureFormUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameFeatureFormUtil__sv_instance;
 }
 def GameFeatureFormUtil__sset_instance(v) {
     GameFeatureFormUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameFeatureFormUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def GameFeatureFormUtil__clinit() {
     }
     GameFeatureFormUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GameFeatureFormUtil__sv_instance = GameFeatureFormUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GameFeatureFormUtil__initFields(this_v) {
@@ -121,11 +133,13 @@ def GameFeatureFormUtil__m_getChoiceGroup_3__pOSI(this_v, p_hashtable, p_name, p
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jm_isFeature_1__hO(l_features, l_gameFeature) != 0ll)) {
+            if ((((jm_isFeature_1__hO(l_features, l_gameFeature) != 0ll) && (jexc == 0ll)))) {
                 jm_setSelectedIndex_2__hIZ(l_choiceGroup, l_index, 1ll);
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }

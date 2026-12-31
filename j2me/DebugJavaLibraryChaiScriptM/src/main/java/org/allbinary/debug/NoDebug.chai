@@ -19,10 +19,16 @@ global NoDebug__sinit = 0ll;
 global NoDebug__sv_SINGLETON = 0ll;
 def NoDebug__sget_SINGLETON() {
     NoDebug__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NoDebug__sv_SINGLETON;
 }
 def NoDebug__sset_SINGLETON(v) {
     NoDebug__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NoDebug__sv_SINGLETON = v;
     v;
 }
@@ -32,7 +38,13 @@ def NoDebug__clinit() {
     }
     NoDebug__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NoDebug__sv_SINGLETON = NoDebug__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def NoDebug__initFields(this_v) {

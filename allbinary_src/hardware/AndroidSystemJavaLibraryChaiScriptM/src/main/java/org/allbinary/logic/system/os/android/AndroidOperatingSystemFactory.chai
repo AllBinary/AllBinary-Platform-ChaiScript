@@ -20,10 +20,16 @@ global AndroidOperatingSystemFactory__sinit = 0ll;
 global AndroidOperatingSystemFactory__sv_instance = 0ll;
 def AndroidOperatingSystemFactory__sget_instance() {
     AndroidOperatingSystemFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AndroidOperatingSystemFactory__sv_instance;
 }
 def AndroidOperatingSystemFactory__sset_instance(v) {
     AndroidOperatingSystemFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AndroidOperatingSystemFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def AndroidOperatingSystemFactory__clinit() {
     }
     AndroidOperatingSystemFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AndroidOperatingSystemFactory__sv_instance = AndroidOperatingSystemFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AndroidOperatingSystemFactory__initFields(this_v) {
@@ -80,17 +92,21 @@ def AndroidOperatingSystemFactory__m_getOperatingSystemInstance_0(this_v) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jm_compareTo_2__hSS(AndroidOperatingSystemFactory__uget_tsUtil(this_v), l_osName, jgetf_ANDROID(OperatingSystems__s_getInstance_0())) == 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_compareTo_2__hSS(AndroidOperatingSystemFactory__uget_tsUtil(this_v), l_osName, jgetf_ANDROID(OperatingSystems__s_getInstance_0())) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 l_GenericOperatingSystem = AndroidOS__new_0();
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             } else {
-                if ((jm_isUnknownSpecificOSAllowed_0(OperatingSystems__s_getInstance_0()) != 0ll)) {
+                if ((((jm_isUnknownSpecificOSAllowed_0(OperatingSystems__s_getInstance_0()) != 0ll) && (jexc == 0ll)))) {
                     l_GenericOperatingSystem = AndroidOS__new_0();
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 } else {
                     jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_83_112_101_99_105_102_105_99_32_65_110_100_114_111_105_100_32_79_83_32_78_111_116_32_83_117_112_112_111_114_116_101_100_58_32")), l_osName)));
                     if ((jexc != 0ll)) {

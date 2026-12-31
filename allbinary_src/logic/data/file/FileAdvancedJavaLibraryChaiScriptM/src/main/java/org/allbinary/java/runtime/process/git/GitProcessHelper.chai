@@ -20,10 +20,16 @@ global GitProcessHelper__sinit = 0ll;
 global GitProcessHelper__sv_instance = 0ll;
 def GitProcessHelper__sget_instance() {
     GitProcessHelper__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GitProcessHelper__sv_instance;
 }
 def GitProcessHelper__sset_instance(v) {
     GitProcessHelper__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GitProcessHelper__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def GitProcessHelper__clinit() {
     }
     GitProcessHelper__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GitProcessHelper__sv_instance = GitProcessHelper__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GitProcessHelper__initFields(this_v) {
@@ -120,21 +132,25 @@ def GitProcessHelper__m_trackedFiles_3__pSSS(this_v, p_rootAsString, p_pathspec,
                     l_index = ji((l_index + 1ll));
                 }
                 jfirst_N78452 = 0ll;
-                if ((!(((l_index < jr_alen(l_output)) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((l_index < jr_alen(l_output)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
-            if ((((jr_aget(l_output, l_index) == 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jr_aget(l_output, l_index) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 l_relativePath = jr_newString1(l_output);
                 if ((jexc != 0ll)) {
                     break;
                 }
-                if ((jm_endsWith_1__hS(l_relativePath, l_suffix) != 0ll)) {
+                if ((((jm_endsWith_1__hS(l_relativePath, l_suffix) != 0ll) && (jexc == 0ll)))) {
                     jm_add_1__hS(l_files, l_relativePath);
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
                 l_start = ji((l_index + 1ll));
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }

@@ -23,6 +23,9 @@ def BasketHelper__clinit() {
     }
     BasketHelper__sinit = 1ll;
     TagHelper__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def BasketHelper__initFields(this_v) {
@@ -77,8 +80,10 @@ def BasketHelper__m_isBasketEmpty_0(this_v) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jm_intValue_0(jm_getNumberOfItems_0(l_basket)) <= 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_intValue_0(jm_getNumberOfItems_0(l_basket)) <= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 return 1ll;
+            } else if ((jexc != 0ll)) {
+                break;
             } else {
                 return 0ll;
             }
@@ -87,11 +92,13 @@ def BasketHelper__m_isBasketEmpty_0(this_v) {
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(BasketHelper__uget_logUtil(this_v), jgetf_EXCEPTION(BasketHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_105_115_66_97_115_107_101_116_69_109_112_116_121_40_41")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             return 1ll;
         }

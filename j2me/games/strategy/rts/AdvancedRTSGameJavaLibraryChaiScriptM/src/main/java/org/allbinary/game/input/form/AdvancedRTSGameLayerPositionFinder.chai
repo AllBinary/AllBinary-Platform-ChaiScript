@@ -19,10 +19,16 @@ global AdvancedRTSGameLayerPositionFinder__sinit = 0ll;
 global AdvancedRTSGameLayerPositionFinder__sv_instance = 0ll;
 def AdvancedRTSGameLayerPositionFinder__sget_instance() {
     AdvancedRTSGameLayerPositionFinder__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AdvancedRTSGameLayerPositionFinder__sv_instance;
 }
 def AdvancedRTSGameLayerPositionFinder__sset_instance(v) {
     AdvancedRTSGameLayerPositionFinder__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AdvancedRTSGameLayerPositionFinder__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def AdvancedRTSGameLayerPositionFinder__clinit() {
     }
     AdvancedRTSGameLayerPositionFinder__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AdvancedRTSGameLayerPositionFinder__sv_instance = AdvancedRTSGameLayerPositionFinder__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AdvancedRTSGameLayerPositionFinder__initFields(this_v) {
@@ -66,11 +78,13 @@ def AdvancedRTSGameLayerPositionFinder__m_getLayerInterface_1__pO(this_v, p_geog
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((l_layerInterface == AllBinaryLayer__sget_NULL_ALLBINARY_LAYER()) ? 1ll : 0ll) != 0ll)) {
+        if ((((((l_layerInterface == AllBinaryLayer__sget_NULL_ALLBINARY_LAYER()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             l_layerInterface = jm_getLayerInterface_1__hO(WaypointCellPositionHistory__s_getInstance_0(), l_geographicMapCellPosition);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return l_layerInterface;
     0ll;

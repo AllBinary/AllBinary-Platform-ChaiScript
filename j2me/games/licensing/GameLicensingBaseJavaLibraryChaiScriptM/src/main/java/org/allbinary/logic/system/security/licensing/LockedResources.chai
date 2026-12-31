@@ -20,10 +20,16 @@ global LockedResources__sinit = 0ll;
 global LockedResources__sv_instance = 0ll;
 def LockedResources__sget_instance() {
     LockedResources__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LockedResources__sv_instance;
 }
 def LockedResources__sset_instance(v) {
     LockedResources__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LockedResources__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def LockedResources__clinit() {
     }
     LockedResources__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LockedResources__sv_instance = LockedResources__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def LockedResources__initFields(this_v) {

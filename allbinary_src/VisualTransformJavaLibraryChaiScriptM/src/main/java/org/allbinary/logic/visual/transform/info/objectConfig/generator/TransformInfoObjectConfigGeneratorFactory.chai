@@ -20,10 +20,16 @@ global TransformInfoObjectConfigGeneratorFactory__sinit = 0ll;
 global TransformInfoObjectConfigGeneratorFactory__sv_instance = 0ll;
 def TransformInfoObjectConfigGeneratorFactory__sget_instance() {
     TransformInfoObjectConfigGeneratorFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TransformInfoObjectConfigGeneratorFactory__sv_instance;
 }
 def TransformInfoObjectConfigGeneratorFactory__sset_instance(v) {
     TransformInfoObjectConfigGeneratorFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TransformInfoObjectConfigGeneratorFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def TransformInfoObjectConfigGeneratorFactory__clinit() {
     }
     TransformInfoObjectConfigGeneratorFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TransformInfoObjectConfigGeneratorFactory__sv_instance = TransformInfoObjectConfigGeneratorFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def TransformInfoObjectConfigGeneratorFactory__initFields(this_v) {
@@ -71,7 +83,7 @@ def TransformInfoObjectConfigGeneratorFactory__m_getInstance_1__pO(this_v, p_tra
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+        if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
             var l_commonStrings = CommonStrings__s_getInstance_0();
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -80,11 +92,17 @@ def TransformInfoObjectConfigGeneratorFactory__m_getInstance_1__pO(this_v, p_tra
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((((((((((l_type == 0ll) ? 1ll : 0ll) != 0ll) || (((jm_compareTo_1__hS(l_type, jgetf_RESPONSE(InputOutputTypeData__s_getInstance_0())) == 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) || (jm_isChild_0(l_transformInfoInterface) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((((((((l_type == 0ll) ? 1ll : 0ll) != 0ll) || (((jm_compareTo_1__hS(l_type, jgetf_RESPONSE(InputOutputTypeData__s_getInstance_0())) == 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (jm_isChild_0(l_transformInfoInterface) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return BasicGenerator__new_0();
-        } else if ((((jm_compareTo_1__hS(l_type, jgetf_FILE(InputOutputTypeData__s_getInstance_0())) == 0ll) ? 1ll : 0ll) != 0ll)) {
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        } else if ((((((jm_compareTo_1__hS(l_type, jgetf_FILE(InputOutputTypeData__s_getInstance_0())) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return StoreFileGenerator__new_1(l_transformInfoInterface);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             jthrow(Exception__new_1(jr_str(jr_lit("jls_78_111_32_83_117_99_104_32_84_114_97_110_115_102_111_114_109_73_110_102_111_79_98_106_101_99_116_67_111_110_102_105_103_71_101_110_101_114_97_116_111_114_32_84_121_112_101"))));
             if ((jexc != 0ll)) {

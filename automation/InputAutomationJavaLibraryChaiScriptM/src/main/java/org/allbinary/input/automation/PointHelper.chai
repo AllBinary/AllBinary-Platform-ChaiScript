@@ -19,10 +19,16 @@ global PointHelper__sinit = 0ll;
 global PointHelper__sv_two = 0ll;
 def PointHelper__sget_two() {
     PointHelper__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PointHelper__sv_two;
 }
 def PointHelper__sset_two(v) {
     PointHelper__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PointHelper__sv_two = v;
     v;
 }
@@ -32,6 +38,9 @@ def PointHelper__clinit() {
     }
     PointHelper__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PointHelper__sv_two = 2.0;
     0ll;
 }

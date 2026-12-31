@@ -19,10 +19,16 @@ global OpenGLImageCacheFactory__sinit = 0ll;
 global OpenGLImageCacheFactory__sv_IMAGE_CACHE = 0ll;
 def OpenGLImageCacheFactory__sget_IMAGE_CACHE() {
     OpenGLImageCacheFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLImageCacheFactory__sv_IMAGE_CACHE;
 }
 def OpenGLImageCacheFactory__sset_IMAGE_CACHE(v) {
     OpenGLImageCacheFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLImageCacheFactory__sv_IMAGE_CACHE = v;
     v;
 }
@@ -32,7 +38,13 @@ def OpenGLImageCacheFactory__clinit() {
     }
     OpenGLImageCacheFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLImageCacheFactory__sv_IMAGE_CACHE = ImageCache__sget_NULL_IMAGE_CACHE();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def OpenGLImageCacheFactory__initFields(this_v) {
@@ -61,7 +73,9 @@ def OpenGLImageCacheFactory__s_getInstance_0() {
 }
 def OpenGLImageCacheFactory__s_init_0() {
     OpenGLImageCacheFactory__clinit();
-        if ((((OpenGLImageCacheFactory__sget_IMAGE_CACHE() == 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((OpenGLImageCacheFactory__sget_IMAGE_CACHE() == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }

@@ -20,10 +20,16 @@ global BasicTouchInputFactory__sinit = 0ll;
 global BasicTouchInputFactory__sv_instance = 0ll;
 def BasicTouchInputFactory__sget_instance() {
     BasicTouchInputFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicTouchInputFactory__sv_instance;
 }
 def BasicTouchInputFactory__sset_instance(v) {
     BasicTouchInputFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicTouchInputFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def BasicTouchInputFactory__clinit() {
     }
     BasicTouchInputFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicTouchInputFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def BasicTouchInputFactory__initFields(this_v) {
@@ -117,11 +129,13 @@ def BasicTouchInputFactory__new_0() {
 }
 def BasicTouchInputFactory__s_getInstance_0() {
     BasicTouchInputFactory__clinit();
-        if ((((BasicTouchInputFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) {
+        if ((((((BasicTouchInputFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             BasicTouchInputFactory__sset_instance(BasicTouchInputFactory__new_0());
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return BasicTouchInputFactory__sget_instance();
     0ll;
@@ -202,7 +216,7 @@ def BasicTouchInputFactory__m_updateAllList_2__pOO(this_v, p_list, p_inputToGame
                     l_index = ji((l_index - 1ll));
                 }
                 jfirst_N71261 = 0ll;
-                if ((!(((l_index >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((l_index >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             var l_touchButtonInput = jm_get_1__hI(l_list, l_index);

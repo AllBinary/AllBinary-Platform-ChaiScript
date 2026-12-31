@@ -19,10 +19,16 @@ global NullRecordStore__sinit = 0ll;
 global NullRecordStore__sv_NULL_RECORD_STORE = 0ll;
 def NullRecordStore__sget_NULL_RECORD_STORE() {
     NullRecordStore__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullRecordStore__sv_NULL_RECORD_STORE;
 }
 def NullRecordStore__sset_NULL_RECORD_STORE(v) {
     NullRecordStore__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullRecordStore__sv_NULL_RECORD_STORE = v;
     v;
 }
@@ -32,7 +38,13 @@ def NullRecordStore__clinit() {
     }
     NullRecordStore__sinit = 1ll;
     RecordStore__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullRecordStore__sv_NULL_RECORD_STORE = NullRecordStore__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def NullRecordStore__initFields(this_v) {

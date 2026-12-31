@@ -20,10 +20,16 @@ global TrackedStrings__sinit = 0ll;
 global TrackedStrings__sv_instance = 0ll;
 def TrackedStrings__sget_instance() {
     TrackedStrings__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TrackedStrings__sv_instance;
 }
 def TrackedStrings__sset_instance(v) {
     TrackedStrings__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TrackedStrings__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def TrackedStrings__clinit() {
     }
     TrackedStrings__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TrackedStrings__sv_instance = TrackedStrings__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def TrackedStrings__initFields(this_v) {

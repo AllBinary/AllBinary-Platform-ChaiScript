@@ -19,10 +19,16 @@ global HeadingData__sinit = 0ll;
 global HeadingData__sv_NAME = 0ll;
 def HeadingData__sget_NAME() {
     HeadingData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     HeadingData__sv_NAME;
 }
 def HeadingData__sset_NAME(v) {
     HeadingData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     HeadingData__sv_NAME = v;
     v;
 }
@@ -32,7 +38,13 @@ def HeadingData__clinit() {
     }
     HeadingData__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     HeadingData__sv_NAME = jr_str(jr_lit("jls_72_69_65_68_69_82_95_78_65_77_69"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def HeadingData__initFields(this_v) {

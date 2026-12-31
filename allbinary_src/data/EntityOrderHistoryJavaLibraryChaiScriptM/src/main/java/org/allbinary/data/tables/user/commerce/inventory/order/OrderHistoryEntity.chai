@@ -23,6 +23,9 @@ def OrderHistoryEntity__clinit() {
     }
     OrderHistoryEntity__sinit = 1ll;
     AbSqlBean__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def OrderHistoryEntity__initFields(this_v) {
@@ -382,22 +385,26 @@ def OrderHistoryEntity__m_insert_2__pSO(this_v, p_userName, p_order) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_putF_3__hSOU(OrderHistoryEntity__uget_logUtil(this_v), jgetf_SUCCESS(OrderHistoryEntity__uget_commonStrings(this_v)), this_v, OrderHistoryEntity__uget_INSERT(this_v));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             break;
         }
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOUU(OrderHistoryEntity__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_67_111_109_109_97_110_100_32_70_97_105_108_101_100_58_32")), jr_strOf(l_vector)), this_v, OrderHistoryEntity__uget_INSERT(this_v), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
         }
         if ((jexc != 0ll)) {
@@ -412,22 +419,26 @@ def OrderHistoryEntity__m_insert_1__pO(this_v, p_values) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_putF_3__hSOU(OrderHistoryEntity__uget_logUtil(this_v), jgetf_SUCCESS(OrderHistoryEntity__uget_commonStrings(this_v)), this_v, OrderHistoryEntity__uget_INSERT(this_v));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             break;
         }
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOUU(OrderHistoryEntity__uget_logUtil(this_v), jgetf_FAILURE(OrderHistoryEntity__uget_commonStrings(this_v)), this_v, OrderHistoryEntity__uget_INSERT(this_v), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
         }
         if ((jexc != 0ll)) {
@@ -455,16 +466,20 @@ def OrderHistoryEntity__m_setStatus_2__pSS(this_v, p_orderId, p_status) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jm_compareTo_1__hS(l_status, OrderHistoryData__sget_CANCELLED()) == 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_compareTo_1__hS(l_status, OrderHistoryData__sget_CANCELLED()) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jm_put_2__hSS(l_updateHashMap, OrderHistoryData__sget_CANCELDATE(), l_time);
                 if ((jexc != 0ll)) {
                     break;
                 }
-            } else if ((((jm_compareTo_1__hS(l_status, OrderHistoryData__sget_SHIPPED()) == 0ll) ? 1ll : 0ll) != 0ll)) {
+            } else if ((jexc != 0ll)) {
+                break;
+            } else if ((((((jm_compareTo_1__hS(l_status, OrderHistoryData__sget_SHIPPED()) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jm_put_2__hSS(l_updateHashMap, OrderHistoryData__sget_SHIPPEDDATE(), l_time);
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             AbSqlBean__m_updateWhere_3__hSSO(this_v, OrderData__sget_ID(), l_orderId, l_updateHashMap);
             if ((jexc != 0ll)) {
@@ -475,11 +490,13 @@ def OrderHistoryEntity__m_setStatus_2__pSS(this_v, p_orderId, p_status) {
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(OrderHistoryEntity__uget_logUtil(this_v), jgetf_FAILURE(OrderHistoryEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_115_101_116_83_116_97_116_117_115")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
         }
         if ((jexc != 0ll)) {
@@ -520,11 +537,13 @@ def OrderHistoryEntity__m_setPaymentMethod_2__pSS(this_v, p_orderId, p_paymentMe
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(OrderHistoryEntity__uget_logUtil(this_v), jgetf_FAILURE(OrderHistoryEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_115_101_116_80_97_121_109_101_110_116_77_101_116_104_111_100")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
         }
         if ((jexc != 0ll)) {
@@ -556,12 +575,12 @@ def OrderHistoryEntity__m_getStoreOrders_1__pO(this_v, p_storeFrontInterface) {
         }
         if (true) {
             var l_i = 0ll;
-            var jfirst_N86421 = 1ll;
+            var jfirst_N86481 = 1ll;
             while (true) {
-                if ((!(jfirst_N86421 != 0ll))) {
+                if ((!(jfirst_N86481 != 0ll))) {
                     l_i = ji((l_i + 1ll));
                 }
-                jfirst_N86421 = 0ll;
+                jfirst_N86481 = 0ll;
                 if ((!(((l_i < l_size) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
@@ -609,12 +628,12 @@ def OrderHistoryEntity__m_getOrders_1__pS(this_v, p_userName) {
         }
         if (true) {
             var l_index = 0ll;
-            var jfirst_N86963 = 1ll;
+            var jfirst_N87023 = 1ll;
             while (true) {
-                if ((!(jfirst_N86963 != 0ll))) {
+                if ((!(jfirst_N87023 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N86963 = 0ll;
+                jfirst_N87023 = 0ll;
                 if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
@@ -664,12 +683,12 @@ def OrderHistoryEntity__m_getOrders_3__pSSS(this_v, p_status, p_fromDate, p_toDa
         }
         if (true) {
             var l_index = 0ll;
-            var jfirst_N87533 = 1ll;
+            var jfirst_N87593 = 1ll;
             while (true) {
-                if ((!(jfirst_N87533 != 0ll))) {
+                if ((!(jfirst_N87593 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N87533 = 0ll;
+                jfirst_N87593 = 0ll;
                 if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
@@ -710,12 +729,12 @@ def OrderHistoryEntity__m_getOrders_2__pSS(this_v, p_fromDate, p_toDate) {
         }
         if (true) {
             var l_index = 0ll;
-            var jfirst_N88031 = 1ll;
+            var jfirst_N88091 = 1ll;
             while (true) {
-                if ((!(jfirst_N88031 != 0ll))) {
+                if ((!(jfirst_N88091 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N88031 = 0ll;
+                jfirst_N88091 = 0ll;
                 if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }

@@ -19,10 +19,16 @@ global CategoryUtil__sinit = 0ll;
 global CategoryUtil__sv_CLASS_LOCK_OBJECT = 0ll;
 def CategoryUtil__sget_CLASS_LOCK_OBJECT() {
     CategoryUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     CategoryUtil__sv_CLASS_LOCK_OBJECT;
 }
 def CategoryUtil__sset_CLASS_LOCK_OBJECT(v) {
     CategoryUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     CategoryUtil__sv_CLASS_LOCK_OBJECT = v;
     v;
 }
@@ -32,7 +38,13 @@ def CategoryUtil__clinit() {
     }
     CategoryUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     CategoryUtil__sv_CLASS_LOCK_OBJECT = SynchObject__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def CategoryUtil__initFields(this_v) {

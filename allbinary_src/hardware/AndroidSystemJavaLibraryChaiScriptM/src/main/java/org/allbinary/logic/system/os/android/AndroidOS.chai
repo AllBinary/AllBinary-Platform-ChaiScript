@@ -23,6 +23,9 @@ def AndroidOS__clinit() {
     }
     AndroidOS__sinit = 1ll;
     GenericOperatingSystem__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AndroidOS__initFields(this_v) {
@@ -325,8 +328,10 @@ def AndroidOS__m_isOverScan_0(this_v) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((jm_indexOf_1__hS(jm_toLowerCase_0(jm_getDevice_0(l_properties)), AndroidOS__uget_OUYA(this_v)) >= 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_indexOf_1__hS(jm_toLowerCase_0(jm_getDevice_0(l_properties)), AndroidOS__uget_OUYA(this_v)) >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return 0ll;
     0ll;

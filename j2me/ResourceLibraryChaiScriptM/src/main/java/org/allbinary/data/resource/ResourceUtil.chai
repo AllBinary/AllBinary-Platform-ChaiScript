@@ -20,20 +20,32 @@ global ResourceUtil__sinit = 0ll;
 global ResourceUtil__sv_classLoader = 0ll;
 def ResourceUtil__sget_classLoader() {
     ResourceUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ResourceUtil__sv_classLoader;
 }
 def ResourceUtil__sset_classLoader(v) {
     ResourceUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ResourceUtil__sv_classLoader = v;
     v;
 }
 global ResourceUtil__sv_instance = 0ll;
 def ResourceUtil__sget_instance() {
     ResourceUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ResourceUtil__sv_instance;
 }
 def ResourceUtil__sset_instance(v) {
     ResourceUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ResourceUtil__sv_instance = v;
     v;
 }
@@ -43,8 +55,17 @@ def ResourceUtil__clinit() {
     }
     ResourceUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ResourceUtil__sv_classLoader = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ResourceUtil__sv_instance = ResourceUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ResourceUtil__initFields(this_v) {
@@ -92,6 +113,9 @@ def ResourceUtil__m_setClassLoader_1__pO(this_v, p_classLoader) {
             return 0ll;
         }
         ResourceUtil__sset_classLoader(l_classLoader);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
     0ll;
 }
 def ResourceUtil__m_getResourceAsStream_1__pS(this_v, p_resource) {
@@ -138,6 +162,9 @@ def ResourceUtil__m_getResourceAsStreamAtStart_2__pSI(this_v, p_resource, p_star
             return l_inputStream;
         }
         var l_classLoader = ResourceUtil__sget_classLoader();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         l_inputStream = jm_getResourceAsStream_1__hS(l_classLoader, l_resourcePath);
         if ((jexc != 0ll)) {
             return 0ll;

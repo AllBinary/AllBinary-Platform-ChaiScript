@@ -19,10 +19,16 @@ global ImageJ2MEScaleUtil__sinit = 0ll;
 global ImageJ2MEScaleUtil__sv_instance = 0ll;
 def ImageJ2MEScaleUtil__sget_instance() {
     ImageJ2MEScaleUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageJ2MEScaleUtil__sv_instance;
 }
 def ImageJ2MEScaleUtil__sset_instance(v) {
     ImageJ2MEScaleUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageJ2MEScaleUtil__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def ImageJ2MEScaleUtil__clinit() {
     }
     ImageJ2MEScaleUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageJ2MEScaleUtil__sv_instance = ImageJ2MEScaleUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ImageJ2MEScaleUtil__initFields(this_v) {
@@ -66,13 +78,13 @@ def ImageJ2MEScaleUtil__m_scaleArray_3__pAII(this_v, p_images, p_width, p_height
     var l_height = p_height;
         if (true) {
             var l_index = 0ll;
-            var jfirst_N71907 = 1ll;
+            var jfirst_N72119 = 1ll;
             while (true) {
-                if ((!(jfirst_N71907 != 0ll))) {
+                if ((!(jfirst_N72119 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N71907 = 0ll;
-                if ((!(((l_index < jr_alen(l_images)) ? 1ll : 0ll) != 0ll))) {
+                jfirst_N72119 = 0ll;
+                if ((!((((l_index < jr_alen(l_images)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             var l_image = jr_aget(l_images, l_index);

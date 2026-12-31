@@ -20,10 +20,16 @@ global LayerManagerEventHandler__sinit = 0ll;
 global LayerManagerEventHandler__sv_instance = 0ll;
 def LayerManagerEventHandler__sget_instance() {
     LayerManagerEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LayerManagerEventHandler__sv_instance;
 }
 def LayerManagerEventHandler__sset_instance(v) {
     LayerManagerEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LayerManagerEventHandler__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def LayerManagerEventHandler__clinit() {
     }
     LayerManagerEventHandler__sinit = 1ll;
     BasicEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LayerManagerEventHandler__sv_instance = LayerManagerEventHandler__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def LayerManagerEventHandler__initFields(this_v) {
@@ -75,11 +87,13 @@ def LayerManagerEventHandler__new_0() {
 }
 def LayerManagerEventHandler__m_addListener_1__pO(this_v, p_layerManagerEventListener) {
     var l_layerManagerEventListener = p_layerManagerEventListener;
-        if ((jnot(jm_contains_1__hO(LayerManagerEventHandler__uget_list(this_v), l_layerManagerEventListener)) != 0ll)) {
+        if ((((jnot(jm_contains_1__hO(LayerManagerEventHandler__uget_list(this_v), l_layerManagerEventListener)) != 0ll) && (jexc == 0ll)))) {
             jm_add_1__hO(LayerManagerEventHandler__uget_list(this_v), l_layerManagerEventListener);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
@@ -113,7 +127,7 @@ def LayerManagerEventHandler__m_fireEvent_1__pO(this_v, p_eventObject) {
             var jfirst_N68389 = 1ll;
             while (true) {
                 jfirst_N68389 = 0ll;
-                if ((!(((jr_predec(l_index) >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((jr_predec(l_index) >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             while (true) {
@@ -157,7 +171,7 @@ def LayerManagerEventHandler__m_fireDeleteEvent_1__pO(this_v, p_eventObject) {
                 var jfirst_N68889 = 1ll;
                 while (true) {
                     jfirst_N68889 = 0ll;
-                    if ((!(((jr_predec(l_index) >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                    if ((!((((jr_predec(l_index) >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         break;
                     }
                 while (true) {
@@ -191,7 +205,7 @@ def LayerManagerEventHandler__m_fireDeleteEvent_1__pO(this_v, p_eventObject) {
             var l_eventListenerInterface = 0ll;
             var l_layerManagerEventListenerInterface = 0ll;
             var l_listenerIndex = 0ll;
-            while ((((l_listenerIndex < jm_size_0(l_eventListenerInterfaceList)) ? 1ll : 0ll) != 0ll)) {
+            while ((((((l_listenerIndex < jm_size_0(l_eventListenerInterfaceList)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 while (true) {
                     l_eventListenerInterface = jr_aget(jgetf_objectArray(l_eventListenerInterfaceList), l_listenerIndex);
                     if ((jexc != 0ll)) {

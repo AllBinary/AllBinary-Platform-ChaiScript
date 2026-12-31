@@ -19,10 +19,16 @@ global JavaHelpSetNotifier__sinit = 0ll;
 global JavaHelpSetNotifier__sv_vector = 0ll;
 def JavaHelpSetNotifier__sget_vector() {
     JavaHelpSetNotifier__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     JavaHelpSetNotifier__sv_vector;
 }
 def JavaHelpSetNotifier__sset_vector(v) {
     JavaHelpSetNotifier__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     JavaHelpSetNotifier__sv_vector = v;
     v;
 }
@@ -32,7 +38,13 @@ def JavaHelpSetNotifier__clinit() {
     }
     JavaHelpSetNotifier__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     JavaHelpSetNotifier__sv_vector = BasicArrayListD__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def JavaHelpSetNotifier__initFields(this_v) {
@@ -91,8 +103,10 @@ def JavaHelpSetNotifier__s_isNotified_1__pO(p_helpSet) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jm_compareTo_1__hS(jm_toString_0(l_url), jm_toString_0(l_nextURL)) == 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_compareTo_1__hS(jm_toString_0(l_url), jm_toString_0(l_nextURL)) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 l_isNotified = 1ll;
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }

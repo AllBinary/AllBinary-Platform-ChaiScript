@@ -20,10 +20,16 @@ global UserRoleFactory__sinit = 0ll;
 global UserRoleFactory__sv_instance = 0ll;
 def UserRoleFactory__sget_instance() {
     UserRoleFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     UserRoleFactory__sv_instance;
 }
 def UserRoleFactory__sset_instance(v) {
     UserRoleFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     UserRoleFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def UserRoleFactory__clinit() {
     }
     UserRoleFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     UserRoleFactory__sv_instance = UserRoleFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def UserRoleFactory__initFields(this_v) {

@@ -19,10 +19,16 @@ global NullClip__sinit = 0ll;
 global NullClip__sv_NULL_CONTROL = 0ll;
 def NullClip__sget_NULL_CONTROL() {
     NullClip__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullClip__sv_NULL_CONTROL;
 }
 def NullClip__sset_NULL_CONTROL(v) {
     NullClip__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullClip__sv_NULL_CONTROL = v;
     v;
 }
@@ -32,7 +38,13 @@ def NullClip__clinit() {
     }
     NullClip__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullClip__sv_NULL_CONTROL = NullJ2SEControl__new_1(jgetf_MUTE(BooleanControl__sget_Type()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def NullClip__initFields(this_v) {

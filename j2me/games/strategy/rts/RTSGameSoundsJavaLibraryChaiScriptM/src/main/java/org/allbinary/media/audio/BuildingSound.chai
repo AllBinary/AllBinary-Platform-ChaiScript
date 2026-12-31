@@ -18,10 +18,16 @@ global BuildingSound__sinit = 0ll;
 global BuildingSound__sv_soundInterface = 0ll;
 def BuildingSound__sget_soundInterface() {
     BuildingSound__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BuildingSound__sv_soundInterface;
 }
 def BuildingSound__sset_soundInterface(v) {
     BuildingSound__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BuildingSound__sv_soundInterface = v;
     v;
 }
@@ -31,7 +37,13 @@ def BuildingSound__clinit() {
     }
     BuildingSound__sinit = 1ll;
     CompositeSound__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BuildingSound__sv_soundInterface = BuildingSound__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def BuildingSound__initFields(this_v) {

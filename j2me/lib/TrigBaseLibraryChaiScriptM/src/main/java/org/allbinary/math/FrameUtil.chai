@@ -19,10 +19,16 @@ global FrameUtil__sinit = 0ll;
 global FrameUtil__sv_instance = 0ll;
 def FrameUtil__sget_instance() {
     FrameUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FrameUtil__sv_instance;
 }
 def FrameUtil__sset_instance(v) {
     FrameUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FrameUtil__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def FrameUtil__clinit() {
     }
     FrameUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FrameUtil__sv_instance = FrameUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def FrameUtil__initFields(this_v) {
@@ -81,14 +93,32 @@ def FrameUtil__m_adjustAngleToFrameAngle_1__pI(this_v, p_currentAngle) {
         }
         if ((((l_currentAngle > 359ll) ? 1ll : 0ll) != 0ll)) {
             l_currentAngle = (ji((l_currentAngle - jgetf_TOTAL_ANGLE(l_angleFactory))));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
             while ((((l_currentAngle > 359ll) ? 1ll : 0ll) != 0ll)) {
                 l_currentAngle = (ji((l_currentAngle - jgetf_TOTAL_ANGLE(l_angleFactory))));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+            }
+            if ((jexc != 0ll)) {
+                return 0ll;
             }
         }
         if ((((l_currentAngle < 0ll) ? 1ll : 0ll) != 0ll)) {
             l_currentAngle = (ji((l_currentAngle + jgetf_TOTAL_ANGLE(l_angleFactory))));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
             while ((((l_currentAngle < 0ll) ? 1ll : 0ll) != 0ll)) {
                 l_currentAngle = (ji((l_currentAngle + jgetf_TOTAL_ANGLE(l_angleFactory))));
+                if ((jexc != 0ll)) {
+                    break;
+                }
+            }
+            if ((jexc != 0ll)) {
+                return 0ll;
             }
         }
         return l_currentAngle;

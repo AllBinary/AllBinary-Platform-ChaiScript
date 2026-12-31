@@ -20,10 +20,16 @@ global OpenGLConfiguration__sinit = 0ll;
 global OpenGLConfiguration__sv_instance = 0ll;
 def OpenGLConfiguration__sget_instance() {
     OpenGLConfiguration__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLConfiguration__sv_instance;
 }
 def OpenGLConfiguration__sset_instance(v) {
     OpenGLConfiguration__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLConfiguration__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def OpenGLConfiguration__clinit() {
     }
     OpenGLConfiguration__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLConfiguration__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def OpenGLConfiguration__initFields(this_v) {
@@ -69,11 +81,13 @@ def OpenGLConfiguration__initFields(this_v) {
 }
 def OpenGLConfiguration__s_getInstance_0() {
     OpenGLConfiguration__clinit();
-        if ((((OpenGLConfiguration__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) {
+        if ((((((OpenGLConfiguration__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             OpenGLConfiguration__sset_instance(OpenGLConfiguration__new_0());
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return OpenGLConfiguration__sget_instance();
     0ll;
@@ -103,9 +117,9 @@ def OpenGLConfiguration__m_init_0(this_v) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isChangedFeature_1__hU(ChangedGameFeatureListener__s_getInstance_0(), jgetf_STATIC(MainFeatureFactory__s_getInstance_0())) != 0ll)) {
-            if ((jm_isOpenGL_0(this_v) != 0ll)) {
-                if ((jnot(jm_isDefault_1__hU(l_features, jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0()))) != 0ll)) {
+        if ((((jm_isChangedFeature_1__hU(ChangedGameFeatureListener__s_getInstance_0(), jgetf_STATIC(MainFeatureFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
+            if ((((jm_isOpenGL_0(this_v) != 0ll) && (jexc == 0ll)))) {
+                if ((((jnot(jm_isDefault_1__hU(l_features, jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0()))) != 0ll) && (jexc == 0ll)))) {
                     jm_putF_3__hSOS(OpenGLConfiguration__uget_logUtil(this_v), jr_str(jr_lit("jls_84_117_114_110_105_110_103_32_111_110_32_79_112_101_110_71_76")), this_v, jgetf_INIT(OpenGLConfiguration__uget_commonStrings(this_v)));
                     if ((jexc != 0ll)) {
                         return 0ll;
@@ -146,19 +160,27 @@ def OpenGLConfiguration__m_init_0(this_v) {
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             } else {
                 jm_putF_3__hSOS(OpenGLConfiguration__uget_logUtil(this_v), jr_str(jr_lit("jls_79_112_101_110_71_76_32_105_115_32_79_102_102")), this_v, jgetf_INIT(OpenGLConfiguration__uget_commonStrings(this_v)));
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
-            if (((((jm_isOpenGL_0(this_v) != 0ll) && (jnot(jm_isDefault_1__hU(l_features, jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0()))) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            if (((((((jm_isOpenGL_0(this_v) != 0ll) && (jnot(jm_isDefault_1__hU(l_features, jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0()))) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 PreLogUtil__s_put_3__hSOS(jr_str(jr_lit("jls_79_112_101_110_71_76_32_105_115_32_115_101_116_32_98_117_116_32_110_111_116_32_69_110_97_98_108_101_100_32_115_105_110_99_101_32_83_116_97_116_105_99_115_32_119_104_101_114_101_32_110_111_116_32_99_108_101_97_114_101_100_32_40_82_101_98_111_111_116_32_111_114_32_67_111_109_112_108_101_116_101_32_101_120_105_116_32_105_115_32_82_101_113_117_105_114_101_100_41")), this_v, jgetf_INIT(OpenGLConfiguration__uget_commonStrings(this_v)));
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
         }
         PreLogUtil__s_put_3__hSOS(jm_toString_0(this_v), this_v, jgetf_INIT(OpenGLConfiguration__uget_commonStrings(this_v)));
@@ -179,84 +201,120 @@ def OpenGLConfiguration__m_update_2__pOZ(this_v, p_gameFeature, p_colorLocked) {
             return 0ll;
         }
         var l_modified = 0ll;
-        if ((((l_gameFeature == jgetf_OPENGL(l_openGLFeatureFactory)) ? 1ll : 0ll) != 0ll)) {
-            if ((jm_isFeature_1__hO(l_features, l_gameFeature) != 0ll)) {
-                if ((jnot(jm_isOpenGL_0(this_v)) != 0ll)) {
+        if ((((((l_gameFeature == jgetf_OPENGL(l_openGLFeatureFactory)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+            if ((((jm_isFeature_1__hO(l_features, l_gameFeature) != 0ll) && (jexc == 0ll)))) {
+                if ((((jnot(jm_isOpenGL_0(this_v)) != 0ll) && (jexc == 0ll)))) {
                     jm_setOpenGL_1__hZ(this_v, 1ll);
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
                     l_modified = 1ll;
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             } else {
-                if ((jm_isOpenGL_0(this_v) != 0ll)) {
+                if ((((jm_isOpenGL_0(this_v) != 0ll) && (jexc == 0ll)))) {
                     jm_setOpenGL_1__hZ(this_v, 0ll);
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
                     l_modified = 1ll;
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
                 }
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if (((((((l_gameFeature == jgetf_OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS(l_openGLFeatureFactory)) ? 1ll : 0ll) != 0ll) || (((l_gameFeature == jgetf_OPENGL_AS_GAME_THREAD(l_openGLFeatureFactory)) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
-            if ((jm_isFeature_1__hO(l_features, l_gameFeature) != 0ll)) {
-                if ((((l_gameFeature != jm_getType_0(this_v)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((((l_gameFeature == jgetf_OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS(l_openGLFeatureFactory)) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((l_gameFeature == jgetf_OPENGL_AS_GAME_THREAD(l_openGLFeatureFactory)) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+            if ((((jm_isFeature_1__hO(l_features, l_gameFeature) != 0ll) && (jexc == 0ll)))) {
+                if ((((((l_gameFeature != jm_getType_0(this_v)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     jm_setType_1__hO(this_v, l_gameFeature);
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
                     l_modified = 1ll;
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((((((((((l_gameFeature == jgetf_IMAGE_COLOR_DEPTH_4444(l_openGLFeatureFactory)) ? 1ll : 0ll) != 0ll) || (((l_gameFeature == jgetf_IMAGE_COLOR_DEPTH_565(l_openGLFeatureFactory)) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) || (((l_gameFeature == jgetf_IMAGE_COLOR_DEPTH_8888(l_openGLFeatureFactory)) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
-            if ((jm_isFeature_1__hO(l_features, l_gameFeature) != 0ll)) {
-                if ((((jm_getImageColor_0(this_v) != l_gameFeature) ? 1ll : 0ll) != 0ll)) {
+        if ((((((((((((l_gameFeature == jgetf_IMAGE_COLOR_DEPTH_4444(l_openGLFeatureFactory)) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((l_gameFeature == jgetf_IMAGE_COLOR_DEPTH_565(l_openGLFeatureFactory)) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((l_gameFeature == jgetf_IMAGE_COLOR_DEPTH_8888(l_openGLFeatureFactory)) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+            if ((((jm_isFeature_1__hO(l_features, l_gameFeature) != 0ll) && (jexc == 0ll)))) {
+                if ((((((jm_getImageColor_0(this_v) != l_gameFeature) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     jm_setImageColor_1__hO(this_v, l_gameFeature);
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
                     if ((l_colorLocked != 0ll)) {
-                        if ((((l_gameFeature == jgetf_IMAGE_COLOR_DEPTH_4444(l_openGLFeatureFactory)) ? 1ll : 0ll) != 0ll)) {
+                        if ((((((l_gameFeature == jgetf_IMAGE_COLOR_DEPTH_4444(l_openGLFeatureFactory)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                             jm_setColor_1__hU(this_v, jgetf_OPENGL_COLOR_DEPTH_4444(l_openGLFeatureFactory));
                             if ((jexc != 0ll)) {
                                 return 0ll;
                             }
-                        } else if ((((l_gameFeature == jgetf_IMAGE_COLOR_DEPTH_565(l_openGLFeatureFactory)) ? 1ll : 0ll) != 0ll)) {
+                        } else if ((jexc != 0ll)) {
+                            return 0ll;
+                        } else if ((((((l_gameFeature == jgetf_IMAGE_COLOR_DEPTH_565(l_openGLFeatureFactory)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                             jm_setColor_1__hU(this_v, jgetf_OPENGL_COLOR_DEPTH_565(l_openGLFeatureFactory));
                             if ((jexc != 0ll)) {
                                 return 0ll;
                             }
-                        } else if ((((l_gameFeature == jgetf_IMAGE_COLOR_DEPTH_8888(l_openGLFeatureFactory)) ? 1ll : 0ll) != 0ll)) {
+                        } else if ((jexc != 0ll)) {
+                            return 0ll;
+                        } else if ((((((l_gameFeature == jgetf_IMAGE_COLOR_DEPTH_8888(l_openGLFeatureFactory)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                             jm_setColor_1__hU(this_v, jgetf_OPENGL_COLOR_DEPTH_8888(l_openGLFeatureFactory));
                             if ((jexc != 0ll)) {
                                 return 0ll;
                             }
+                        } else if ((jexc != 0ll)) {
+                            return 0ll;
                         }
                     }
                     l_modified = 1ll;
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if ((((((((((l_gameFeature == jgetf_OPENGL_COLOR_DEPTH_4444(l_openGLFeatureFactory)) ? 1ll : 0ll) != 0ll) || (((l_gameFeature == jgetf_OPENGL_COLOR_DEPTH_565(l_openGLFeatureFactory)) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) || (((l_gameFeature == jgetf_OPENGL_COLOR_DEPTH_8888(l_openGLFeatureFactory)) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
-            if ((jm_isFeature_1__hO(l_features, l_gameFeature) != 0ll)) {
-                if ((((jm_getColor_0(this_v) != l_gameFeature) ? 1ll : 0ll) != 0ll)) {
+        if ((((((((((((l_gameFeature == jgetf_OPENGL_COLOR_DEPTH_4444(l_openGLFeatureFactory)) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((l_gameFeature == jgetf_OPENGL_COLOR_DEPTH_565(l_openGLFeatureFactory)) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((l_gameFeature == jgetf_OPENGL_COLOR_DEPTH_8888(l_openGLFeatureFactory)) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+            if ((((jm_isFeature_1__hO(l_features, l_gameFeature) != 0ll) && (jexc == 0ll)))) {
+                if ((((((jm_getColor_0(this_v) != l_gameFeature) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     jm_setColor_1__hO(this_v, l_gameFeature);
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
                     l_modified = 1ll;
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if (((((((l_gameFeature == jgetf_OPENGL_AUTO_SELECT(l_openGLFeatureFactory)) ? 1ll : 0ll) != 0ll) || (((l_gameFeature == jgetf_OPENGL_MINIMUM(l_openGLFeatureFactory)) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
-            if ((jm_isFeature_1__hO(l_features, l_gameFeature) != 0ll)) {
+        if (((((((((l_gameFeature == jgetf_OPENGL_AUTO_SELECT(l_openGLFeatureFactory)) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((l_gameFeature == jgetf_OPENGL_MINIMUM(l_openGLFeatureFactory)) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+            if ((((jm_isFeature_1__hO(l_features, l_gameFeature) != 0ll) && (jexc == 0ll)))) {
                 jm_setVersionSelector_1__hO(this_v, l_gameFeature);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             l_modified = 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }

@@ -6,10 +6,16 @@ global AndroidResources__sinit = 0ll;
 global AndroidResources__sv_instance = 0ll;
 def AndroidResources__sget_instance() {
     AndroidResources__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AndroidResources__sv_instance;
 }
 def AndroidResources__sset_instance(v) {
     AndroidResources__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AndroidResources__sv_instance = v;
     v;
 }
@@ -19,7 +25,13 @@ def AndroidResources__clinit() {
     }
     AndroidResources__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AndroidResources__sv_instance = AndroidResources__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AndroidResources__initFields(this_v) {

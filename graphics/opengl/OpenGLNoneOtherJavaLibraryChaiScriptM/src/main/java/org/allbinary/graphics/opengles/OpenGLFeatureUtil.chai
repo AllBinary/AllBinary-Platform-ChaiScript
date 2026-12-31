@@ -19,10 +19,16 @@ global OpenGLFeatureUtil__sinit = 0ll;
 global OpenGLFeatureUtil__sv_instance = 0ll;
 def OpenGLFeatureUtil__sget_instance() {
     OpenGLFeatureUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLFeatureUtil__sv_instance;
 }
 def OpenGLFeatureUtil__sset_instance(v) {
     OpenGLFeatureUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLFeatureUtil__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def OpenGLFeatureUtil__clinit() {
     }
     OpenGLFeatureUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLFeatureUtil__sv_instance = OpenGLFeatureUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def OpenGLFeatureUtil__initFields(this_v) {

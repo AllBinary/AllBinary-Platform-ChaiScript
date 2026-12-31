@@ -19,30 +19,48 @@ global LoggingInitInfo__sinit = 0ll;
 global LoggingInitInfo__sv_CLASS_LOCK_OBJECT = 0ll;
 def LoggingInitInfo__sget_CLASS_LOCK_OBJECT() {
     LoggingInitInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LoggingInitInfo__sv_CLASS_LOCK_OBJECT;
 }
 def LoggingInitInfo__sset_CLASS_LOCK_OBJECT(v) {
     LoggingInitInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LoggingInitInfo__sv_CLASS_LOCK_OBJECT = v;
     v;
 }
 global LoggingInitInfo__sv_logConfigInfoList = 0ll;
 def LoggingInitInfo__sget_logConfigInfoList() {
     LoggingInitInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LoggingInitInfo__sv_logConfigInfoList;
 }
 def LoggingInitInfo__sset_logConfigInfoList(v) {
     LoggingInitInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LoggingInitInfo__sv_logConfigInfoList = v;
     v;
 }
 global LoggingInitInfo__sv_hasRead = 0ll;
 def LoggingInitInfo__sget_hasRead() {
     LoggingInitInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LoggingInitInfo__sv_hasRead;
 }
 def LoggingInitInfo__sset_hasRead(v) {
     LoggingInitInfo__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LoggingInitInfo__sv_hasRead = v;
     v;
 }
@@ -52,7 +70,13 @@ def LoggingInitInfo__clinit() {
     }
     LoggingInitInfo__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LoggingInitInfo__sv_CLASS_LOCK_OBJECT = Object__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LoggingInitInfo__sv_logConfigInfoList = 0ll;
     LoggingInitInfo__sv_hasRead = 0ll;
     0ll;
@@ -82,6 +106,9 @@ def LoggingInitInfo__s_write_0() {
         if (true) {
             while (true) {
                 LoggingInitInfo__sset_hasRead(0ll);
+                if ((jexc != 0ll)) {
+                    break;
+                }
                 break;
             }
             if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
@@ -123,24 +150,34 @@ def LoggingInitInfo__s_setHasRead_1__pZ(p_value) {
     var l_value = p_value;
         if (true) {
             LoggingInitInfo__sset_hasRead(l_value);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
         }
     0ll;
 }
 def LoggingInitInfo__s_updateIfNeeded_0() {
     LoggingInitInfo__clinit();
         if (true) {
-            if ((jnot(LoggingInitInfo__sget_hasRead()) != 0ll)) {
+            if ((((jnot(LoggingInitInfo__sget_hasRead()) != 0ll) && (jexc == 0ll)))) {
                 LoggingInitInfo__s_read_0();
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
                 LoggingInitInfo__sset_hasRead(1ll);
-                if ((((LoggingInitInfo__sget_logConfigInfoList() == 0ll) ? 1ll : 0ll) != 0ll)) {
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
+                if ((((((LoggingInitInfo__sget_logConfigInfoList() == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     jthrow(Exception__new_1(jr_str(jr_lit("jls_82_101_97_100_32_70_97_105_108_101_100"))));
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
         }
     0ll;
@@ -162,6 +199,9 @@ def LoggingInitInfo__s_set_1__pO(p_logConfigInfoList) {
     var l_logConfigInfoList = p_logConfigInfoList;
         if (true) {
             LoggingInitInfo__sset_logConfigInfoList(l_logConfigInfoList);
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
         }
     0ll;
 }
@@ -190,12 +230,12 @@ def LoggingInitInfo__s_getTypeList_0() {
         }
         if (true) {
             var l_index = 0ll;
-            var jfirst_N68044 = 1ll;
+            var jfirst_N68104 = 1ll;
             while (true) {
-                if ((!(jfirst_N68044 != 0ll))) {
+                if ((!(jfirst_N68104 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N68044 = 0ll;
+                jfirst_N68104 = 0ll;
                 if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
@@ -207,11 +247,13 @@ def LoggingInitInfo__s_getTypeList_0() {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((jm_isEnabled_0(l_logConfigInfo) != 0ll)) {
+            if ((((jm_isEnabled_0(l_logConfigInfo) != 0ll) && (jexc == 0ll)))) {
                 jm_addAllList_1__hO(l_allLogTypeVector, l_logTypeVector);
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }

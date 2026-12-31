@@ -20,10 +20,16 @@ global HardwareFactory__sinit = 0ll;
 global HardwareFactory__sv_instance = 0ll;
 def HardwareFactory__sget_instance() {
     HardwareFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     HardwareFactory__sv_instance;
 }
 def HardwareFactory__sset_instance(v) {
     HardwareFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     HardwareFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def HardwareFactory__clinit() {
     }
     HardwareFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     HardwareFactory__sv_instance = HardwareFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def HardwareFactory__initFields(this_v) {

@@ -20,10 +20,16 @@ global AbPathData__sinit = 0ll;
 global AbPathData__sv_instance = 0ll;
 def AbPathData__sget_instance() {
     AbPathData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AbPathData__sv_instance;
 }
 def AbPathData__sset_instance(v) {
     AbPathData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AbPathData__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def AbPathData__clinit() {
     }
     AbPathData__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AbPathData__sv_instance = AbPathData__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AbPathData__initFields(this_v) {
@@ -145,12 +157,14 @@ def AbPathData__m_getNameFromPath_1__pS(this_v, p_path) {
         if ((((l_endIndex < 0ll) ? 1ll : 0ll) != 0ll)) {
             return l_path;
         }
-        if ((((jm_length_0(l_path) == ji((l_endIndex + 1ll))) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_length_0(l_path) == ji((l_endIndex + 1ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             var l_categoryName = jm_substring_2__hII(l_path, 0ll, l_endIndex);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
             return jm_getNameFromPath_1__hS(this_v, l_categoryName);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             var l_categoryName = jm_substring_1__hI(l_path, ji((l_endIndex + 1ll)));
             if ((jexc != 0ll)) {
@@ -175,8 +189,10 @@ def AbPathData__m_removeNameFromPath_1__pS(this_v, p_path) {
         if ((((l_endIndex < 0ll) ? 1ll : 0ll) != 0ll)) {
             return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
         }
-        if ((((jm_length_0(l_path) == ji((l_endIndex + 1ll))) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_length_0(l_path) == ji((l_endIndex + 1ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return jm_removeNameFromPath_1__hS(this_v, jm_substring_2__hII(l_path, 0ll, ji((l_endIndex - 1ll))));
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             var l_pathWithoutName = jm_substring_2__hII(l_path, 0ll, l_endIndex);
             if ((jexc != 0ll)) {

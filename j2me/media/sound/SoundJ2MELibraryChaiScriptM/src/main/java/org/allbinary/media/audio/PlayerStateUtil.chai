@@ -20,10 +20,16 @@ global PlayerStateUtil__sinit = 0ll;
 global PlayerStateUtil__sv_instance = 0ll;
 def PlayerStateUtil__sget_instance() {
     PlayerStateUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PlayerStateUtil__sv_instance;
 }
 def PlayerStateUtil__sset_instance(v) {
     PlayerStateUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PlayerStateUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def PlayerStateUtil__clinit() {
     }
     PlayerStateUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PlayerStateUtil__sv_instance = PlayerStateUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PlayerStateUtil__initFields(this_v) {
@@ -86,16 +98,26 @@ def PlayerStateUtil__s_getInstance_0() {
 }
 def PlayerStateUtil__m_convert_1__pI(this_v, p_state) {
     var l_state = p_state;
-        if ((((l_state == Player__sget_UNREALIZED()) ? 1ll : 0ll) != 0ll)) {
+        if ((((((l_state == Player__sget_UNREALIZED()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return PlayerStateUtil__uget_UNREALIZED(this_v);
-        } else if ((((l_state == Player__sget_REALIZED()) ? 1ll : 0ll) != 0ll)) {
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        } else if ((((((l_state == Player__sget_REALIZED()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return PlayerStateUtil__uget_REALIZED(this_v);
-        } else if ((((l_state == Player__sget_PREFETCHED()) ? 1ll : 0ll) != 0ll)) {
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        } else if ((((((l_state == Player__sget_PREFETCHED()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return PlayerStateUtil__uget_PREFETCHED(this_v);
-        } else if ((((l_state == Player__sget_STARTED()) ? 1ll : 0ll) != 0ll)) {
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        } else if ((((((l_state == Player__sget_STARTED()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return PlayerStateUtil__uget_STARTED(this_v);
-        } else if ((((l_state == Player__sget_CLOSED()) ? 1ll : 0ll) != 0ll)) {
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        } else if ((((((l_state == Player__sget_CLOSED()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return PlayerStateUtil__uget_CLOSED(this_v);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return jgetf_UNKNOWN(PlayerStateUtil__uget_commonStrings(this_v));
     0ll;

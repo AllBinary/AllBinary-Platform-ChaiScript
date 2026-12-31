@@ -23,6 +23,9 @@ def LayerPlacer__clinit() {
     }
     LayerPlacer__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def LayerPlacer__initFields(this_v) {
@@ -110,7 +113,7 @@ def LayerPlacer__m_process_1__pO(this_v, p_layerPlacementInterface) {
         var l_y = 0ll;
         var l_z = 0ll;
         var l_layerInterface = 0ll;
-        while ((jm_hasMoreElements_1__hO(LayerPlacer__uget_enumerationUtil(this_v), l_enumeration) != 0ll)) {
+        while ((((jm_hasMoreElements_1__hO(LayerPlacer__uget_enumerationUtil(this_v), l_enumeration) != 0ll) && (jexc == 0ll)))) {
             l_point = jm_nextElement_1__hO(LayerPlacer__uget_enumerationUtil(this_v), l_enumeration);
             if ((jexc != 0ll)) {
                 break;
@@ -155,7 +158,7 @@ def LayerPlacer__m_getPoint_1__pO(this_v, p_layerPlacementInterface) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((l_layerPlacementType == jgetf_MAP(LayerPlacementTypeFactory__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) {
+        if ((((((l_layerPlacementType == jgetf_MAP(LayerPlacementTypeFactory__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             var l_width = jm_getWidth_0(l_layerPlacementInterface);
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -173,7 +176,9 @@ def LayerPlacer__m_getPoint_1__pO(this_v, p_layerPlacementInterface) {
                 return 0ll;
             }
             return jm_createXY_2__hII(l_pointFactory, l_x, l_y);
-        } else if ((((l_layerPlacementType == jgetf_UP(LayerPlacementTypeFactory__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) {
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        } else if ((((((l_layerPlacementType == jgetf_UP(LayerPlacementTypeFactory__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             var l_width = jm_getWidth_0(l_layerPlacementInterface);
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -188,6 +193,8 @@ def LayerPlacer__m_getPoint_1__pO(this_v, p_layerPlacementInterface) {
             }
             var l_y = ji((0ll - l_height));
             return jm_createXY_2__hII(l_pointFactory, l_x, l_y);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             jthrow(Exception__new_1(jr_str(jr_lit("jls_80_108_97_99_101_109_101_110_116_84_121_112_101_32_78_111_116_32_82_101_99_111_103_110_105_122_101_100"))));
             if ((jexc != 0ll)) {

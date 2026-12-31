@@ -20,10 +20,16 @@ global GuiLog__sinit = 0ll;
 global GuiLog__sv_instance = 0ll;
 def GuiLog__sget_instance() {
     GuiLog__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GuiLog__sv_instance;
 }
 def GuiLog__sset_instance(v) {
     GuiLog__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GuiLog__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def GuiLog__clinit() {
     }
     GuiLog__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GuiLog__sv_instance = GuiLog__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GuiLog__initFields(this_v) {

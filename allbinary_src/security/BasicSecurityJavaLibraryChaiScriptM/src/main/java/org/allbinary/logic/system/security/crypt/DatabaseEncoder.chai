@@ -22,6 +22,9 @@ def DatabaseEncoder__clinit() {
     }
     DatabaseEncoder__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def DatabaseEncoder__initFields(this_v) {
@@ -61,18 +64,20 @@ def DatabaseEncoder__s_encode_1__pA(p_value) {
                         l_index = ji((l_index + 1ll));
                     }
                     jfirst_N69125 = 0ll;
-                    if ((!(((l_index < jr_alen(l_array)) ? 1ll : 0ll) != 0ll))) {
+                    if ((!((((l_index < jr_alen(l_array)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         break;
                     }
                 jm_append_1__hS(l_stringBuffer, jm_toString_0(Byte__new_1(jr_aget(l_array, l_index))));
                 if ((jexc != 0ll)) {
                     break;
                 }
-                if ((((l_index < ji((jr_alen(l_array) - 1ll))) ? 1ll : 0ll) != 0ll)) {
+                if ((((((l_index < ji((jr_alen(l_array) - 1ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()));
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
                 }
             }

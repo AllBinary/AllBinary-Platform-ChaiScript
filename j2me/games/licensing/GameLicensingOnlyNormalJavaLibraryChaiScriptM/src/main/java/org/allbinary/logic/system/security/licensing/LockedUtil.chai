@@ -19,10 +19,16 @@ global LockedUtil__sinit = 0ll;
 global LockedUtil__sv_instance = 0ll;
 def LockedUtil__sget_instance() {
     LockedUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LockedUtil__sv_instance;
 }
 def LockedUtil__sset_instance(v) {
     LockedUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LockedUtil__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def LockedUtil__clinit() {
     }
     LockedUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     LockedUtil__sv_instance = LockedUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def LockedUtil__initFields(this_v) {

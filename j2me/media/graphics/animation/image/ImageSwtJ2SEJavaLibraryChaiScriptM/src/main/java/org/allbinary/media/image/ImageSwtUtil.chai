@@ -19,10 +19,16 @@ global ImageSwtUtil__sinit = 0ll;
 global ImageSwtUtil__sv_instance = 0ll;
 def ImageSwtUtil__sget_instance() {
     ImageSwtUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageSwtUtil__sv_instance;
 }
 def ImageSwtUtil__sset_instance(v) {
     ImageSwtUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageSwtUtil__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def ImageSwtUtil__clinit() {
     }
     ImageSwtUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageSwtUtil__sv_instance = ImageSwtUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ImageSwtUtil__initFields(this_v) {

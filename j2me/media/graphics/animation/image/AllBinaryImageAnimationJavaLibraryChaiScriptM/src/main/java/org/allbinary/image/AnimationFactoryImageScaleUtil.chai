@@ -20,10 +20,16 @@ global AnimationFactoryImageScaleUtil__sinit = 0ll;
 global AnimationFactoryImageScaleUtil__sv_instance = 0ll;
 def AnimationFactoryImageScaleUtil__sget_instance() {
     AnimationFactoryImageScaleUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AnimationFactoryImageScaleUtil__sv_instance;
 }
 def AnimationFactoryImageScaleUtil__sset_instance(v) {
     AnimationFactoryImageScaleUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AnimationFactoryImageScaleUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def AnimationFactoryImageScaleUtil__clinit() {
     }
     AnimationFactoryImageScaleUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AnimationFactoryImageScaleUtil__sv_instance = AnimationFactoryImageScaleUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AnimationFactoryImageScaleUtil__initFields(this_v) {
@@ -96,18 +108,32 @@ def AnimationFactoryImageScaleUtil__m_processAdjust_1__pO(this_v, p_baseImageAni
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if (((((((jgetf_scaleWidth(l_scaleProperties) != 0ll) ? 1ll : 0ll) != 0ll) && (((jgetf_scaleHeight(l_scaleProperties) != 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((((jgetf_scaleWidth(l_scaleProperties) != 0ll) ? 1ll : 0ll) != 0ll) && (((jgetf_scaleHeight(l_scaleProperties) != 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             var l_animationFactoryInitializationVisitor = jm_getAnimationFactoryInitializationVisitorP_0(l_baseImageAnimationFactory);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
             var l_scaleX = jr_f32(jr_ddiv(jx_real((jr_f32(jgetf_scaleWidth(l_scaleProperties)))), jx_real((jr_f32(jgetf_width(l_animationFactoryInitializationVisitor))))));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
             var l_scaleY = jr_f32(jr_ddiv(jx_real((jr_f32(jgetf_scaleHeight(l_scaleProperties)))), jx_real((jr_f32(jgetf_height(l_animationFactoryInitializationVisitor))))));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
             if (((((((((((jx_real(l_scaleX) == jx_real(1.0)) ? 1ll : 0ll) != 0ll) && (((jx_real(l_scaleY) == jx_real(1.0)) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll)) != 0ll) || (((((((jx_real(l_scaleX) == jx_real(0.0)) ? 1ll : 0ll) != 0ll) || (((jx_real(l_scaleY) == jx_real(0.0)) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll)) != 0ll)) ? 1ll : 0ll) != 0ll)) {
             } else {
                 jsetf_dx(l_animationFactoryInitializationVisitor, jr_d2i((jr_f32((jx_real(jr_f32(jgetf_originalDx(l_animationFactoryInitializationVisitor))) * jx_real(l_scaleX))))));
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
                 jsetf_dy(l_animationFactoryInitializationVisitor, jr_d2i((jr_f32((jx_real(jr_f32(jgetf_originalDy(l_animationFactoryInitializationVisitor))) * jx_real(l_scaleY))))));
+                if ((jexc != 0ll)) {
+                    return 0ll;
+                }
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
         }
     0ll;

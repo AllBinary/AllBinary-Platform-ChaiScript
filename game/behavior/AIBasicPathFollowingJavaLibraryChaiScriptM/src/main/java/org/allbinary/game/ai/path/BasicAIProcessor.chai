@@ -23,6 +23,9 @@ def BasicAIProcessor__clinit() {
     }
     BasicAIProcessor__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def BasicAIProcessor__initFields(this_v) {
@@ -115,11 +118,13 @@ def BasicAIProcessor__m_goTowardNextChosenOnPathPosition_1__pO(this_v, p_current
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((l_geographicMapDirectionData == jgetf_NOT_BORDERED_WITH(DirectionFactory__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) {
+        if ((((((l_geographicMapDirectionData == jgetf_NOT_BORDERED_WITH(DirectionFactory__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             l_geographicMapDirectionData = jm_getDirectionFromCellPositionToCellPosition_2__hOO(BasicAIProcessor__uget_geographicMapDirectionUtil(this_v), l_currentGeographicMapCellPosition, l_goToGeographicMapCellPosition);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         l_keyDirection = jm_getAIKeyPressedFromDirection_1__hO(BasicAIProcessor__uget_basicAI(this_v), l_geographicMapDirectionData);
         if ((jexc != 0ll)) {
@@ -143,7 +148,7 @@ def BasicAIProcessor__m_processAI_2__pOO(this_v, p_myManager, p_currentGeographi
     var l_myManager = p_myManager;
     var l_currentGeographicMapCellPosition = p_currentGeographicMapCellPosition;
         var l_keyDirection = ((0ll - 1ll));
-        if ((jm_contains_1__hO(BasicAIProcessor__uget_geographicMapCellPositionBasicArrayList(this_v), l_currentGeographicMapCellPosition) != 0ll)) {
+        if ((((jm_contains_1__hO(BasicAIProcessor__uget_geographicMapCellPositionBasicArrayList(this_v), l_currentGeographicMapCellPosition) != 0ll) && (jexc == 0ll)))) {
             jm_update_0(this_v);
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -156,6 +161,8 @@ def BasicAIProcessor__m_processAI_2__pOO(this_v, p_myManager, p_currentGeographi
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             l_keyDirection = jm_goTowardNextChosenOnPathPosition_1__hO(this_v, l_currentGeographicMapCellPosition);
             if ((jexc != 0ll)) {

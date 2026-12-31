@@ -23,6 +23,9 @@ def AbFileItem__clinit() {
     }
     AbFileItem__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AbFileItem__initFields(this_v) {
@@ -103,11 +106,13 @@ def AbFileItem__m_getString_0(this_v) {
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTPERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTPERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(AbFileItem__uget_logUtil(this_v), jgetf_EXCEPTION(AbFileItem__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_103_101_116_83_116_114_105_110_103")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
         }
@@ -149,7 +154,9 @@ def AbFileItem__m_setFieldName_1__pS(this_v, p_name) {
     0ll;
 }
 def AbFileItem__m_isFormField_0(this_v) {
-        if ((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), AbFileItem__uget_fieldName(this_v)) != 0ll)) {
+        if ((((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), AbFileItem__uget_fieldName(this_v)) != 0ll) && (jexc == 0ll)))) {
+            return 0ll;
+        } else if ((jexc != 0ll)) {
             return 0ll;
         } else {
             return 1ll;

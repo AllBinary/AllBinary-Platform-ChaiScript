@@ -20,10 +20,16 @@ global ImageCache__sinit = 0ll;
 global ImageCache__sv_NULL_IMAGE_CACHE = 0ll;
 def ImageCache__sget_NULL_IMAGE_CACHE() {
     ImageCache__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageCache__sv_NULL_IMAGE_CACHE;
 }
 def ImageCache__sset_NULL_IMAGE_CACHE(v) {
     ImageCache__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageCache__sv_NULL_IMAGE_CACHE = v;
     v;
 }
@@ -33,7 +39,13 @@ def ImageCache__clinit() {
     }
     ImageCache__sinit = 1ll;
     ImageCacheBase__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageCache__sv_NULL_IMAGE_CACHE = ImageCache__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ImageCache__initFields(this_v) {
@@ -75,20 +87,28 @@ def ImageCache__m_getIndex_1__pO(this_v, p_key) {
             return 0ll;
         }
         var l_resourceStringArray = jgetf_resourceStringArray(l_gdResources);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         var l_size = jr_alen(l_resourceStringArray);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         if (true) {
             var l_index = 0ll;
-            var jfirst_N75602 = 1ll;
+            var jfirst_N75814 = 1ll;
             while (true) {
-                if ((!(jfirst_N75602 != 0ll))) {
+                if ((!(jfirst_N75814 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N75602 = 0ll;
+                jfirst_N75814 = 0ll;
                 if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
-            if ((((jr_aget(l_resourceStringArray, l_index) == l_key) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jr_aget(l_resourceStringArray, l_index) == l_key) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 return l_index;
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }
@@ -117,7 +137,7 @@ def ImageCache__m_get_3__pSII(this_v, p_caller, p_width, p_height) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((l_image == NullImage__sget_NULL_IMAGE()) ? 1ll : 0ll) != 0ll)) {
+        if ((((((l_image == NullImage__sget_NULL_IMAGE()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             ImageCache__uset_volume(this_v, jladd(ImageCache__uget_volume(this_v), ji((l_width * l_height))));
             if ((((ImageCache__uget_volume(this_v) > 32000ll) ? 1ll : 0ll) != 0ll)) {
                 jm_gc_0(ImageCache__uget_tsUtil(this_v));
@@ -131,7 +151,7 @@ def ImageCache__m_get_3__pSII(this_v, p_caller, p_width, p_height) {
                 return 0ll;
             }
             var l_widths = ImageCache__uget_widths(this_v);
-            if ((((ImageCache__uget_nextIndex(this_v) > ji((jr_alen(l_widths) - 1ll))) ? 1ll : 0ll) != 0ll)) {
+            if ((((((ImageCache__uget_nextIndex(this_v) > ji((jr_alen(l_widths) - 1ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 if ((((l_foundIndex == ((0ll - 1ll))) ? 1ll : 0ll) != 0ll)) {
                     l_foundIndex = ImageCache__uget_nextIndex(this_v);
                     jr_aset(l_widths, ImageCache__uget_nextIndex(this_v), l_width);
@@ -148,7 +168,11 @@ def ImageCache__m_get_3__pSII(this_v, p_caller, p_width, p_height) {
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return l_image;
     0ll;
@@ -159,7 +183,7 @@ def ImageCache__m_getWithKey_1__pO(this_v, p_key) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((l_image == NullImage__sget_NULL_IMAGE()) ? 1ll : 0ll) != 0ll)) {
+        if ((((((l_image == NullImage__sget_NULL_IMAGE()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             var l_resourceUtil = ResourceUtil__s_getInstance_0();
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -216,7 +240,9 @@ def ImageCache__m_getWithKey_1__pO(this_v, p_key) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-            if ((J2MEUtil__s_isHTML_0() != 0ll)) {
+            if ((((J2MEUtil__s_isHTML_0() != 0ll) && (jexc == 0ll)))) {
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             } else {
                 jm_close_0(l_resourceInputStream);
                 if ((jexc != 0ll)) {
@@ -227,6 +253,8 @@ def ImageCache__m_getWithKey_1__pO(this_v, p_key) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return l_image;
     0ll;

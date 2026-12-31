@@ -20,10 +20,16 @@ global TransformGeneratorUtil__sinit = 0ll;
 global TransformGeneratorUtil__sv_instance = 0ll;
 def TransformGeneratorUtil__sget_instance() {
     TransformGeneratorUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TransformGeneratorUtil__sv_instance;
 }
 def TransformGeneratorUtil__sset_instance(v) {
     TransformGeneratorUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TransformGeneratorUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def TransformGeneratorUtil__clinit() {
     }
     TransformGeneratorUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TransformGeneratorUtil__sv_instance = TransformGeneratorUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def TransformGeneratorUtil__initFields(this_v) {
@@ -70,11 +82,13 @@ def TransformGeneratorUtil__m_generate_3__pOOO__qAbeClientInformationInterface_T
     var l_transformInfoInterface = p_transformInfoInterface;
     var l_ownerTransformInfoInterface = p_ownerTransformInfoInterface;
         while (true) {
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_putF_3__hSOS(TransformGeneratorUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_71_101_110_101_114_97_116_105_110_103_32_86_105_101_119_58_32")), jm_getName_0(l_transformInfoInterface)), this_v, jr_str(jr_lit("jls_103_101_110_101_114_97_116_101_40_41")));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             var l_componentInterface = jm_getInstance_3__hOSO(TransformFactory__s_getInstance_0(), l_abeClientInformation, jm_getName_0(l_transformInfoInterface), l_ownerTransformInfoInterface);
             if ((jexc != 0ll)) {
@@ -92,11 +106,13 @@ def TransformGeneratorUtil__m_generate_3__pOOO__qAbeClientInformationInterface_T
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jm_indexOf_1__hS(l_result, jr_str(jr_lit("jls_60_72_84_77_76_62"))) >= 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_indexOf_1__hS(l_result, jr_str(jr_lit("jls_60_72_84_77_76_62"))) >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jm_put_2__hSS__qString_String(jm_getPropertiesHashMap_0(l_httpTransformInfoInterface), jgetf_NAME(l_inputOutputTypeData), jgetf_DEFAULT(l_inputOutputTypeData));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             } else {
                 jm_put_2__hSS__qString_String(jm_getPropertiesHashMap_0(l_httpTransformInfoInterface), jgetf_NAME(l_inputOutputTypeData), jgetf_DEFAULT_FRAGMENT(l_inputOutputTypeData));
                 if ((jexc != 0ll)) {
@@ -112,11 +128,13 @@ def TransformGeneratorUtil__m_generate_3__pOOO__qAbeClientInformationInterface_T
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_put_4__hSOSU(TransformGeneratorUtil__uget_logUtil(this_v), jr_str(jr_lit("jls_70_97_105_108_101_100_32_116_111_32_103_101_110_101_114_97_116_101_32_97_32_118_105_101_119")), this_v, jr_str(jr_lit("jls_103_101_110_101_114_97_116_101_40_41")), l_e);
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             jthrow(l_e);
             if ((jexc != 0ll)) {

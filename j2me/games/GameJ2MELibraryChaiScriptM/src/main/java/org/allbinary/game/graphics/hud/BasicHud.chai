@@ -23,6 +23,9 @@ def BasicHud__clinit() {
     }
     BasicHud__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def BasicHud__initFields(this_v) {
@@ -167,34 +170,66 @@ def BasicHud__m_getHudGraphicsPositionWH_4__pIIII(this_v, p_width, p_height, p_m
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((((jgetf_BOTTOMLEFT(l_basicHudFactory) == jm_getLocation_0(this_v)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jgetf_BOTTOMLEFT(l_basicHudFactory) == jm_getLocation_0(this_v)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             l_x = ji((BasicHud__uget_bufferZone(this_v) + 2ll));
             l_y = ji((ji((l_height - l_maxHeight)) - BasicHud__uget_bufferZone(this_v)));
             l_anchor = ((Graphics__sget_BOTTOM() & Graphics__sget_LEFT()));
-        } else if ((((jgetf_BOTTOMRIGHT(l_basicHudFactory) == jm_getLocation_0(this_v)) ? 1ll : 0ll) != 0ll)) {
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        } else if ((((((jgetf_BOTTOMRIGHT(l_basicHudFactory) == jm_getLocation_0(this_v)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             l_x = ji((l_width - l_maxWidth));
             l_y = ji((ji((l_height - l_maxHeight)) - BasicHud__uget_bufferZone(this_v)));
             l_anchor = ((Graphics__sget_BOTTOM() & Graphics__sget_RIGHT()));
-        } else if ((((jgetf_TOPLEFT(l_basicHudFactory) == jm_getLocation_0(this_v)) ? 1ll : 0ll) != 0ll)) {
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        } else if ((((((jgetf_TOPLEFT(l_basicHudFactory) == jm_getLocation_0(this_v)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             l_x = ji((BasicHud__uget_bufferZone(this_v) + 2ll));
             l_y = BasicHud__uget_bufferZoneY(this_v);
             l_anchor = Anchor__sget_TOP_LEFT();
-        } else if ((((jgetf_TOPRIGHT(l_basicHudFactory) == jm_getLocation_0(this_v)) ? 1ll : 0ll) != 0ll)) {
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        } else if ((((((jgetf_TOPRIGHT(l_basicHudFactory) == jm_getLocation_0(this_v)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             l_x = ji((l_width - l_maxWidth));
             l_y = BasicHud__uget_bufferZoneY(this_v);
             l_anchor = ((Graphics__sget_TOP() & Graphics__sget_RIGHT()));
-        } else if ((((jgetf_TOPCENTER(l_basicHudFactory) == jm_getLocation_0(this_v)) ? 1ll : 0ll) != 0ll)) {
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        } else if ((((((jgetf_TOPCENTER(l_basicHudFactory) == jm_getLocation_0(this_v)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             l_x = (jidiv((ji((l_width - l_maxWidth))), 2ll));
             l_y = BasicHud__uget_bufferZoneY(this_v);
             l_anchor = ((Graphics__sget_TOP() & Graphics__sget_HCENTER()));
-        } else if ((((jgetf_BOTTOMCENTER(l_basicHudFactory) == jm_getLocation_0(this_v)) ? 1ll : 0ll) != 0ll)) {
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        } else if ((((((jgetf_BOTTOMCENTER(l_basicHudFactory) == jm_getLocation_0(this_v)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             l_x = (jidiv((ji((l_width - l_maxWidth))), 2ll));
             l_y = ji((ji((l_height - l_maxHeight)) - BasicHud__uget_bufferZone(this_v)));
             l_anchor = ((Graphics__sget_BOTTOM() & Graphics__sget_HCENTER()));
-        } else if ((((jgetf_ABSOLUTE(l_basicHudFactory) == jm_getLocation_0(this_v)) ? 1ll : 0ll) != 0ll)) {
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        } else if ((((((jgetf_ABSOLUTE(l_basicHudFactory) == jm_getLocation_0(this_v)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             l_x = l_maxHeight;
             l_y = l_maxWidth;
             l_anchor = 0ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return HudGraphicsPosition__new_2(jm_getPoint_2__hII(this_v, l_x, l_y), l_anchor);
     0ll;
@@ -225,8 +260,10 @@ def BasicHud__m_getBufferZone_0(this_v) {
 def BasicHud__m_setBufferZone_1__pI(this_v, p_bufferZone) {
     var l_bufferZone = p_bufferZone;
         BasicHud__uset_bufferZone(this_v, l_bufferZone);
-        if ((J2MEUtil__s_isHTML_0() != 0ll)) {
+        if ((((J2MEUtil__s_isHTML_0() != 0ll) && (jexc == 0ll)))) {
             BasicHud__uset_bufferZoneY(this_v, BasicHud__uget_bufferZone(this_v));
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             BasicHud__uset_bufferZoneY(this_v, ji((BasicHud__uget_bufferZone(this_v) + 5ll)));
         }

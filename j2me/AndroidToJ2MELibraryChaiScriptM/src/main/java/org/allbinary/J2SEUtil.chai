@@ -19,10 +19,16 @@ global J2SEUtil__sinit = 0ll;
 global J2SEUtil__sv_instance = 0ll;
 def J2SEUtil__sget_instance() {
     J2SEUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     J2SEUtil__sv_instance;
 }
 def J2SEUtil__sset_instance(v) {
     J2SEUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     J2SEUtil__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def J2SEUtil__clinit() {
     }
     J2SEUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     J2SEUtil__sv_instance = J2SEUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def J2SEUtil__initFields(this_v) {

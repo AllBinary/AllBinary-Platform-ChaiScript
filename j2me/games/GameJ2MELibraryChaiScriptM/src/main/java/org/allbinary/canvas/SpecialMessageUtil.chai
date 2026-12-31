@@ -19,10 +19,16 @@ global SpecialMessageUtil__sinit = 0ll;
 global SpecialMessageUtil__sv_SINGLETON = 0ll;
 def SpecialMessageUtil__sget_SINGLETON() {
     SpecialMessageUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SpecialMessageUtil__sv_SINGLETON;
 }
 def SpecialMessageUtil__sset_SINGLETON(v) {
     SpecialMessageUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SpecialMessageUtil__sv_SINGLETON = v;
     v;
 }
@@ -32,7 +38,13 @@ def SpecialMessageUtil__clinit() {
     }
     SpecialMessageUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SpecialMessageUtil__sv_SINGLETON = SpecialMessageUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def SpecialMessageUtil__initFields(this_v) {
@@ -84,11 +96,13 @@ def SpecialMessageUtil__m_get_0(this_v) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isDefault_1__hU(Features__s_getInstance_0(), jgetf_OPENGL_AUTO_SELECT(OpenGLFeatureFactory__s_getInstance_0())) != 0ll)) {
+        if ((((jm_isDefault_1__hU(Features__s_getInstance_0(), jgetf_OPENGL_AUTO_SELECT(OpenGLFeatureFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
             jm_append_1__hS(l_stringBuffer, jm_getName_0(jgetf_OPENGL_AUTO_SELECT(OpenGLFeatureFactory__s_getInstance_0())));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             jm_append_1__hS(l_stringBuffer, jm_getName_0(jgetf_OPENGL_MINIMUM(OpenGLFeatureFactory__s_getInstance_0())));
             if ((jexc != 0ll)) {

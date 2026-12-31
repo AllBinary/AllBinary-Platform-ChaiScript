@@ -15,6 +15,9 @@ def AbDatabaseManagement__clinit() {
     }
     AbDatabaseManagement__sinit = 1ll;
     AbSqlBean__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AbDatabaseManagement__initFields(this_v) {
@@ -267,6 +270,9 @@ def AbDatabaseManagement__m_addDb_1__pS(this_v, p_db) {
     var l_db = p_db;
         while (true) {
             var l_sqlStatement = jr_concat(jgetf_CREATE_DATABASE(AbDatabaseManagement__uget_sqlStrings(this_v)), l_db);
+            if ((jexc != 0ll)) {
+                break;
+            }
             jm_append_1__hS(AbDatabaseManagement__uget_sqlCommandLog(this_v), l_sqlStatement);
             if ((jexc != 0ll)) {
                 break;

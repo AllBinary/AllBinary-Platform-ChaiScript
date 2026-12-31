@@ -23,6 +23,9 @@ def DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__clinit() {
     }
     DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__sinit = 1ll;
     IncludeFileExtensionsBooleanFileVisitor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__initFields(this_v) {
@@ -77,11 +80,15 @@ def DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__new_2(p_filterS
 }
 def DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__m_visit_1__pO(this_v, p_file) {
     var l_file = p_file;
-        if ((jm_isDirectory_0(l_file) != 0ll)) {
+        if ((((jm_isDirectory_0(l_file) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
-        if (((((((DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__uget_includesString(this_v) == 0ll) ? 1ll : 0ll) != 0ll) || (((jm_indexOf_1__hS__qString(jm_getAbsolutePath_0(l_file), DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__uget_includesString(this_v)) >= 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((((DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__uget_includesString(this_v) == 0ll) ? 1ll : 0ll) != 0ll) || (((jm_indexOf_1__hS__qString(jm_getAbsolutePath_0(l_file), DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__uget_includesString(this_v)) >= 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return IncludeFileExtensionsBooleanFileVisitor__m_visit_1__hO__qAbFile(this_v, l_file);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return 0ll;
         }
@@ -94,17 +101,25 @@ def DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__m_visit_2__pOS(
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((IncludeFileExtensionsBooleanFileVisitor__m_visit_2__hOS(this_v, l_file, l_fileNameString) != 0ll)) {
-            if ((jnot((((((((jm_contains_1__hS(l_filePath, jgetf_APPLICATION(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__uget_trackedStrings(this_v))) != 0ll) || (jm_contains_1__hS(l_filePath, jgetf_APP(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__uget_trackedStrings(this_v))) != 0ll)) ? 1ll : 0ll) != 0ll) || (jm_contains_1__hS(l_filePath, jgetf_HTML_TEMP(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__uget_trackedStrings(this_v))) != 0ll)) ? 1ll : 0ll))) != 0ll)) {
-                if ((jnot(((((jm_contains_1__hS(l_filePath, jgetf_TARGET_PATH_WINDOWS(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__uget_trackedStrings(this_v))) != 0ll) || (jm_contains_1__hS(l_filePath, jgetf_TARGET_PATH_UNIX(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__uget_trackedStrings(this_v))) != 0ll)) ? 1ll : 0ll))) != 0ll)) {
-                    if ((jm_isTracked_1__hO(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__uget_gitProcessHelper(this_v), l_file) != 0ll)) {
+        if ((((IncludeFileExtensionsBooleanFileVisitor__m_visit_2__hOS(this_v, l_file, l_fileNameString) != 0ll) && (jexc == 0ll)))) {
+            if ((((jnot((((((((jm_contains_1__hS(l_filePath, jgetf_APPLICATION(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__uget_trackedStrings(this_v))) != 0ll) || ((jexc == 0ll) && (jm_contains_1__hS(l_filePath, jgetf_APP(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__uget_trackedStrings(this_v))) != 0ll))) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (jm_contains_1__hS(l_filePath, jgetf_HTML_TEMP(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__uget_trackedStrings(this_v))) != 0ll))) ? 1ll : 0ll))) != 0ll) && (jexc == 0ll)))) {
+                if ((((jnot(((((jm_contains_1__hS(l_filePath, jgetf_TARGET_PATH_WINDOWS(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__uget_trackedStrings(this_v))) != 0ll) || ((jexc == 0ll) && (jm_contains_1__hS(l_filePath, jgetf_TARGET_PATH_UNIX(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__uget_trackedStrings(this_v))) != 0ll))) ? 1ll : 0ll))) != 0ll) && (jexc == 0ll)))) {
+                    if ((((jm_isTracked_1__hO(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__uget_gitProcessHelper(this_v), l_file) != 0ll) && (jexc == 0ll)))) {
                         return 1ll;
+                    } else if ((jexc != 0ll)) {
+                        return 0ll;
                     } else {
                     }
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
                 } else {
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             } else {
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return 0ll;
     0ll;

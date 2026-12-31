@@ -19,10 +19,16 @@ global ImageFactory__sinit = 0ll;
 global ImageFactory__sv_instance = 0ll;
 def ImageFactory__sget_instance() {
     ImageFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageFactory__sv_instance;
 }
 def ImageFactory__sset_instance(v) {
     ImageFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageFactory__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def ImageFactory__clinit() {
     }
     ImageFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageFactory__sv_instance = ImageFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ImageFactory__initFields(this_v) {

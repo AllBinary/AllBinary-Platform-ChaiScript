@@ -6,10 +6,16 @@ global BasicGeographicMapExtractedPathCacheFactory__sinit = 0ll;
 global BasicGeographicMapExtractedPathCacheFactory__sv_instance = 0ll;
 def BasicGeographicMapExtractedPathCacheFactory__sget_instance() {
     BasicGeographicMapExtractedPathCacheFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicGeographicMapExtractedPathCacheFactory__sv_instance;
 }
 def BasicGeographicMapExtractedPathCacheFactory__sset_instance(v) {
     BasicGeographicMapExtractedPathCacheFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicGeographicMapExtractedPathCacheFactory__sv_instance = v;
     v;
 }
@@ -19,7 +25,13 @@ def BasicGeographicMapExtractedPathCacheFactory__clinit() {
     }
     BasicGeographicMapExtractedPathCacheFactory__sinit = 1ll;
     BaseBasicArrayListCache__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     BasicGeographicMapExtractedPathCacheFactory__sv_instance = BasicGeographicMapExtractedPathCacheFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def BasicGeographicMapExtractedPathCacheFactory__initFields(this_v) {
@@ -77,8 +89,10 @@ def BasicGeographicMapExtractedPathCacheFactory__m_init_2__pII(this_v, p_maxConc
     0ll;
 }
 def BasicGeographicMapExtractedPathCacheFactory__m_getPath_0(this_v) {
-        if ((((jm_size_0(BasicGeographicMapExtractedPathCacheFactory__uget_list(this_v)) > 0ll) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_size_0(BasicGeographicMapExtractedPathCacheFactory__uget_list(this_v)) > 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return jm_removeAt_1__hI(BasicGeographicMapExtractedPathCacheFactory__uget_list(this_v), 0ll);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return BasicArrayListS__new_1(BasicGeographicMapExtractedPathCacheFactory__uget_maxPaths(this_v));
         }

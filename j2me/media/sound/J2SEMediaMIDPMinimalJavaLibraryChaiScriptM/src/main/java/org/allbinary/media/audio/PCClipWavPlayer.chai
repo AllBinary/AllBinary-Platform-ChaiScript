@@ -20,10 +20,16 @@ global PCClipWavPlayer__sinit = 0ll;
 global PCClipWavPlayer__sv_NORMAL_RATE = 0ll;
 def PCClipWavPlayer__sget_NORMAL_RATE() {
     PCClipWavPlayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PCClipWavPlayer__sv_NORMAL_RATE;
 }
 def PCClipWavPlayer__sset_NORMAL_RATE(v) {
     PCClipWavPlayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PCClipWavPlayer__sv_NORMAL_RATE = v;
     v;
 }
@@ -33,6 +39,9 @@ def PCClipWavPlayer__clinit() {
     }
     PCClipWavPlayer__sinit = 1ll;
     BasicPlayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PCClipWavPlayer__sv_NORMAL_RATE = 100000ll;
     0ll;
 }
@@ -69,7 +78,7 @@ def PCClipWavPlayer__m_getMediaTime_0(this_v) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-            var l_offset = (((((((jm_getLoopCount_0(this_v) < 0ll) ? 1ll : 0ll) != 0ll) && (((l_duration > 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) ? jlrem(l_position, l_duration) : l_position);
+            var l_offset = ((((((((jm_getLoopCount_0(this_v) < 0ll) ? 1ll : 0ll) != 0ll) && (((l_duration > 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)) ? jlrem(l_position, l_duration) : ((jexc != 0ll) ? 0ll : l_position));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
@@ -88,8 +97,10 @@ def PCClipWavPlayer__m_setMediaTime_1__pL(this_v, p_micros) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-            if ((jnot(jm_isRunning_0(PCClipWavPlayer__uget_clip(this_v))) != 0ll)) {
+            if ((((jnot(jm_isRunning_0(PCClipWavPlayer__uget_clip(this_v))) != 0ll) && (jexc == 0ll)))) {
                 PCClipWavPlayer__uset_nextStartMicros(this_v, l_position);
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             return jm_getMediaTime_0(this_v);
         }
@@ -103,14 +114,14 @@ def PCClipWavPlayer__init_1(this_v, p_inputStream) {
     }
     PCClipWavPlayer__initFields(this_v);
         if (true) {
-        var jtwr_N84594 = 0ll;
+        var jtwr_N84965 = 0ll;
         var l_audio = 0ll;
         while (true) {
             l_audio = AudioSystem__s_getAudioInputStream_1__hO(l_inputStream);
             if ((jexc != 0ll)) {
                 break;
             }
-            jtwr_N84594 = 1ll;
+            jtwr_N84965 = 1ll;
             PCClipWavPlayer__uset_sourceFormat(this_v, jm_getFormat_0(l_audio));
             if ((jexc != 0ll)) {
                 break;
@@ -124,7 +135,7 @@ def PCClipWavPlayer__init_1(this_v, p_inputStream) {
                 break;
             }
             var l_count = [0ll];
-            while (((((jasg(l_count, jm_read_1__hA(l_audio, l_buffer))) != ((0ll - 1ll))) ? 1ll : 0ll) != 0ll)) {
+            while (((((((jasg(l_count, jm_read_1__hA(l_audio, l_buffer))) != ((0ll - 1ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jm_write_3__hAII(l_bytes, l_buffer, 0ll, l_count[0]);
                 if ((jexc != 0ll)) {
                     break;
@@ -143,17 +154,17 @@ def PCClipWavPlayer__init_1(this_v, p_inputStream) {
             }
             break;
         }
-        if (((jtwr_N84594 >= 1ll) && (l_audio != 0ll))) {
-            var jprim_N84594_1 = jexc;
+        if (((jtwr_N84965 >= 1ll) && (l_audio != 0ll))) {
+            var jprim_N84965_1 = jexc;
             jexc = 0ll;
             jm_close_0(l_audio);
-            if ((jprim_N84594_1 != 0ll)) {
+            if ((jprim_N84965_1 != 0ll)) {
                 if ((jexc != 0ll)) {
-                    var jsup_N84594_1 = jexc;
+                    var jsup_N84965_1 = jexc;
                     jexc = 0ll;
-                    jm_addSuppressed_1(jprim_N84594_1, jsup_N84594_1);
+                    jm_addSuppressed_1(jprim_N84965_1, jsup_N84965_1);
                 }
-                jexc = jprim_N84594_1;
+                jexc = jprim_N84965_1;
             }
         }
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
@@ -193,7 +204,7 @@ def PCClipWavPlayer__m_open_1__pI(this_v, p_newRate) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        var l_output = (((((((jm_getChannels_0(PCClipWavPlayer__uget_sourceFormat(this_v)) == 1ll) ? 1ll : 0ll) != 0ll) && (((jm_getSampleSizeInBits_0(PCClipWavPlayer__uget_sourceFormat(this_v)) == 16ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) ? AudioFormat__new_7(jm_getEncoding_0(PCClipWavPlayer__uget_sourceFormat(this_v)), jm_getSampleRate_0(PCClipWavPlayer__uget_sourceFormat(this_v)), 16ll, 2ll, 4ll, jm_getFrameRate_0(PCClipWavPlayer__uget_sourceFormat(this_v)), jm_isBigEndian_0(PCClipWavPlayer__uget_sourceFormat(this_v))) : PCClipWavPlayer__uget_sourceFormat(this_v));
+        var l_output = ((((((((jm_getChannels_0(PCClipWavPlayer__uget_sourceFormat(this_v)) == 1ll) ? 1ll : 0ll) != 0ll) && (((jm_getSampleSizeInBits_0(PCClipWavPlayer__uget_sourceFormat(this_v)) == 16ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)) ? AudioFormat__new_7(jm_getEncoding_0(PCClipWavPlayer__uget_sourceFormat(this_v)), jm_getSampleRate_0(PCClipWavPlayer__uget_sourceFormat(this_v)), 16ll, 2ll, 4ll, jm_getFrameRate_0(PCClipWavPlayer__uget_sourceFormat(this_v)), jm_isBigEndian_0(PCClipWavPlayer__uget_sourceFormat(this_v))) : ((jexc != 0ll) ? 0ll : PCClipWavPlayer__uget_sourceFormat(this_v)));
         if ((jexc != 0ll)) {
             return 0ll;
         }
@@ -201,60 +212,64 @@ def PCClipWavPlayer__m_open_1__pI(this_v, p_newRate) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        var jpr_N85820 = 0ll;
-        var jpv_N85820 = 0ll;
+        var jpr_N86191 = 0ll;
+        var jpv_N86191 = 0ll;
         if (true) {
-        var jtwr_N85817 = 0ll;
+        var jtwr_N86188 = 0ll;
         var l_stream = 0ll;
         while (true) {
-            l_stream = (((((((l_newRate == PCClipWavPlayer__sget_NORMAL_RATE()) ? 1ll : 0ll) != 0ll) && (((l_output == PCClipWavPlayer__uget_sourceFormat(this_v)) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) ? l_raw : AudioSystem__s_getAudioInputStream_2__hOO(l_output, l_raw));
+            l_stream = ((((((((l_newRate == PCClipWavPlayer__sget_NORMAL_RATE()) ? 1ll : 0ll) != 0ll) && (((l_output == PCClipWavPlayer__uget_sourceFormat(this_v)) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)) ? l_raw : ((jexc != 0ll) ? 0ll : AudioSystem__s_getAudioInputStream_2__hOO(l_output, l_raw)));
             if ((jexc != 0ll)) {
                 break;
             }
-            jtwr_N85817 = 1ll;
+            jtwr_N86188 = 1ll;
             jm_open_1__hO(l_opened, l_stream);
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((Boolean__s_getBoolean_1__hS(jr_str(jr_lit("jls_97_108_108_98_105_110_97_114_121_46_116_101_115_116_46_109_117_116_101"))) != 0ll)) {
-                if ((jnot(jm_isControlSupported_1__hU(l_opened, jgetf_MUTE(BooleanControl__sget_Type()))) != 0ll)) {
+            if ((((Boolean__s_getBoolean_1__hS(jr_str(jr_lit("jls_97_108_108_98_105_110_97_114_121_46_116_101_115_116_46_109_117_116_101"))) != 0ll) && (jexc == 0ll)))) {
+                if ((((jnot(jm_isControlSupported_1__hU(l_opened, jgetf_MUTE(BooleanControl__sget_Type()))) != 0ll) && (jexc == 0ll)))) {
                     jthrow(IllegalStateException__new_1(jr_str(jr_lit("jls_84_104_101_32_116_101_115_116_32_114_101_113_117_105_114_101_115_32_97_32_109_117_116_101_45_99_97_112_97_98_108_101_32_109_105_120_101_114"))));
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
                 jm_setValue_1__hZ((jm_getControl_1__hU(l_opened, jgetf_MUTE(BooleanControl__sget_Type()))), 1ll);
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             jm_addLineListener_1__hO(l_opened, this_v);
             if ((jexc != 0ll)) {
                 break;
             }
-            jpv_N85820 = l_opened;
+            jpv_N86191 = l_opened;
             if ((jexc != 0ll)) {
                 break;
             }
-            jpr_N85820 = 1ll;
+            jpr_N86191 = 1ll;
             break;
             break;
         }
-        if (((jtwr_N85817 >= 1ll) && (l_stream != 0ll))) {
-            var jprim_N85817_1 = jexc;
+        if (((jtwr_N86188 >= 1ll) && (l_stream != 0ll))) {
+            var jprim_N86188_1 = jexc;
             jexc = 0ll;
             jm_close_0(l_stream);
-            if ((jprim_N85817_1 != 0ll)) {
+            if ((jprim_N86188_1 != 0ll)) {
                 if ((jexc != 0ll)) {
-                    var jsup_N85817_1 = jexc;
+                    var jsup_N86188_1 = jexc;
                     jexc = 0ll;
-                    jm_addSuppressed_1(jprim_N85817_1, jsup_N85817_1);
+                    jm_addSuppressed_1(jprim_N86188_1, jsup_N86188_1);
                 }
-                jexc = jprim_N85817_1;
+                jexc = jprim_N86188_1;
             }
         }
         if ((jexc != 0ll)) {
-            jpr_N85820 = 0ll;
+            jpr_N86191 = 0ll;
         }
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_failure = jexc;
@@ -270,10 +285,10 @@ def PCClipWavPlayer__m_open_1__pI(this_v, p_newRate) {
         }
         }
         if ((jexc != 0ll)) {
-            jpr_N85820 = 0ll;
+            jpr_N86191 = 0ll;
         }
-        if ((jpr_N85820 != 0ll)) {
-            return jpv_N85820;
+        if ((jpr_N86191 != 0ll)) {
+            return jpv_N86191;
         }
         if ((jexc != 0ll)) {
             return 0ll;
@@ -301,8 +316,10 @@ def PCClipWavPlayer__m_setRate_1__pI(this_v, p_requested) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-            if (((((((l_next == PCClipWavPlayer__uget_rate(this_v)) ? 1ll : 0ll) != 0ll) || (jnot(jm_isOpen_0(PCClipWavPlayer__uget_clip(this_v))) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            if (((((((((l_next == PCClipWavPlayer__uget_rate(this_v)) ? 1ll : 0ll) != 0ll) || (jnot(jm_isOpen_0(PCClipWavPlayer__uget_clip(this_v))) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 return PCClipWavPlayer__uget_rate(this_v);
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             while (true) {
                 var l_replacement = jm_open_1__hI(this_v, l_next);
@@ -427,7 +444,9 @@ def PCClipWavPlayer__m_clipRepeatCount_0(this_v) {
 def PCClipWavPlayer__m_start2_1__pL(this_v, p_token) {
     var l_token = p_token;
         if (true) {
-            if (((((((l_token != PCClipWavPlayer__uget_request(this_v)) ? 1ll : 0ll) != 0ll) || (((jm_getState_0(this_v) == Player__sget_CLOSED()) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            if (((((((((l_token != PCClipWavPlayer__uget_request(this_v)) ? 1ll : 0ll) != 0ll) || (((jm_getState_0(this_v) == Player__sget_CLOSED()) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+                return 0ll;
+            } else if ((jexc != 0ll)) {
                 return 0ll;
             }
             jm_setMicrosecondPosition_1__hL(PCClipWavPlayer__uget_clip(this_v), PCClipWavPlayer__uget_nextStartMicros(this_v));
@@ -466,8 +485,10 @@ def PCClipWavPlayer__m_stop_0(this_v) {
 }
 def PCClipWavPlayer__m_getControl_1__pS(this_v, p_controlType) {
     var l_controlType = p_controlType;
-        if (((((jm_equals_1__hS(jr_str(jr_lit("jls_82_97_116_101_67_111_110_116_114_111_108")), l_controlType) != 0ll) || (jm_equals_1__hS(jr_str(jr_lit("jls_106_97_118_97_120_46_109_105_99_114_111_101_100_105_116_105_111_110_46_109_101_100_105_97_46_99_111_110_116_114_111_108_46_82_97_116_101_67_111_110_116_114_111_108")), l_controlType) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((jm_equals_1__hS(jr_str(jr_lit("jls_82_97_116_101_67_111_110_116_114_111_108")), l_controlType) != 0ll) || ((jexc == 0ll) && (jm_equals_1__hS(jr_str(jr_lit("jls_106_97_118_97_120_46_109_105_99_114_111_101_100_105_116_105_111_110_46_109_101_100_105_97_46_99_111_110_116_114_111_108_46_82_97_116_101_67_111_110_116_114_111_108")), l_controlType) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return this_v;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return NullControl__new_0();
     0ll;
@@ -487,7 +508,7 @@ def PCClipWavPlayer__m_setVolume_2__pII(this_v, p_leftVolume, p_rightVolume) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isControlSupported_1__hU(PCClipWavPlayer__uget_clip(this_v), jgetf_BALANCE(FloatControl__sget_Type())) != 0ll)) {
+        if ((((jm_isControlSupported_1__hU(PCClipWavPlayer__uget_clip(this_v), jgetf_BALANCE(FloatControl__sget_Type())) != 0ll) && (jexc == 0ll)))) {
             var l_balance = jm_getControl_1__hU(PCClipWavPlayer__uget_clip(this_v), jgetf_BALANCE(FloatControl__sget_Type()));
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -496,6 +517,8 @@ def PCClipWavPlayer__m_setVolume_2__pII(this_v, p_leftVolume, p_rightVolume) {
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
@@ -536,11 +559,15 @@ def PCClipWavPlayer__m_getDuration_0(this_v) {
 def PCClipWavPlayer__m_update_1__pO(this_v, p_event) {
     var l_event = p_event;
         if (true) {
-            if (((((((jm_getLine_0(l_event) != PCClipWavPlayer__uget_clip(this_v)) ? 1ll : 0ll) != 0ll) || (((jm_getState_0(this_v) == Player__sget_CLOSED()) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            if (((((((((jm_getLine_0(l_event) != PCClipWavPlayer__uget_clip(this_v)) ? 1ll : 0ll) != 0ll) || ((jexc == 0ll) && (((jm_getState_0(this_v) == Player__sget_CLOSED()) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+                return 0ll;
+            } else if ((jexc != 0ll)) {
                 return 0ll;
             }
-            if ((jm_equals_1__hU(jm_getType_0(l_event), jgetf_STOP(LineEvent__sget_Type())) != 0ll)) {
-                if (((((jm_isRunning_0(PCClipWavPlayer__uget_clip(this_v)) != 0ll) || (((jm_getFramePosition_0(PCClipWavPlayer__uget_clip(this_v)) < jm_getFrameLength_0(PCClipWavPlayer__uget_clip(this_v))) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            if ((((jm_equals_1__hU(jm_getType_0(l_event), jgetf_STOP(LineEvent__sget_Type())) != 0ll) && (jexc == 0ll)))) {
+                if (((((((jm_isRunning_0(PCClipWavPlayer__uget_clip(this_v)) != 0ll) || ((jexc == 0ll) && (((jm_getFramePosition_0(PCClipWavPlayer__uget_clip(this_v)) < jm_getFrameLength_0(PCClipWavPlayer__uget_clip(this_v))) ? 1ll : 0ll) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+                    return 0ll;
+                } else if ((jexc != 0ll)) {
                     return 0ll;
                 }
                 jm_setState_1__hI(this_v, Player__sget_PREFETCHED());
@@ -553,12 +580,12 @@ def PCClipWavPlayer__m_update_1__pO(this_v, p_event) {
                 }
                 if (true) {
                     var l_index = 0ll;
-                    var jfirst_N90395 = 1ll;
+                    var jfirst_N90766 = 1ll;
                     while (true) {
-                        if ((!(jfirst_N90395 != 0ll))) {
+                        if ((!(jfirst_N90766 != 0ll))) {
                             l_index = ji((l_index + 1ll));
                         }
-                        jfirst_N90395 = 0ll;
+                        jfirst_N90766 = 0ll;
                         if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                             break;
                         }
@@ -575,6 +602,8 @@ def PCClipWavPlayer__m_update_1__pO(this_v, p_event) {
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
         }
     0ll;

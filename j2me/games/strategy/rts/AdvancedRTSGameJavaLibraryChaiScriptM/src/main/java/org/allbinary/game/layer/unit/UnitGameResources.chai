@@ -20,40 +20,64 @@ global UnitGameResources__sinit = 0ll;
 global UnitGameResources__sv_ICON = 0ll;
 def UnitGameResources__sget_ICON() {
     UnitGameResources__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     UnitGameResources__sv_ICON;
 }
 def UnitGameResources__sset_ICON(v) {
     UnitGameResources__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     UnitGameResources__sv_ICON = v;
     v;
 }
 global UnitGameResources__sv_BUILD = 0ll;
 def UnitGameResources__sget_BUILD() {
     UnitGameResources__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     UnitGameResources__sv_BUILD;
 }
 def UnitGameResources__sset_BUILD(v) {
     UnitGameResources__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     UnitGameResources__sv_BUILD = v;
     v;
 }
 global UnitGameResources__sv_DESTROY = 0ll;
 def UnitGameResources__sget_DESTROY() {
     UnitGameResources__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     UnitGameResources__sv_DESTROY;
 }
 def UnitGameResources__sset_DESTROY(v) {
     UnitGameResources__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     UnitGameResources__sv_DESTROY = v;
     v;
 }
 global UnitGameResources__sv_ICON_BUILD = 0ll;
 def UnitGameResources__sget_ICON_BUILD() {
     UnitGameResources__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     UnitGameResources__sv_ICON_BUILD;
 }
 def UnitGameResources__sset_ICON_BUILD(v) {
     UnitGameResources__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     UnitGameResources__sv_ICON_BUILD = v;
     v;
 }
@@ -63,10 +87,25 @@ def UnitGameResources__clinit() {
     }
     UnitGameResources__sinit = 1ll;
     BasicGameResources__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     UnitGameResources__sv_ICON = jr_str(jr_lit("jls_95_105_99_111_110"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     UnitGameResources__sv_BUILD = jr_str(jr_lit("jls_95_98_117_105_108_100"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     UnitGameResources__sv_DESTROY = jr_str(jr_lit("jls_95_100_101_115_116_114_111_121"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     UnitGameResources__sv_ICON_BUILD = jr_concat(jr_str(jr_lit("jls_95_105_99_111_110")), UnitGameResources__sget_BUILD());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def UnitGameResources__initFields(this_v) {
@@ -211,8 +250,10 @@ def UnitGameResources__m_append_2__pSS(this_v, p_ROOT, p_sizeString) {
     0ll;
 }
 def UnitGameResources__m_getString_0(this_v) {
-        if ((AndroidUtil__s_isAndroid_0() != 0ll)) {
+        if ((((AndroidUtil__s_isAndroid_0() != 0ll) && (jexc == 0ll)))) {
             return jm_getStringForFeature_1__hU(GameGraphicsResourceUtil__s_getInstance_0(), jgetf_SPRITE_QUARTER_ROTATION_GRAPHICS(GraphicsFeatureFactory__s_getInstance_0()));
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return BasicGameResources__m_getString_0(this_v);
         }

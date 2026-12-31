@@ -23,6 +23,9 @@ def HtmlSelect__clinit() {
     }
     HtmlSelect__sinit = 1ll;
     HtmlTag__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def HtmlSelect__initFields(this_v) {
@@ -112,7 +115,7 @@ def HtmlSelect__m_addOptions_1__pS(this_v, p_fileName) {
             if ((jexc != 0ll)) {
                 break;
             }
-            while ((jm_hasNext_0(l_lineReader) != 0ll)) {
+            while ((((jm_hasNext_0(l_lineReader) != 0ll) && (jexc == 0ll)))) {
                 var l_option = jm_next_0(l_lineReader);
                 if ((jexc != 0ll)) {
                     break;
@@ -160,11 +163,17 @@ def HtmlSelect__m_getOptions_0(this_v) {
             return 0ll;
         }
         var l_result = jgetf_EMPTY_STRING(l_stringUtil);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         var l_optionsArray = jm_toArray_0(HtmlSelect__uget_options(this_v));
         if ((jexc != 0ll)) {
             return 0ll;
         }
         var l_optionsSize = jr_alen(l_optionsArray);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         if (true) {
             var l_i = 0ll;
             var jfirst_N70377 = 1ll;
@@ -180,11 +189,13 @@ def HtmlSelect__m_getOptions_0(this_v) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if (((((((l_value != 0ll) ? 1ll : 0ll) != 0ll) && (((jm_compareTo_1__hS(l_value, jgetf_EMPTY_STRING(l_stringUtil)) != 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            if (((((((((l_value != 0ll) ? 1ll : 0ll) != 0ll) && (((jm_compareTo_1__hS(l_value, jgetf_EMPTY_STRING(l_stringUtil)) != 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 l_result = jr_concat(l_result, HtmlSelect__uget_STARTOPTION(this_v));
                 l_result = jr_concat(l_result, HtmlSelect__uget_END(this_v));
                 l_result = jr_concat(l_result, l_value);
                 l_result = jr_concat(l_result, HtmlSelect__uget_ENDOPTION(this_v));
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }
@@ -200,11 +211,17 @@ def HtmlSelect__m_toString_0(this_v) {
             return 0ll;
         }
         var l_result = jgetf_EMPTY_STRING(l_stringUtil);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         var l_attributeKeys = jm_toArray_0(jm_keySet_0(HtmlSelect__uget_otherAttributes(this_v)));
         if ((jexc != 0ll)) {
             return 0ll;
         }
         var l_attributeSize = jr_alen(l_attributeKeys);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         l_result = HtmlSelect__uget_before(this_v);
         l_result = jr_concat(l_result, HtmlSelect__uget_STARTSELECT(this_v));
         l_result = jr_concat(l_result, HtmlSelect__uget_NAME(this_v));
@@ -232,19 +249,23 @@ def HtmlSelect__m_toString_0(this_v) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if (((((((l_value != 0ll) ? 1ll : 0ll) != 0ll) && (((jm_compareTo_1__hS(l_value, jgetf_EMPTY_STRING(l_stringUtil)) != 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+            if (((((((((l_value != 0ll) ? 1ll : 0ll) != 0ll) && (((jm_compareTo_1__hS(l_value, jgetf_EMPTY_STRING(l_stringUtil)) != 0ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 l_result = jr_concat(l_result, l_key);
                 l_result = jr_concat(l_result, jr_str(jr_lit("jls_61_34")));
                 l_result = jr_concat(l_result, l_value);
                 l_result = jr_concat(l_result, jr_str(jr_lit("jls_34_32")));
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isMultiple_0(this_v) != 0ll)) {
+        if ((((jm_isMultiple_0(this_v) != 0ll) && (jexc == 0ll)))) {
             l_result = jr_concat(l_result, jr_concat(jr_concat(jr_str(jr_lit("jls_32")), HtmlSelect__uget_multiple(this_v)), jr_str(jr_lit("jls_32"))));
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         l_result = jr_concat(l_result, HtmlSelect__uget_END(this_v));
         l_result = jr_concat(l_result, jm_getOptions_0(this_v));

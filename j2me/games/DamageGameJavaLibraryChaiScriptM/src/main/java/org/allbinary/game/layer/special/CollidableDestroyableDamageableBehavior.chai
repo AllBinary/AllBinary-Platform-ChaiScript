@@ -23,6 +23,9 @@ def CollidableDestroyableDamageableBehavior__clinit() {
     }
     CollidableDestroyableDamageableBehavior__sinit = 1ll;
     CollidableBaseBehavior__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def CollidableDestroyableDamageableBehavior__initFields(this_v) {
@@ -53,8 +56,10 @@ def CollidableDestroyableDamageableBehavior__new_1(p_collidable) {
 def CollidableDestroyableDamageableBehavior__m_isCollision_2__pOO(this_v, p_ownerLayer, p_collisionLayer) {
     var l_ownerLayer = p_ownerLayer;
     var l_collisionLayer = p_collisionLayer;
-        if ((((jr_aget(jm_getGroupInterface_0(l_ownerLayer), 0ll) != jr_aget(jm_getGroupInterface_0(l_collisionLayer), 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jr_aget(jm_getGroupInterface_0(l_ownerLayer), 0ll) != jr_aget(jm_getGroupInterface_0(l_collisionLayer), 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return CollidableBaseBehavior__m_isCollision_2__hOO__qCollidableCompositeLayer_CollidableCompositeLayer(this_v, l_ownerLayer, l_collisionLayer);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return 0ll;
     0ll;

@@ -23,6 +23,9 @@ def BaseChangedGameFeatureListener__clinit() {
     }
     BaseChangedGameFeatureListener__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def BaseChangedGameFeatureListener__initFields(this_v) {
@@ -103,11 +106,13 @@ def BaseChangedGameFeatureListener__m_remove_1__pO(this_v, p_gameFeature) {
 def BaseChangedGameFeatureListener__m_setChanged_1__pZ(this_v, p_initialized) {
     var l_initialized = p_initialized;
         BaseChangedGameFeatureListener__uset_changed(this_v, l_initialized);
-        if ((jnot(jm_isChanged_0(this_v)) != 0ll)) {
+        if ((((jnot(jm_isChanged_0(this_v)) != 0ll) && (jexc == 0ll)))) {
             jm_clear_0(BaseChangedGameFeatureListener__uget_list(this_v));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }

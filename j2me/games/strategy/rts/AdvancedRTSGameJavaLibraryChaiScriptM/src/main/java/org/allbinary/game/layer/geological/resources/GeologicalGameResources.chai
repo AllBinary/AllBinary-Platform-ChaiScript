@@ -19,10 +19,16 @@ global GeologicalGameResources__sinit = 0ll;
 global GeologicalGameResources__sv_instance = 0ll;
 def GeologicalGameResources__sget_instance() {
     GeologicalGameResources__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GeologicalGameResources__sv_instance;
 }
 def GeologicalGameResources__sset_instance(v) {
     GeologicalGameResources__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GeologicalGameResources__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def GeologicalGameResources__clinit() {
     }
     GeologicalGameResources__sinit = 1ll;
     BasicGameResources__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GeologicalGameResources__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GeologicalGameResources__initFields(this_v) {
@@ -40,11 +52,13 @@ def GeologicalGameResources__initFields(this_v) {
 }
 def GeologicalGameResources__s_getInstance_0() {
     GeologicalGameResources__clinit();
-        if ((((GeologicalGameResources__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) {
+        if ((((((GeologicalGameResources__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             GeologicalGameResources__sset_instance(GeologicalGameResources__new_0());
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return GeologicalGameResources__sget_instance();
     0ll;
@@ -87,8 +101,10 @@ def GeologicalGameResources__m_append_2__pSS(this_v, p_ROOT, p_sizeString) {
     0ll;
 }
 def GeologicalGameResources__m_getString_0(this_v) {
-        if ((AndroidUtil__s_isAndroid_0() != 0ll)) {
+        if ((((AndroidUtil__s_isAndroid_0() != 0ll) && (jexc == 0ll)))) {
             return jm_getStringForFeature_1__hU(GameGraphicsResourceUtil__s_getInstance_0(), jgetf_SPRITE_QUARTER_ROTATION_GRAPHICS(GraphicsFeatureFactory__s_getInstance_0()));
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return BasicGameResources__m_getString_0(this_v);
         }

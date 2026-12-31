@@ -20,10 +20,16 @@ global DrawVerticalStringUtil__sinit = 0ll;
 global DrawVerticalStringUtil__sv_instance = 0ll;
 def DrawVerticalStringUtil__sget_instance() {
     DrawVerticalStringUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DrawVerticalStringUtil__sv_instance;
 }
 def DrawVerticalStringUtil__sset_instance(v) {
     DrawVerticalStringUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DrawVerticalStringUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def DrawVerticalStringUtil__clinit() {
     }
     DrawVerticalStringUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DrawVerticalStringUtil__sv_instance = DrawVerticalStringUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def DrawVerticalStringUtil__initFields(this_v) {
@@ -93,14 +105,20 @@ def DrawVerticalStringUtil__m_updateMeasurement_2__pOS(this_v, p_graphics, p_str
             return 0ll;
         }
         if ((l_isExact != 0ll)) {
-        } else if ((J2MEUtil__s_isHTML_0() != 0ll)) {
+        } else if ((((J2MEUtil__s_isHTML_0() != 0ll) && (jexc == 0ll)))) {
             DrawVerticalStringUtil__uset_charHeight(this_v, ji((DrawVerticalStringUtil__uget_charHeight(this_v) + 1ll)));
-        } else if ((jm_isAnyThreed_0(l_openGLFeatureUtil) != 0ll)) {
+        } else if ((jexc != 0ll)) {
+            return 0ll;
+        } else if ((((jm_isAnyThreed_0(l_openGLFeatureUtil) != 0ll) && (jexc == 0ll)))) {
             DrawVerticalStringUtil__uset_charHeight(this_v, ji((DrawVerticalStringUtil__uget_charHeight(this_v) + 2ll)));
-            if ((AndroidUtil__s_isAndroid_0() != 0ll)) {
+            if ((((AndroidUtil__s_isAndroid_0() != 0ll) && (jexc == 0ll)))) {
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             } else {
                 DrawVerticalStringUtil__uset_offsetY(this_v, ji((2ll + (jidiv(ji((DrawVerticalStringUtil__uget_charHeight(this_v) * 2ll)), 3ll)))));
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         var l_size = jm_length_0(l_string);
         if ((jexc != 0ll)) {
@@ -131,11 +149,13 @@ def DrawVerticalStringUtil__m_updateMeasurement_2__pOS(this_v, p_graphics, p_str
                 if ((jexc != 0ll)) {
                     break;
                 }
-            } else if ((jm_isAnyThreed_0(l_openGLFeatureUtil) != 0ll)) {
+            } else if ((((jm_isAnyThreed_0(l_openGLFeatureUtil) != 0ll) && (jexc == 0ll)))) {
                 jr_aset(l_offsetXArray, l_index, jidiv(jm_charWidth_1__hC(l_font, l_aChar), 2ll));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }
@@ -228,7 +248,7 @@ def DrawVerticalStringUtil__m_drawCenterStrings_5__pOAIII(this_v, p_graphics, p_
                     l_index = ji((l_index + 1ll));
                 }
                 jfirst_N72214 = 0ll;
-                if ((!(((l_index < jr_alen(l_stringArray)) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((l_index < jr_alen(l_stringArray)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             var l_string = jr_aget(l_stringArray, l_index);
@@ -259,7 +279,7 @@ def DrawVerticalStringUtil__m_drawCenterStrings_5__pOAIII(this_v, p_graphics, p_
                         l_currentLength = ji((l_size - l_offset));
                     }
                     if ((((ji((l_offset + l_currentLength)) != l_size) ? 1ll : 0ll) != 0ll)) {
-                        while (((((((l_currentLength > 0ll) ? 1ll : 0ll) != 0ll) && (((jm_charAt_1__hI(jr_aget(l_stringArray, l_index), ji((l_offset + l_currentLength))) != 32ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+                        while (((((((((l_currentLength > 0ll) ? 1ll : 0ll) != 0ll) && (((jm_charAt_1__hI(jr_aget(l_stringArray, l_index), ji((l_offset + l_currentLength))) != 32ll) ? 1ll : 0ll) != 0ll)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                             l_currentLength = ji((l_currentLength - 1ll));
                         }
                         if ((jexc != 0ll)) {

@@ -6,10 +6,16 @@ global PaintableForm__sinit = 0ll;
 global PaintableForm__sv_NULL_PAINTABLE_FORM = 0ll;
 def PaintableForm__sget_NULL_PAINTABLE_FORM() {
     PaintableForm__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PaintableForm__sv_NULL_PAINTABLE_FORM;
 }
 def PaintableForm__sset_NULL_PAINTABLE_FORM(v) {
     PaintableForm__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PaintableForm__sv_NULL_PAINTABLE_FORM = v;
     v;
 }
@@ -19,7 +25,13 @@ def PaintableForm__clinit() {
     }
     PaintableForm__sinit = 1ll;
     ABCustomForm__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PaintableForm__sv_NULL_PAINTABLE_FORM = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PaintableForm__initFields(this_v) {
@@ -39,11 +51,13 @@ def PaintableForm__initFields(this_v) {
 }
 def PaintableForm__s_getNullPaintableForm_0() {
     PaintableForm__clinit();
-        if ((((PaintableForm__sget_NULL_PAINTABLE_FORM() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) {
+        if ((((((PaintableForm__sget_NULL_PAINTABLE_FORM() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             PaintableForm__sset_NULL_PAINTABLE_FORM(PaintableForm__new_4(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jr_newArray(0ll), jgetf_BLACK(BasicColorFactory__s_getInstance_0()), jgetf_WHITE(BasicColorFactory__s_getInstance_0())));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return PaintableForm__sget_NULL_PAINTABLE_FORM();
     0ll;

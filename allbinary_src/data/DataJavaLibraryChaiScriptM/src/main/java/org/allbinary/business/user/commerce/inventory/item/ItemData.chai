@@ -19,10 +19,16 @@ global ItemData__sinit = 0ll;
 global ItemData__sv_ITEM = 0ll;
 def ItemData__sget_ITEM() {
     ItemData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ItemData__sv_ITEM;
 }
 def ItemData__sset_ITEM(v) {
     ItemData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ItemData__sv_ITEM = v;
     v;
 }
@@ -32,7 +38,13 @@ def ItemData__clinit() {
     }
     ItemData__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ItemData__sv_ITEM = jr_str(jr_lit("jls_73_84_69_77"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ItemData__initFields(this_v) {

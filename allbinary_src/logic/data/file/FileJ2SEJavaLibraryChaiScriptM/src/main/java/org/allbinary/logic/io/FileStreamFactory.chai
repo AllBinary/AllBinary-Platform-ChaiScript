@@ -19,10 +19,16 @@ global FileStreamFactory__sinit = 0ll;
 global FileStreamFactory__sv_SINGLETON = 0ll;
 def FileStreamFactory__sget_SINGLETON() {
     FileStreamFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FileStreamFactory__sv_SINGLETON;
 }
 def FileStreamFactory__sset_SINGLETON(v) {
     FileStreamFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FileStreamFactory__sv_SINGLETON = v;
     v;
 }
@@ -32,7 +38,13 @@ def FileStreamFactory__clinit() {
     }
     FileStreamFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FileStreamFactory__sv_SINGLETON = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def FileStreamFactory__initFields(this_v) {
@@ -40,11 +52,13 @@ def FileStreamFactory__initFields(this_v) {
 }
 def FileStreamFactory__s_getInstance_0() {
     FileStreamFactory__clinit();
-        if ((((FileStreamFactory__sget_SINGLETON() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) {
+        if ((((((FileStreamFactory__sget_SINGLETON() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             FileStreamFactory__sset_SINGLETON(FileStreamFactory__new_0());
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return FileStreamFactory__sget_SINGLETON();
     0ll;
@@ -91,7 +105,7 @@ def FileStreamFactory__m_getFileOutputStreamInstance_2__pSS(this_v, p_path, p_fi
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_exists_0(l_file) != 0ll)) {
+        if ((((jm_exists_0(l_file) != 0ll) && (jexc == 0ll)))) {
             jm_delete_0(l_file);
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -100,6 +114,8 @@ def FileStreamFactory__m_getFileOutputStreamInstance_2__pSS(this_v, p_path, p_fi
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return AbFileOutputStream__s_createFromAbFile_1__hO(l_file);
     0ll;

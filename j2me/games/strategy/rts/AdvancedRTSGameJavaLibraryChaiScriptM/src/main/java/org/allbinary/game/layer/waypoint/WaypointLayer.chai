@@ -22,6 +22,9 @@ def WaypointLayer__clinit() {
     }
     WaypointLayer__sinit = 1ll;
     AdvancedRTSGameLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def WaypointLayer__initFields(this_v) {
@@ -77,11 +80,13 @@ def WaypointLayer__m_construct_1__pO(this_v, p_rtsPlayerLayerInterface) {
 }
 def WaypointLayer__m_paint_1__pO(this_v, p_graphics) {
     var l_graphics = p_graphics;
-        if ((jm_isVisible_0(this_v) != 0ll)) {
+        if ((((jm_isVisible_0(this_v) != 0ll) && (jexc == 0ll)))) {
             AdvancedRTSGameLayer__m_paint_1__hO__qGraphics(this_v, l_graphics);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
@@ -123,11 +128,13 @@ def WaypointLayer__m_setDestroyed_1__pZ(this_v, p_destroyed) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isDestroyed_0(this_v) != 0ll)) {
+        if ((((jm_isDestroyed_0(this_v) != 0ll) && (jexc == 0ll)))) {
             jm_removeLayer_1__hO(WaypointCellPositionHistory__s_getInstance_0(), this_v);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }

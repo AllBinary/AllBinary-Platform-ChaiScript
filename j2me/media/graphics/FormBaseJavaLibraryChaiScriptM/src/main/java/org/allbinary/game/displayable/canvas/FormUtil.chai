@@ -19,10 +19,16 @@ global FormUtil__sinit = 0ll;
 global FormUtil__sv_instance = 0ll;
 def FormUtil__sget_instance() {
     FormUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FormUtil__sv_instance;
 }
 def FormUtil__sset_instance(v) {
     FormUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FormUtil__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def FormUtil__clinit() {
     }
     FormUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     FormUtil__sv_instance = FormUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def FormUtil__initFields(this_v) {

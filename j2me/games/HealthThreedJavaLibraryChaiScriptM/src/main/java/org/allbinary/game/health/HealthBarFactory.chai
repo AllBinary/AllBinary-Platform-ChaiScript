@@ -22,6 +22,9 @@ def HealthBarFactory__clinit() {
     }
     HealthBarFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def HealthBarFactory__initFields(this_v) {
@@ -48,7 +51,7 @@ def HealthBarFactory__m_getInstance_4__pOOII(this_v, p_layerInterface, p_healthI
     var l_healthInterface = p_healthInterface;
     var l_location = p_location;
     var l_direction = p_direction;
-        if ((jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0()) != 0ll)) {
+        if ((((jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0()) != 0ll) && (jexc == 0ll)))) {
             var l_featuredAnimationInterfaceFactoryInterfaceFactory = FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0();
             if ((jexc != 0ll)) {
                 return 0ll;
@@ -58,6 +61,8 @@ def HealthBarFactory__m_getInstance_4__pOOII(this_v, p_layerInterface, p_healthI
                 return 0ll;
             }
             return HealthBar__new_4(l_layerInterface, l_healthInterface, jm_getInstanceByLocation_2__hOI(l_healthBarAnimationInterfaceFactory, l_layerInterface, l_location), l_direction);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return HealthBar__new_4(l_layerInterface, l_healthInterface, HealthBarTwodAnimation__new_2(l_layerInterface, l_location), l_direction);
         }

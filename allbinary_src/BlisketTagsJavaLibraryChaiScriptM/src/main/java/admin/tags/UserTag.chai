@@ -23,6 +23,9 @@ def UserTag__clinit() {
     }
     UserTag__sinit = 1ll;
     TableTag__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def UserTag__initFields(this_v) {
@@ -73,12 +76,14 @@ def UserTag__m_setEnable_1__pS(this_v, p_value) {
 }
 def UserTag__m_doStartTag_0(this_v) {
         while (true) {
-            if ((jm_isEnabled_0(this_v) != 0ll)) {
+            if ((((jm_isEnabled_0(this_v) != 0ll) && (jexc == 0ll)))) {
                 var jret_N67566 = TableTag__m_doStartTag_0(this_v);
                 if ((jexc != 0ll)) {
                     break;
                 }
                 return jret_N67566;
+            } else if ((jexc != 0ll)) {
+                break;
             }
             return UserTag__uget_SKIP_BODY(this_v);
             break;

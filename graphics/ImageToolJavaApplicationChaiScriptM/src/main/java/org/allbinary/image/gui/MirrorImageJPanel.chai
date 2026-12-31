@@ -23,6 +23,9 @@ def MirrorImageJPanel__clinit() {
     }
     MirrorImageJPanel__sinit = 1ll;
     JPanel__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def MirrorImageJPanel__initFields(this_v) {
@@ -294,7 +297,7 @@ def MirrorImageJPanel_1__m_run_0(this_v) {
                                 l_index = ji((l_index + 1ll));
                             }
                             jfirst_N71716 = 0ll;
-                            if ((!(((l_index < jr_alen(l_bufferedImageArray)) ? 1ll : 0ll) != 0ll))) {
+                            if ((!((((l_index < jr_alen(l_bufferedImageArray)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                                 break;
                             }
                         MirrorImageJPanel_1__uset_result(this_v, jm_getImage_3__hOUU(MirrorImageUtil__s_getInstance_0(), jr_aget(l_bufferedImageArray, l_index), jm_isSelected_0(MirrorImageJPanel_1__uget_verticleJCheckBox(this_v)), jm_isSelected_0(MirrorImageJPanel_1__uget_horizontalJCheckBox(this_v))));
@@ -305,8 +308,10 @@ def MirrorImageJPanel_1__m_run_0(this_v) {
                         if ((jexc != 0ll)) {
                             break;
                         }
-                        if ((jm_isSelected_0(MirrorImageJPanel_1__uget_writeOverOriginalJRadioButton(this_v)) != 0ll)) {
-                        } else if ((jm_isSelected_0(MirrorImageJPanel_1__uget_renameJRadioButton(this_v)) != 0ll)) {
+                        if ((((jm_isSelected_0(MirrorImageJPanel_1__uget_writeOverOriginalJRadioButton(this_v)) != 0ll) && (jexc == 0ll)))) {
+                        } else if ((jexc != 0ll)) {
+                            break;
+                        } else if ((((jm_isSelected_0(MirrorImageJPanel_1__uget_renameJRadioButton(this_v)) != 0ll) && (jexc == 0ll)))) {
                             var l_filePath = jm_getAbsolutePath_0(l_file);
                             if ((jexc != 0ll)) {
                                 break;
@@ -327,6 +332,8 @@ def MirrorImageJPanel_1__m_run_0(this_v) {
                             if ((jexc != 0ll)) {
                                 break;
                             }
+                        } else if ((jexc != 0ll)) {
+                            break;
                         }
                         var l_isWritten = ImageIO__s_write_3__hOSO(MirrorImageJPanel_1__uget_result(this_v), jgetf_PNG(MirrorImageJPanel_1__uget_imageStrings(this_v)), l_file);
                         if ((jexc != 0ll)) {

@@ -6,10 +6,16 @@ global ApplicationConfiguration__sinit = 0ll;
 global ApplicationConfiguration__sv_instance = 0ll;
 def ApplicationConfiguration__sget_instance() {
     ApplicationConfiguration__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ApplicationConfiguration__sv_instance;
 }
 def ApplicationConfiguration__sset_instance(v) {
     ApplicationConfiguration__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ApplicationConfiguration__sv_instance = v;
     v;
 }
@@ -19,7 +25,13 @@ def ApplicationConfiguration__clinit() {
     }
     ApplicationConfiguration__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ApplicationConfiguration__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ApplicationConfiguration__initFields(this_v) {
@@ -47,11 +59,13 @@ def ApplicationConfiguration__initFields(this_v) {
 }
 def ApplicationConfiguration__s_getInstance_0() {
     ApplicationConfiguration__clinit();
-        if ((((ApplicationConfiguration__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) {
+        if ((((((ApplicationConfiguration__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             ApplicationConfiguration__sset_instance(ApplicationConfiguration__new_0());
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return ApplicationConfiguration__sget_instance();
     0ll;
@@ -63,11 +77,13 @@ def ApplicationConfiguration__init_0(this_v) {
     }
     ApplicationConfiguration__initFields(this_v);
         while (true) {
-            if ((jm_isFile_1__hS(FileFactory__s_getInstance_0(), ApplicationConfiguration__uget_FILE(this_v)) != 0ll)) {
+            if ((((jm_isFile_1__hS(FileFactory__s_getInstance_0(), ApplicationConfiguration__uget_FILE(this_v)) != 0ll) && (jexc == 0ll)))) {
                 jm_read_0(this_v);
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             } else {
                 jm_write_0(this_v);
                 if ((jexc != 0ll)) {
@@ -183,6 +199,9 @@ def ApplicationConfiguration__m_read_0(this_v) {
 }
 def ApplicationConfiguration__m_write_0(this_v) {
         var l_closeable = NullCloseable__sget_NULL_CLOSEABLE();
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         while (true) {
             jm_putF_3__hSOS(ApplicationConfiguration__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_87_114_105_116_101_32_67_111_110_102_105_103_117_114_97_116_105_111_110_58_32")), jm_toString_0(this_v)), this_v, jr_str(jr_lit("jls_119_114_105_116_101")));
             if ((jexc != 0ll)) {
@@ -201,33 +220,39 @@ def ApplicationConfiguration__m_write_0(this_v) {
                 break;
             }
             l_closeable = l_dataOutputStream;
-            if ((jm_isFullscreen_0(this_v) != 0ll)) {
+            if ((((jm_isFullscreen_0(this_v) != 0ll) && (jexc == 0ll)))) {
                 jm_writeInt_1__hI(l_dataOutputStream, 1ll);
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             } else {
                 jm_writeInt_1__hI(l_dataOutputStream, 0ll);
                 if ((jexc != 0ll)) {
                     break;
                 }
             }
-            if ((jm_isProgressBarView_0(this_v) != 0ll)) {
+            if ((((jm_isProgressBarView_0(this_v) != 0ll) && (jexc == 0ll)))) {
                 jm_writeInt_1__hI(l_dataOutputStream, 1ll);
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             } else {
                 jm_writeInt_1__hI(l_dataOutputStream, 0ll);
                 if ((jexc != 0ll)) {
                     break;
                 }
             }
-            if ((jm_isShowTitleBar_0(this_v) != 0ll)) {
+            if ((((jm_isShowTitleBar_0(this_v) != 0ll) && (jexc == 0ll)))) {
                 jm_writeInt_1__hI(l_dataOutputStream, 1ll);
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             } else {
                 jm_writeInt_1__hI(l_dataOutputStream, 0ll);
                 if ((jexc != 0ll)) {
@@ -269,13 +294,13 @@ def ApplicationConfiguration__m_write_0(this_v) {
 }
 def ApplicationConfiguration__m_update_1__pO(this_v, p_gameFeature) {
     var l_gameFeature = p_gameFeature;
-        if ((((l_gameFeature == jgetf_FULL_SCREEN(MainFeatureFactory__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) {
+        if ((((((l_gameFeature == jgetf_FULL_SCREEN(MainFeatureFactory__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             var l_features = Features__s_getInstance_0();
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-            if ((jm_isFeature_1__hO(l_features, l_gameFeature) != 0ll)) {
-                if ((jnot(jm_isFullscreen_0(this_v)) != 0ll)) {
+            if ((((jm_isFeature_1__hO(l_features, l_gameFeature) != 0ll) && (jexc == 0ll)))) {
+                if ((((jnot(jm_isFullscreen_0(this_v)) != 0ll) && (jexc == 0ll)))) {
                     jm_setFullscreen_1__hZ(this_v, 1ll);
                     if ((jexc != 0ll)) {
                         return 0ll;
@@ -284,9 +309,13 @@ def ApplicationConfiguration__m_update_1__pO(this_v, p_gameFeature) {
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             } else {
-                if ((jm_isFullscreen_0(this_v) != 0ll)) {
+                if ((((jm_isFullscreen_0(this_v) != 0ll) && (jexc == 0ll)))) {
                     jm_setFullscreen_1__hZ(this_v, 0ll);
                     if ((jexc != 0ll)) {
                         return 0ll;
@@ -295,8 +324,12 @@ def ApplicationConfiguration__m_update_1__pO(this_v, p_gameFeature) {
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
                 }
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }

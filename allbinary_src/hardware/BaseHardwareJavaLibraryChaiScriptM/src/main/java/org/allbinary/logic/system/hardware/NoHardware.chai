@@ -19,10 +19,16 @@ global NoHardware__sinit = 0ll;
 global NoHardware__sv_instance = 0ll;
 def NoHardware__sget_instance() {
     NoHardware__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NoHardware__sv_instance;
 }
 def NoHardware__sset_instance(v) {
     NoHardware__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NoHardware__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def NoHardware__clinit() {
     }
     NoHardware__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NoHardware__sv_instance = NoHardware__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def NoHardware__initFields(this_v) {

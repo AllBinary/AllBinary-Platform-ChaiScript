@@ -20,10 +20,16 @@ global SelectionTool__sinit = 0ll;
 global SelectionTool__sv_NAME = 0ll;
 def SelectionTool__sget_NAME() {
     SelectionTool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SelectionTool__sv_NAME;
 }
 def SelectionTool__sset_NAME(v) {
     SelectionTool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SelectionTool__sv_NAME = v;
     v;
 }
@@ -33,7 +39,13 @@ def SelectionTool__clinit() {
     }
     SelectionTool__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SelectionTool__sv_NAME = jr_str(jr_lit("jls_83_101_108_101_99_116_105_111_110_32_84_111_111_108"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def SelectionTool__initFields(this_v) {
@@ -167,14 +179,17 @@ def SelectionTool__m_makeSelection_0(this_v) {
             return 0ll;
         }
         var l_size = jr_alen(l_graphicItemArray);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         if (true) {
             var l_index = 0ll;
-            var jfirst_N78334 = 1ll;
+            var jfirst_N78394 = 1ll;
             while (true) {
-                if ((!(jfirst_N78334 != 0ll))) {
+                if ((!(jfirst_N78394 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N78334 = 0ll;
+                jfirst_N78394 = 0ll;
                 if ((!(((l_index < l_size) ? 1ll : 0ll) != 0ll))) {
                     break;
                 }
@@ -182,8 +197,8 @@ def SelectionTool__m_makeSelection_0(this_v) {
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jm_getName_0(l_item) == LinesGraphicItem__s_getStaticName_0()) ? 1ll : 0ll) != 0ll)) {
-                if ((RectangleCollisionPointUtil__s_allPointsInsideCell_7__hIIIIUII(l_xRect, l_yRect, l_xRect2, l_yRect2, jm_getPoints_0(jm_getPointsInterface_0(l_item)), jm_getXPixelsPerWorkAreaPixel_0(SelectionTool__uget_canvasJPanel(this_v)), jm_getYPixelsPerWorkAreaPixel_0(SelectionTool__uget_canvasJPanel(this_v))) != 0ll)) {
+            if ((((((jm_getName_0(l_item) == LinesGraphicItem__s_getStaticName_0()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+                if ((((RectangleCollisionPointUtil__s_allPointsInsideCell_7__hIIIIUII(l_xRect, l_yRect, l_xRect2, l_yRect2, jm_getPoints_0(jm_getPointsInterface_0(l_item)), jm_getXPixelsPerWorkAreaPixel_0(SelectionTool__uget_canvasJPanel(this_v)), jm_getYPixelsPerWorkAreaPixel_0(SelectionTool__uget_canvasJPanel(this_v))) != 0ll) && (jexc == 0ll)))) {
                     jm_setColor_1__hU(l_item, Color__sget_YELLOW());
                     if ((jexc != 0ll)) {
                         break;
@@ -192,6 +207,8 @@ def SelectionTool__m_makeSelection_0(this_v) {
                     if ((jexc != 0ll)) {
                         break;
                     }
+                } else if ((jexc != 0ll)) {
+                    break;
                 } else if ((jnot(SelectionTool__uget_controlIdDown(this_v)) != 0ll)) {
                     jm_setColor_1__hU(l_item, Color__sget_WHITE());
                     if ((jexc != 0ll)) {
@@ -202,6 +219,8 @@ def SelectionTool__m_makeSelection_0(this_v) {
                         break;
                     }
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }
@@ -366,15 +385,19 @@ def SelectionTool__m_mouseDragged_3__pOII(this_v, p_mouseEvent, p_xPixelsPerCell
 }
 def SelectionTool__m_keyPressed_1__pO(this_v, p_keyEvent) {
     var l_keyEvent = p_keyEvent;
-        if ((((jm_getKeyCode_0(l_keyEvent) == jgetf_VK_CONTROL(l_keyEvent)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_getKeyCode_0(l_keyEvent) == jgetf_VK_CONTROL(l_keyEvent)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             SelectionTool__uset_controlIdDown(this_v, 1ll);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
 def SelectionTool__m_keyReleased_1__pO(this_v, p_keyEvent) {
     var l_keyEvent = p_keyEvent;
-        if ((((jm_getKeyCode_0(l_keyEvent) == jgetf_VK_CONTROL(l_keyEvent)) ? 1ll : 0ll) != 0ll)) {
+        if ((((((jm_getKeyCode_0(l_keyEvent) == jgetf_VK_CONTROL(l_keyEvent)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             SelectionTool__uset_controlIdDown(this_v, 0ll);
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }

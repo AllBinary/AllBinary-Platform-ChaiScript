@@ -19,10 +19,16 @@ global AbXslHelper__sinit = 0ll;
 global AbXslHelper__sv_instance = 0ll;
 def AbXslHelper__sget_instance() {
     AbXslHelper__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AbXslHelper__sv_instance;
 }
 def AbXslHelper__sset_instance(v) {
     AbXslHelper__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AbXslHelper__sv_instance = v;
     v;
 }
@@ -32,7 +38,13 @@ def AbXslHelper__clinit() {
     }
     AbXslHelper__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     AbXslHelper__sv_instance = AbXslHelper__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def AbXslHelper__initFields(this_v) {

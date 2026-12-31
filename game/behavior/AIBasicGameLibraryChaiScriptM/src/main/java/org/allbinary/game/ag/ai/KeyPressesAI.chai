@@ -23,6 +23,9 @@ def KeyPressesAI__clinit() {
     }
     KeyPressesAI__sinit = 1ll;
     BasicAI__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def KeyPressesAI__initFields(this_v) {
@@ -50,6 +53,9 @@ def KeyPressesAI__init_3(this_v, p_hashtable, p_ownerLayerInterface, p_gameInput
             return 0ll;
         }
         var l_size = jr_alen(l_objectArray);
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         if (true) {
             var l_index = 0ll;
             var jfirst_N71213 = 1ll;
@@ -92,7 +98,7 @@ def KeyPressesAI__m_processAI_1__pO(this_v, p_allBinaryLayerManager) {
                         l_index = ji((l_index + 1ll));
                     }
                     jfirst_N71496 = 0ll;
-                    if ((!(((l_index < jr_alen(KeyPressesAI__uget_keys(this_v))) ? 1ll : 0ll) != 0ll))) {
+                    if ((!((((l_index < jr_alen(KeyPressesAI__uget_keys(this_v))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         break;
                     }
                 BasicAI__m_processKeyAI_1__hI(this_v, jm_intValue_0(jr_aget(KeyPressesAI__uget_keys(this_v), l_index)));
@@ -108,11 +114,13 @@ def KeyPressesAI__m_processAI_1__pO(this_v, p_allBinaryLayerManager) {
     0ll;
 }
 def KeyPressesAI__m_toggle_0(this_v) {
-        if ((jm_isOn_0(this_v) != 0ll)) {
+        if ((((jm_isOn_0(this_v) != 0ll) && (jexc == 0ll)))) {
             jm_setOn_1__hZ(this_v, 0ll);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             jm_setOn_1__hZ(this_v, 1ll);
             if ((jexc != 0ll)) {

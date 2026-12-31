@@ -19,10 +19,16 @@ global PathGenerator__sinit = 0ll;
 global PathGenerator__sv_SINGLETON = 0ll;
 def PathGenerator__sget_SINGLETON() {
     PathGenerator__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PathGenerator__sv_SINGLETON;
 }
 def PathGenerator__sset_SINGLETON(v) {
     PathGenerator__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PathGenerator__sv_SINGLETON = v;
     v;
 }
@@ -32,7 +38,13 @@ def PathGenerator__clinit() {
     }
     PathGenerator__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PathGenerator__sv_SINGLETON = PathGenerator__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PathGenerator__initFields(this_v) {

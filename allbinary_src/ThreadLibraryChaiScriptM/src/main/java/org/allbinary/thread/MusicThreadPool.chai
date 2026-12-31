@@ -19,10 +19,16 @@ global MusicThreadPool__sinit = 0ll;
 global MusicThreadPool__sv_THREAD_POOL = 0ll;
 def MusicThreadPool__sget_THREAD_POOL() {
     MusicThreadPool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MusicThreadPool__sv_THREAD_POOL;
 }
 def MusicThreadPool__sset_THREAD_POOL(v) {
     MusicThreadPool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MusicThreadPool__sv_THREAD_POOL = v;
     v;
 }
@@ -32,7 +38,13 @@ def MusicThreadPool__clinit() {
     }
     MusicThreadPool__sinit = 1ll;
     ThreadPool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     MusicThreadPool__sv_THREAD_POOL = ThreadPool__new_3(jr_str(jr_lit("jls_77_117_115_105_99")), 2ll, ThreadPool__sget_NORMAL_PRIORITY());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def MusicThreadPool__initFields(this_v) {

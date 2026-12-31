@@ -20,10 +20,16 @@ global DesktopBundle__sinit = 0ll;
 global DesktopBundle__sv_DESKTOP_SYMBOLIC_NAME = 0ll;
 def DesktopBundle__sget_DESKTOP_SYMBOLIC_NAME() {
     DesktopBundle__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DesktopBundle__sv_DESKTOP_SYMBOLIC_NAME;
 }
 def DesktopBundle__sset_DESKTOP_SYMBOLIC_NAME(v) {
     DesktopBundle__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DesktopBundle__sv_DESKTOP_SYMBOLIC_NAME = v;
     v;
 }
@@ -33,7 +39,13 @@ def DesktopBundle__clinit() {
     }
     DesktopBundle__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     DesktopBundle__sv_DESKTOP_SYMBOLIC_NAME = jr_str(jr_lit("jls_111_114_103_46_107_110_111_112_102_108_101_114_102_105_115_104_46_98_117_110_100_108_101_46_100_101_115_107_116_111_112"));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def DesktopBundle__initFields(this_v) {
@@ -62,7 +74,7 @@ def DesktopBundle__init_0(this_v) {
                         l_index = ji((l_index + 1ll));
                     }
                     jfirst_N67271 = 0ll;
-                    if ((!(((l_index < jr_alen(l_bundleArray)) ? 1ll : 0ll) != 0ll))) {
+                    if ((!((((l_index < jr_alen(l_bundleArray)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         break;
                     }
                 var l_bundle = jr_aget(l_bundleArray, l_index);
@@ -73,8 +85,10 @@ def DesktopBundle__init_0(this_v) {
                 if ((jexc != 0ll)) {
                     break;
                 }
-                if ((((jm_compareTo_1__hS(l_symbolicName, DesktopBundle__sget_DESKTOP_SYMBOLIC_NAME()) == 0ll) ? 1ll : 0ll) != 0ll)) {
+                if ((((((jm_compareTo_1__hS(l_symbolicName, DesktopBundle__sget_DESKTOP_SYMBOLIC_NAME()) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     DesktopBundle__uset_bundle(this_v, l_bundle);
+                } else if ((jexc != 0ll)) {
+                    break;
                 }
                 }
             }

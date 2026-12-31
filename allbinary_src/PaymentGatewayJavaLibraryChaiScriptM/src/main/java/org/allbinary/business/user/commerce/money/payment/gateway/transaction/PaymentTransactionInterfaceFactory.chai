@@ -20,10 +20,16 @@ global PaymentTransactionInterfaceFactory__sinit = 0ll;
 global PaymentTransactionInterfaceFactory__sv_instance = 0ll;
 def PaymentTransactionInterfaceFactory__sget_instance() {
     PaymentTransactionInterfaceFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PaymentTransactionInterfaceFactory__sv_instance;
 }
 def PaymentTransactionInterfaceFactory__sset_instance(v) {
     PaymentTransactionInterfaceFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PaymentTransactionInterfaceFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def PaymentTransactionInterfaceFactory__clinit() {
     }
     PaymentTransactionInterfaceFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     PaymentTransactionInterfaceFactory__sv_instance = PaymentTransactionInterfaceFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def PaymentTransactionInterfaceFactory__initFields(this_v) {
@@ -96,7 +108,7 @@ def PaymentTransactionInterfaceFactory__m_getInstance_1__pO(this_v, p_orderRevie
         if (((jexc != 0ll) && ((jr_catch(jcid_Exception)) != 0ll))) {
             var l_e = jexc;
             jexc = 0ll;
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 var l_commonStrings = CommonStrings__s_getInstance_0();
                 if ((jexc != 0ll)) {
                     return 0ll;
@@ -105,6 +117,8 @@ def PaymentTransactionInterfaceFactory__m_getInstance_1__pO(this_v, p_orderRevie
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             jthrow(l_e);
             if ((jexc != 0ll)) {

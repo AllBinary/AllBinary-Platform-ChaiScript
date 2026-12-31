@@ -19,10 +19,16 @@ global NullThread__sinit = 0ll;
 global NullThread__sv_NULL_THREAD = 0ll;
 def NullThread__sget_NULL_THREAD() {
     NullThread__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullThread__sv_NULL_THREAD;
 }
 def NullThread__sset_NULL_THREAD(v) {
     NullThread__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullThread__sv_NULL_THREAD = v;
     v;
 }
@@ -32,7 +38,13 @@ def NullThread__clinit() {
     }
     NullThread__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NullThread__sv_NULL_THREAD = Thread__new_2(NullRunnable__s_getInstance_0(), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def NullThread__initFields(this_v) {

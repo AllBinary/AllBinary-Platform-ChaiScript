@@ -20,10 +20,16 @@ global RepaintBehavior__sinit = 0ll;
 global RepaintBehavior__sv_instance = 0ll;
 def RepaintBehavior__sget_instance() {
     RepaintBehavior__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     RepaintBehavior__sv_instance;
 }
 def RepaintBehavior__sset_instance(v) {
     RepaintBehavior__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     RepaintBehavior__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def RepaintBehavior__clinit() {
     }
     RepaintBehavior__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     RepaintBehavior__sv_instance = RepaintBehavior__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def RepaintBehavior__initFields(this_v) {
@@ -82,11 +94,13 @@ def RepaintBehavior__m_onChangeRepaint_1__pO(this_v, p_canvas) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if ((jm_isFeature_1__hU(l_features, jgetf_OPENGL(l_openGLFeatureFactory)) != 0ll)) {
+        if ((((jm_isFeature_1__hU(l_features, jgetf_OPENGL(l_openGLFeatureFactory)) != 0ll) && (jexc == 0ll)))) {
             jm_process_0(DisplayInfoSingleton__s_getInstance_0());
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             var l_thread = Thread__new_2(RepaintRunnable__new_1(l_canvas), RepaintBehavior__uget_NAME(this_v));
             if ((jexc != 0ll)) {

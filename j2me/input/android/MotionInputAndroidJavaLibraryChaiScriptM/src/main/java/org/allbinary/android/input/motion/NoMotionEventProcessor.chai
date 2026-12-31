@@ -19,10 +19,16 @@ global NoMotionEventProcessor__sinit = 0ll;
 global NoMotionEventProcessor__sv_SINGLETON = 0ll;
 def NoMotionEventProcessor__sget_SINGLETON() {
     NoMotionEventProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NoMotionEventProcessor__sv_SINGLETON;
 }
 def NoMotionEventProcessor__sset_SINGLETON(v) {
     NoMotionEventProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NoMotionEventProcessor__sv_SINGLETON = v;
     v;
 }
@@ -32,7 +38,13 @@ def NoMotionEventProcessor__clinit() {
     }
     NoMotionEventProcessor__sinit = 1ll;
     MotionEventProcessor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     NoMotionEventProcessor__sv_SINGLETON = MotionEventProcessor__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def NoMotionEventProcessor__initFields(this_v) {

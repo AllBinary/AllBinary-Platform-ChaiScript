@@ -20,10 +20,16 @@ global RTSLayerHudPaintable__sinit = 0ll;
 global RTSLayerHudPaintable__sv_instance = 0ll;
 def RTSLayerHudPaintable__sget_instance() {
     RTSLayerHudPaintable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     RTSLayerHudPaintable__sv_instance;
 }
 def RTSLayerHudPaintable__sset_instance(v) {
     RTSLayerHudPaintable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     RTSLayerHudPaintable__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def RTSLayerHudPaintable__clinit() {
     }
     RTSLayerHudPaintable__sinit = 1ll;
     SelectionHudPaintable__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     RTSLayerHudPaintable__sv_instance = RTSLayerHudPaintable__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def RTSLayerHudPaintable__initFields(this_v) {
@@ -84,10 +96,18 @@ def RTSLayerHudPaintable__m_updateMeasurement_1__pO(this_v, p_graphics) {
             return 0ll;
         }
         RTSLayerHudPaintable__uset_costY1(this_v, (ji((RTSLayerHudPaintable__uget_y(this_v) + (ji(((ji((jr_alen(RTSLayerHudPaintable__uget_weaponProperties(this_v)) + 1ll))) * RTSLayerHudPaintable__uget_fontHeight(this_v))))))));
-        if ((jnot(AndroidUtil__s_isAndroid_0()) != 0ll)) {
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        if ((((jnot(AndroidUtil__s_isAndroid_0()) != 0ll) && (jexc == 0ll)))) {
             RTSLayerHudPaintable__uset_costY(this_v, RTSLayerHudPaintable__uget_costY1(this_v));
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             RTSLayerHudPaintable__uset_costY(this_v, (ji((RTSLayerHudPaintable__uget_y(this_v) + (ji(((ji((jr_alen(RTSLayerHudPaintable__uget_weaponProperties(this_v)) + 2ll))) * RTSLayerHudPaintable__uget_fontHeight(this_v))))))));
+            if ((jexc != 0ll)) {
+                return 0ll;
+            }
         }
     0ll;
 }
@@ -114,6 +134,9 @@ def RTSLayerHudPaintable__m_paint_1__pO(this_v, p_graphics) {
             return 0ll;
         }
         var l_size = jr_alen(RTSLayerHudPaintable__uget_weaponProperties(this_v));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         if (true) {
             var l_index = 0ll;
             var jfirst_N78045 = 1ll;

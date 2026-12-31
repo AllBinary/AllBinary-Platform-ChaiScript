@@ -20,10 +20,16 @@ global GLUtil__sinit = 0ll;
 global GLUtil__sv_instance = 0ll;
 def GLUtil__sget_instance() {
     GLUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GLUtil__sv_instance;
 }
 def GLUtil__sset_instance(v) {
     GLUtil__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GLUtil__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def GLUtil__clinit() {
     }
     GLUtil__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     GLUtil__sv_instance = GLUtil__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GLUtil__initFields(this_v) {
@@ -159,7 +171,7 @@ def GLUtil__m_makeFloatBuffer_1__pO(this_v, p_byteBuffer) {
         }
         var l_unsigned = 0ll;
         var l_v = 0ll;
-        while ((jm_hasRemaining_0(l_byteBuffer) != 0ll)) {
+        while ((((jm_hasRemaining_0(l_byteBuffer) != 0ll) && (jexc == 0ll)))) {
             l_unsigned = (((ji(jm_get_0(l_byteBuffer))) & 255ll));
             if ((jexc != 0ll)) {
                 break;
@@ -211,7 +223,7 @@ def GLUtil__m_rotateUVs_4__pADDD(this_v, p_uvs, p_angleDegrees, p_pivotU, p_pivo
                     l_i = ji((l_i + 2ll));
                 }
                 jfirst_N67646 = 0ll;
-                if ((!(((l_i < jr_alen(l_uvs)) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((l_i < jr_alen(l_uvs)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             var l_u = jr_aget(l_uvs, l_i);

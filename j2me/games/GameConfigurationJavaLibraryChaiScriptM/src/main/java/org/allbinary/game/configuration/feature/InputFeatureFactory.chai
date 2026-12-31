@@ -20,10 +20,16 @@ global InputFeatureFactory__sinit = 0ll;
 global InputFeatureFactory__sv_instance = 0ll;
 def InputFeatureFactory__sget_instance() {
     InputFeatureFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InputFeatureFactory__sv_instance;
 }
 def InputFeatureFactory__sset_instance(v) {
     InputFeatureFactory__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InputFeatureFactory__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def InputFeatureFactory__clinit() {
     }
     InputFeatureFactory__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InputFeatureFactory__sv_instance = InputFeatureFactory__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def InputFeatureFactory__initFields(this_v) {
@@ -86,8 +98,10 @@ def InputFeatureFactory__m_isSingleKeyProcessing_0(this_v) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
-        if (((((jm_isFeature_1__hO(l_features, InputFeatureFactory__uget_SINGLE_KEY_REPEAT_PRESS(this_v)) != 0ll) || (jm_isFeature_1__hO(l_features, InputFeatureFactory__uget_SINGLE_KEY_PRESS(this_v)) != 0ll)) ? 1ll : 0ll) != 0ll)) {
+        if (((((((jm_isFeature_1__hO(l_features, InputFeatureFactory__uget_SINGLE_KEY_REPEAT_PRESS(this_v)) != 0ll) || ((jexc == 0ll) && (jm_isFeature_1__hO(l_features, InputFeatureFactory__uget_SINGLE_KEY_PRESS(this_v)) != 0ll))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             return 1ll;
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             return 0ll;
         }

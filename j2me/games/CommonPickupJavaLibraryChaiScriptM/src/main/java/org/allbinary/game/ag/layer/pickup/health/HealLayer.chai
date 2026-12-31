@@ -22,6 +22,9 @@ def HealLayer__clinit() {
     }
     HealLayer__sinit = 1ll;
     AllBinaryLayer__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def HealLayer__initFields(this_v) {
@@ -50,11 +53,13 @@ def HealLayer__m_paint_1__pO(this_v, p_graphics) {
 }
 def HealLayer__m_visit_1__pO(this_v, p_healthInterface) {
     var l_healthInterface = p_healthInterface;
-        if ((jm_isAlive_0(l_healthInterface) != 0ll)) {
+        if ((((jm_isAlive_0(l_healthInterface) != 0ll) && (jexc == 0ll)))) {
             jm_healMax_0(l_healthInterface);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         } else {
             jm_putF_3__hSOS(HealLayer__uget_logUtil(this_v), jr_str(jr_lit("jls_72_101_97_108_32_97_116_116_101_109_112_116_32_111_110_32_100_101_97_100_58_32_68_111_101_115_32_110_111_116_32_99_117_114_114_101_110_116_108_121_32_111_99_99_117_114")), this_v, jr_str(jr_lit("jls_118_105_115_105_116")));
             if ((jexc != 0ll)) {

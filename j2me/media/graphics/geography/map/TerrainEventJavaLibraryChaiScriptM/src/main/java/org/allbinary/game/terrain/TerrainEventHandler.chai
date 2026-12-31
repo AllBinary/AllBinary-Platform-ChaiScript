@@ -20,10 +20,16 @@ global TerrainEventHandler__sinit = 0ll;
 global TerrainEventHandler__sv_hashtable = 0ll;
 def TerrainEventHandler__sget_hashtable() {
     TerrainEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TerrainEventHandler__sv_hashtable;
 }
 def TerrainEventHandler__sset_hashtable(v) {
     TerrainEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TerrainEventHandler__sv_hashtable = v;
     v;
 }
@@ -33,7 +39,13 @@ def TerrainEventHandler__clinit() {
     }
     TerrainEventHandler__sinit = 1ll;
     BasicEventHandler__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     TerrainEventHandler__sv_hashtable = jgetf_NULL_TABLE(StdUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def TerrainEventHandler__initFields(this_v) {
@@ -90,11 +102,13 @@ def TerrainEventHandler__new_0() {
 }
 def TerrainEventHandler__m_addListener_1__pO(this_v, p_terrainEventListener) {
     var l_terrainEventListener = p_terrainEventListener;
-        if ((jnot(jm_contains_1__hO(TerrainEventHandler__uget_list(this_v), l_terrainEventListener)) != 0ll)) {
+        if ((((jnot(jm_contains_1__hO(TerrainEventHandler__uget_list(this_v), l_terrainEventListener)) != 0ll) && (jexc == 0ll)))) {
             jm_add_1__hO(TerrainEventHandler__uget_list(this_v), l_terrainEventListener);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }
@@ -128,7 +142,7 @@ def TerrainEventHandler__m_fireEvent_1__pO(this_v, p_eventObject) {
             var jfirst_N69490 = 1ll;
             while (true) {
                 jfirst_N69490 = 0ll;
-                if ((!(((jr_predec(l_index) >= 0ll) ? 1ll : 0ll) != 0ll))) {
+                if ((!((((jr_predec(l_index) >= 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             while (true) {

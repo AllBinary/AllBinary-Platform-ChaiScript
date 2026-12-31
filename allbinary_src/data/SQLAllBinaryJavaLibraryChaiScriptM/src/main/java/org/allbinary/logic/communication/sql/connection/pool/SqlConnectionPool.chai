@@ -20,10 +20,16 @@ global SqlConnectionPool__sinit = 0ll;
 global SqlConnectionPool__sv_instance = 0ll;
 def SqlConnectionPool__sget_instance() {
     SqlConnectionPool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SqlConnectionPool__sv_instance;
 }
 def SqlConnectionPool__sset_instance(v) {
     SqlConnectionPool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SqlConnectionPool__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def SqlConnectionPool__clinit() {
     }
     SqlConnectionPool__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     SqlConnectionPool__sv_instance = SqlConnectionPool__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def SqlConnectionPool__initFields(this_v) {
@@ -125,11 +137,13 @@ def SqlConnectionPool__m_get_1__pS(this_v, p_url) {
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
-                if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGPOOL(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+                if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGPOOL(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                     jm_putF_3__hSOS(SqlConnectionPool__uget_logUtil(this_v), jr_concat(SqlConnectionPool__uget_FIRST_NEW_CONNECTION_CREATED(this_v), l_url), this_v, SqlConnectionPool__uget_METHOD_GET(this_v));
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
                 }
                 return DriverManager__s_getConnection_1__hS(l_url);
             } else {
@@ -142,7 +156,7 @@ def SqlConnectionPool__m_get_1__pS(this_v, p_url) {
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
-                    if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGPOOL(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+                    if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGPOOL(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                         var l_stringBuffer = StringMaker__new_0();
                         if ((jexc != 0ll)) {
                             return 0ll;
@@ -167,16 +181,22 @@ def SqlConnectionPool__m_get_1__pS(this_v, p_url) {
                         if ((jexc != 0ll)) {
                             return 0ll;
                         }
+                    } else if ((jexc != 0ll)) {
+                        return 0ll;
                     }
                     return DriverManager__s_getConnection_1__hS(l_url);
-                } else if ((((jm_size_0(l_connectionVector) == 0ll) ? 1ll : 0ll) != 0ll)) {
-                    if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGPOOL(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+                } else if ((((((jm_size_0(l_connectionVector) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+                    if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGPOOL(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                         jm_putF_3__hSOS(SqlConnectionPool__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), SqlConnectionPool__uget_NEW_CONNECTION_FOR(this_v)), l_url), SqlConnectionPool__uget_CREATED(this_v))), this_v, SqlConnectionPool__uget_METHOD_GET(this_v));
                         if ((jexc != 0ll)) {
                             return 0ll;
                         }
+                    } else if ((jexc != 0ll)) {
+                        return 0ll;
                     }
                     return DriverManager__s_getConnection_1__hS(l_url);
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
                 } else {
                     var l_stringBuffer = StringMaker__new_0();
                     if ((jexc != 0ll)) {
@@ -201,7 +221,7 @@ def SqlConnectionPool__m_get_1__pS(this_v, p_url) {
                         if ((jexc != 0ll)) {
                             break;
                         }
-                        if ((jnot(jm_isClosed_0(l_sqlConnection)) != 0ll)) {
+                        if ((((jnot(jm_isClosed_0(l_sqlConnection)) != 0ll) && (jexc == 0ll)))) {
                             jm_remove_1__hO(l_connectionVector, l_sqlConnection);
                             if ((jexc != 0ll)) {
                                 break;
@@ -210,7 +230,7 @@ def SqlConnectionPool__m_get_1__pS(this_v, p_url) {
                             if ((jexc != 0ll)) {
                                 break;
                             }
-                            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGPOOL(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+                            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGPOOL(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                                 jm_delete_2__hII(l_stringBuffer, 0ll, jm_length_0(l_stringBuffer));
                                 if ((jexc != 0ll)) {
                                     break;
@@ -239,8 +259,12 @@ def SqlConnectionPool__m_get_1__pS(this_v, p_url) {
                                 if ((jexc != 0ll)) {
                                     break;
                                 }
+                            } else if ((jexc != 0ll)) {
+                                break;
                             }
                             return l_sqlConnection;
+                        } else if ((jexc != 0ll)) {
+                            break;
                         }
                         }
                     }
@@ -249,7 +273,7 @@ def SqlConnectionPool__m_get_1__pS(this_v, p_url) {
                     }
                 }
             }
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGPOOL(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGPOOL(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 var l_stringBuffer = StringMaker__new_0();
                 if ((jexc != 0ll)) {
                     return 0ll;
@@ -270,6 +294,8 @@ def SqlConnectionPool__m_get_1__pS(this_v, p_url) {
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
             return DriverManager__s_getConnection_1__hS(l_url);
         }
@@ -279,7 +305,7 @@ def SqlConnectionPool__m_add_2__pSO(this_v, p_url, p_sqlConnection) {
     var l_url = p_url;
     var l_sqlConnection = p_sqlConnection;
         if (true) {
-            if ((jnot(jm_isClosed_0(l_sqlConnection)) != 0ll)) {
+            if ((((jnot(jm_isClosed_0(l_sqlConnection)) != 0ll) && (jexc == 0ll)))) {
                 var l_connectionVector = 0ll;
                 if ((((SqlConnectionPool__uget_connectionHashMap(this_v) == 0ll) ? 1ll : 0ll) != 0ll)) {
                     SqlConnectionPool__uset_connectionHashMap(this_v, jm_createHashMap_0(SqlConnectionPool__uget_stdUtil(this_v)));
@@ -314,7 +340,7 @@ def SqlConnectionPool__m_add_2__pSO(this_v, p_url, p_sqlConnection) {
                         return 0ll;
                     }
                 }
-                if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGPOOL(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+                if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGPOOL(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                     var l_stringBuffer = StringMaker__new_0();
                     if ((jexc != 0ll)) {
                         return 0ll;
@@ -343,13 +369,19 @@ def SqlConnectionPool__m_add_2__pSO(this_v, p_url, p_sqlConnection) {
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
-            if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGPOOL(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+            if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGPOOL(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                 jm_putF_3__hSOS(SqlConnectionPool__uget_logUtil(this_v), SqlConnectionPool__uget_CONNECTION_ALLREADY_CLOSED(this_v), this_v, SqlConnectionPool__uget_METHOD_ADD(this_v));
                 if ((jexc != 0ll)) {
                     return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
         }
     0ll;

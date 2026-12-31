@@ -23,6 +23,9 @@ def GameOptionsForm__clinit() {
     }
     GameOptionsForm__sinit = 1ll;
     CommandForm__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def GameOptionsForm__initFields(this_v) {
@@ -113,11 +116,13 @@ def GameOptionsForm__m_addTextFieldsIfSimulated_0(this_v) {
             }
             if ((((l_listCanBeNull != 0ll) ? 1ll : 0ll) != 0ll)) {
                 var l_list = l_listCanBeNull;
-                if ((jm_contains_1__hU(l_list, jgetf_SIMULATED_ORIENTATION_SENSORS(SensorFeatureFactory__s_getInstance_0())) != 0ll)) {
+                if ((((jm_contains_1__hU(l_list, jgetf_SIMULATED_ORIENTATION_SENSORS(SensorFeatureFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
                     jm_addTextFields_0(this_v);
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
                 }
             }
         }

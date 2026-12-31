@@ -20,10 +20,16 @@ global HttpData__sinit = 0ll;
 global HttpData__sv_instance = 0ll;
 def HttpData__sget_instance() {
     HttpData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     HttpData__sv_instance;
 }
 def HttpData__sset_instance(v) {
     HttpData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     HttpData__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def HttpData__clinit() {
     }
     HttpData__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     HttpData__sv_instance = HttpData__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def HttpData__initFields(this_v) {
@@ -59,8 +71,17 @@ def HttpData__init_0(this_v) {
             return 0ll;
         }
         HttpData__uset_EQUALS(this_v, jgetf_EQUALS(l_commonSeps));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         HttpData__uset_PARAM_SEP(this_v, jgetf_AMPERSAND(l_commonSeps));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
         HttpData__uset_URL_PARAM_SEP(this_v, jgetf_QUESTION(l_commonSeps));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
     0ll;
 }
 def HttpData__new_0() {

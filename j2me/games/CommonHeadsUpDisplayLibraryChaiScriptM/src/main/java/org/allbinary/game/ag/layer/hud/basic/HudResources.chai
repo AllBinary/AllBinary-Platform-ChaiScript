@@ -20,10 +20,16 @@ global HudResources__sinit = 0ll;
 global HudResources__sv_instance = 0ll;
 def HudResources__sget_instance() {
     HudResources__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     HudResources__sv_instance;
 }
 def HudResources__sset_instance(v) {
     HudResources__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     HudResources__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def HudResources__clinit() {
     }
     HudResources__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     HudResources__sv_instance = HudResources__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def HudResources__initFields(this_v) {

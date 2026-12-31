@@ -23,6 +23,9 @@ def StoreThemeCategory__clinit() {
     }
     StoreThemeCategory__sinit = 1ll;
     Category__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def StoreThemeCategory__initFields(this_v) {
@@ -156,24 +159,26 @@ def StoreThemeCategory__m_addThemes_1__pO(this_v, p_node) {
         }
         if (true) {
             var l_index = 0ll;
-            var jfirst_N72611 = 1ll;
+            var jfirst_N72671 = 1ll;
             while (true) {
-                if ((!(jfirst_N72611 != 0ll))) {
+                if ((!(jfirst_N72671 != 0ll))) {
                     l_index = ji((l_index + 1ll));
                 }
-                jfirst_N72611 = 0ll;
-                if ((!(((l_index < jm_getLength_0(l_nodeList)) ? 1ll : 0ll) != 0ll))) {
+                jfirst_N72671 = 0ll;
+                if ((!((((l_index < jm_getLength_0(l_nodeList)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     break;
                 }
             var l_themeNode = jm_item_1__hI(l_nodeList, l_index);
             if ((jexc != 0ll)) {
                 break;
             }
-            if ((((jm_compareTo_1__hS__qString(jm_getNodeName_0(l_themeNode), jgetf_NAME(ThemeData__s_getInstance_0())) == 0ll) ? 1ll : 0ll) != 0ll)) {
+            if ((((((jm_compareTo_1__hS__qString(jm_getNodeName_0(l_themeNode), jgetf_NAME(ThemeData__s_getInstance_0())) == 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                 jm_add_1__hO(StoreThemeCategory__uget_themeVector(this_v), ThemeValidation__new_b_2(this_v, l_themeNode));
                 if ((jexc != 0ll)) {
                     break;
                 }
+            } else if ((jexc != 0ll)) {
+                break;
             }
             }
         }
@@ -195,7 +200,9 @@ def StoreThemeCategory__m_getThemes_0(this_v) {
     0ll;
 }
 def StoreThemeCategory__m_isValid_0(this_v) {
-        if ((jnot(jm_booleanValue_0(Category__m_isValid_0(this_v))) != 0ll)) {
+        if ((((jnot(jm_booleanValue_0(Category__m_isValid_0(this_v))) != 0ll) && (jexc == 0ll)))) {
+            return 0ll;
+        } else if ((jexc != 0ll)) {
             return 0ll;
         }
         return 1ll;

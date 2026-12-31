@@ -20,10 +20,16 @@ global ImageThreadPool__sinit = 0ll;
 global ImageThreadPool__sv_instance = 0ll;
 def ImageThreadPool__sget_instance() {
     ImageThreadPool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageThreadPool__sv_instance;
 }
 def ImageThreadPool__sset_instance(v) {
     ImageThreadPool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageThreadPool__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def ImageThreadPool__clinit() {
     }
     ImageThreadPool__sinit = 1ll;
     ThreadPool__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     ImageThreadPool__sv_instance = ImageThreadPool__new_3(jr_str(jr_lit("jls_73_109_97_103_101_76_111_97_100_101_114")), 1ll, ThreadPool__sget_NORMAL_PRIORITY());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def ImageThreadPool__initFields(this_v) {

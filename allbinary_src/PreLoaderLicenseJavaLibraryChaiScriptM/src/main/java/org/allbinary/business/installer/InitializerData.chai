@@ -20,10 +20,16 @@ global InitializerData__sinit = 0ll;
 global InitializerData__sv_instance = 0ll;
 def InitializerData__sget_instance() {
     InitializerData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InitializerData__sv_instance;
 }
 def InitializerData__sset_instance(v) {
     InitializerData__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InitializerData__sv_instance = v;
     v;
 }
@@ -33,7 +39,13 @@ def InitializerData__clinit() {
     }
     InitializerData__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     InitializerData__sv_instance = InitializerData__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def InitializerData__initFields(this_v) {

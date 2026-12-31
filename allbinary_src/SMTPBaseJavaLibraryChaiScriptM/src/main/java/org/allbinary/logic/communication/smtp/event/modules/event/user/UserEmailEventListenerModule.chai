@@ -23,6 +23,9 @@ def UserEmailEventListenerModule__clinit() {
     }
     UserEmailEventListenerModule__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def UserEmailEventListenerModule__initFields(this_v) {
@@ -69,11 +72,13 @@ def UserEmailEventListenerModule__m_onEmailSendFailure_1__pO(this_v, p_emailEven
 }
 def UserEmailEventListenerModule__m_onEmailSendRequest_1__pO(this_v, p_emailEvent) {
     var l_emailEvent = p_emailEvent;
-        if ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll)) {
+        if ((((jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0ll) && (jexc == 0ll)))) {
             jm_putF_3__hSOS(UserEmailEventListenerModule__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_65_100_100_32_69_109_97_105_108_32_84_111_32_81_117_101_32_70_111_114_32_83_101_110_100_105_110_103_58_32")), jm_toString_0(l_emailEvent)), this_v, jr_str(jr_lit("jls_111_110_69_109_97_105_108_83_101_110_100_82_101_113_117_101_115_116")));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         var l_to = jm_getMainEmail_0(UserEmailEventListenerModule__uget_userInterface(this_v));
         if ((jexc != 0ll)) {

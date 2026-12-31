@@ -23,6 +23,9 @@ def EndGameProcessor__clinit() {
     }
     EndGameProcessor__sinit = 1ll;
     Processor__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def EndGameProcessor__initFields(this_v) {
@@ -56,15 +59,18 @@ def EndGameProcessor__new_1(p_gameCanvas) {
     this_v;
 }
 def EndGameProcessor__m_process_0(this_v) {
-        if ((jm_isHighScoreSubmitted_0(EndGameProcessor__uget_gameCanvas(this_v)) != 0ll)) {
-            if ((jm_isElapsedTNT_1__hL(jm_getGameStateTimeHelper_0(EndGameProcessor__uget_gameCanvas(this_v)), EndGameProcessor__uget_WAIT(this_v)) != 0ll)) {
-                if ((((jm_getGameState_0(EndGameProcessor__uget_gameCanvas(this_v)) == jgetf_SHOW_END_RESULT_GAME_STATE(EndGameProcessor__uget_gameStateFactory(this_v))) ? 1ll : 0ll) != 0ll)) {
+        if ((((jm_isHighScoreSubmitted_0(EndGameProcessor__uget_gameCanvas(this_v)) != 0ll) && (jexc == 0ll)))) {
+            if ((((jm_isElapsedTNT_1__hL(jm_getGameStateTimeHelper_0(EndGameProcessor__uget_gameCanvas(this_v)), EndGameProcessor__uget_WAIT(this_v)) != 0ll) && (jexc == 0ll)))) {
+                if ((((((jm_getGameState_0(EndGameProcessor__uget_gameCanvas(this_v)) == jgetf_SHOW_END_RESULT_GAME_STATE(EndGameProcessor__uget_gameStateFactory(this_v))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     var l_highScoresBase = jgetf_highScoresHelper(EndGameProcessor__uget_gameCanvas(this_v));
+                    if ((jexc != 0ll)) {
+                        return 0ll;
+                    }
                     var l_highScores = jm_getSelectedHighScores_0(l_highScoresBase);
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
-                    if ((((l_highScores != NullHighScoresSingletonFactory__s_getInstance_0()) ? 1ll : 0ll) != 0ll)) {
+                    if ((((((l_highScores != NullHighScoresSingletonFactory__s_getInstance_0()) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                         jm_selectHighScores_0(l_highScoresBase);
                         if ((jexc != 0ll)) {
                             return 0ll;
@@ -81,8 +87,12 @@ def EndGameProcessor__m_process_0(this_v) {
                         if ((jexc != 0ll)) {
                             return 0ll;
                         }
+                    } else if ((jexc != 0ll)) {
+                        return 0ll;
                     }
-                } else if ((((jm_getGameState_0(EndGameProcessor__uget_gameCanvas(this_v)) == jgetf_SHOW_HIGH_SCORE_GAME_STATE(EndGameProcessor__uget_gameStateFactory(this_v))) ? 1ll : 0ll) != 0ll)) {
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
+                } else if ((((((jm_getGameState_0(EndGameProcessor__uget_gameCanvas(this_v)) == jgetf_SHOW_HIGH_SCORE_GAME_STATE(EndGameProcessor__uget_gameStateFactory(this_v))) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
                     jm_setGameState_1__hU(EndGameProcessor__uget_gameCanvas(this_v), jgetf_SHOW_END_RESULT_GAME_STATE(EndGameProcessor__uget_gameStateFactory(this_v)));
                     if ((jexc != 0ll)) {
                         return 0ll;
@@ -91,8 +101,14 @@ def EndGameProcessor__m_process_0(this_v) {
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
+                } else if ((jexc != 0ll)) {
+                    return 0ll;
                 }
+            } else if ((jexc != 0ll)) {
+                return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
     0ll;
 }

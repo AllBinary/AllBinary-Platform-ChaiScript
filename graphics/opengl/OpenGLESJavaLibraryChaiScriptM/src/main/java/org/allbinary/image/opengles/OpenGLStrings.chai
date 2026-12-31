@@ -6,10 +6,16 @@ global OpenGLStrings__sinit = 0ll;
 global OpenGLStrings__sv_instance = 0ll;
 def OpenGLStrings__sget_instance() {
     OpenGLStrings__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLStrings__sv_instance;
 }
 def OpenGLStrings__sset_instance(v) {
     OpenGLStrings__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLStrings__sv_instance = v;
     v;
 }
@@ -19,7 +25,13 @@ def OpenGLStrings__clinit() {
     }
     OpenGLStrings__sinit = 1ll;
     Object__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     OpenGLStrings__sv_instance = OpenGLStrings__new_0();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def OpenGLStrings__initFields(this_v) {

@@ -20,10 +20,16 @@ global CommandForm__sinit = 0ll;
 global CommandForm__sv_NULL_COMMAND_FORM = 0ll;
 def CommandForm__sget_NULL_COMMAND_FORM() {
     CommandForm__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     CommandForm__sv_NULL_COMMAND_FORM;
 }
 def CommandForm__sset_NULL_COMMAND_FORM(v) {
     CommandForm__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     CommandForm__sv_NULL_COMMAND_FORM = v;
     v;
 }
@@ -33,7 +39,13 @@ def CommandForm__clinit() {
     }
     CommandForm__sinit = 1ll;
     Form__clinit();
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     CommandForm__sv_NULL_COMMAND_FORM = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    if ((jexc != 0ll)) {
+        return 0ll;
+    }
     0ll;
 }
 def CommandForm__initFields(this_v) {
@@ -53,11 +65,13 @@ def CommandForm__initFields(this_v) {
 }
 def CommandForm__s_getNullCommandForm_0() {
     CommandForm__clinit();
-        if ((((CommandForm__sget_NULL_COMMAND_FORM() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll)) {
+        if ((((((CommandForm__sget_NULL_COMMAND_FORM() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
             CommandForm__sset_NULL_COMMAND_FORM(CommandForm__new_4(NullCommandListener__sget_NULL_COMMAND_LISTENER(), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_BLACK(BasicColorFactory__s_getInstance_0()), jgetf_WHITE(BasicColorFactory__s_getInstance_0())));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
+        } else if ((jexc != 0ll)) {
+            return 0ll;
         }
         return CommandForm__sget_NULL_COMMAND_FORM();
     0ll;
