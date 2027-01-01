@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // jpackage org.allbinary.graphics.form.item
 // jclass CustomTextBox extends GameCommandCanvas implements RawKeyEventListener
-// jfield CustomTextBox textFieldItem inputFactory
+// jfield CustomTextBox textFieldItem textFont inputFactory
 global CustomTextBox__sinit = 0ll;
 def CustomTextBox__clinit() {
     if ((jexc != 0ll)) {
@@ -76,6 +76,7 @@ def CustomTextBox__init_8(this_v, p_cmdListener, p_label, p_text, p_maxSize, p_c
             return 0ll;
         }
         CustomTextBox__uset_textFieldItem(this_v, l_textFieldItem);
+        CustomTextBox__uset_textFont(this_v, l_font);
         jm_setTitle_1__hS(this_v, l_label);
         if ((jexc != 0ll)) {
             return 0ll;
@@ -224,6 +225,40 @@ def CustomTextBox__m_paintXY_3__pOII(this_v, p_graphics, p_x, p_y) {
         if ((jexc != 0ll)) {
             return 0ll;
         }
+    0ll;
+}
+def CustomTextBox__m_getCaretPositionAt_1__pI(this_v, p_x) {
+    var l_x = p_x;
+        var l_text = jm_getString_0(CustomTextBox__uget_textFieldItem(this_v));
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        var l_width = 0ll;
+        if (true) {
+            var l_index = 1ll;
+            var jfirst_N86200 = 1ll;
+            while (true) {
+                if ((!(jfirst_N86200 != 0ll))) {
+                    l_index = ji((l_index + 1ll));
+                }
+                jfirst_N86200 = 0ll;
+                if ((!((((l_index <= jm_length_0(l_text)) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
+                    break;
+                }
+            var l_nextWidth = jm_stringWidth_1__hS(CustomTextBox__uget_textFont(this_v), jm_substring_2__hII(l_text, 0ll, l_index));
+            if ((jexc != 0ll)) {
+                break;
+            }
+            if ((((l_x < jidiv((ji((l_width + l_nextWidth))), 2ll)) ? 1ll : 0ll) != 0ll)) {
+                return ji((l_index - 1ll));
+            }
+            l_width = l_nextWidth;
+            }
+        }
+        if ((jexc != 0ll)) {
+            return 0ll;
+        }
+        return jm_length_0(l_text);
     0ll;
 }
 def CustomTextBox__m_getTextFieldItem_0(this_v) {
