@@ -156,7 +156,7 @@ def ImageCopyUtil__m_createImageForRotation_1__pO(this_v, p_originalImage) {
 def ImageCopyUtil__m_createImage_1__pO(this_v, p_originalImage) {
     var l_originalImage = p_originalImage;
         if ((((jnot(jm_isFeature_1__hU(ImageCopyUtil__uget_features(this_v), jgetf_POST_IMAGE_LOADING_MODIFICATION(ImageCopyUtil__uget_gameFeatureFactory(this_v)))) != 0ll) && (jexc == 0ll)))) {
-            jm_putF_3__hSOS(ImageCopyUtil__uget_logUtil(this_v), ImageCopyUtil__uget_NO_COPY(this_v), this_v, jgetf_CONSTRUCTOR(ImageCopyUtil__uget_commonStrings(this_v)));
+            jm_putF_3__hSOU(ImageCopyUtil__uget_logUtil(this_v), ImageCopyUtil__uget_NO_COPY(this_v), this_v, jgetf_CONSTRUCTOR(ImageCopyUtil__uget_commonStrings(this_v)));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
@@ -211,7 +211,7 @@ def ImageCopyUtil__m_createImageWH_4__pOIIZ(this_v, p_originalImage, p_width, p_
     var l_mutable = p_mutable;
         var l_originalImage2 = l_originalImage;
         if ((((jnot(jm_isFeature_1__hU(ImageCopyUtil__uget_features(this_v), jgetf_POST_IMAGE_LOADING_MODIFICATION(ImageCopyUtil__uget_gameFeatureFactory(this_v)))) != 0ll) && (jexc == 0ll)))) {
-            jm_putF_3__hSOS(ImageCopyUtil__uget_logUtil(this_v), ImageCopyUtil__uget_NO_COPY(this_v), this_v, jgetf_CONSTRUCTOR(ImageCopyUtil__uget_commonStrings(this_v)));
+            jm_putF_3__hSOU(ImageCopyUtil__uget_logUtil(this_v), ImageCopyUtil__uget_NO_COPY(this_v), this_v, jgetf_CONSTRUCTOR(ImageCopyUtil__uget_commonStrings(this_v)));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
@@ -278,12 +278,12 @@ def ImageCopyUtil__m_createImageWH_4__pOIIZ(this_v, p_originalImage, p_width, p_
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
-                    l_image = SwtImmutableImage__new_2(jm_getName_0(l_originalImage), SwtDeviceComponent__s_createImage_1__hO__qImageData(l_imageData));
+                    l_image = SwtImmutableImage__new_b_2(jm_getName_0(l_originalImage), SwtDeviceComponent__s_createImage_1__hO__qImageData(l_imageData));
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
                 } else {
-                    jm_putF_3__hSOS(ImageCopyUtil__uget_logUtil(this_v), ImageCopyUtil__uget_UNABLE(this_v), this_v, jgetf_CONSTRUCTOR(ImageCopyUtil__uget_commonStrings(this_v)));
+                    jm_putF_3__hSOU(ImageCopyUtil__uget_logUtil(this_v), ImageCopyUtil__uget_UNABLE(this_v), this_v, jgetf_CONSTRUCTOR(ImageCopyUtil__uget_commonStrings(this_v)));
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
@@ -315,7 +315,7 @@ def ImageCopyUtil__m_createImage2_4__pOIIZ(this_v, p_originalImage, p_width, p_h
     var l_mutable = p_mutable;
         var l_originalImage2 = l_originalImage;
         if ((((jnot(jm_isFeature_1__hU(ImageCopyUtil__uget_features(this_v), jgetf_POST_IMAGE_LOADING_MODIFICATION(ImageCopyUtil__uget_gameFeatureFactory(this_v)))) != 0ll) && (jexc == 0ll)))) {
-            jm_putF_3__hSOS(ImageCopyUtil__uget_logUtil(this_v), ImageCopyUtil__uget_NO_COPY(this_v), this_v, jgetf_CONSTRUCTOR(ImageCopyUtil__uget_commonStrings(this_v)));
+            jm_putF_3__hSOU(ImageCopyUtil__uget_logUtil(this_v), ImageCopyUtil__uget_NO_COPY(this_v), this_v, jgetf_CONSTRUCTOR(ImageCopyUtil__uget_commonStrings(this_v)));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
@@ -365,11 +365,11 @@ def ImageCopyUtil__m_createImage2_4__pOIIZ(this_v, p_originalImage, p_width, p_h
                     return 0ll;
                 }
                 if ((((((jirem(jm_getHeight_0(l_originalImage), 2ll) != 0ll) ? 1ll : 0ll) != 0ll) && (jexc == 0ll)))) {
-                    jsetf_scaleX2(l_openGLESImageProperties, jr_f32((jx_real(jgetf_scaleX2(l_openGLESImageProperties)) + jx_real(jr_f32(jr_ddiv(jx_real(1.0), jx_real(jr_f32(l_openGLWidth))))))));
+                    jsetf_scaleX2(l_openGLESImageProperties, jladd(jgetf_scaleX2(l_openGLESImageProperties), jr_f32(jr_ddiv(jx_real(1.0), jx_real(jr_f32(l_openGLWidth))))));
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
-                    jsetf_scaleY2(l_openGLESImageProperties, jr_f32((jx_real(jgetf_scaleY2(l_openGLESImageProperties)) + jx_real(jr_f32(jr_ddiv(jx_real(1.0), jx_real(jr_f32(l_openGLHeight))))))));
+                    jsetf_scaleY2(l_openGLESImageProperties, jladd(jgetf_scaleY2(l_openGLESImageProperties), jr_f32(jr_ddiv(jx_real(1.0), jx_real(jr_f32(l_openGLHeight))))));
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
@@ -411,11 +411,11 @@ def ImageCopyUtil__m_createImage2_4__pOIIZ(this_v, p_originalImage, p_width, p_h
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
-                    jsetf_translateX(l_openGLESDeviceImageTranslate, jr_f32(jr_ddiv(jx_real(jr_f32(jr_ddiv(jx_real(jr_f32(jm_getLastWidth_0(l_displayInfoSingleton))), jx_real(jdl_3ff6666666666666)))), jx_real(jgetf_scaleX(l_openGLESImageProperties)))));
+                    jsetf_translateX(l_openGLESDeviceImageTranslate, jldiv(jr_f32(jr_ddiv(jx_real(jm_getLastWidth_0(l_displayInfoSingleton)), jx_real(jdl_3ff6666666666666))), jgetf_scaleX(l_openGLESImageProperties)));
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
-                    jsetf_translateY(l_openGLESDeviceImageTranslate, jr_f32(jr_ddiv(jx_real(jr_f32(jidiv(jm_getLastHeight_0(l_displayInfoSingleton), 4ll))), jx_real(jgetf_scaleY(l_openGLESImageProperties)))));
+                    jsetf_translateY(l_openGLESDeviceImageTranslate, jldiv(jidiv(jm_getLastHeight_0(l_displayInfoSingleton), 4ll), jgetf_scaleY(l_openGLESImageProperties)));
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
@@ -447,7 +447,7 @@ def ImageCopyUtil__m_createImage2_4__pOIIZ(this_v, p_originalImage, p_width, p_h
                         if ((jexc != 0ll)) {
                             return 0ll;
                         }
-                        jsetf_translateX(l_openGLESDeviceImageTranslate, jr_f32(jr_ddiv(jx_real(jr_f32(jidiv(ji((0ll - jm_getLastWidth_0(l_displayInfoSingleton))), 40ll))), jx_real(jgetf_scaleX(l_openGLESImageProperties)))));
+                        jsetf_translateX(l_openGLESDeviceImageTranslate, jldiv(jidiv(ji((0ll - jm_getLastWidth_0(l_displayInfoSingleton))), 40ll), jgetf_scaleX(l_openGLESImageProperties)));
                         if ((jexc != 0ll)) {
                             return 0ll;
                         }
@@ -512,7 +512,7 @@ def ImageCopyUtil__m_createImage2_4__pOIIZ(this_v, p_originalImage, p_width, p_h
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
-                    l_image = SwtImmutableImage__new_2(jm_getName_0(l_originalImage), SwtDeviceComponent__s_createImage_1__hO__qImageData(l_imageData));
+                    l_image = SwtImmutableImage__new_b_2(jm_getName_0(l_originalImage), SwtDeviceComponent__s_createImage_1__hO__qImageData(l_imageData));
                     if ((jexc != 0ll)) {
                         return 0ll;
                     }
@@ -538,7 +538,7 @@ def ImageCopyUtil__m_createImageScale_3__pODZ(this_v, p_originalImage, p_canvasS
     var l_canvasScale = p_canvasScale;
     var l_resize = p_resize;
         if ((((jnot(jm_isFeature_1__hU(ImageCopyUtil__uget_features(this_v), jgetf_POST_IMAGE_LOADING_MODIFICATION(ImageCopyUtil__uget_gameFeatureFactory(this_v)))) != 0ll) && (jexc == 0ll)))) {
-            jm_putF_3__hSOS(ImageCopyUtil__uget_logUtil(this_v), ImageCopyUtil__uget_NO_COPY(this_v), this_v, jgetf_CONSTRUCTOR(ImageCopyUtil__uget_commonStrings(this_v)));
+            jm_putF_3__hSOU(ImageCopyUtil__uget_logUtil(this_v), ImageCopyUtil__uget_NO_COPY(this_v), this_v, jgetf_CONSTRUCTOR(ImageCopyUtil__uget_commonStrings(this_v)));
             if ((jexc != 0ll)) {
                 return 0ll;
             }
@@ -598,16 +598,16 @@ def ImageCopyUtil__m_createImageScale_3__pODZ(this_v, p_originalImage, p_canvasS
             }
             if (true) {
                 var l_i = 0ll;
-                var jfirst_N92753 = 1ll;
+                var jfirst_N77035 = 1ll;
                 while (true) {
-                    if ((!(jfirst_N92753 != 0ll))) {
+                    if ((!(jfirst_N77035 != 0ll))) {
                         l_i = ji((l_i + 1ll));
                     }
-                    jfirst_N92753 = 0ll;
+                    jfirst_N77035 = 0ll;
                     if ((!(((l_i < l_height) ? 1ll : 0ll) != 0ll))) {
                         break;
                     }
-                jm_getPixels_5__hIIIAI__qI_I_I_aint_I(l_originalImageData, 0ll, l_i, l_width, l_originalPixelArray, (ji((l_i * l_width))));
+                jm_getPixels_5__hIIIAI(l_originalImageData, 0ll, l_i, l_width, l_originalPixelArray, (ji((l_i * l_width))));
                 if ((jexc != 0ll)) {
                     break;
                 }
@@ -618,23 +618,23 @@ def ImageCopyUtil__m_createImageScale_3__pODZ(this_v, p_originalImage, p_canvasS
             }
             if (true) {
                 var l_index = l_halfWidthDelta;
-                var jfirst_N92903 = 1ll;
+                var jfirst_N77185 = 1ll;
                 while (true) {
-                    if ((!(jfirst_N92903 != 0ll))) {
+                    if ((!(jfirst_N77185 != 0ll))) {
                         l_index = ji((l_index + 1ll));
                     }
-                    jfirst_N92903 = 0ll;
+                    jfirst_N77185 = 0ll;
                     if ((!(((l_index < l_width) ? 1ll : 0ll) != 0ll))) {
                         break;
                     }
                 if (true) {
                     var l_index2 = l_halfHeightDelta;
-                    var jfirst_N92911 = 1ll;
+                    var jfirst_N77193 = 1ll;
                     while (true) {
-                        if ((!(jfirst_N92911 != 0ll))) {
+                        if ((!(jfirst_N77193 != 0ll))) {
                             l_index2 = ji((l_index2 + 1ll));
                         }
-                        jfirst_N92911 = 0ll;
+                        jfirst_N77193 = 0ll;
                         if ((!(((l_index2 < l_height) ? 1ll : 0ll) != 0ll))) {
                             break;
                         }
@@ -652,7 +652,7 @@ def ImageCopyUtil__m_createImageScale_3__pODZ(this_v, p_originalImage, p_canvasS
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-            jm_setPixels_5__hIIIAI__qI_I_I_aint_I(jm_getImageData_0((jm_getImage_0(l_mutableImage2))), 0ll, 0ll, jm_getWidth_0(l_image), l_newPixelArray, 0ll);
+            jm_setPixels_5__hIIIAI(jm_getImageData_0((jm_getImage_0(l_mutableImage2))), 0ll, 0ll, jm_getWidth_0(l_image), l_newPixelArray, 0ll);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
@@ -691,16 +691,16 @@ def ImageCopyUtil__m_createImageScale_3__pODZ(this_v, p_originalImage, p_canvasS
             }
             if (true) {
                 var l_i = 0ll;
-                var jfirst_N91599 = 1ll;
+                var jfirst_N75881 = 1ll;
                 while (true) {
-                    if ((!(jfirst_N91599 != 0ll))) {
+                    if ((!(jfirst_N75881 != 0ll))) {
                         l_i = ji((l_i + 1ll));
                     }
-                    jfirst_N91599 = 0ll;
+                    jfirst_N75881 = 0ll;
                     if ((!(((l_i < l_height) ? 1ll : 0ll) != 0ll))) {
                         break;
                     }
-                jm_getPixels_5__hIIIAI__qI_I_I_aint_I(l_originalImageData, 0ll, l_i, l_width, l_originalPixelArray, (ji((l_i * l_width))));
+                jm_getPixels_5__hIIIAI(l_originalImageData, 0ll, l_i, l_width, l_originalPixelArray, (ji((l_i * l_width))));
                 if ((jexc != 0ll)) {
                     break;
                 }
@@ -711,23 +711,23 @@ def ImageCopyUtil__m_createImageScale_3__pODZ(this_v, p_originalImage, p_canvasS
             }
             if (true) {
                 var l_index = l_halfWidthDelta;
-                var jfirst_N91749 = 1ll;
+                var jfirst_N76031 = 1ll;
                 while (true) {
-                    if ((!(jfirst_N91749 != 0ll))) {
+                    if ((!(jfirst_N76031 != 0ll))) {
                         l_index = ji((l_index + 1ll));
                     }
-                    jfirst_N91749 = 0ll;
+                    jfirst_N76031 = 0ll;
                     if ((!(((l_index < l_width) ? 1ll : 0ll) != 0ll))) {
                         break;
                     }
                 if (true) {
                     var l_index2 = l_halfHeightDelta;
-                    var jfirst_N91757 = 1ll;
+                    var jfirst_N76039 = 1ll;
                     while (true) {
-                        if ((!(jfirst_N91757 != 0ll))) {
+                        if ((!(jfirst_N76039 != 0ll))) {
                             l_index2 = ji((l_index2 + 1ll));
                         }
-                        jfirst_N91757 = 0ll;
+                        jfirst_N76039 = 0ll;
                         if ((!(((l_index2 < l_height) ? 1ll : 0ll) != 0ll))) {
                             break;
                         }
@@ -745,7 +745,7 @@ def ImageCopyUtil__m_createImageScale_3__pODZ(this_v, p_originalImage, p_canvasS
             if ((jexc != 0ll)) {
                 return 0ll;
             }
-            jm_setPixels_5__hIIIAI__qI_I_I_aint_I(jm_getImageData_0((jm_getImage_0(l_originalImmutableImage))), 0ll, 0ll, jm_getWidth_0(l_image), l_newPixelArray, 0ll);
+            jm_setPixels_5__hIIIAI(jm_getImageData_0((jm_getImage_0(l_originalImmutableImage))), 0ll, 0ll, jm_getWidth_0(l_image), l_newPixelArray, 0ll);
             if ((jexc != 0ll)) {
                 return 0ll;
             }
@@ -763,4 +763,3 @@ jlsc["jls_83_87_84_32_115_104_111_117_108_100_32_110_111_116_32_99_111_112_121_3
 jlsc["jls_85_110_97_98_108_101_32_116_111_32_115_99_97_108_101_32_105_109_97_103_101_32_119_105_116_104_111_117_116_32_100_105_109_101_110_115_105_111_110_115"] = [85, 110, 97, 98, 108, 101, 32, 116, 111, 32, 115, 99, 97, 108, 101, 32, 105, 109, 97, 103, 101, 32, 119, 105, 116, 104, 111, 117, 116, 32, 100, 105, 109, 101, 110, 115, 105, 111, 110, 115];
 jlsc["jls_97_98_111_117_116_95"] = [97, 98, 111, 117, 116, 95];
 jlsc["jls_108_101_97_100_101_114_98_111_97_114_100"] = [108, 101, 97, 100, 101, 114, 98, 111, 97, 114, 100];
-
